@@ -80,7 +80,7 @@ test.describe("home — header e menu", () => {
     const contato = page.getByRole("button", { name: "Contato", exact: true }).first();
     await servicos.click();
     await expect(servicos).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator("#nav-panel-servicos a")).toHaveCount(6);
+    await expect(page.locator("#nav-panel-servicos a")).toHaveCount(7);
     await contato.click();
     await expect(servicos).toHaveAttribute("aria-expanded", "false");
     await expect(contato).toHaveAttribute("aria-expanded", "true");
@@ -275,7 +275,7 @@ test.describe("Syntropic — demonstração de diagnóstico (estudo)", () => {
 });
 
 test.describe("páginas internas (molde Company da referência)", () => {
-  for (const [rota, h1, item] of [["/sobre", "Design e tecnologia com propósito.", "Quem conduz"], ["/servicos", "Serviços", "Sites e experiências web"], ["/contato", "Contato", "WhatsApp"], ["/como-trabalhamos", "Como trabalhamos", "Diagnóstico"]] as const) {
+  for (const [rota, h1, item] of [["/sobre", "Design e tecnologia com propósito.", "Quem conduz"], ["/servicos", "Serviços", "Sites e experiências web"], ["/contato", "Contato", "WhatsApp"], ["/como-trabalhamos", "Como trabalhamos", "Diagnóstico"], ["/modelos", "Modelos", "Caixa Quente Smash"]] as const) {
     for (const width of [360, 768, 1440]) {
       test(`${rota} em ${width}px: título, conteúdo, sem rolagem lateral, sem IA nem cidade`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
@@ -321,5 +321,18 @@ test.describe("palco vivo", () => {
     await page.goto("/");
     await expect(page.locator('section[aria-labelledby="sintropia-title"] button')).toHaveCount(0);
     await ctx.close();
+  });
+});
+
+test.describe("/modelos", () => {
+  test("modelos identificados como fictícios, telas reais carregadas, links dos modelos ainda pendentes", async ({ page }) => {
+    await open(page, "/modelos");
+    await expect(page.getByText("Modelo de demonstração · negócio fictício")).toHaveCount(2);
+    const imgs = await page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth));
+    expect(imgs.length).toBe(3);
+    await expect(page.getByRole("link", { name: "Ver o modelo" })).toHaveAttribute("href", /destino-pendente\?ref=%2Fmodelos%2Fcaixa-quente/);
+    await page.goto("/");
+    await page.getByRole("button", { name: "Serviços", exact: true }).first().click();
+    await expect(page.locator("#nav-panel-servicos").getByRole("link", { name: "Modelos de sites" })).toHaveAttribute("href", "/modelos");
   });
 });

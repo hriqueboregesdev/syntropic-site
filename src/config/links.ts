@@ -21,7 +21,7 @@ export interface SiteLinkDef {
 }
 
 /** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
-export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos"];
+export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos"];
 const implementada = (original: string) => ROTAS_IMPLEMENTADAS.includes(original.split("#")[0]);
 const link = (id: string, label: string, original: string): SiteLinkDef => ({
   id,
@@ -60,6 +60,8 @@ export const linkWhatsApp = link("pg-whatsapp", "WhatsApp", WA);
 export const home = link("home", "Syntropic Studio", "/");
 export const newsLink = link("sobre", "Sobre", "/sobre");
 export const linkContato = link("pg-contato", "Contato", "/contato");
+/** Cada modelo aberto em página própria: rota preparada (/modelos/<id>), não implementada até o Henrique aprovar publicar o modelo. */
+export const linkModelo = (id: string, nome: string) => link(`modelo-${id}`, nome, `/modelos/${id}`);
 
 /* Seis frentes da proposta v5 (aprovada em 30/10/2026). Ficam na página /servicos, não na home. */
 export const servicos = [
@@ -73,7 +75,7 @@ export const servicos = [
 const navGroupsRaw: NavGroup[] = [
   {
     id: "servicos", label: "Serviços", align: "left", side: "left", split: 3,
-    items: [link("sv-todos", "Todos os serviços", "/servicos"), ...servicos],
+    items: [link("sv-todos", "Todos os serviços", "/servicos"), ...servicos, link("sv-modelos", "Modelos de sites", "/modelos")],
   },
   {
     id: "como-trabalhamos", label: "Como trabalhamos", align: "left", side: "left",
@@ -156,7 +158,7 @@ export interface FooterGroup { id: string; label: string; items: SiteLinkDef[]; 
 export const footerGroups: FooterGroup[] = [
   { id: "servicos", label: "Serviços", items: [link("f-sv-todos", "Todos os serviços", "/servicos"), ...servicos.map((s) => ({ ...s, id: `f-${s.id}` }))] },
   { id: "como-trabalhamos", label: "Como trabalhamos", items: [link("f-ct-processo", "Do conceito ao produto no ar", "/como-trabalhamos"), link("f-ct-diag", "Diagnóstico grátis", "/como-trabalhamos#diagnostico")] },
-  { id: "estudio", label: "Estúdio", items: [link("f-sobre", "Sobre o estúdio", "/sobre"), link("f-fundador", "Fundador", "/sobre#fundador"), link("f-contato", "Contato", "/contato")] },
+  { id: "estudio", label: "Estúdio", items: [link("f-modelos", "Modelos", "/modelos"), link("f-sobre", "Sobre o estúdio", "/sobre"), link("f-fundador", "Fundador", "/sobre#fundador"), link("f-contato", "Contato", "/contato")] },
   { id: "termos", label: "Termos e políticas", privacy: true, items: [link("f-privacidade", "Política de privacidade", "/privacidade"), link("f-termos", "Termos de uso", "/termos")] },
 ];
 

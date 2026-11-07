@@ -349,3 +349,7 @@ body *, body *::before, body *::after { font-style: normal !important; } /* zero
 .s-peca-troca { animation: s-troca .7s cubic-bezier(.65,0,.35,1) both; }
 @keyframes s-troca { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .s-peca-troca { animation: none; } }
+/* /modelos: composição das telas reais (computador + celular sobreposto) */
+.s-telas { position: relative; padding-right: 14%; padding-bottom: 8%; }
+.s-tela-pc { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; border: 1px solid var(--color-gray-250); background: var(--s-ivory); box-shadow: 0 4px 24px rgba(20,20,19,.06); }
+.s-tela-cel { position: absolute; right: 0; bottom: 0; width: 26%; aspect-ratio: 390 / 844; overflow: hidden; border-radius: 16px; border: 4px solid var(--s-dark); background: var(--s-ivory); box-shadow: 0 6px 24px rgba(20,20,19,.12); }

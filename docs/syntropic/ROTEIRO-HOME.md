@@ -171,3 +171,19 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
   - **O botão de pausa saiu.** Para cumprir a WCAG 2.2.2 sem botão, as trocas viraram uma rajada curta: 4 trocas, uma a cada 1,1 s, que só acontecem quando o palco entra na tela (menos de 5 s, então não exige pausa). A rajada recomeça a cada nova entrada.
   - Prévias em vídeo: `docs/syntropic/capturas/palco-previa-{1440,360}.mp4` (script `scripts/video-palco.mjs`).
 - **Palco aprovado pelo Henrique em 07/11/2026:** 17 peças, rajada curta de trocas ao entrar na tela, sem botão de pausa.
+
+---
+
+## /modelos (07/11/2026)
+
+- **Molde:** claude.com/customers (conferido no navegador do app): título, um modelo em destaque, grade "Mais modelos" e chamada final.
+- **Modelos:** os templates do Henrique em "Acervo Syntropic Studio/Templates", ambos de negócios fictícios.
+  - Caixa Quente Smash: em destaque, com a tela do computador e a do celular.
+  - Climatização: na grade. Usei a seção de serviços, porque a abertura do modelo mostra o rosto de uma pessoa, e rosto só entra com autorização escrita.
+- **Imagens:** capturas reais dos modelos, rodando localmente, sem tratamento de cor (são prints do trabalho). Scripts: `scripts/capturar-modelo.mjs` e `scripts/derivar-modelos.mjs`.
+- **Etiqueta** "Modelo de demonstração · negócio fictício" em cada modelo, conforme o BRIEF-PAGINA-EMPRESA.
+- **"Ver o modelo"** leva a `/modelos/<id>`, rota preparada. Publicar o modelo em si depende do Henrique.
+- **Navegação:** "Modelos de sites" entrou no menu Serviços, e "Modelos" no rodapé, no grupo Estúdio.
+- **Pendentes, com bloqueio:**
+  - Outfit Carousel: a versão publicada é toda da marca Nike. Precisa trocar para uma marca fictícia antes de aparecer.
+  - Custom Spaces: existe só como prompt; precisa ser construído.

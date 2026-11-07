@@ -158,3 +158,57 @@ export function Perguntas({ titulo, itens }: { titulo: string; itens: Item[] }) 
     </section>
   );
 }
+
+/** Modelo em destaque (molde: história em destaque de claude.com/customers): texto à esquerda, telas reais à direita. */
+export function ModeloDestaque({ m, etiqueta, link }: { m: import("@/config/paginas").Modelo; etiqueta: string; link: SiteLinkDef }) {
+  return (
+    <section id={m.id} className="scroll-mt-28 pb-16 md:pb-24">
+      <div className="a-container">
+        <article className="grid gap-8 rounded-2xl bg-[var(--color-gray-100)] p-6 md:grid-cols-[1fr_1.4fr] md:items-center md:p-10">
+          <div>
+            <p className="s-pg-rotulo">{m.tipo}</p>
+            <h2 className="s-pg-h2 mt-3">{m.nome}</h2>
+            <p className="s-pg-texto mt-3 max-w-[44ch]">{m.texto}</p>
+            <dl className="mt-6">
+              {m.linhas.map((l) => (
+                <div key={l.label} className="flex items-center justify-between gap-4 border-t border-[var(--color-gray-250)] py-3 text-[15px]">
+                  <dt className="shrink-0 text-[var(--s-dark)]">{l.label}</dt><dd className="min-w-0 text-right font-medium text-[var(--s-texto-2)]">{l.valor}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="s-estado mt-4 inline-block">{etiqueta}</p>
+            <div className="mt-6"><SiteLink to={link} className="s-botao-escuro">Ver o modelo</SiteLink></div>
+          </div>
+          <div className="s-telas">
+            <div className="s-tela-pc"><Image src={m.computador} alt={`Tela do modelo ${m.nome} no computador`} fill sizes="(min-width: 768px) 50vw, 90vw" className="object-cover object-top" /></div>
+            <div className="s-tela-cel"><Image src={m.celular} alt={`Tela do modelo ${m.nome} no celular`} fill sizes="(min-width: 768px) 14vw, 30vw" className="object-cover object-top" /></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+/** Grade de modelos (molde: "Browse more customer stories"): imagem 16:10 da tela real, tipo, nome e texto. */
+export function ModelosGrade({ rotulo, itens, etiqueta, links }: { rotulo: string; itens: import("@/config/paginas").Modelo[]; etiqueta: string; links: Record<string, SiteLinkDef> }) {
+  return (
+    <section className="pb-16 md:pb-24">
+      <div className="a-container">
+        <h2 className="a-meta flex items-center border-y border-[var(--color-gray-250)] py-4 font-bold">{rotulo}</h2>
+        <ul className="mt-8 grid gap-x-4 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+          {itens.map((m) => (
+            <li key={m.id} id={m.id} className="a-card relative scroll-mt-28">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[var(--color-gray-250)] bg-[var(--s-ivory)]">
+                <Image src={m.computador} alt={`Tela do modelo ${m.nome}`} fill sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw" className="object-cover object-top" />
+              </div>
+              <p className="a-meta mt-4 text-[var(--s-texto-2)]">{m.tipo}</p>
+              <h3 className="a-h3 a-card-title mt-1"><SiteLink to={links[m.id]} className="a-card-link">{m.nome}</SiteLink></h3>
+              <p className="a-meta a-card-desc mt-2 text-[var(--s-texto-2)]">{m.texto}</p>
+              <p className="s-estado mt-3 inline-block">{etiqueta}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

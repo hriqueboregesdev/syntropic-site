@@ -106,3 +106,34 @@ export const comoTrabalhamos = {
   },
   fechamento: { titulo: "Me fala o nome do seu negócio que eu te mostro o que dá para melhorar.", cta: "Me chama no WhatsApp" },
 };
+
+/**
+ * /modelos — molde: claude.com/customers (conferido em 07/11/2026): título → um destaque grande → grade "mais" → chamada final.
+ * Modelos = templates do Henrique em "Acervo Syntropic Studio/Templates" (negócios fictícios). Capturas reais, sem tratamento
+ * de cor (REGRAS-FOTO 5: print verdadeiro do trabalho feito). BRIEF-PAGINA-EMPRESA: modelo identificado como fictício.
+ * Textos tirados dos READMEs dos modelos; aguardam a aprovação do Henrique.
+ */
+export interface Modelo { id: string; nome: string; tipo: string; texto: string; computador: string; celular: string; linhas: { label: string; valor: string }[] }
+const MOD = "/syntropic/modelos";
+export const modelos = {
+  titulo: "Modelos",
+  apoio: "Sites de demonstração feitos pelo estúdio para negócios fictícios. Mostram o acabamento que o seu projeto pode ter.",
+  cta: "Fale com a gente",
+  etiqueta: "Modelo de demonstração · negócio fictício",
+  destaque: {
+    id: "caixa-quente", nome: "Caixa Quente Smash", tipo: "Hamburgueria e delivery",
+    texto: "Site completo de hamburgueria, com abertura, cardápio, preparo, entrega e chamada final. Pensado primeiro para o celular.",
+    computador: `${MOD}/caixa-quente-computador.jpg`, celular: `${MOD}/caixa-quente-celular.jpg`,
+    linhas: [{ label: "Seções", valor: "Abertura, cardápio, preparo, entrega" }, { label: "Testado em", valor: "360 a 1600 px" }],
+  } as Modelo,
+  rotuloMais: "Mais modelos",
+  outros: [
+    {
+      id: "climatizacao", nome: "Climatização", tipo: "Instalação e manutenção de ar-condicionado",
+      texto: "Site para empresas de climatização, com serviços, aplicações, dúvidas frequentes e área de contato.",
+      computador: `${MOD}/climatizacao-computador.jpg`, celular: `${MOD}/climatizacao-celular.jpg`,
+      linhas: [{ label: "Seções", valor: "Serviços, aplicações, dúvidas" }],
+    },
+  ] as Modelo[],
+  fechamento: { titulo: "Me fala o nome do seu negócio que eu te mostro o que dá para melhorar.", cta: "Me chama no WhatsApp" },
+};
