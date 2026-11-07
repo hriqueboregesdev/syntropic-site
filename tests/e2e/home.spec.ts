@@ -24,7 +24,7 @@ test.describe("home — conteúdo institucional", () => {
   test("imagens editoriais reais: 4 cards 4:5 em sangria e mosaico do palco", async ({ page }) => {
     await open(page);
     await expect(page.locator("main .a-learn-slide img")).toHaveCount(4);
-    await expect(page.locator("main .s-peca img")).toHaveCount(5);
+    await expect(page.locator("main .s-peca img")).toHaveCount(15);
     const fits = await page.locator("main img").evaluateAll((els) => els.map((e) => getComputedStyle(e).objectFit));
     expect(new Set(fits)).toEqual(new Set(["cover"]));
     const boxes = await page.locator("main .a-learn-slide .aspect-\\[4\\/5\\]").evaluateAll((els) => els.map((e) => { const b = e.getBoundingClientRect(); return Math.round((b.width / b.height) * 100) / 100; }));

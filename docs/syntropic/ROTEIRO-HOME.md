@@ -119,3 +119,14 @@ Também, para a futura página de serviços, no lugar de "Estrutura para crescer
   - Fonte, autor, licença e SHA-256 do original e do derivado estão em `public/syntropic/editorial/creditos.json`.
 - **Captura de página inteira:** ela não mostra a 5ª peça do palco, que é renderizada mas não aparece no fullPage. Por isso `palco-1440.png` e `palco-768.png` registram o palco visto na tela.
 - **Pendente:** completar o mosaico (a referência tem de 10 a 12 peças) e decidir se as imagens recebem blocos de cor da marca, como na referência.
+
+---
+
+## Versão 6 (07/11/2026): palco em grade densa
+
+- Conferido na anthropic.com: o palco é uma grade densa de peças quadradas (mais de 20), com o centro livre para o texto. O nosso palco virou uma grade de 8×4 a partir de 768 px e de 4×6 abaixo disso.
+- O Henrique escolheu "As 12 sugeridas":
+  - Entraram 10: Bentley (2 flocos de neve), Byrne (Euclides em cores), Trouvelot (Júpiter, Saturno, eclipse), estojo de desenho (MET, CC0), prumos (CC0), Haeckel (Cyrtoidea) e Blossfeldt (Rijksmuseum, CC0).
+  - **Faltam 2**, o favo de mel (P22) e as amostras de tecido (P23): o Wikimedia recusou o download por limite de requisições (erro 429). Não houve tentativa de contornar o limite. Dá para baixar mais tarde ou pelo navegador do Henrique.
+- O mosaico tem 15 peças, com entrada em sequência (70 ms entre peças, 0,7 s cada, sem loop). Créditos completos em `public/syntropic/editorial/creditos.json`.
+- Capturas do palco visto na tela: `scripts/shots-palco.mjs` gera `palco-{1440,768,360}.png`.

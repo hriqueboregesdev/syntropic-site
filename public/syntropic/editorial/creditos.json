@@ -182,6 +182,207 @@
         "sha256": "60ee429d3ad53a2b0e052857c9eeed48647a62af8df2452eb60551a68a6b014a",
         "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
       }
+    },
+    {
+      "id": "P6",
+      "arquivo": "palco-6.jpg",
+      "titulo": "Snowflake micrograph no. 777",
+      "autor": "Wilson A. Bentley (1865-1931)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Bentley_snowflake_micrograph_no._777.jpg",
+      "original": {
+        "largura": 6282,
+        "altura": 5432,
+        "sha256": "a24b76713c8c8119d56b5052fd3784b32a00af04b239163a8e5c76e3df022557"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 2075,
+        "bytes": 515011,
+        "sha256": "492e4a4fa01b8e9343ee2db512a103fdcd1875ab9a4d9aa62fa5628e2dfdb2d4",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P7",
+      "arquivo": "palco-7.jpg",
+      "titulo": "Snowflake, ca. 1905 (Museum of Photographic Arts)",
+      "autor": "Wilson A. Bentley (1865-1931)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Snowflake_-_By_Wilson_Bentley_ca._1905_-_MoPA.jpg",
+      "original": {
+        "largura": 1908,
+        "altura": 2000,
+        "sha256": "f18a6fa627856fef142762b97e7c20583dd47ddbc8dab4378037cc53625bc57a"
+      },
+      "derivado": {
+        "largura": 1908,
+        "altura": 2000,
+        "bytes": 258835,
+        "sha256": "fe7456ca2508c76add03c815bacfe722d32676bd94dafd8e7f2f71a92e3c46f7",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P8",
+      "arquivo": "palco-8.jpg",
+      "titulo": "The First Six Books of the Elements of Euclid (1847): Pitágoras",
+      "autor": "Oliver Byrne (1810-1880); fotografia da página: Mirko Junge",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Byrne_1847_Pythagoras_Querformat.jpg",
+      "original": {
+        "largura": 4220,
+        "altura": 2862,
+        "sha256": "8fd7882505692866a51b0b1f9b053e9786715dc803757b0eec2f0eb5801c4cad"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1628,
+        "bytes": 180114,
+        "sha256": "c9b9a976ff872a839c7800484ad1aa6b79721d8f4eb70643761c9831923170be",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P10",
+      "arquivo": "palco-9.jpg",
+      "titulo": "Jupiter, 1880 (The Trouvelot Astronomical Drawings)",
+      "autor": "Étienne Léopold Trouvelot (1827-1895)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Trouvelot_-_Jupiter_-_1880.jpg",
+      "original": {
+        "largura": 9274,
+        "altura": 7140,
+        "sha256": "d6faa97a1797045386643067c01a160d88ab4cfce4ae3de655f90ff07c73b65b"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1848,
+        "bytes": 320638,
+        "sha256": "a327ba5504cf2187662b2c26ed9f68a4d29b254fd09701087af94a45f33e1b3f",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P11",
+      "arquivo": "palco-10.jpg",
+      "titulo": "The planet Saturn, 1874",
+      "autor": "Étienne Léopold Trouvelot (1827-1895)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Trouvelot_-_The_planet_Saturn_-_1874.jpg",
+      "original": {
+        "largura": 9305,
+        "altura": 7280,
+        "sha256": "687d92c456da38b973e631b9ad30d9c0c3b78921bee3eefaf256877e82203d42"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1878,
+        "bytes": 289218,
+        "sha256": "6f027ce1677d9974d0378460c4e5b02ae49c77dfeb0cd639d58268015e5da41e",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P12",
+      "arquivo": "palco-11.jpg",
+      "titulo": "Partial eclipse of the moon, 1874",
+      "autor": "Étienne Léopold Trouvelot (1827-1895)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Trouvelot_-_Partial_eclipse_of_the_moon_-_1874.jpg",
+      "original": {
+        "largura": 7210,
+        "altura": 9317,
+        "sha256": "b376941f6b227706f521c2dcb0818d3ff5d5c30d9f4bd0725ae65e8e36a8d89b"
+      },
+      "derivado": {
+        "largura": 1857,
+        "altura": 2400,
+        "bytes": 253517,
+        "sha256": "5187ea84a769ac2aca95d125675bf9aeaaab47511c8934a9fa333b883f868006",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P13",
+      "arquivo": "palco-12.jpg",
+      "titulo": "Pocket set of drawing instruments",
+      "autor": "Peter Dollond · The Metropolitan Museum of Art (DP232308)",
+      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Pocket_set_of_drawing_instruments_MET_DP232308.jpg",
+      "original": {
+        "largura": 4000,
+        "altura": 3094,
+        "sha256": "9ddf9d76ff9c55e5824b734ca7d67eb049b19f8f454a842da6af35536f64994c"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1856,
+        "bytes": 204082,
+        "sha256": "775ee1fe1cba4c3e6af1374b8a806dadc6d433a99688377946e65dbb30f41bfa",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P15",
+      "arquivo": "palco-13.jpg",
+      "titulo": "Many plumb bobs",
+      "autor": "Ejtack (Wikimedia Commons)",
+      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Many_Plumb_Bobs.jpg",
+      "original": {
+        "largura": 1835,
+        "altura": 2962,
+        "sha256": "c7dd25eb4c72b3ed791ca3150005a9c3ebda2f6144e4120447707ad942a45644"
+      },
+      "derivado": {
+        "largura": 1487,
+        "altura": 2400,
+        "bytes": 352489,
+        "sha256": "3f4062cf6b66611c6deb00359fb45bd63dc5c89b7bd01880829b467d0c97969d",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P16",
+      "arquivo": "palco-14.jpg",
+      "titulo": "Kunstformen der Natur: Cyrtoidea",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Cyrtoidea.jpg",
+      "original": {
+        "largura": 2309,
+        "altura": 3271,
+        "sha256": "d852ad615b7d141b98db1d553ac803122cc9540623442f349295329b852d033c"
+      },
+      "derivado": {
+        "largura": 1694,
+        "altura": 2400,
+        "bytes": 737822,
+        "sha256": "99ac34f8a52b9c282ae7f2433d87a15debe87f3b9c89b0c3710da4de64c77d1e",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P19",
+      "arquivo": "palco-15.jpg",
+      "titulo": "Plantstudie, Urformen der Kunst (RP-F-2008-51-2170-10)",
+      "autor": "Karl Blossfeldt (1865-1932) · Rijksmuseum",
+      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plantstudie_Urformen_der_Kunst_(serietitel),_RP-F-2008-51-2170-10.jpg",
+      "original": {
+        "largura": 5232,
+        "altura": 4230,
+        "sha256": "2a6646aa008e094cd972c418b9cf9b47a2af85dcf72a1501b1d8645dafb741a4"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1940,
+        "bytes": 396978,
+        "sha256": "96b962400456faf060b6fc073976240c7c5c468b1e5e57af0f66723dd245c405",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
     }
-  ]
+  ],
+  "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 não baixadas: limite de requisições do Wikimedia, erro 429)"
 }
