@@ -268,3 +268,43 @@ button.a-pill.\!size-7:hover { background: var(--color-gray-200); border-color: 
 .a-foot-sublink { color: var(--color-gray-400); transition: color .1s ease-out; }
 .a-foot-sublink:hover { color: var(--color-gray-050); }
 .a-foot-groups ul:has(.a-foot-sublink:hover) .a-foot-sublink:not(:hover) { color: var(--color-gray-600); }
+
+/* ───────── Syntropic Studio · tipografia oficial v5-editorial (syntropic-studio @ 2da9e00, contexto/marca/v5-editorial)
+   Newsreader 500 títulos grandes · Instrument Sans 400 texto · 500 subtítulos/dados · 680 wdth 96% títulos menores/botões/etiquetas.
+   SIL OFL 1.1 (licenças em public/fonts/syntropic/v5-editorial). Sem itálico, sem mono. ───────── */
+@font-face { font-family: "Newsreader"; src: url("/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/syntropic/v5-editorial/newsreader-latin-ext-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/syntropic/v5-editorial/instrument-sans-latin-wdth-normal.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/syntropic/v5-editorial/instrument-sans-latin-ext-wdth-normal.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-style: normal; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --s-clay: #D97757; --s-ivory: #FAF9F5; --s-dark: #141413; --s-gray: #B0AEA5; --s-soft-gray: #E8E6DC; --s-blue: #6A9BCC; --s-olive: #788C5D;
+  --s-clay-700: #A5462B; /* texto de destaque sobre Ivory */
+  --s-texto-2: #63615B;
+  --s-fonte-titulo: "Newsreader", Georgia, serif;
+  --s-fonte-texto: "Instrument Sans", system-ui, sans-serif;
+}
+
+/* Seção de demonstração: diagnóstico (escala do tipografia.css dividida por ~2 para o site) */
+.s-demo { background: var(--s-ivory); color: var(--s-dark); font-family: var(--s-fonte-texto); padding-block: clamp(56px, 8vw, 128px); }
+.s-demo * { font-style: normal; }
+.s-demo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (min-width: 1024px) { .s-demo-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); } }
+.s-etiqueta { font-weight: 680; font-stretch: 96%; font-size: 13px; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--s-clay-700); margin: 0 0 16px; }
+.s-titulo-2 { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 48; font-size: clamp(36px, 2.4rem + 1.6vw, 60px); line-height: 1.05; letter-spacing: -.005em; margin: 0 0 20px; text-wrap: balance; }
+.s-titulo-4 { font-weight: 680; font-stretch: 96%; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 4px; }
+.s-texto { font-weight: 400; font-size: clamp(17px, 1rem + .25vw, 20px); line-height: 1.55; max-width: 52ch; margin: 0; text-wrap: pretty; }
+.s-texto-p { font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--s-texto-2); margin: 0; }
+.s-dado { font-weight: 500; font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums lining-nums; color: var(--s-clay-700); }
+.s-passos { list-style: none; margin: 32px 0 36px; padding: 0; display: grid; gap: 0; max-width: 52ch; }
+.s-passos li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 16px; border-top: 1px solid var(--s-soft-gray); }
+.s-passos li:last-child { border-bottom: 1px solid var(--s-soft-gray); }
+.s-botao { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: var(--s-clay); color: var(--s-dark); font-weight: 680; font-stretch: 96%; font-size: 16px; letter-spacing: -.01em; transition: background-color .15s ease-out; }
+.s-botao:hover { background: #E08A6E; }
+.s-botao:focus-visible { outline: 2px solid var(--s-dark); outline-offset: 3px; }
+.s-nota { margin: 20px 0 0; font-size: 14px; line-height: 1.5; color: var(--s-texto-2); max-width: 52ch; }
+/* Arte: matriz 1:1 inteira, contain, sobre Ivory (igual ao fundo do PNG) — sem crop, filtro, blend ou sombra */
+.s-arte { margin: 0; background: var(--s-ivory); width: 100%; max-width: 560px; justify-self: center; }
+@media (min-width: 1024px) { .s-arte { max-width: 640px; } }
+.s-arte img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.s-legenda { margin-top: 8px; font-weight: 500; font-size: 13px; line-height: 1.4; color: var(--s-texto-2); text-align: center; }

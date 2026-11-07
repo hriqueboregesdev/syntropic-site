@@ -89,7 +89,7 @@ test.describe("home — header e menu", () => {
   test("nome Syntropic: começa inteiro, recolhe para S/ ao rolar e reabre no topo", async ({ page }) => {
     await open(page);
     const logo = page.locator("header a[data-logo=syntropic]").first();
-    await expect(logo.locator(".s-name")).toHaveCSS("font-weight", "800");
+    await expect(logo.locator(".s-name[data-mode]")).toHaveCSS("font-weight", "800");
     const letter = logo.locator(".s-name-letter").first();
     await expect(letter).toHaveCSS("opacity", "1");
     await page.evaluate(() => window.scrollTo(0, 400));
@@ -250,4 +250,29 @@ test.describe("home — mobile @mobile", () => {
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBeLessThanOrEqual(0);
   });
+});
+
+test.describe("Syntropic — demonstração de diagnóstico (estudo)", () => {
+  for (const width of [360, 768, 1440]) {
+    test(`arte inteira 1:1, sem filtro e sem rolagem horizontal em ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page, "/");
+      const sec = page.locator("#diagnostico");
+      await sec.scrollIntoViewIfNeeded();
+      await expect(sec.getByRole("heading", { level: 2 })).toHaveText("Clareza para decidir o próximo passo.");
+      await expect(sec.getByText(/estudo em revisão/)).toBeVisible();
+      const img = sec.locator("img");
+      await expect(img).toHaveAttribute("width", "1254");
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1254);
+      const r = await img.evaluate((el) => { const b = el.getBoundingClientRect(), cs = getComputedStyle(el); return { w: b.width, h: b.height, l: b.left, rt: b.right, fit: cs.objectFit, filter: cs.filter, blend: cs.mixBlendMode, transform: cs.transform }; });
+      expect(Math.abs(r.w - r.h)).toBeLessThan(1);
+      expect(r.l).toBeGreaterThanOrEqual(0);
+      expect(r.rt).toBeLessThanOrEqual(width);
+      expect([r.fit, r.filter, r.blend, r.transform]).toEqual(["contain", "none", "normal", "none"]);
+      const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth, [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5).slice(0, 4).map((e) => e.tagName + "." + String(e.className).slice(0, 50))]);
+      expect(sw[0], JSON.stringify(sw)).toBeLessThanOrEqual(sw[1] as number);
+      const h2 = await sec.locator("h2").evaluate((el) => { const cs = getComputedStyle(el); return [cs.fontFamily.split(",")[0], cs.fontWeight, cs.fontStyle]; });
+      expect(h2).toEqual(["Newsreader", "500", "normal"]);
+    });
+  }
 });

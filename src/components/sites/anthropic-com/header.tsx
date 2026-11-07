@@ -93,7 +93,7 @@ export function Header() {
   const toggle = (id: string) => setOpenId((cur) => (cur === id ? null : id));
   const left = navGroups.filter((g) => ["research", "policy", "commitments"].includes(g.id));
   const right = navGroups.filter((g) => ["company", "try-claude"].includes(g.id));
-  const logoMode: SyntropicNameMode = bucket === "sm" ? "mark-left" : bucket === "nav" && scrolled ? "mark" : "full";
+  const logoMode: SyntropicNameMode = bucket === "nav" && scrolled ? "mark" : "full";
 
   const bar = (dark: boolean) => (
     <nav className="a-container relative flex h-full items-center justify-between" aria-label={dark ? undefined : "Main"}>
@@ -110,7 +110,11 @@ export function Header() {
           </span>
         ) : (
           /* altura 24 como a caixa do logo original; < 1024px só o "S" à esquerda */
-          <span className="flex h-6 items-center"><SyntropicName mode={logoMode} dark={dark} /></span>
+          <>
+            {/* as duas variantes saem no HTML e o CSS escolhe: antes da hidratação o nome completo não estoura 360 px */}
+            <span className="flex h-6 items-center lg:hidden"><SyntropicName mode="mark-left" dark={dark} /></span>
+            <span className="hidden h-6 items-center lg:flex"><SyntropicName mode={logoMode} dark={dark} /></span>
+          </>
         )}
       </SiteLink>
       <div className="flex items-center gap-2">
