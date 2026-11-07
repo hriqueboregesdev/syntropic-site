@@ -6,7 +6,7 @@ Medições: `08-comparacao-medida.md`, com `?logo=anthropic` (1440: 169/169 · 1
 | Área | 1440 | 1024 | 768 | 390 | Observação |
 |---|---|---|---|---|---|
 | Header: pílulas, ordem, larguras | CONCLUÍDO | CONCLUÍDO (compacto) | CONCLUÍDO (compacto) | CONCLUÍDO | breakpoints 768/1024/1100 medidos |
-| Logo (header, menu, footer) | SUBSTITUÍDO | SUBSTITUÍDO | SUBSTITUÍDO | SUBSTITUÍDO | a pedido do Henrique (2026-11-07): nome "Syntropic Studio" em Sora 800 (fonte da empresa), sem selo, com abertura e recolhimento ao rolar como o original; `?logo=anthropic` mostra o original |
+| Logo (header, menu, footer) | SUBSTITUÍDO | SUBSTITUÍDO | SUBSTITUÍDO | SUBSTITUÍDO | a pedido do Henrique (2026-11-07): nome "Syntropic Studio" em Sora 800 (fonte da empresa), sem selo, que começa inteiro e recolhe para "S/" ao rolar (e volta ao subir), como o original; `?logo=anthropic` mostra o original |
 | Dropdowns (5) + colunas Company | CONCLUÍDO | n/a | n/a | n/a | colunas medidas (Research 5+4, Commitments 4+2), pílula preta e chevron girado quando aberto; animação de abertura: NÃO INSPECIONADO |
 | Menu em tela cheia | CONCLUÍDO | CONCLUÍDO | — | CONCLUÍDO | acordeões com conteúdo e ordem próprios (Solutions + Sales, Help/Terms em colunas, Privacy choices); Contact Sales com seta; Try Claude do menu: NÃO INSPECIONADO; botões quebram linha no mobile (DIFERENÇA) |
 | Busca (`/search`) | PENDENTE | | | | página interna |

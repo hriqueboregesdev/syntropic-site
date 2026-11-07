@@ -29,17 +29,21 @@ primeiro cinza e depois escuras, e se fecha de novo ao rolar. O Henrique pediu, 
 - a fonte da empresa;
 - aplicar também no menu e no footer.
 
+Correção do mesmo dia (vídeo 1 revisto a 12 fps): o original **começa inteiro** e não anima ao carregar.
+Ao recolher, as letras do meio somem em cerca de 120ms enquanto o "A" e a "\\" se juntam no centro; ao abrir,
+os dois se afastam primeiro e as letras voltam depois, cinza e então escuras.
+
 Como foi feito:
 - **Fonte:** Sora 800, o mesmo arquivo `sora-syntropic-800.woff2` da página no ar
   (`hriqueboregesdev/syntropic-studio/site-em-breve/fonts`), com as regras de `.marca-nome`: 20px,
   letter-spacing −0,03em, line-height 1. Nada foi alterado no repositório da Syntropic.
-- **Abertura:** ao carregar, o nome nasce recolhido ("S", centralizado) e, 450ms depois, se abre em cascata
-  (35ms por letra; opacidade em .3s, cor cinza → escura em .5s).
-- **Scroll (≥1100px):** ao rolar, as letras saem em cascata (18ms) e o "S" desliza ao centro (600ms);
-  no topo, reabre.
-- **< 1024px:** só o "S", à esquerda, como o "A\" do original.
-- **Footer:** nome inteiro a partir de 1280px e "S" abaixo disso, como o wordmark e o "A\" do original.
-- **Menu em tela cheia:** "S" no mobile.
+- **Recolher (rolar para baixo, ≥1100px):** "Syntropic Studio" → "S/". As letras somem (120ms) enquanto o "S" e a
+  "/" deslizam até formar "S/" centralizado (350ms, cubic-bezier(.65,0,.35,1)). A "/" sai do espaço entre as palavras.
+- **Abrir (rolar para cima):** caminho inverso. "S" e "/" se afastam; depois de 240ms as letras reaparecem
+  (opacidade .18s, cor cinza → escura .3s) e a "/" some no espaço entre as palavras.
+- **< 1024px:** só "S/", à esquerda, como o "A\" do original.
+- **Footer:** nome inteiro a partir de 1280px e "S/" abaixo disso, como o wordmark e o "A\" do original.
+- **Menu em tela cheia:** "S/" no mobile.
 - **Movimento reduzido:** sem animação com `prefers-reduced-motion`.
 - **Comparação:** `?logo=anthropic` mostra o logo original em todos os lugares (usado por `scripts/compare.mjs`).
 

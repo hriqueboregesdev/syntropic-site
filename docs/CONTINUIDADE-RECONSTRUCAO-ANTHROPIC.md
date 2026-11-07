@@ -1,6 +1,6 @@
 # Continuidade — reconstrução da home da Anthropic (privada, só estudo)
 
-**Diretório:** ~/Documentos/Estudos-Interfaces-Web/anthropic-com-reconstrucao-interface-local (template JCodesMore/ai-website-cloner-template). Escopo: **somente a homepage `/`**. Única troca de identidade autorizada (2026-11-07): no lugar do logo (header, menu e footer) aparece o nome "Syntropic Studio" em Sora 800, sem selo, com a mesma animação de abertura e de scroll (`?logo=anthropic` mostra o original).
+**Diretório:** ~/Documentos/Estudos-Interfaces-Web/anthropic-com-reconstrucao-interface-local (template JCodesMore/ai-website-cloner-template). Escopo: **somente a homepage `/`**. Única troca de identidade autorizada (2026-11-07): no lugar do logo (header, menu e footer) aparece o nome "Syntropic Studio" em Sora 800, sem selo, que começa inteiro e recolhe para "S/" ao rolar (e volta ao subir), como o original (`?logo=anthropic` mostra o original).
 **Rodar:** `bash scripts/fetch-reference-assets.sh` (1ª vez, recursos de terceiros e miniaturas dos popovers) → `npm ci` → `npm run dev -- -p 3101` → http://localhost:3101/ (congelar collage: `/?collage=final`).
 **Dica:** depois de editar `globals.css`, reinicie o dev server (o Turbopack às vezes serve CSS antigo).
 

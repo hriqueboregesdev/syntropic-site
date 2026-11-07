@@ -86,7 +86,7 @@ test.describe("home — header e menu", () => {
     await expect(page.locator("header").getByRole("link", { name: "News" })).toBeVisible();
   });
 
-  test("nome Syntropic: abre ao carregar, recolhe para o S ao rolar e reabre no topo", async ({ page }) => {
+  test("nome Syntropic: começa inteiro, recolhe para S/ ao rolar e reabre no topo", async ({ page }) => {
     await open(page);
     const logo = page.locator("header a[data-logo=syntropic]").first();
     await expect(logo.locator(".s-name")).toHaveCSS("font-weight", "800");
@@ -94,6 +94,7 @@ test.describe("home — header e menu", () => {
     await expect(letter).toHaveCSS("opacity", "1");
     await page.evaluate(() => window.scrollTo(0, 400));
     await expect(logo.locator("[data-mode]")).toHaveAttribute("data-mode", "mark");
+    await expect(logo.locator(".s-name-slash")).toHaveCSS("opacity", "1");
     await expect(letter).toHaveCSS("opacity", "0");
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(letter).toHaveCSS("opacity", "1");

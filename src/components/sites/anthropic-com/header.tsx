@@ -61,9 +61,6 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkInset, setDarkInset] = useState<number | null>(null);
-  // abertura: o nome nasce recolhido ("S") e se abre em cascata logo após carregar
-  const [introDone, setIntroDone] = useState(false);
-  useEffect(() => { const t = window.setTimeout(() => setIntroDone(true), 450); return () => window.clearTimeout(t); }, []);
   const bucket = useSyncExternalStore(subscribeMq, readBucket, () => "nav" as Bucket);
   const anthropicLogo = useAnthropicLogo();
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -96,7 +93,7 @@ export function Header() {
   const toggle = (id: string) => setOpenId((cur) => (cur === id ? null : id));
   const left = navGroups.filter((g) => ["research", "policy", "commitments"].includes(g.id));
   const right = navGroups.filter((g) => ["company", "try-claude"].includes(g.id));
-  const logoMode: SyntropicNameMode = bucket === "sm" ? "mark-left" : !introDone || (bucket === "nav" && scrolled) ? "mark" : "full";
+  const logoMode: SyntropicNameMode = bucket === "sm" ? "mark-left" : bucket === "nav" && scrolled ? "mark" : "full";
 
   const bar = (dark: boolean) => (
     <nav className="a-container relative flex h-full items-center justify-between" aria-label={dark ? undefined : "Main"}>
