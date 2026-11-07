@@ -4,32 +4,37 @@ import { useEffect, useRef, useState } from "react";
 import { SiteLink } from "./site-link";
 import { CarouselControls } from "./carousel-controls";
 import { MenuMarquee, NewsCard } from "./menu-marquee";
-import { ChevronDown, CloseX, Download, External, LinkedIn, MarkA, Press, Support, XIcon, Youtube } from "./icons";
-import { footerGroups, home, menuActions, menuNews, navGroups, newsLink, socials, type NavGroup, type SiteLinkDef } from "@/config/links";
+import { ArrowRight, ChevronDown, CloseX, Download, External, LinkedIn, MarkA, Press, Support, XIcon, Youtube } from "./icons";
+import { openCookieSettings } from "./cookie-banner";
+import { home, menuActions, menuGroups, menuNews, navGroups, newsLink, socials, type NavGroup, type SiteLinkDef } from "@/config/links";
 
-const accordionIds = ["products", "models", "solutions", "help", "terms"];
 const socialIcon = { YouTube: Youtube, X: XIcon, LinkedIn } as const;
 
-function SubLinks({ items, onNavigate, tone }: { items: SiteLinkDef[]; onNavigate: () => void; tone: "nav" | "acc" }) {
-  const rows = items.length > 4 ? Math.ceil(items.length / 2) : items.length;
+/** Colunas exatamente como no original (esquerda/direita); `privacy` = botão "Privacy choices" no topo da 1ª coluna. */
+function SubLinks({ columns, onNavigate, tone, privacy }: { columns: SiteLinkDef[][]; onNavigate: () => void; tone: "nav" | "acc"; privacy?: boolean }) {
+  const cls = `a-meta flex h-8 items-center gap-1.5 transition-colors duration-150 hover:text-[var(--color-gray-050)] ${tone === "nav" ? "text-[var(--color-gray-500)]" : "text-[var(--color-gray-400)]"}`;
   return (
-    <ul className="grid grid-flow-col gap-x-4 py-4" style={{ gridTemplateRows: `repeat(${rows}, 32px)`, gridTemplateColumns: "repeat(2, minmax(0, 1fr))" }}>
-      {items.map((l) => (
-        <li key={l.id}>
-          <SiteLink to={l} onClick={onNavigate} className={`a-meta flex h-8 items-center gap-1.5 transition-colors duration-150 hover:text-[var(--color-gray-050)] ${tone === "nav" ? "text-[var(--color-gray-500)]" : "text-[var(--color-gray-400)]"}`}>
-            {l.label}{l.kind === "externo" && <External />}
-          </SiteLink>
-        </li>
+    <div className="grid grid-cols-2 gap-x-4 py-4">
+      {columns.map((col, c) => (
+        <ul key={c}>
+          {privacy && c === 0 && (<li><button type="button" onClick={() => { openCookieSettings(); onNavigate(); }} className={`${cls} text-left`}>Privacy choices</button></li>)}
+          {col.map((l) => (
+            <li key={l.id}>
+              <SiteLink to={l} onClick={onNavigate} className={cls}>{l.label}{l.kind === "externo" && <External />}</SiteLink>
+            </li>
+          ))}
+        </ul>
       ))}
-    </ul>
+    </div>
   );
 }
+const navColumns = (g: NavGroup) => (g.split ? [g.items.slice(0, g.split), g.items.slice(g.split)] : [g.items]);
 
 const contactIcon = { press: Press, support: Support, download: Download } as const;
 
 /** Grupo com colunas tituladas + cartões de contato (Company). */
 function GroupBody({ group, onNavigate }: { group: NavGroup; onNavigate: () => void }) {
-  if (!group.columns) return <SubLinks items={group.items} onNavigate={onNavigate} tone="nav" />;
+  if (!group.columns) return <SubLinks columns={navColumns(group)} onNavigate={onNavigate} tone="nav" />;
   return (
     <div className="py-4">
       <div className="grid grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3">
@@ -91,7 +96,7 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   const nav = navGroups.filter((g) => g.id !== "try-claude");
-  const acc = footerGroups.filter((g) => accordionIds.includes(g.id));
+  const acc = menuGroups;
   const tryGroup = navGroups.find((g) => g.id === "try-claude");
   const goStrip = (i: number) => { const ul = stripRef.current; if (!ul) return; const n = Math.max(0, Math.min(menuNews.length - 1, i)); const li = ul.children[n] as HTMLElement; ul.scrollTo({ left: li.offsetLeft - ul.offsetLeft, behavior: "smooth" }); setSlide(n); };
   const itemCls = "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px]";
@@ -141,7 +146,7 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
                           {g.label}<ChevronDown className={`size-5 transition-transform duration-100 ${open ? "rotate-180" : ""}`} />
                         </button>
                       </h3>
-                      <Collapse open={open} id={`menu-acc-${g.id}`}><SubLinks items={g.items} onNavigate={onClose} tone="acc" /></Collapse>
+                      <Collapse open={open} id={`menu-acc-${g.id}`}><SubLinks columns={g.columns} privacy={g.privacy} onNavigate={onClose} tone="acc" /></Collapse>
                     </li>
                   );
                 })}
@@ -161,7 +166,7 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
                 </div>
                 {menuActions.map((l) => (
                   <SiteLink key={l.id} to={l} onClick={onClose} className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-800)] px-4 text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-750)]">
-                    {l.label}<External />
+                    {l.label}{l.id === "menu-contact-sales" && <ArrowRight className="size-4" />}
                   </SiteLink>
                 ))}
               </div>

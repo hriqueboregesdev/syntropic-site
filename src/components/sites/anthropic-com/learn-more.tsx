@@ -6,6 +6,7 @@ import { SiteLink } from "./site-link";
 import { MoreChip } from "./more-chip";
 import { CarouselControls } from "./carousel-controls";
 import { learnMore } from "@/config/links";
+import { relatedFor } from "@/config/related";
 
 /**
  * Learn more: grade de 4 colunas a partir de 1280px; abaixo disso, carrossel por transform
@@ -28,18 +29,16 @@ export function LearnMore() {
           onPointerUp={(e) => { const d = drag.current; drag.current = null; if (!d || d.id !== e.pointerId) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 40) go(slide + (dx < 0 ? 1 : -1)); }}
         >
           {learnMore.map((c, i) => (
-            <li key={c.title} className="a-learn-slide shrink-0 pl-4" aria-hidden={undefined} data-index={i}>
-              <div className="a-meta flex h-9 items-center gap-2 text-[var(--color-gray-600)]">
-                <MoreChip label={c.title} />
+            <li key={c.title} className="a-card a-learn-slide relative shrink-0 pl-4" aria-hidden={undefined} data-index={i}>
+              <div className="a-meta relative z-20 flex h-9 items-center gap-4 text-[var(--color-gray-600)]">
+                <MoreChip data={relatedFor(3 + i)} />
                 <SiteLink to={c.category} className="hover:underline">{c.category.label}</SiteLink>
               </div>
-              <SiteLink to={c.link} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <Image src={`/sites/anthropic-com/images/${c.image}`} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 42vw, 75vw" priority={i === 0} className="object-cover" />
-                </div>
-                <h3 className="a-h3 mt-4 text-[#2f2e2c] transition-colors duration-200 ease-out group-hover:text-[var(--color-gray-500)]">{c.title}</h3>
-                <p className="a-meta mt-2 text-[var(--color-gray-600)]">{c.body}</p>
-              </SiteLink>
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Image src={`/sites/anthropic-com/images/${c.image}`} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 42vw, 75vw" priority={i === 0} className="object-cover" />
+              </div>
+              <h3 className="a-h3 a-card-title mt-4 text-[#2f2e2c]"><SiteLink to={c.link} className="a-card-link">{c.title}</SiteLink></h3>
+              <p className="a-meta a-card-desc mt-2 text-[var(--color-gray-600)]">{c.body}</p>
             </li>
           ))}
         </ul>

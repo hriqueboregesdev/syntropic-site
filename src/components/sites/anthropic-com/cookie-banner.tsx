@@ -11,6 +11,13 @@ let memory: string | null = null;
 const subscribe = (cb: () => void) => { listeners.add(cb); return () => { listeners.delete(cb); }; };
 const readChoice = () => { try { return localStorage.getItem(KEY) ?? memory; } catch { return memory; } };
 
+/** "Privacy choices" (footer e menu): reabre as preferências. No original abre o painel de cookies; aqui reexibe o banner local. */
+export function openCookieSettings() {
+  memory = null;
+  try { localStorage.removeItem(KEY); } catch { /* sem storage */ }
+  listeners.forEach((l) => l());
+}
+
 /** Simulação local: a escolha fica só no localStorage deste navegador; nada é enviado. */
 export function CookieBanner() {
   const stored = useSyncExternalStore(subscribe, readChoice, () => "ssr");

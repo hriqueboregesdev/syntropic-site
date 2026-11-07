@@ -24,4 +24,6 @@ get $C/4a201fab755a40589f7f087c9db326d32bce62e8-1280x1280.jpg $P/images/menu-sci
 get $C/3d70ee592fadda2eed33c12f180c2576a7eefbbf-1280x1280.jpg $P/images/menu-researchers-claude.jpg
 get $C/99ce1c2ac2d0649d677f097132829da2ab3c4e18-1280x1280.jpg $P/images/menu-vault-particles.jpg
 get $C/3beff252079b581946520e2617263387de73eccd-1280x1280.jpg $P/images/menu-ai-for-science.jpg
+# miniaturas dos popovers "Related articles" (lista em docs/research/anthropic-com/related-articles.json)
+node scripts/fetch-related-images.mjs
 echo "ok: $(ls $P/fonts $P/images | grep -vc ':')" arquivos

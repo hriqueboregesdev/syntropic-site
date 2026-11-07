@@ -41,6 +41,8 @@ export interface NavGroup {
   columns?: NavColumn[];
   /** cartões de contato exibidos só no menu em tela cheia */
   contacts?: NavContact[];
+  /** itens na 1ª coluna (dropdown e menu); medido: Research 5+4, Commitments 4+2 */
+  split?: number;
 }
 
 export const home = link("home", "Anthropic", "/");
@@ -49,7 +51,7 @@ export const searchLink = link("search", "Search", "/search");
 
 const navGroupsRaw: NavGroup[] = [
   {
-    id: "research", label: "Research", align: "left",
+    id: "research", label: "Research", align: "left", split: 5,
     items: [
       link("research-overview", "Overview", "/research"),
       link("research-alignment", "Alignment", "/research/team/alignment"),
@@ -70,7 +72,7 @@ const navGroupsRaw: NavGroup[] = [
     ],
   },
   {
-    id: "commitments", label: "Commitments", align: "left",
+    id: "commitments", label: "Commitments", align: "left", split: 4,
     items: [
       link("c-constitution", "Claude’s Constitution", "/constitution"),
       link("c-deployments", "Beneficial Deployments", "/beneficial-deployments"),
@@ -155,19 +157,44 @@ export const learnMore: LearnCard[] = [
   { category: link("lm-policy-cat", "Policy", "/news/policy"), link: link("lm-core-views", "Core views on AI safety", "/news/core-views-on-ai-safety"), title: "Core views on AI safety", body: "Why we believe AI safety research is critical, and how we approach it at Anthropic.", image: "learn-policy.jpg", imageW: 1712, imageH: 2139 },
 ];
 
-export interface FooterGroup { id: string; label: string; items: SiteLinkDef[] }
+/** `privacy` = botão "Privacy choices" (reabre as preferências de cookies; não é link) */
+export interface FooterGroup { id: string; label: string; items: SiteLinkDef[]; privacy?: boolean }
 const L = (p: string, label: string, o: string) => link(`f-${p}-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, label, o);
 const CL = "https://claude.com";
 export const footerGroups: FooterGroup[] = [
   { id: "research", label: "Research", items: [L("r", "Research", "/research"), L("r", "Alignment", "/research/team/alignment"), L("r", "Interpretability", "/research/team/interpretability"), L("r", "Engineering", "/engineering"), L("r", "Science", "/science"), L("r", "The Anthropic Institute", "/institute"), L("r", "Economics", "/research/team/economics"), L("r", "Frontier Red Team", "/research/team/frontier-red-team"), L("r", "Societal Impacts", "/research/team/societal-impacts")] },
   { id: "policy", label: "Policy", items: [L("p", "Overview", "/policy"), L("p", "Policy on the AI Exponential", "/policy-on-the-ai-exponential")] },
   { id: "commitments", label: "Commitments", items: [L("cm", "Claude’s Constitution", "/constitution"), L("cm", "Beneficial Deployments", "/beneficial-deployments"), L("cm", "Responsible Scaling Policy", "/responsible-scaling-policy"), L("cm", "Frontier Safety Roadmap", "/responsible-scaling-policy/roadmap"), L("cm", "Transparency", "/transparency"), L("cm", "Threat Intelligence", "/threat-intelligence")] },
-  { id: "company", label: "Company", items: [L("co", "About us", "/company"), L("co", "Leadership", "/company/leadership"), L("co", "Public benefit report", "/public-benefit-report"), L("co", "News", "/news"), L("co", "Careers", "/careers"), L("co", "Policy", "/policy"), L("co", "Economic Futures", "/economic-futures"), L("co", "Claude's Constitution", "/constitution"), L("co", "Policy on the AI Exponential", "/policy-on-the-ai-exponential"), L("co", "Responsible Scaling Policy", "/responsible-scaling-policy"), L("co", "Security and compliance", "https://trust.anthropic.com/"), L("co", "Transparency", "/transparency")] },
+  { id: "company", label: "Company", items: [L("co", "About us", "/company"), L("co", "Leadership", "/company/leadership"), L("co", "Public benefit report", "/public-benefit-report"), L("co", "Customers", `${CL}/customers`), L("co", "News", "/news"), L("co", "Careers", "/careers"), L("co", "Policy", "/policy"), L("co", "Economic Futures", "/economic-futures"), L("co", "Claude's Constitution", "/constitution"), L("co", "Policy on the AI Exponential", "/policy-on-the-ai-exponential"), L("co", "Responsible Scaling Policy", "/responsible-scaling-policy"), L("co", "Security and compliance", "https://trust.anthropic.com/"), L("co", "Transparency", "/transparency")] },
   { id: "products", label: "Products", items: [L("pr", "Claude", `${CL}/product/overview`), L("pr", "Claude Code", `${CL}/product/claude-code`), L("pr", "Claude Code Enterprise", `${CL}/product/claude-code/enterprise`), L("pr", "Claude Cowork", `${CL}/product/cowork`), L("pr", "@Claude", `${CL}/product/tag`), L("pr", "Claude Design", `${CL}/product/design`), L("pr", "Claude Duet", `${CL}/product/claude-duet`), L("pr", "Claude Science", `${CL}/product/claude-science`), L("pr", "Claude Security", `${CL}/product/claude-security`), L("pr", "Claude for Chrome", `${CL}/claude-for-chrome`), L("pr", "Claude for Microsoft 365", `${CL}/claude-for-microsoft-365`), L("pr", "Skills", `${CL}/skills`), L("pr", "Pricing", `${CL}/pricing`), L("pr", "Claude Platform", `${CL}/platform/api`)] },
   { id: "models", label: "Models", items: [L("m", "Mythos", "/claude/mythos"), L("m", "Fable", "/claude/fable"), L("m", "Opus", "/claude/opus"), L("m", "Sonnet", "/claude/sonnet"), L("m", "Haiku", "/claude/haiku")] },
   { id: "solutions", label: "Solutions", items: [["AI agents", "agents"], ["Code modernization", "code-modernization"], ["Coding", "coding"], ["Customer support", "customer-support"], ["Cybersecurity", "cybersecurity"], ["Enterprise", "enterprise"], ["Financial advisors", "financial-advisors"], ["Financial services", "financial-services"], ["Government", "government"], ["Healthcare", "healthcare"], ["Higher education", "education"], ["K-12 teachers", "teachers"], ["Legal", "legal"], ["Life sciences", "life-sciences"]].map(([l, s]) => L("s", l, `${CL}/solutions/${s}`)).concat([L("s", "Managed Agents", `${CL}/platform/claude-managed-agents`), L("s", "Nonprofits", `${CL}/solutions/nonprofits`), L("s", "Small business", `${CL}/solutions/small-business`)]) },
   { id: "help", label: "Help and security", items: [L("h", "Availability", "/legal/supported-regions"), L("h", "Check files", `${CL}/check-files`), L("h", "Regional compliance", `${CL}/regional-compliance`), L("h", "Report abuse", `${CL}/form/anthropic-content-reporting`), L("h", "Status", "https://status.claude.com/"), L("h", "Support center", "https://support.claude.com/en/"), L("h", "Security and compliance", "https://trust.anthropic.com/")] },
-  { id: "terms", label: "Terms and policies", items: [L("t", "Legal center", "/legal"), L("t", "Privacy policy", "/legal/privacy"), L("t", "Responsible disclosure policy", "/responsible-disclosure-policy"), L("t", "Terms of service: Commercial", "/legal/commercial-terms"), L("t", "Terms of service: Consumer", "/legal/consumer-terms"), L("t", "Terms of service: US K-12", "/legal/k12-terms"), L("t", "Consumer health data privacy policy", "/legal/consumer-health-data-privacy-policy"), L("t", "Usage policy", "/legal/aup")] },
+  { id: "terms", label: "Terms and policies", privacy: true, items: [L("t", "Legal center", "/legal"), L("t", "Privacy policy", "/legal/privacy"), L("t", "Responsible disclosure policy", "/responsible-disclosure-policy"), L("t", "Terms of service: Commercial", "/legal/commercial-terms"), L("t", "Terms of service: Consumer", "/legal/consumer-terms"), L("t", "Terms of service: US K-12", "/legal/k12-terms"), L("t", "Consumer health data privacy policy", "/legal/consumer-health-data-privacy-policy"), L("t", "Usage policy", "/legal/aup")] },
+];
+
+/**
+ * Acordeões do menu em tela cheia: conteúdo e ordem próprios (≠ footer), capturados em 2026-11-07.
+ * `columns` = coluna esquerda / direita exatamente como aparecem; `privacy` abre a coluna esquerda.
+ */
+export interface MenuGroup { id: string; label: string; columns: SiteLinkDef[][]; privacy?: boolean }
+const fg = (id: string) => footerGroups.find((g) => g.id === id)!.items;
+const byLabel = (id: string, labels: string[]) => labels.map((l) => fg(id).find((i) => i.label === l) ?? L(id, l, "/"));
+const alternate = (items: SiteLinkDef[]) => [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
+const solutionsMenu = fg("solutions").filter((i) => i.label !== "Managed Agents");
+solutionsMenu.splice(solutionsMenu.findIndex((i) => i.label === "Nonprofits") + 1, 0, L("s", "Sales", `${CL}/solutions/sales`));
+export const menuGroups: MenuGroup[] = [
+  { id: "products", label: "Products", columns: alternate(fg("products")) },
+  { id: "models", label: "Models", columns: [fg("models")] },
+  { id: "solutions", label: "Solutions", columns: alternate(solutionsMenu) },
+  { id: "help", label: "Help and security", columns: [
+    byLabel("help", ["Availability", "Check files", "Regional compliance", "Report abuse"]),
+    [...byLabel("help", ["Security and compliance"]), L("hm", "Status", "https://status.anthropic.com/"), ...byLabel("help", ["Support center"])],
+  ] },
+  { id: "terms", label: "Terms and policies", privacy: true, columns: [
+    byLabel("terms", ["Privacy policy", "Responsible disclosure policy", "Terms of service: Consumer", "Terms of service: Commercial"]),
+    byLabel("terms", ["Legal center", "Consumer health data privacy policy", "Usage policy", "Terms of service: US K-12"]),
+  ] },
 ];
 
 // texto alterado no original entre 2026-11-02 e 2026-11-07 (ver docs/research/anthropic-com/10-mudancas-no-original.md)

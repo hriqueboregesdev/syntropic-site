@@ -79,19 +79,51 @@ test.describe("home — header e menu", () => {
     await open(page);
     await expect(page.locator("header").getByRole("link", { name: "News" })).toBeHidden();
     await expect(page.getByRole("button", { name: "Try Claude" }).first()).toBeVisible();
-    const logo = await page.locator('header a[aria-label="Anthropic"]').boundingBox();
+    const logo = await page.locator("header a[data-logo]").first().boundingBox();
     expect(Math.round(logo!.x)).toBe(48);
     expect(Math.round(logo!.width)).toBe(170);
     await page.setViewportSize({ width: 1100, height: 768 });
     await expect(page.locator("header").getByRole("link", { name: "News" })).toBeVisible();
   });
 
-  test("logo troca para o mark ao rolar", async ({ page }) => {
+  test("logo Syntropic: nome some em cascata e o selo vai ao centro ao rolar", async ({ page }) => {
     await open(page);
-    const word = page.locator('header a[aria-label="Anthropic"] svg').first();
+    const logo = page.locator("header a[data-logo=syntropic]").first();
+    const letter = logo.locator(".s-logo-letter").first();
+    await expect(letter).toHaveCSS("opacity", "1");
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await expect(logo.locator("svg")).toHaveAttribute("data-mode", "mark");
+    await expect(letter).toHaveCSS("opacity", "0");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(letter).toHaveCSS("opacity", "1");
+  });
+
+  test("?logo=anthropic mantém o logo original para comparação", async ({ page }) => {
+    await page.goto("/?collage=final&logo=anthropic");
+    const word = page.locator("header a[data-logo=anthropic] svg").first();
     await expect(word).toHaveCSS("opacity", "1");
     await page.evaluate(() => window.scrollTo(0, 400));
     await expect(word).toHaveCSS("opacity", "0");
+  });
+
+  test("dropdowns: colunas medidas (Research 5+4, Commitments 4+2) e chevron gira", async ({ page }) => {
+    await open(page);
+    const btn = page.locator("header").getByRole("button", { name: "Commitments" }).first();
+    await btn.click();
+    const panel = page.locator("#nav-panel-commitments");
+    const xs = await panel.getByRole("link").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x)));
+    expect(xs.filter((x) => x === xs[0]).length).toBe(4);
+    expect(await btn.locator("svg").evaluate((e) => getComputedStyle(e).rotate)).toBe("180deg");
+  });
+
+  test("menu em tela cheia: Solutions inclui Sales; Terms abre com Privacy choices", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const dialog = page.getByRole("dialog", { name: "Menu" });
+    await dialog.getByRole("button", { name: "Solutions" }).click();
+    await expect(dialog.getByRole("link", { name: "Sales", exact: true })).toBeVisible();
+    await dialog.getByRole("button", { name: "Terms and policies" }).click();
+    await expect(dialog.getByRole("button", { name: "Privacy choices" })).toBeVisible();
   });
 
   test("menu em tela cheia: abre, trava scroll, expande, navega por teclado e fecha", async ({ page }) => {
@@ -126,14 +158,49 @@ test.describe("home — header e menu", () => {
 });
 
 test.describe("home — seções", () => {
-  test("acordeões do footer abrem e fecham", async ({ page }) => {
+  test("acordeões do footer abrem e fecham; subitens na linha do gatilho (≥768)", async ({ page }) => {
     await open(page);
-    const btn = page.locator("footer button[aria-expanded]").first();
+    const btn = page.locator("footer button[aria-controls^=footer-]").nth(3);
     await btn.scrollIntoViewIfNeeded();
     await btn.click();
     await expect(btn).toHaveAttribute("aria-expanded", "true");
-    await btn.click();
+    const region = page.locator("#footer-company");
+    await expect(region.getByRole("link", { name: "Customers" })).toBeVisible();
+    const [b, first] = [await btn.boundingBox(), await region.locator("li").first().boundingBox()];
+    expect(Math.round(first!.y)).toBe(Math.round(b!.y));
+    // como no original, o 1º subitem cobre a metade direita do gatilho: fecha-se clicando no rótulo
+    await btn.click({ position: { x: 20, y: 26 } });
     await expect(btn).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("footer: Privacy choices reabre as preferências de cookies; header escurece sobre o footer", async ({ page }) => {
+    await open(page);
+    await expect(page.getByRole("dialog", { name: "Cookie Settings" })).toBeHidden();
+    const terms = page.locator("footer button[aria-controls=footer-terms]");
+    await terms.scrollIntoViewIfNeeded();
+    await terms.click();
+    await page.locator("#footer-terms").getByRole("button", { name: "Privacy choices" }).click();
+    await expect(page.getByRole("dialog", { name: "Cookie Settings" })).toBeVisible();
+    await page.evaluate(() => { const f = document.querySelector("footer")!; window.scrollTo(0, f.getBoundingClientRect().top + window.scrollY - 40); });
+    await expect(page.locator(".a-header-dark")).toBeVisible();
+  });
+
+  test("chip ··· abre Related articles com conteúdo do original; Esc fecha e devolve o foco", async ({ page }) => {
+    await open(page);
+    const chip = page.getByRole("button", { name: "Related to Introducing Claude Sonnet 5.5" });
+    await chip.scrollIntoViewIfNeeded();
+    await chip.click();
+    const pop = page.getByRole("dialog", { name: "Related articles" });
+    await expect(pop).toBeVisible();
+    await expect(pop.getByRole("link", { name: "Introducing Claude Mythos and Fable 5.1" }).first()).toBeVisible();
+    await expect(pop.locator("svg a")).toHaveCount(5);
+    await expect(pop.getByRole("link", { name: /View more/ })).toHaveAttribute("href", /destino-pendente/);
+    await expect(chip).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(pop).toBeHidden();
+    await expect(chip).toBeFocused();
+    const box = await pop.count();
+    expect(box).toBe(0);
   });
 
   test("pause/play do collage e cookie banner", async ({ page }) => {

@@ -11,7 +11,8 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const ORIGINAL = "https://www.anthropic.com/";
-const LOCAL = process.env.LOCAL_URL ?? "http://localhost:3101/?collage=final";
+// logo=anthropic: compara a casca original; o logo Syntropic (substituição autorizada) é medido à parte
+const LOCAL = process.env.LOCAL_URL ?? "http://localhost:3101/?collage=final&logo=anthropic";
 const args = process.argv.slice(2);
 const shots = args.includes("--shots");
 const sizes = (args.find((a) => a.startsWith("--sizes="))?.slice(8) ?? "1440x900,1024x768,768x1024,390x844").split(",").map((s) => s.split("x").map(Number));
