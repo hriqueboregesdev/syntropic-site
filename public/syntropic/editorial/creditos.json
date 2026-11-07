@@ -382,7 +382,47 @@
         "sha256": "96b962400456faf060b6fc073976240c7c5c468b1e5e57af0f66723dd245c405",
         "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
       }
+    },
+    {
+      "id": "P22",
+      "arquivo": "palco-16.jpg",
+      "titulo": "Plate I. Worker-comb",
+      "autor": "Isaac Hopkins",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plate_I._Worker-comb.jpg",
+      "original": {
+        "largura": 2350,
+        "altura": 1328,
+        "sha256": "6982814b6508e9f5d11ed0fa6b5b0bc15a25d4aa8d5f153838aaca342037637e"
+      },
+      "derivado": {
+        "largura": 2350,
+        "altura": 1328,
+        "bytes": 478759,
+        "sha256": "827c65222469fa99cb77ff1fb4ca113ac67017c825abbbf6343d416f0fc23be8",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P23",
+      "arquivo": "palco-17.jpg",
+      "titulo": "Sample Book, Cotton Prints Samples, 1845–60 (CH 18482013-13)",
+      "autor": "Artista desconhecido · Cooper Hewitt, Smithsonian Design Museum",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sample_Book,_Cotton_Prints_Samples,_1845%E2%80%9360_(CH_18482013-13).jpg",
+      "original": {
+        "largura": 3770,
+        "altura": 4000,
+        "sha256": "e4c8a01f96df2be4195e4f954e7c5b827b4e125c7761b4dacc6cff12f47fcabf"
+      },
+      "derivado": {
+        "largura": 2262,
+        "altura": 2400,
+        "bytes": 871576,
+        "sha256": "5745396de2c289c16ee0010621413e2fa3f129ca797f2d8920c8a80d0020b7e1",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
     }
   ],
-  "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 não baixadas: limite de requisições do Wikimedia, erro 429)"
+  "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 baixadas depois, numa nova tentativa, após limite temporário do Wikimedia)"
 }

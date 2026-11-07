@@ -130,3 +130,4 @@ Também, para a futura página de serviços, no lugar de "Estrutura para crescer
   - **Faltam 2**, o favo de mel (P22) e as amostras de tecido (P23): o Wikimedia recusou o download por limite de requisições (erro 429). Não houve tentativa de contornar o limite. Dá para baixar mais tarde ou pelo navegador do Henrique.
 - O mosaico tem 15 peças, com entrada em sequência (70 ms entre peças, 0,7 s cada, sem loop). Créditos completos em `public/syntropic/editorial/creditos.json`.
 - Capturas do palco visto na tela: `scripts/shots-palco.mjs` gera `palco-{1440,768,360}.png`.
+- **Atualização:** o favo de mel (P22) e as amostras de tecido (P23) baixaram na nova tentativa, 15 minutos depois e do jeito normal. O mosaico agora tem **17 peças** a partir de 768 px (14 no celular), com os créditos completos.
