@@ -125,13 +125,16 @@ export const destaques: Destaque[] = [];
 export interface LearnCard { category: SiteLinkDef; link: SiteLinkDef; title: string; body: string; image?: string; alt: string; estado?: "referencia-aprovada" | "estudo-em-revisao" }
 /**
  * Imagens editoriais (estilo da referência: colagem de arquivo, blocos de cor, 4:5 em sangria) pedidas ao Codex na issue #59.
- * Enquanto não chegam, o card mostra um espaço reservado neutro. Decisão do Henrique em 07/11/2026: sem os desenhos de traço na home.
+ * Decisão do Henrique em 07/11/2026: sem desenhos de traço na home; imagens REAIS de domínio público pesquisadas por Claude 02
+ * (Wikimedia Commons) e escolhidas por ele. Fonte, autor, licença e SHA-256 em public/syntropic/editorial/creditos.json.
  */
+const ED = "/syntropic/editorial";
+export const palco = ["palco-1", "palco-2", "palco-3", "palco-4", "palco-5"].map((n) => `${ED}/${n}.jpg`);
 export const learnMore: LearnCard[] = [
-  { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, no mesmo estúdio.", alt: "" },
-  { category: link("lm-durar-cat", "Qualidade", "/sobre#feito-para-durar"), link: link("lm-durar", "Feito para durar", "/sobre#feito-para-durar"), title: "Feito para durar", body: "Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em produto.", alt: "" },
-  { category: link("lm-clareza-cat", "Comunicação", "/sobre#clareza"), link: link("lm-clareza", "Clareza antes de tudo", "/sobre#clareza"), title: "Clareza antes de tudo", body: "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança.", alt: "" },
-  { category: link("lm-brasil-cat", "Atendimento", "/sobre#todo-o-brasil"), link: link("lm-brasil", "Para todo o Brasil", "/sobre#todo-o-brasil"), title: "Para todo o Brasil", body: "Atendimento a distância, para negócios de qualquer lugar do país.", alt: "" },
+  { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, no mesmo estúdio.", image: `${ED}/produto-inteiro.jpg`, alt: "" },
+  { category: link("lm-durar-cat", "Qualidade", "/sobre#feito-para-durar"), link: link("lm-durar", "Feito para durar", "/sobre#feito-para-durar"), title: "Feito para durar", body: "Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em produto.", image: `${ED}/feito-para-durar.jpg`, alt: "" },
+  { category: link("lm-clareza-cat", "Comunicação", "/sobre#clareza"), link: link("lm-clareza", "Clareza antes de tudo", "/sobre#clareza"), title: "Clareza antes de tudo", body: "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança.", image: `${ED}/clareza.jpg`, alt: "" },
+  { category: link("lm-brasil-cat", "Atendimento", "/sobre#todo-o-brasil"), link: link("lm-brasil", "Para todo o Brasil", "/sobre#todo-o-brasil"), title: "Para todo o Brasil", body: "Atendimento a distância, para negócios de qualquer lugar do país.", image: `${ED}/todo-o-brasil.jpg`, alt: "" },
 ];
 
 /* ───────── footer e menu ───────── */

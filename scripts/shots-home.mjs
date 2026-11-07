@@ -12,10 +12,10 @@ for (const W of [360, 768, 1440]) {
   await p.goto("http://localhost:3101/", { waitUntil: "networkidle" });
   // rola até o fim para carregar imagens lazy e expandir o palco, depois volta ao topo
   for (let y = 0; y < 8000; y += 600) { await p.evaluate((v) => scrollTo(0, v), y); await p.waitForTimeout(80); }
-  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(600);
+  await p.evaluate(async () => { for (const i of document.images) { i.loading = "eager"; if (!i.complete) await new Promise((r) => { i.onload = r; i.onerror = r; }); } scrollTo(0, 0); }); await p.waitForTimeout(2000);
   const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, imgs: [...document.images].map((i) => [i.getAttribute("src")?.slice(0, 60), i.complete && i.naturalWidth > 0, Math.round(i.getBoundingClientRect().width), Math.round(i.getBoundingClientRect().height)]) }));
   console.log(W, "rolagem horizontal:", m.sw > m.cw, "erros:", errors.length, errors.slice(0, 2), JSON.stringify(m.imgs));
-  await p.screenshot({ path: `${OUT}/home-${W}.png`, fullPage: true });
+  await p.screenshot({ path: `${OUT}/home-${W}.png`, fullPage: true, animations: "disabled" });
   await p.close();
 }
 await b.close();

@@ -101,3 +101,21 @@ Também, para a futura página de serviços, no lugar de "Estrutura para crescer
   - textura de papel e meio-tom.
 - **Pedido ao Codex:** issue #59, comentário 6706775051, com 4 imagens 4:5 e de 10 a 12 peças para o palco. As cores, os temas e as restrições (sem IA, sem cidade, só domínio público ou CC0, nada copiado da Anthropic) estão no pedido.
 - **Regra nova (Henrique):** antes de mexer em qualquer seção, consultar https://www.anthropic.com/ no navegador dele (Claude in Chrome).
+
+---
+
+## Versão 5 (07/11/2026): imagens reais de domínio público
+
+- O Henrique pediu imagens reais em alta resolução, pesquisadas e não criadas, e escolheu "Todas as A + palco". A pesquisa foi feita no navegador do app, no Wikimedia Commons, porque o Chrome dele não estava conectado.
+- **Cards de Como pensamos** (4:5, `cover`, como na referência):
+  - Produto inteiro: projeto de móvel mecânico, ca. 1805 (Cooper Hewitt)
+  - Feito para durar: prancha "Graine – germination" (Deyrolle)
+  - Clareza antes de tudo: prancha de cristais e fenômenos ópticos (J. G. Kurr)
+  - Para todo o Brasil: mapa do Brasil de 1850 (S. A. Mitchell)
+- **Palco Sintropia:** mosaico de 5 peças ao redor do texto: Haeckel (Diatomea, Spumellaria), Blossfeldt (Cucurbita, Acanthus) e Nova Reperta, "Lapis Polaris". As peças entram em sequência (0,7 s, sem loop); com movimento reduzido, aparecem paradas.
+- **Arquivos:**
+  - Os derivados para web estão em `public/syntropic/editorial/`: lado maior ≤ 2400 px, JPEG q82, só redimensionados, sem crop, filtro ou recoloração. Script: `scripts/derivar-editorial.mjs`.
+  - Os originais ficaram fora do repositório.
+  - Fonte, autor, licença e SHA-256 do original e do derivado estão em `public/syntropic/editorial/creditos.json`.
+- **Captura de página inteira:** ela não mostra a 5ª peça do palco, que é renderizada mas não aparece no fullPage. Por isso `palco-1440.png` e `palco-768.png` registram o palco visto na tela.
+- **Pendente:** completar o mosaico (a referência tem de 10 a 12 peças) e decidir se as imagens recebem blocos de cor da marca, como na referência.

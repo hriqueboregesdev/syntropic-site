@@ -2,12 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { SiteLink } from "./site-link";
-import { heroCta, sintropia } from "@/config/links";
+import Image from "next/image";
+import { heroCta, palco, sintropia } from "@/config/links";
 
 /**
  * Palco "Sintropia" no lugar do palco do relatório da referência: mesma moldura em largura total que cresce com a rolagem
- * (recuo 30/32/52px → 0) e o texto centralizado. A colagem editorial animada (material de arquivo + blocos de cor, como a
- * da referência) foi pedida ao Codex na issue #59; até lá a faixa fica só com o texto, sem desenho de traço.
+ * (recuo 30/32/52px → 0) e o texto centralizado. Ao redor, um mosaico de imagens reais de domínio público
+ * (Haeckel, Blossfeldt, Nova Reperta; créditos em public/syntropic/editorial/creditos.json).
  */
 export function PublicBenefit() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -43,9 +44,18 @@ export function PublicBenefit() {
   return (
     <section ref={sectionRef} className="bg-[var(--color-gray-050)] py-8 lg:py-12" aria-labelledby="sintropia-title">
       <div className="relative w-full md:aspect-video md:min-h-[506px]">
-        <div ref={stageRef} className="absolute inset-y-0 bg-[var(--s-soft-gray)]" aria-hidden />
+        <div ref={stageRef} className="absolute inset-y-0 overflow-hidden bg-[var(--s-soft-gray)]" aria-hidden>
+          {/* mosaico de material de arquivo ao redor do texto, como a colagem do palco da referência (peças entram em sequência, sem loop) */}
+          <div className="s-mosaico">
+            {palco.map((src, i) => (
+              <div key={src} className={`s-peca s-peca-${i + 1}`} style={{ animationDelay: `${200 + i * 160}ms` }}>
+                <Image src={src} alt="" fill sizes="(min-width: 768px) 18vw, 34vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        </div>
         <div className="relative grid h-full min-h-[calc(100svh-84px-64px)] w-full place-items-center py-16 md:min-h-0 md:py-12">
-          <div className="a-pbr-copy flex flex-col items-center text-center">
+          <div className="a-pbr-copy s-palco-texto flex flex-col items-center text-center">
             <h2 id="sintropia-title" className="a-h2-display w-full">{sintropia.titulo}</h2>
             <p className="mt-4 max-w-[520px] text-[var(--s-dark)]">{sintropia.texto}</p>
             <SiteLink to={heroCta} className="s-botao-escuro mt-6">{heroCta.label}</SiteLink>

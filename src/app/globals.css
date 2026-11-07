@@ -321,3 +321,24 @@ body *, body *::before, body *::after { font-style: normal !important; } /* zero
 .s-dado-inline { white-space: nowrap; font-weight: 500; font-variant-numeric: tabular-nums lining-nums; }
 .s-estado { padding: 2px 8px; white-space: nowrap; border-radius: 999px; background: var(--s-ivory); border: 1px solid var(--s-soft-gray); font-size: 11px; line-height: 16px; font-weight: 500; color: var(--s-texto-2); }
 .s-reservado { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-size: 12px; line-height: 1.4; font-weight: 500; color: var(--s-texto-2); }
+
+/* Palco: mosaico de material de arquivo. ≥768: 5 peças nas bordas, centro livre para o texto; <768: faixa de peças no topo e na base */
+.s-mosaico { position: absolute; inset: 0; }
+.s-peca { position: absolute; overflow: hidden; background: var(--s-ivory); opacity: 0; animation: s-peca-in .7s cubic-bezier(.215,.61,.355,1) forwards; }
+@keyframes s-peca-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .s-peca { animation: none; opacity: 1; } }
+.s-peca-1 { left: 4%;  top: 6%;  width: 22%; aspect-ratio: 4/5; max-width: 150px; }
+.s-peca-2 { right: 5%; top: 4%;  width: 22%; aspect-ratio: 4/5; max-width: 150px; }
+.s-peca-3 { left: 8%;  bottom: 5%; width: 20%; aspect-ratio: 4/5; max-width: 140px; }
+.s-peca-4 { right: 9%; bottom: 7%; width: 20%; aspect-ratio: 4/5; max-width: 140px; }
+.s-peca-5 { left: 50%; bottom: 3%; width: 26%; aspect-ratio: 4/3; max-width: 170px; transform: translateX(-50%); animation-name: s-peca-in-c; }
+@keyframes s-peca-in-c { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translateX(-50%); } }
+.s-palco-texto { position: relative; z-index: 1; }
+@media (max-width: 767px) { .s-palco-texto { padding-block: 96px 120px; } .s-peca-5 { display: none; } }
+@media (min-width: 768px) {
+  .s-peca-1 { left: 5%;  top: 9%;  width: 14%; max-width: none; }
+  .s-peca-2 { right: 6%; top: 6%;  width: 15%; max-width: none; }
+  .s-peca-3 { left: 13%; bottom: 8%; width: 12%; max-width: none; }
+  .s-peca-4 { right: 15%; bottom: 10%; width: 11%; max-width: none; }
+  .s-peca-5 { left: 50%; bottom: 4%; width: 12%; max-width: none; }
+}

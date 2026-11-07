@@ -1,0 +1,187 @@
+{
+  "data": "2026-11-07",
+  "escolha": "Henrique: 'Todas as A + palco'",
+  "pesquisa": "Claude 02, navegador do app, Wikimedia Commons",
+  "itens": [
+    {
+      "id": "1A",
+      "arquivo": "produto-inteiro.jpg",
+      "titulo": "Drawing, Design for Mechanical Furniture: Secretary Desk, ca. 1805",
+      "autor": "Artista desconhecido · Cooper Hewitt, Smithsonian Design Museum (CH 18172147)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Drawing,_Design_for_Mechanical_Furniture-_Secretary_Desk,_ca._1805_(CH_18172147).jpg",
+      "original": {
+        "largura": 3160,
+        "altura": 4096,
+        "sha256": "e6bef84148b1e0de561efc8df6d58228c8520ee86665a81815549a7f46099195"
+      },
+      "derivado": {
+        "largura": 1852,
+        "altura": 2400,
+        "bytes": 334829,
+        "sha256": "7a80cab2bc43b155294d93c668c1a86570e8636e50dc187b804e24ccc4111464",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "2A",
+      "arquivo": "feito-para-durar.jpg",
+      "titulo": "Graine – germination (prancha escolar)",
+      "autor": "Émile Deyrolle (1838-1917)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Deyrolle_422033.jpg",
+      "original": {
+        "largura": 2988,
+        "altura": 3939,
+        "sha256": "aa693eaa51fea3e3d59a28b2d5e88d50bfb455870650111ee6784e8129d986ce"
+      },
+      "derivado": {
+        "largura": 1821,
+        "altura": 2400,
+        "bytes": 558302,
+        "sha256": "b53a0a55844b9c6a5b9442bd53a05619a198ab0d9eca0f523cd7811b4e5f6a72",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "3A",
+      "arquivo": "clareza.jpg",
+      "titulo": "Plate B: Modifications of Crystalline Planes, Axes of Crystals, Optical Phenomena of Crystals",
+      "autor": "J. G. Kurr (1798-1870) · via DPLA",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plate_B-_Modifications_of_Crystalline_Planes,_Axes_of_Crystals,_Optical_Phenomena_of_Crystals_-_DPLA_-_ae79d32eecf3772d15903c81b51cd9ba.jpg",
+      "original": {
+        "largura": 6460,
+        "altura": 9095,
+        "sha256": "1c7183bf61c1005f7f799c85ee4e6aa51029c6a6685dccc04c37ba291ef4f225"
+      },
+      "derivado": {
+        "largura": 1705,
+        "altura": 2400,
+        "bytes": 392107,
+        "sha256": "4b4dce28b601d9dea34c19f672452819857aeff1ff37bd1941959993fb53ffe7",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "4A",
+      "arquivo": "todo-o-brasil.jpg",
+      "titulo": "Map of Brazil, Paraguay and Guiana, 1850",
+      "autor": "Samuel Augustus Mitchell · Geographicus",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:1850_Mitchell_Map_of_Brazil,_Paraguay_and_Guiana_-_Geographicus_-_Brazil-m-1849.jpg",
+      "original": {
+        "largura": 3342,
+        "altura": 4000,
+        "sha256": "a6f2cf8953762b02046f932a7de45da68f1f1c888a2f5e5dd572c39a0efd0ccc"
+      },
+      "derivado": {
+        "largura": 2005,
+        "altura": 2400,
+        "bytes": 1100508,
+        "sha256": "c6f98ce0968c74379f0574cb83cb209f4a77757808c8f05c48b5d97bb0896846",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P1",
+      "arquivo": "palco-1.jpg",
+      "titulo": "Kunstformen der Natur: Diatomea",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Diatomea.jpg",
+      "original": {
+        "largura": 2327,
+        "altura": 3276,
+        "sha256": "f62030482bfe068a23e0ed08be4b2c0fc53c27a4cde0650fff6e7a48ab03e3d3"
+      },
+      "derivado": {
+        "largura": 1705,
+        "altura": 2400,
+        "bytes": 901847,
+        "sha256": "dd31f823de47664ca8ec4ec5eaf0b589c66b4d76bd3be3d3c3f72535c4620b0a",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P2",
+      "arquivo": "palco-2.jpg",
+      "titulo": "Kunstformen der Natur: Spumellaria",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Spumellaria.jpg",
+      "original": {
+        "largura": 2344,
+        "altura": 3324,
+        "sha256": "eec0b801f8a7be00e4fc55a3a22ca9b3d15322c08f264ca3225969fd4178d321"
+      },
+      "derivado": {
+        "largura": 1692,
+        "altura": 2400,
+        "bytes": 671166,
+        "sha256": "424b3772ed483ceee747f1d36ed785192e4bf2a68f452d33a20539f2033d84c3",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P3",
+      "arquivo": "palco-3.jpg",
+      "titulo": "Cucurbita, 1928 (Urformen der Kunst)",
+      "autor": "Karl Blossfeldt (1865-1932)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Karl_Blossfeldt._Cucurbita,_1928.jpg",
+      "original": {
+        "largura": 4874,
+        "altura": 6203,
+        "sha256": "14b8beb445811f3eafdcf51cacf733711817800797cfab2ce86559889e03de7e"
+      },
+      "derivado": {
+        "largura": 1886,
+        "altura": 2400,
+        "bytes": 209714,
+        "sha256": "7046cf50950a84facbbd7a568ed8ac2928ea039678a6511fefa1cd7d0494fe4a",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P4",
+      "arquivo": "palco-4.jpg",
+      "titulo": "Acanthus mollis, 1928 (Urformen der Kunst)",
+      "autor": "Karl Blossfeldt (1865-1932)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Karl_Blossfeldt._Acanthus_mollis,_1928.jpg",
+      "original": {
+        "largura": 4798,
+        "altura": 6220,
+        "sha256": "b42eb2f454f6540b9ba1018890f0c3055f57789b5c31ad986c4795bc5c47d913"
+      },
+      "derivado": {
+        "largura": 1851,
+        "altura": 2400,
+        "bytes": 243050,
+        "sha256": "dd4e27c4642b40037a969e4dfa3d6a8ac71dfb82b56bf83bfe12e66a1b27bd13",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    },
+    {
+      "id": "P5",
+      "arquivo": "palco-5.jpg",
+      "titulo": "Lapis Polaris, pl. 2 de Nova Reperta, ca. 1575",
+      "autor": "Artista desconhecido · Cooper Hewitt, Smithsonian Design Museum (CH 18606173)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Print,_Lapis_Polaris_pl._2_of_Nova_Reperta,_ca._1575_(CH_18606173).jpg",
+      "original": {
+        "largura": 3223,
+        "altura": 2439,
+        "sha256": "355088195e787517800f987f569af9d80a8a94c4adcdde9af24624e82bfd2263"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1816,
+        "bytes": 1288936,
+        "sha256": "60ee429d3ad53a2b0e052857c9eeed48647a62af8df2452eb60551a68a6b014a",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
+      }
+    }
+  ]
+}
