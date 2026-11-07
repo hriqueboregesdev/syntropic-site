@@ -136,7 +136,8 @@ export interface LearnCard { category: SiteLinkDef; link: SiteLinkDef; title: st
  */
 const ED = "/syntropic/editorial";
 /** Peças do mosaico do palco, na ordem de leitura (mistura cor, gravura, foto e objeto, como a grade da referência). */
-export const palco = [8, 1, 10, 3, 6, 12, 2, 9, 14, 4, 7, 17, 5, 11, 13, 15, 16].map((n) => `${ED}/palco-${n}.jpg`);
+/* palco-9/10/11 (Trouvelot, espaço) saíram: espaço só no Nível 3 da direção audiovisual */
+export const palco = [8, 1, 3, 6, 12, 2, 14, 4, 7, 17, 5, 13, 15, 16].map((n) => `${ED}/palco-${n}.jpg`);
 export const learnMore: LearnCard[] = [
   { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, no mesmo estúdio.", image: `${ED}/produto-inteiro.jpg`, alt: "" },
   { category: link("lm-durar-cat", "Qualidade", "/sobre#feito-para-durar"), link: link("lm-durar", "Feito para durar", "/sobre#feito-para-durar"), title: "Feito para durar", body: "Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em produto.", image: `${ED}/feito-para-durar.jpg`, alt: "" },

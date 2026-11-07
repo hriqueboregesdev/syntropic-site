@@ -18,10 +18,12 @@
       "derivado": {
         "largura": 1852,
         "altura": 2400,
-        "bytes": 334829,
-        "sha256": "7a80cab2bc43b155294d93c668c1a86570e8636e50dc187b804e24ccc4111464",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 306079,
+        "sha256": "ef00388aef8f77ca345a6457be5a69de39ea252e6a35aa4c667b127aeda15258",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (Como pensamos: Produto inteiro)",
+      "tipo": "arquivo"
     },
     {
       "id": "2A",
@@ -38,10 +40,12 @@
       "derivado": {
         "largura": 1821,
         "altura": 2400,
-        "bytes": 558302,
-        "sha256": "b53a0a55844b9c6a5b9442bd53a05619a198ab0d9eca0f523cd7811b4e5f6a72",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 520806,
+        "sha256": "98efff1f91d78db7153f270544e1917d53ef02f273060779c539e1a2bb99e9d5",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (Como pensamos: Feito para durar)",
+      "tipo": "arquivo"
     },
     {
       "id": "3A",
@@ -58,10 +62,12 @@
       "derivado": {
         "largura": 1705,
         "altura": 2400,
-        "bytes": 392107,
-        "sha256": "4b4dce28b601d9dea34c19f672452819857aeff1ff37bd1941959993fb53ffe7",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 360603,
+        "sha256": "7c04bc270ff3c951d7a6a1dd93c95476635dbdde203106a8fdf087213387205f",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (Como pensamos: Clareza antes de tudo)",
+      "tipo": "arquivo"
     },
     {
       "id": "4A",
@@ -78,10 +84,12 @@
       "derivado": {
         "largura": 2005,
         "altura": 2400,
-        "bytes": 1100508,
-        "sha256": "c6f98ce0968c74379f0574cb83cb209f4a77757808c8f05c48b5d97bb0896846",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 1032493,
+        "sha256": "1e28cdd0a4a2f71701feeb2fba4c4ebb07a0a50ec8f2fd8900feef39b6b8988b",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (Como pensamos: Para todo o Brasil)",
+      "tipo": "arquivo"
     },
     {
       "id": "P1",
@@ -98,10 +106,12 @@
       "derivado": {
         "largura": 1705,
         "altura": 2400,
-        "bytes": 901847,
-        "sha256": "dd31f823de47664ca8ec4ec5eaf0b589c66b4d76bd3be3d3c3f72535c4620b0a",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 844873,
+        "sha256": "c3dcb8015749e800260080dbc600e5e44334e7f898f498e61d26c03d788c9cb0",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P2",
@@ -118,10 +128,12 @@
       "derivado": {
         "largura": 1692,
         "altura": 2400,
-        "bytes": 671166,
-        "sha256": "424b3772ed483ceee747f1d36ed785192e4bf2a68f452d33a20539f2033d84c3",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 638289,
+        "sha256": "f3e44b40245fe85dfc39e7d1083bb07e34c34bb9614051c6eb98169d9351731e",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P3",
@@ -138,10 +150,12 @@
       "derivado": {
         "largura": 1886,
         "altura": 2400,
-        "bytes": 209714,
-        "sha256": "7046cf50950a84facbbd7a568ed8ac2928ea039678a6511fefa1cd7d0494fe4a",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 197325,
+        "sha256": "952ac58c9bb753ce594b37144a3131f05d8f89635a2ccc3fb43b5cde4c4f3ede",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P4",
@@ -158,10 +172,12 @@
       "derivado": {
         "largura": 1851,
         "altura": 2400,
-        "bytes": 243050,
-        "sha256": "dd4e27c4642b40037a969e4dfa3d6a8ac71dfb82b56bf83bfe12e66a1b27bd13",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 225440,
+        "sha256": "a79afdc25fd029deca606015ba3ef2286c70d7a320771917cf61cf695d6aaa7d",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P5",
@@ -178,10 +194,12 @@
       "derivado": {
         "largura": 2400,
         "altura": 1816,
-        "bytes": 1288936,
-        "sha256": "60ee429d3ad53a2b0e052857c9eeed48647a62af8df2452eb60551a68a6b014a",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 1193151,
+        "sha256": "556b5a760e5500d456326402a801c877f77ce7caf19fd046e18dcae71f97636a",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P6",
@@ -198,10 +216,12 @@
       "derivado": {
         "largura": 2400,
         "altura": 2075,
-        "bytes": 515011,
-        "sha256": "492e4a4fa01b8e9343ee2db512a103fdcd1875ab9a4d9aa62fa5628e2dfdb2d4",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 480070,
+        "sha256": "203dd73d5a0be5147a5022b557162fc9948adecf3472fca73437f3143020f7f1",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P7",
@@ -218,10 +238,12 @@
       "derivado": {
         "largura": 1908,
         "altura": 2000,
-        "bytes": 258835,
-        "sha256": "fe7456ca2508c76add03c815bacfe722d32676bd94dafd8e7f2f71a92e3c46f7",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 231853,
+        "sha256": "bcbc7510dcf72f4cdb9bfbdaae41699be7344a0c7d0639a4a15fe05c2c4a1586",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P8",
@@ -238,70 +260,12 @@
       "derivado": {
         "largura": 2400,
         "altura": 1628,
-        "bytes": 180114,
-        "sha256": "c9b9a976ff872a839c7800484ad1aa6b79721d8f4eb70643761c9831923170be",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
-    },
-    {
-      "id": "P10",
-      "arquivo": "palco-9.jpg",
-      "titulo": "Jupiter, 1880 (The Trouvelot Astronomical Drawings)",
-      "autor": "Étienne Léopold Trouvelot (1827-1895)",
-      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Trouvelot_-_Jupiter_-_1880.jpg",
-      "original": {
-        "largura": 9274,
-        "altura": 7140,
-        "sha256": "d6faa97a1797045386643067c01a160d88ab4cfce4ae3de655f90ff07c73b65b"
+        "bytes": 162571,
+        "sha256": "e2ff4ecb0bf378a97bdb6dcf4fb6a382ca83b1fc4e8baf231690bf2d8155d702",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
       },
-      "derivado": {
-        "largura": 2400,
-        "altura": 1848,
-        "bytes": 320638,
-        "sha256": "a327ba5504cf2187662b2c26ed9f68a4d29b254fd09701087af94a45f33e1b3f",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
-    },
-    {
-      "id": "P11",
-      "arquivo": "palco-10.jpg",
-      "titulo": "The planet Saturn, 1874",
-      "autor": "Étienne Léopold Trouvelot (1827-1895)",
-      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Trouvelot_-_The_planet_Saturn_-_1874.jpg",
-      "original": {
-        "largura": 9305,
-        "altura": 7280,
-        "sha256": "687d92c456da38b973e631b9ad30d9c0c3b78921bee3eefaf256877e82203d42"
-      },
-      "derivado": {
-        "largura": 2400,
-        "altura": 1878,
-        "bytes": 289218,
-        "sha256": "6f027ce1677d9974d0378460c4e5b02ae49c77dfeb0cd639d58268015e5da41e",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
-    },
-    {
-      "id": "P12",
-      "arquivo": "palco-11.jpg",
-      "titulo": "Partial eclipse of the moon, 1874",
-      "autor": "Étienne Léopold Trouvelot (1827-1895)",
-      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Trouvelot_-_Partial_eclipse_of_the_moon_-_1874.jpg",
-      "original": {
-        "largura": 7210,
-        "altura": 9317,
-        "sha256": "b376941f6b227706f521c2dcb0818d3ff5d5c30d9f4bd0725ae65e8e36a8d89b"
-      },
-      "derivado": {
-        "largura": 1857,
-        "altura": 2400,
-        "bytes": 253517,
-        "sha256": "5187ea84a769ac2aca95d125675bf9aeaaab47511c8934a9fa333b883f868006",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P13",
@@ -318,10 +282,12 @@
       "derivado": {
         "largura": 2400,
         "altura": 1856,
-        "bytes": 204082,
-        "sha256": "775ee1fe1cba4c3e6af1374b8a806dadc6d433a99688377946e65dbb30f41bfa",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 187067,
+        "sha256": "6942447d99b0ab8b261b96a8b076ff80de623c6af6bdbd8a93dbf673f40c88b1",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P15",
@@ -338,10 +304,12 @@
       "derivado": {
         "largura": 1487,
         "altura": 2400,
-        "bytes": 352489,
-        "sha256": "3f4062cf6b66611c6deb00359fb45bd63dc5c89b7bd01880829b467d0c97969d",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 313770,
+        "sha256": "29288752ed44b0568caea5488304c8ef82d5d55ccc2775d27b9a76df8db6dcf7",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P16",
@@ -358,10 +326,12 @@
       "derivado": {
         "largura": 1694,
         "altura": 2400,
-        "bytes": 737822,
-        "sha256": "99ac34f8a52b9c282ae7f2433d87a15debe87f3b9c89b0c3710da4de64c77d1e",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 694774,
+        "sha256": "f3572de28a91ab46a40125a99e40625650eeb69bf07bb81424f116214d364c5d",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P19",
@@ -378,10 +348,12 @@
       "derivado": {
         "largura": 2400,
         "altura": 1940,
-        "bytes": 396978,
-        "sha256": "96b962400456faf060b6fc073976240c7c5c468b1e5e57af0f66723dd245c405",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 370148,
+        "sha256": "8d7ba549ce22bb5c7f3c7068e6c9392bdc4c93ad3ebc8c11687b0bfd28da120d",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P22",
@@ -398,10 +370,12 @@
       "derivado": {
         "largura": 2350,
         "altura": 1328,
-        "bytes": 478759,
-        "sha256": "827c65222469fa99cb77ff1fb4ca113ac67017c825abbbf6343d416f0fc23be8",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 456117,
+        "sha256": "d5a305dc5dea022ea6ce0f44f0392bbe4381ea30256e50d6daf6503e8093e859",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "P23",
@@ -418,10 +392,12 @@
       "derivado": {
         "largura": 2262,
         "altura": 2400,
-        "bytes": 871576,
-        "sha256": "5745396de2c289c16ee0010621413e2fa3f129ca797f2d8920c8a80d0020b7e1",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
-      }
+        "bytes": 762056,
+        "sha256": "492d93befe51c0ebf85faaf8fe1e9bea61618f2ff8c086110ad66e0a5395798b",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
     },
     {
       "id": "Q5",
@@ -438,12 +414,24 @@
       "derivado": {
         "largura": 2400,
         "altura": 1525,
-        "bytes": 690238,
-        "sha256": "a6a4c131beeb2f8847d7ffcea1708383cf674932eba1cbec840cb6b4063be591",
-        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração; no site, enquadrado na rosa dos ventos maior (object-position 20% 50%)"
+        "bytes": 623306,
+        "sha256": "369321058cee50382f798a4d3c6f29d636baaf1fed1867d3a0426f74498f5812",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs; no site, enquadrado na rosa dos ventos maior (object-position 20% 50%)"
       },
-      "uso": "/sobre, bloco Quem conduz (escolha do Henrique: Q5)"
+      "uso": "/sobre, bloco Quem conduz (escolha do Henrique: Q5)",
+      "tipo": "arquivo"
     }
   ],
-  "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 baixadas depois, numa nova tentativa, após limite temporário do Wikimedia)"
+  "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 baixadas depois, numa nova tentativa, após limite temporário do Wikimedia)",
+  "removidos": [
+    {
+      "ids": [
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "motivo": "Desenhos astronômicos de Trouvelot: espaço só no Nível 3 (direção audiovisual oficial, regra 4, PR #61 de 07/11/2026)."
+    }
+  ],
+  "tratamento": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
 }

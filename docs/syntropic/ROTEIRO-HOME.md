@@ -149,3 +149,14 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 - **/como-trabalhamos** (molde: seções "How we hire" e FAQ da página Careers de anthropic.com, conferida no navegador do app):
   - Estrutura: abertura com "Fazer o diagnóstico grátis", "O processo" em 3 passos numerados (Diagnóstico com a âncora `#diagnostico`, Projeto, No ar), perguntas frequentes e uma chamada final retirada de VOZ-DA-MARCA.
   - **Os textos dos 3 passos e a abertura são rascunho do Claude 02 e precisam da aprovação do Henrique.** As respostas das perguntas usam só fatos do repositório e não mostram preço.
+
+---
+
+## Versão 8 (07/11/2026): conformidade com a direção audiovisual oficial (PR #61 de syntropic-studio)
+
+- **Espaço só no Nível 3:** saíram do palco as 3 peças de Trouvelot (Júpiter, Saturno, eclipse da Lua). O palco ficou com 14 peças; as substitutas estão em pesquisa para o Henrique escolher.
+- **Tratamento de cor (02 §3 e 05):**
+  - aplicado em todas as imagens a partir dos originais: dessaturação de 30%, sombras para Dark, brancos para Ivory e grão de 6% com semente fixa;
+  - script: `scripts/tratar-editorial.mjs`.
+- **Procedência (04 §3):** `public/syntropic/editorial/ASSETS.md` no formato da biblioteca (arquivo, fonte, autor, licença, tipo, alterações, uso). Os SHA-256 continuam em `creditos.json`.
+- **Ainda dependem do Henrique:** os tokens de movimento do doc 06 §5, o limite de 3 imagens por página (o palco em mosaico conta como uma imagem?), a abertura de Nível 2 e o bloco de Nível 3 em /sobre.
