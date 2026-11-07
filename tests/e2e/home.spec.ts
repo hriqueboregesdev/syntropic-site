@@ -327,12 +327,38 @@ test.describe("palco vivo", () => {
 test.describe("/modelos", () => {
   test("modelos identificados como fictícios, telas reais carregadas, links dos modelos ainda pendentes", async ({ page }) => {
     await open(page, "/modelos");
-    await expect(page.getByText("Modelo de demonstração · negócio fictício")).toHaveCount(2);
+    await expect(page.getByText("Modelo de demonstração · negócio fictício")).toHaveCount(4);
     const imgs = await page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth));
-    expect(imgs.length).toBe(3);
+    expect(imgs.length).toBe(5);
+    expect(imgs.every((w) => w > 0)).toBe(true);
+    await expect(page.getByRole("link", { name: "Ateliê Prova" })).toHaveAttribute("href", "/modelos-demo/provador/index.html");
     await expect(page.getByRole("link", { name: "Ver o modelo" })).toHaveAttribute("href", /destino-pendente\?ref=%2Fmodelos%2Fcaixa-quente/);
     await page.goto("/");
     await page.getByRole("button", { name: "Serviços", exact: true }).first().click();
     await expect(page.locator("#nav-panel-servicos").getByRole("link", { name: "Modelos de sites" })).toHaveAttribute("href", "/modelos");
+  });
+});
+
+test.describe("modelos de demonstração", () => {
+  test("Ateliê Prova: carrossel troca de look, painel e sacola funcionam", async ({ page }) => {
+    await page.goto("/modelos-demo/provador/index.html");
+    await expect(page.getByRole("heading", { name: "Prove o look." })).toBeVisible();
+    await page.getByRole("button", { name: "Próximo look" }).click();
+    await expect(page.locator(".tick[aria-current=true]")).toHaveAttribute("aria-label", "Look 2: Noite de teatro");
+    await expect(page.locator("[data-itens] .nome").first()).toHaveText("Arranjo de cabelo");
+    await page.getByRole("button", { name: "Adicionar o look completo" }).click();
+    await expect(page.locator("[data-conta]")).toHaveText("3");
+    await expect(page.locator("body")).not.toContainText(/Nike|Jordan/);
+  });
+  test("Traço Arquitetura: faixa anda sozinha e menu abre e fecha", async ({ page }) => {
+    await page.goto("/modelos-demo/arquitetura/index.html");
+    const tr = page.locator("[data-trilho]");
+    const t0 = await tr.evaluate((e) => e.style.transform);
+    await expect.poll(() => tr.evaluate((e) => e.style.transform)).not.toBe(t0);
+    await page.getByRole("button", { name: "Abrir menu" }).click();
+    await expect(page.getByRole("dialog", { name: "Menu" })).toHaveAttribute("aria-hidden", "false");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog", { name: "Menu", includeHidden: true })).toHaveAttribute("aria-hidden", "true");
+    await expect(page.locator("body")).not.toContainText(/Bespoke/);
   });
 });

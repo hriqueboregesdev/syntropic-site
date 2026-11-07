@@ -62,6 +62,8 @@ export const newsLink = link("sobre", "Sobre", "/sobre");
 export const linkContato = link("pg-contato", "Contato", "/contato");
 /** Cada modelo aberto em página própria: rota preparada (/modelos/<id>), não implementada até o Henrique aprovar publicar o modelo. */
 export const linkModelo = (id: string, nome: string) => link(`modelo-${id}`, nome, `/modelos/${id}`);
+/** Modelo já construído e servido pelo próprio site (página estática em public/modelos-demo). */
+export const linkDemo = (id: string, nome: string, caminho: string): SiteLinkDef => ({ id: `demo-${id}`, label: nome, original: caminho, kind: "interno", local: caminho, status: "implementada" });
 
 /* Seis frentes da proposta v5 (aprovada em 30/10/2026). Ficam na página /servicos, não na home. */
 export const servicos = [

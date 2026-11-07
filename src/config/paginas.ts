@@ -113,7 +113,7 @@ export const comoTrabalhamos = {
  * de cor (REGRAS-FOTO 5: print verdadeiro do trabalho feito). BRIEF-PAGINA-EMPRESA: modelo identificado como fictício.
  * Textos tirados dos READMEs dos modelos; aguardam a aprovação do Henrique.
  */
-export interface Modelo { id: string; nome: string; tipo: string; texto: string; computador: string; celular: string; linhas: { label: string; valor: string }[] }
+export interface Modelo { id: string; nome: string; tipo: string; texto: string; computador: string; celular: string; linhas: { label: string; valor: string }[]; /** página do modelo já construída e servida pelo site */ demo?: string }
 const MOD = "/syntropic/modelos";
 export const modelos = {
   titulo: "Modelos",
@@ -133,6 +133,20 @@ export const modelos = {
       texto: "Site para empresas de climatização, com serviços, aplicações, dúvidas frequentes e área de contato.",
       computador: `${MOD}/climatizacao-computador.jpg`, celular: `${MOD}/climatizacao-celular.jpg`,
       linhas: [{ label: "Seções", valor: "Serviços, aplicações, dúvidas" }],
+    },
+    {
+      /* construído pela Syntropic a partir do prompt "Outfit Carousel Template" do Henrique, sem marca de terceiros */
+      id: "atelie-prova", nome: "Ateliê Prova", tipo: "Loja de moda",
+      texto: "Provador de looks em carrossel 3D: cada look mostra as peças, os tamanhos e o preço do conjunto, com sacola.",
+      computador: `${MOD}/provador-computador.jpg`, celular: `${MOD}/provador-celular.jpg`,
+      linhas: [{ label: "Destaque", valor: "Carrossel 3D de looks" }], demo: "/modelos-demo/provador/index.html",
+    },
+    {
+      /* construído pela Syntropic a partir do prompt "Custom Spaces Template" do Henrique, com marca e textos próprios */
+      id: "traco-arquitetura", nome: "Traço Arquitetura", tipo: "Estúdio de arquitetura",
+      texto: "Página de apresentação minimalista, com faixa de projetos que corre sozinha e pode ser arrastada.",
+      computador: `${MOD}/arquitetura-computador.jpg`, celular: `${MOD}/arquitetura-celular.jpg`,
+      linhas: [{ label: "Destaque", valor: "Faixa de projetos arrastável" }], demo: "/modelos-demo/arquitetura/index.html",
     },
   ] as Modelo[],
   fechamento: { titulo: "Me fala o nome do seu negócio que eu te mostro o que dá para melhorar.", cta: "Me chama no WhatsApp" },
