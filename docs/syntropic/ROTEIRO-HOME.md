@@ -170,3 +170,4 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
   - Saíram Byrne, o estojo de desenho e os prumos. Entraram o círculo cromático de Chevreul (1864), Haeckel Phaeodaria e Blossfeldt (Rijksmuseum).
   - **O botão de pausa saiu.** Para cumprir a WCAG 2.2.2 sem botão, as trocas viraram uma rajada curta: 4 trocas, uma a cada 1,1 s, que só acontecem quando o palco entra na tela (menos de 5 s, então não exige pausa). A rajada recomeça a cada nova entrada.
   - Prévias em vídeo: `docs/syntropic/capturas/palco-previa-{1440,360}.mp4` (script `scripts/video-palco.mjs`).
+- **Palco aprovado pelo Henrique em 07/11/2026:** 17 peças, rajada curta de trocas ao entrar na tela, sem botão de pausa.
