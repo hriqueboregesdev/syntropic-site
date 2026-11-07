@@ -3,6 +3,14 @@ import localFont from "next/font/local";
 import "./globals.css";
 
 // Fontes proprietárias da Anthropic: uso privado de estudo (ver docs/research/anthropic-com/06).
+/* Sora 800 da Syntropic Studio (mesmo arquivo da página no ar: syntropic-studio/site-em-breve/fonts) — nome no header/footer/menu */
+const syntropicDisplay = localFont({
+  src: "../../public/fonts/syntropic/sora-syntropic-800.woff2",
+  weight: "800",
+  display: "swap",
+  variable: "--syntropic-display",
+});
+
 const anthropicSans = localFont({
   src: [
     { path: "../../public/sites/anthropic-com/fonts/AnthropicSans-Roman.woff2", style: "normal" },
@@ -42,7 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${anthropicSans.variable} ${anthropicSerif.variable} ${anthropicMono.variable} h-full antialiased`}
+      className={`${syntropicDisplay.variable} ${anthropicSans.variable} ${anthropicSerif.variable} ${anthropicMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
         {children}

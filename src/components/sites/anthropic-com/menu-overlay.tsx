@@ -6,6 +6,8 @@ import { CarouselControls } from "./carousel-controls";
 import { MenuMarquee, NewsCard } from "./menu-marquee";
 import { ArrowRight, ChevronDown, CloseX, Download, External, LinkedIn, MarkA, Press, Support, XIcon, Youtube } from "./icons";
 import { openCookieSettings } from "./cookie-banner";
+import { SyntropicName } from "../syntropic/syntropic-name";
+import { useAnthropicLogo } from "../syntropic/use-logo-choice";
 import { home, menuActions, menuGroups, menuNews, navGroups, newsLink, socials, type NavGroup, type SiteLinkDef } from "@/config/links";
 
 const socialIcon = { YouTube: Youtube, X: XIcon, LinkedIn } as const;
@@ -70,6 +72,7 @@ function Collapse({ open, id, children }: { open: boolean; id: string; children:
 }
 
 export function MenuOverlay({ onClose }: { onClose: () => void }) {
+  const anthropicLogo = useAnthropicLogo();
   const [openNav, setOpenNav] = useState<string | null>(null);
   const [openAcc, setOpenAcc] = useState<string | null>(null);
   const [tryOpen, setTryOpen] = useState(false);
@@ -106,7 +109,9 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
       <h2 id="menu-title" className="sr-only">Menu</h2>
       <MenuMarquee />
       <div className="a-container relative z-10 flex h-[84px] w-full shrink-0 items-center justify-between">
-        <SiteLink to={home} onClick={onClose} aria-label="Anthropic" className="md:invisible"><MarkA /></SiteLink>
+        <SiteLink to={home} onClick={onClose} aria-label={anthropicLogo ? "Anthropic" : "Syntropic Studio"} data-logo={anthropicLogo ? "anthropic" : "syntropic"} className="md:invisible">
+          {anthropicLogo ? <MarkA /> : <span className="flex h-6 items-center"><SyntropicName mode="mark-left" dark /></span>}
+        </SiteLink>
         <button ref={closeRef} type="button" aria-label="Close menu" onClick={onClose} className="grid size-7 place-items-center rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-950)] text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-800)] focus-visible:outline-[var(--color-sky-interactive,#90c3f6)]"><CloseX /></button>
       </div>
       <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]">

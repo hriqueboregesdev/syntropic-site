@@ -4,6 +4,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SiteLink } from "./site-link";
 import { ChevronDown, External, LinkedIn, MarkA, Wordmark, XIcon, Youtube } from "./icons";
 import { openCookieSettings } from "./cookie-banner";
+import { SyntropicName } from "../syntropic/syntropic-name";
+import { useAnthropicLogo } from "../syntropic/use-logo-choice";
 import { footerGroups, footerLogin, footerMission, home, socials, type FooterGroup } from "@/config/links";
 
 const socialIcon = { YouTube: Youtube, X: XIcon, LinkedIn } as const;
@@ -49,6 +51,7 @@ function Group({ g, open, onToggle }: { g: FooterGroup; open: boolean; onToggle:
 }
 
 export function Footer() {
+  const anthropicLogo = useAnthropicLogo();
   const [openId, setOpenId] = useState<string | null>(null);
   const [underNav, setUnderNav] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -64,10 +67,18 @@ export function Footer() {
     <footer ref={ref} className="theme-slate relative -mt-px bg-[var(--color-gray-950)] pb-[81px] pt-12 text-[var(--color-gray-400)] md:pt-20">
       <div className="a-container grid gap-y-10 md:grid-cols-12 md:gap-x-4 md:gap-y-0">
         <div className={`max-md:mb-[69px] md:col-span-4 md:col-start-1 md:row-start-1 min-[1512px]:col-span-3 self-start transition-opacity duration-150 ease-out ${underNav ? "pointer-events-none opacity-0" : ""}`}>
-          <SiteLink to={home} aria-label="Anthropic home" className="inline-block text-[var(--color-gray-050)]">
-            <MarkA className="h-6 w-auto sm:h-[19.09px] xl:hidden" />
-            <Wordmark className="hidden h-[19.09px] w-[170px] xl:block" />
-          </SiteLink>
+          {anthropicLogo ? (
+            <SiteLink to={home} aria-label="Anthropic home" data-logo="anthropic" className="inline-block text-[var(--color-gray-050)]">
+              <MarkA className="h-6 w-auto sm:h-[19.09px] xl:hidden" />
+              <Wordmark className="hidden h-[19.09px] w-[170px] xl:block" />
+            </SiteLink>
+          ) : (
+            /* mesma regra do original: lockup completo ≥1280, só o símbolo abaixo; nome em Ivory sobre o fundo escuro */
+            <SiteLink to={home} aria-label="Syntropic Studio home" data-logo="syntropic" className="inline-block">
+              <span className="flex h-6 items-center xl:hidden"><SyntropicName mode="mark-left" dark /></span>
+              <span className="hidden h-6 items-center xl:flex"><SyntropicName mode="full" dark /></span>
+            </SiteLink>
+          )}
         </div>
         <div className="a-foot-groups border-b border-[var(--color-gray-700)] md:col-span-8 md:col-start-5 md:row-start-1 min-[1512px]:col-span-6 min-[1512px]:col-start-4">
           {footerGroups.map((g) => (<Group key={g.id} g={g} open={openId === g.id} onToggle={() => setOpenId(openId === g.id ? null : g.id)} />))}

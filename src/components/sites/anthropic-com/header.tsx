@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SiteLink } from "./site-link";
 import { ChevronDown, External, MarkA, Menu, Search, Wordmark } from "./icons";
 import { MenuOverlay } from "./menu-overlay";
-import { SyntropicLogo, type SyntropicLogoMode } from "../syntropic/syntropic-logo";
+import { SyntropicName, type SyntropicNameMode } from "../syntropic/syntropic-name";
+import { useAnthropicLogo } from "../syntropic/use-logo-choice";
 import { home, navGroups, newsLink, searchLink, type NavGroup, type SiteLinkDef } from "@/config/links";
 
 function PanelLink({ item, onClose }: { item: SiteLinkDef; onClose: () => void }) {
@@ -54,17 +55,17 @@ const subscribeMq = (cb: () => void) => {
   return () => { a.removeEventListener("change", cb); b.removeEventListener("change", cb); };
 };
 const readBucket = (): Bucket => (window.matchMedia(mqNav).matches ? "nav" : window.matchMedia(mqLg).matches ? "lg" : "sm");
-const noop = () => () => {};
-/** ?logo=anthropic volta ao logo original (para comparação lado a lado) */
-const readLogoParam = () => new URLSearchParams(window.location.search).get("logo") === "anthropic";
 
 export function Header() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkInset, setDarkInset] = useState<number | null>(null);
+  // abertura: o nome nasce recolhido ("S") e se abre em cascata logo após carregar
+  const [introDone, setIntroDone] = useState(false);
+  useEffect(() => { const t = window.setTimeout(() => setIntroDone(true), 450); return () => window.clearTimeout(t); }, []);
   const bucket = useSyncExternalStore(subscribeMq, readBucket, () => "nav" as Bucket);
-  const anthropicLogo = useSyncExternalStore(noop, readLogoParam, () => false);
+  const anthropicLogo = useAnthropicLogo();
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => { setMenuOpen(false); menuBtnRef.current?.focus(); };
   const ref = useRef<HTMLElement>(null);
@@ -95,7 +96,7 @@ export function Header() {
   const toggle = (id: string) => setOpenId((cur) => (cur === id ? null : id));
   const left = navGroups.filter((g) => ["research", "policy", "commitments"].includes(g.id));
   const right = navGroups.filter((g) => ["company", "try-claude"].includes(g.id));
-  const logoMode: SyntropicLogoMode = bucket === "sm" ? "mark-left" : bucket === "nav" && scrolled ? "mark" : "full";
+  const logoMode: SyntropicNameMode = bucket === "sm" ? "mark-left" : !introDone || (bucket === "nav" && scrolled) ? "mark" : "full";
 
   const bar = (dark: boolean) => (
     <nav className="a-container relative flex h-full items-center justify-between" aria-label={dark ? undefined : "Main"}>
@@ -111,8 +112,8 @@ export function Header() {
             <MarkA className={`absolute inset-y-0 left-0 my-auto transition-opacity nav:inset-x-0 nav:mx-auto duration-300 lg:opacity-0 ${scrolled ? "nav:opacity-100" : ""}`} />
           </span>
         ) : (
-          /* caixa: só o selo (32px) abaixo de 768px; 170px a partir daí, como a caixa do logo original */
-          <span className="block h-8 w-8 overflow-hidden md:w-[170px]"><SyntropicLogo mode={logoMode} dark={dark} className="block h-8 w-[170px] max-w-none" /></span>
+          /* altura 24 como a caixa do logo original; < 1024px só o "S" à esquerda */
+          <span className="flex h-6 items-center"><SyntropicName mode={logoMode} dark={dark} /></span>
         )}
       </SiteLink>
       <div className="flex items-center gap-2">

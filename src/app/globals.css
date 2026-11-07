@@ -248,11 +248,11 @@ button.a-pill.\!size-7:hover { background: var(--color-gray-200); border-color: 
 /* header sobre o footer: camada escura (theme-slate do original: pílula #262624, borda #3d3d3a, texto #faf9f5) */
 .a-header-dark .a-pill { background: var(--color-gray-800); border-color: var(--color-gray-700); color: var(--color-gray-050); }
 .a-header-dark .a-pill:hover, .a-header-dark .a-pill[aria-expanded="true"] { background: var(--color-gray-050); border-color: var(--color-gray-050); color: var(--color-gray-950); }
-/* logo Syntropic (substitui a animação do logo do original) */
-.s-logo-selo, .s-logo-letter { transform-box: view-box; }
+/* nome Syntropic (substitui a animação do wordmark do original): letras entram cinza → escuras em cascata */
+.s-name { font-family: var(--syntropic-display), "Sora", system-ui, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
-  .s-logo-selo { transition: transform .6s cubic-bezier(.65, 0, .35, 1); }
-  .s-logo-letter { transition: opacity .28s ease-out, transform .45s cubic-bezier(.65, 0, .35, 1); }
+  .s-name[data-ready] .s-name-first { transition: transform .6s cubic-bezier(.65, 0, .35, 1); }
+  .s-name[data-ready] .s-name-letter { transition-property: opacity, color; transition-duration: .3s, .5s; transition-timing-function: ease-out, ease-out; }
 }
 /* footer: gatilhos 16→17px (fluido), cinza-500; hover/aberto branco; ao passar o mouse num item, os vizinhos vão a cinza-600 (.1s) */
 .a-foot-trigger { font-size: calc(16px + var(--rl)); line-height: 1.53; color: var(--color-gray-500); transition: color .1s ease-out; cursor: pointer; }

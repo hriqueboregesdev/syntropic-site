@@ -1,6 +1,6 @@
 # Continuidade — reconstrução da home da Anthropic (privada, só estudo)
 
-**Diretório:** ~/Documentos/Estudos-Interfaces-Web/anthropic-com-reconstrucao-interface-local (template JCodesMore/ai-website-cloner-template). Escopo: **somente a homepage `/`**. Única troca de identidade autorizada (2026-11-07): a animação do logo do header usa o logo Selo da Syntropic (`?logo=anthropic` mostra o original).
+**Diretório:** ~/Documentos/Estudos-Interfaces-Web/anthropic-com-reconstrucao-interface-local (template JCodesMore/ai-website-cloner-template). Escopo: **somente a homepage `/`**. Única troca de identidade autorizada (2026-11-07): no lugar do logo (header, menu e footer) aparece o nome "Syntropic Studio" em Sora 800, sem selo, com a mesma animação de abertura e de scroll (`?logo=anthropic` mostra o original).
 **Rodar:** `bash scripts/fetch-reference-assets.sh` (1ª vez, recursos de terceiros e miniaturas dos popovers) → `npm ci` → `npm run dev -- -p 3101` → http://localhost:3101/ (congelar collage: `/?collage=final`).
 **Dica:** depois de editar `globals.css`, reinicie o dev server (o Turbopack às vezes serve CSS antigo).
 
@@ -23,7 +23,7 @@
   - colunas medidas nos dropdowns e chevron girado;
   - footer refeito (subitens na linha do gatilho, layout ≥1512, logo, Customers, Privacy choices, header escuro sobre o footer);
   - acordeões próprios do menu em tela cheia (Sales, ordem de Help/Terms);
-  - animação do logo do header trocada pela do Selo da Syntropic.
+  - logo trocado pelo nome "Syntropic Studio" animado (fonte da empresa), no header, no menu e no footer.
 - Testes: `npm run test:e2e` (Playwright, 20 testes, desktop+mobile). `npm run check` (lint+typecheck+build).
 
 ## Problemas conhecidos
@@ -33,7 +33,7 @@ Ver doc 11. Principais:
 - entrada dos nós da constelação estimada;
 - "Privacy choices" reabre o banner, e não o painel completo do original;
 - botão de pausa sem a faixa deslizante dos ícones;
-- footer e menu ainda com o logo da Anthropic (só o header foi trocado).
+- o nome da Syntropic tem 163px de largura, contra 170px do wordmark original.
 
 ## Próxima tarefa
 Aguardando aprovação da home. Depois disso, seguir `PLANO-PAGINAS-INTERNAS.md` (começar por /news). Para atualizar a referência: rodar `node scripts/audit-links.mjs` e `node scripts/compare.mjs --shots` e registrar mudanças no doc 10.

@@ -19,23 +19,33 @@ e vídeo 2 (passeio pelo site). Tudo foi medido de novo no original com Playwrig
 | Menu em tela cheia | acordeões com conteúdo próprio: Solutions sem "Managed Agents" e com "Sales"; Help e Terms em duas colunas na ordem do original; Status aponta para status.anthropic.com (no footer é status.claude.com); "Contact Sales →" com seta e "Download app" sem ícone | `menuGroups` em `links.ts` |
 | Privacy choices | abre as preferências de cookies | reexibe o banner local (`openCookieSettings`) |
 
-## Substituição autorizada: animação do logo
+## Substituição autorizada: nome da Syntropic no lugar do logo
 
-O vídeo 1 mostra a animação do logo do header (o "A\" se abre em "ANTHROP\C", letras surgindo em cascata).
-O Henrique pediu para trocá-la pela animação da Syntropic Studio. No repositório `hriqueboregesdev/syntropic-studio`
-não existe uma animação de header pronta. Por isso a mesma mecânica foi refeita com o **logo Selo oficial** (v4,
-`contexto/marca/v4/logo-selo/02-horizontal/syntropic-horizontal-principal-clara.svg`, geometria copiada sem alteração).
-Nada foi alterado no repositório da Syntropic.
+O vídeo 1 mostra a animação do logo do header: o "A\" se abre em "ANTHROP\C" com as letras surgindo em cascata,
+primeiro cinza e depois escuras, e se fecha de novo ao rolar. O Henrique pediu, em 2026-11-07:
+- trocar a animação pela da Syntropic Studio;
+- não usar o selo, só o nome, centralizado e reagindo ao scroll;
+- a mesma animação de abertura do site;
+- a fonte da empresa;
+- aplicar também no menu e no footer.
 
-- No topo, o lockup horizontal (selo Clay + "syntropic studio").
-- Ao rolar (≥1100px), as letras saem em cascata (280ms, 22ms entre letras) e o selo desliza para o centro (600ms).
-- Abaixo de 1024px aparece só o selo, à esquerda (como o "A\" do original).
-- Sem movimento com `prefers-reduced-motion`.
-- O logo original continua disponível em `/?logo=anthropic`, usado pela comparação medida.
+Como foi feito:
+- **Fonte:** Sora 800, o mesmo arquivo `sora-syntropic-800.woff2` da página no ar
+  (`hriqueboregesdev/syntropic-studio/site-em-breve/fonts`), com as regras de `.marca-nome`: 20px,
+  letter-spacing −0,03em, line-height 1. Nada foi alterado no repositório da Syntropic.
+- **Abertura:** ao carregar, o nome nasce recolhido ("S", centralizado) e, 450ms depois, se abre em cascata
+  (35ms por letra; opacidade em .3s, cor cinza → escura em .5s).
+- **Scroll (≥1100px):** ao rolar, as letras saem em cascata (18ms) e o "S" desliza ao centro (600ms);
+  no topo, reabre.
+- **< 1024px:** só o "S", à esquerda, como o "A\" do original.
+- **Footer:** nome inteiro a partir de 1280px e "S" abaixo disso, como o wordmark e o "A\" do original.
+- **Menu em tela cheia:** "S" no mobile.
+- **Movimento reduzido:** sem animação com `prefers-reduced-motion`.
+- **Comparação:** `?logo=anthropic` mostra o logo original em todos os lugares (usado por `scripts/compare.mjs`).
 
 ## Ainda diferente ou não inspecionado
 
 - Entrada dos nós da constelação (escala com cascata de 40ms): estimada, não medida.
 - O botão de pausa do collage no original desliza os ícones (faixa "window/strip"); aqui troca direto.
 - O que "Privacy choices" abre no original (painel completo de preferências) não foi reproduzido; aqui reabre o banner.
-- O footer e o menu em tela cheia continuam com o logo da Anthropic: só a animação do header foi trocada.
+- O nome da Syntropic tem 163px de largura; o wordmark original tem 170px.

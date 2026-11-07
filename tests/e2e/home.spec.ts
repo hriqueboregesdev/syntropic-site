@@ -81,18 +81,19 @@ test.describe("home — header e menu", () => {
     await expect(page.getByRole("button", { name: "Try Claude" }).first()).toBeVisible();
     const logo = await page.locator("header a[data-logo]").first().boundingBox();
     expect(Math.round(logo!.x)).toBe(48);
-    expect(Math.round(logo!.width)).toBe(170);
+    expect(Math.round(logo!.width)).toBeGreaterThan(150); // nome Syntropic (Sora 800 20px); o wordmark original tem 170
     await page.setViewportSize({ width: 1100, height: 768 });
     await expect(page.locator("header").getByRole("link", { name: "News" })).toBeVisible();
   });
 
-  test("logo Syntropic: nome some em cascata e o selo vai ao centro ao rolar", async ({ page }) => {
+  test("nome Syntropic: abre ao carregar, recolhe para o S ao rolar e reabre no topo", async ({ page }) => {
     await open(page);
     const logo = page.locator("header a[data-logo=syntropic]").first();
-    const letter = logo.locator(".s-logo-letter").first();
+    await expect(logo.locator(".s-name")).toHaveCSS("font-weight", "800");
+    const letter = logo.locator(".s-name-letter").first();
     await expect(letter).toHaveCSS("opacity", "1");
     await page.evaluate(() => window.scrollTo(0, 400));
-    await expect(logo.locator("svg")).toHaveAttribute("data-mode", "mark");
+    await expect(logo.locator("[data-mode]")).toHaveAttribute("data-mode", "mark");
     await expect(letter).toHaveCSS("opacity", "0");
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(letter).toHaveCSS("opacity", "1");
