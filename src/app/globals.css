@@ -320,3 +320,4 @@ body *, body *::before, body *::after { font-style: normal !important; } /* zero
 .s-etiqueta-card { font-weight: 680; font-stretch: 96%; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; color: var(--s-clay-700); }
 .s-dado-inline { white-space: nowrap; font-weight: 500; font-variant-numeric: tabular-nums lining-nums; }
 .s-estado { padding: 2px 8px; white-space: nowrap; border-radius: 999px; background: var(--s-ivory); border: 1px solid var(--s-soft-gray); font-size: 11px; line-height: 16px; font-weight: 500; color: var(--s-texto-2); }
+.s-reservado { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-size: 12px; line-height: 1.4; font-weight: 500; color: var(--s-texto-2); }

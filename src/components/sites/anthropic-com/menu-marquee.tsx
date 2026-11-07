@@ -15,8 +15,8 @@ export function NewsCard({ item, hidden }: { item: MenuNewsItem; hidden?: boolea
         {item.category && <span>{item.category.label}</span>}
         <span>{item.date}</span>
       </span>
-      <span className="relative mt-[13px] block aspect-square w-full overflow-hidden bg-[var(--s-ivory)]">
-        <Image src={item.image} alt="" fill sizes="306px" className="object-contain" />
+      <span className="relative mt-[13px] block aspect-square w-full overflow-hidden bg-[var(--color-gray-800)]">
+        {item.image && <Image src={item.image} alt="" fill sizes="306px" className="object-cover" />}
       </span>
       <span className="mt-4 block text-[16.3725px] font-bold leading-[21.2843px] text-[var(--color-gray-050)]">{item.title}</span>
     </SiteLink>

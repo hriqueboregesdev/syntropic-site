@@ -8,7 +8,7 @@ import { learnMore } from "@/config/links";
 
 /**
  * "Conheça": grade de 4 colunas a partir de 1280px; abaixo disso, carrossel (mesma mecânica da referência).
- * A arte do catálogo entra inteira: caixa 1:1 Ivory, contain, sem crop (a referência usava 4:5 com cover).
+ * Imagem 4:5 em sangria (cover), igual à referência; a arte editorial é composta para esse formato.
  */
 export function LearnMore() {
   const [slide, setSlide] = useState(0);
@@ -30,10 +30,12 @@ export function LearnMore() {
             <li key={c.title} className="a-card a-learn-slide relative shrink-0 pl-4" data-index={i}>
               <div className="a-meta relative z-20 flex h-9 items-center justify-between gap-4 text-[var(--s-texto-2)]">
                 <span>{c.category.label}</span>
-                {c.estado !== "referencia-aprovada" && <span className="s-estado">estudo em revisão</span>}
+                {c.image && c.estado === "estudo-em-revisao" && <span className="s-estado">estudo em revisão</span>}
               </div>
-              <div className="relative aspect-square bg-[var(--s-ivory)]">
-                <Image src={c.image} alt={c.alt} fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 42vw, 75vw" className="object-contain" />
+              {/* 4:5 em sangria, como na referência; as imagens editoriais vêm do Codex (issue #59) */}
+              <div className="relative aspect-[4/5] overflow-hidden bg-[var(--s-soft-gray)]">
+                {c.image ? <Image src={c.image} alt={c.alt} fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 42vw, 75vw" className="object-cover" />
+                  : <span className="s-reservado">imagem editorial em produção</span>}
               </div>
               <h3 className="a-h3 a-card-title mt-4 text-[#2f2e2c]"><SiteLink to={c.link} className="a-card-link">{c.title}</SiteLink></h3>
               <p className="a-meta a-card-desc mt-2 text-[var(--s-texto-2)]">{c.body}</p>

@@ -87,3 +87,17 @@ Também, para a futura página de serviços, no lugar de "Estrutura para crescer
   - As imagens não mostram IA nem cidade.
   - A etiqueta "estudo em revisão" saiu de cima da arte e foi para a linha da categoria.
 - **Ideia salva (Henrique):** uma página só para **modelos de sites já criados**, para mostrar a futuros clientes. Ainda não será construída. Quando for, ela entra como rota preparada (ex.: `/modelos`), com link na navegação e no rodapé, e com imagens reais dos sites. Peças novas ficam com o Codex.
+
+---
+
+## Versão 4 (07/11/2026): imagens editoriais no estilo da referência
+
+- O Henrique não quis os desenhos de traço na tela inicial. Saíram da home as 4 cenas de "Como pensamos" (PR #60) e a Pessoa pensando do palco. A linha de traço continua no catálogo da syntropic-studio para outros usos.
+- **Como pensamos:** volta ao formato da referência, com imagem 4:5 em sangria (`object-cover`). Até as imagens chegarem, cada card mostra um espaço reservado Soft gray com a nota "imagem editorial em produção".
+- **Palco Sintropia:** texto centralizado sobre a faixa, como o palco da referência. A colagem animada entra quando o Codex entregar as peças.
+- **Linha editorial da referência** (conferida nas imagens de "Learn more" e no mosaico do palco, capturados de anthropic.com em 07/11):
+  - colagem de material de arquivo: pranchas técnicas, papel quadriculado, gravuras científicas, fotos de objetos recortados e radiografia;
+  - blocos de cor chapada dividindo o quadro e pontos de cor sobrepostos;
+  - textura de papel e meio-tom.
+- **Pedido ao Codex:** issue #59, comentário 6706775051, com 4 imagens 4:5 e de 10 a 12 peças para o palco. As cores, os temas e as restrições (sem IA, sem cidade, só domínio público ou CC0, nada copiado da Anthropic) estão no pedido.
+- **Regra nova (Henrique):** antes de mexer em qualquer seção, consultar https://www.anthropic.com/ no navegador dele (Claude in Chrome).

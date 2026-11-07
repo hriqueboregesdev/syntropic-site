@@ -21,13 +21,11 @@ test.describe("home — conteúdo institucional", () => {
     await expect(page.locator("main")).not.toContainText(/Anthropic|Claude/);
   });
 
-  test("arte do catálogo inteira (contain) e estudos identificados", async ({ page }) => {
+  test("sem desenhos de traço na home: cards 4:5 aguardando as imagens editoriais", async ({ page }) => {
     await open(page);
-    const imgs = page.locator("main img");
-    await expect(imgs).toHaveCount(5);
-    const fits = await imgs.evaluateAll((els) => els.map((e) => [getComputedStyle(e).objectFit, getComputedStyle(e).filter, getComputedStyle(e).mixBlendMode]));
-    for (const f of fits) expect(f).toEqual(["contain", "none", "normal"]);
-    await expect(page.locator("main .s-estado")).toHaveCount(4);
+    await expect(page.locator("main img")).toHaveCount(0);
+    const boxes = await page.locator("main .a-learn-slide .aspect-\\[4\\/5\\]").evaluateAll((els) => els.map((e) => { const b = e.getBoundingClientRect(); return Math.round((b.width / b.height) * 100) / 100; }));
+    expect(boxes).toEqual([0.8, 0.8, 0.8, 0.8]);
   });
 });
 
