@@ -8,12 +8,13 @@ async function open(page: Page, url = "/") {
 }
 
 test.describe("home — conteúdo institucional", () => {
-  test("abre falando da empresa (PT): hero, Sintropia, estúdio, fundador e agenda; sem serviços na home", async ({ page }) => {
+  test("abre falando da empresa (PT): hero, Sintropia e cartões do estúdio; sem fundador nem serviços na home", async ({ page }) => {
     await open(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Design e tecnologia com propósito.");
     await expect(page.getByRole("heading", { name: "Sintropia" })).toBeVisible();
-    for (const t of ["Construímos o produto inteiro.", "Henrique Borges", "Recebendo novos projetos."]) await expect(page.getByRole("heading", { name: t })).toBeVisible();
+    for (const t of ["Construímos o produto inteiro.", "Recebendo novos projetos."]) await expect(page.getByRole("heading", { name: t })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Henrique Borges" })).toHaveCount(0);
     await expect(page.locator("main #diagnostico")).toHaveCount(0);
     await expect(page.locator("main")).not.toContainText(/Anthropic|Claude/);
   });

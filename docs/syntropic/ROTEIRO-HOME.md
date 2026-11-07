@@ -1,0 +1,56 @@
+# Roteiro da home: anthropic.com → Syntropic Studio
+
+Versão 1 · 07/11/2026 · Claude 02. **Para aprovação do Henrique antes de construir.**
+
+Regra deste roteiro: cada seção da Syntropic cumpre **a mesma função** da seção correspondente da Anthropic. O texto vem do repositório (aprovado ou marcado "a aprovar"). Imagens são pedidas ao Codex na issue #59. Nada é inventado: sem notícias, datas, clientes ou números que não existam.
+
+## Como a home da Anthropic conta a história
+
+Medido em 02 e 07/11/2026 (docs/research/anthropic-com/01 a 12).
+
+1. **Quem somos, em uma frase.** O h1 junta a tese da empresa ("AI research and products that put safety at the frontier.") e o que ela é ("a public benefit corporation dedicated to…"). Não fala de produto.
+2. **O documento institucional mais importante.** O palco do "Public Benefit Report" mostra uma colagem animada de imagens da marca e um único botão. É prestação de contas, não venda.
+3. **O que aconteceu de novo.** Três anúncios com data e categoria ("Announcements"). Cada um tem título, uma frase e linhas de detalhe (Model details, System card), e termina em "Read announcement". Os cards não têm imagem.
+4. **Como pensamos.** "Learn more" traz quatro páginas permanentes sobre valores e compromissos: Institute, Constitution, Responsible Scaling Policy e Core views. Cada uma tem imagem 4:5, categoria, título e uma frase.
+5. **Todo o resto fica na navegação e no rodapé.** Produtos, modelos, soluções e preços nunca aparecem no corpo da home. O produto aparece só como "Try Claude ▾" no header e no menu.
+
+O que a home da Anthropic **não** tem: cartão de fundador ou de pessoa, lista de serviços, preço, depoimento ou CTA de venda no corpo da página.
+
+## Seção a seção
+
+| # | Anthropic (função) | Syntropic (mesma função) | Texto | Imagem |
+|---|---|---|---|---|
+| 0 | **Header.** News · Research▾ · Policy▾ · Commitments▾ · logo · Company▾ · Try Claude▾ · busca · menu | Novidades · Estudos▾ · Compromissos▾ · nome animado · Empresa▾ · Fale com a gente▾ · Português▾ · menu. Sem busca enquanto houver poucas páginas. | Rótulos a aprovar | ícones funcionais (pedido 3, já feito) |
+| 1 | **h1:** tese + o que a empresa é | "**Design e tecnologia com propósito.** A Syntropic Studio é um estúdio de Passos, MG, que constrói o produto inteiro: estratégia, marca, interface e código." | 1ª frase aprovada; a continuação junta "Sobre o estúdio" (v3) e os Fatos: **a aprovar** | não |
+| 2 | **Palco institucional** com colagem + 1 botão | Palco "**Sintropia**": o princípio que dá nome à empresa ("Sintropia é a tendência de um sistema a se organizar…"), com um botão "Conheça o estúdio" | v3, a aprovar | **Codex:** composição horizontal, ou mosaico de cenas, para o palco (pedido 1, já feito) |
+| 3 | **Anúncios:** 3 novidades com data e categoria, sem imagem | "**Novidades**": 3 anúncios reais do estúdio, cada um com data, categoria, título, uma frase, linhas de detalhe e "Ler novidade". Candidatos (o Henrique confirma fatos e datas): ① nova identidade e ilustração própria (07/11/2026); ② atendimento em português, inglês e espanhol; ③ agenda aberta para novos projetos. | **Henrique fornece ou confirma** cada anúncio e data | não (como na referência) |
+| 4 | **Learn more:** 4 páginas permanentes de valores, com imagem | "**Como pensamos**", com 4 páginas permanentes: ① Sintropia, o método (menos ruído, mais sentido) · ② IA com supervisão humana (frase da proposta v5) · ③ Do conceito ao produto no ar (um estúdio de ponta a ponta; apoio v3) · ④ De Passos para o mundo (PT, EN e ES) | Títulos tirados dos textos do repositório; frases **a aprovar** | **Codex:** 4 cenas novas, uma por página (pedido 4, neste roteiro) |
+| 5 | **Rodapé:** todos os grupos + missão + login + redes | Serviços · Como trabalhamos · Estúdio · Termos e políticas + missão (Sintropia) + "Fale com a gente" (WhatsApp, Instagram) + assinatura "Design e tecnologia com propósito." | já aplicado | ícones de Instagram e WhatsApp (pedido 3) |
+| 6 | **Menu em tela cheia**, com uma coluna de notícias em loop | Mesma mecânica; a coluna mostra as Novidades (item 3) | depende do item 3 | não |
+
+### Onde ficam os serviços
+
+Os serviços seguem a lógica de "Products/Solutions" da referência: aparecem no header ("Fale com a gente ▾" e "Empresa ▾"), no menu e no rodapé, com página própria em `/servicos` (preparada, não implementada). **Saem da home**, inclusive do card "O que fazemos".
+
+### O que sai da home atual
+
+- Cartão "Fundador": retirado nesta rodada, a pedido do Henrique.
+- Cartão "Agenda" e card "Contato" em "Conheça": tinham tom de venda e passam a ser uma novidade (item 3) e o "Fale com a gente" do header.
+- Card "O que fazemos" e a imagem dele: saem da home; a página de serviços recebe uma cena nova.
+
+## Pedido ao Codex (pedido 4, aguardando aprovação do roteiro)
+
+As 4 cenas de "Como pensamos", em PNG 1:1 de 1254 px ou mais, fundo Ivory, uma ação por cena e um recorte de cor:
+
+1. **Sintropia (o método):** uma pessoa sem rosto arruma peças soltas sobre uma mesa até formarem um conjunto ordenado. Recorte Clay.
+2. **IA com supervisão humana:** uma pessoa confere e marca, com a própria mão, os itens de uma lista que chegam em uma bandeja. Sem robô, cérebro ou engrenagem. Recorte Blue.
+3. **Do conceito ao produto no ar:** um esboço em papel ao lado de um notebook aberto com a mesma página pronta; uma mão aponta do esboço para a tela. Recorte Olive.
+4. **De Passos para o mundo:** uma pessoa escreve uma carta, com envelopes de destinos diferentes (sem bandeiras). Recorte Blue ou Olive.
+
+Também, para a futura página de serviços, no lugar de "Estrutura para crescer" (o Henrique achou essa cena feia para "O que fazemos"): duas mãos montam a página de um site num notebook aberto, encaixando um bloco no layout. Recorte Olive.
+
+## Decisões do Henrique para seguir
+
+1. Aprovar este mapa seção a seção, principalmente os rótulos do header.
+2. Fornecer ou confirmar as 3 novidades e as datas.
+3. Aprovar as frases de "Como pensamos" e a continuação do h1.

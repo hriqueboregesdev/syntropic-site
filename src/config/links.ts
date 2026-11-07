@@ -125,13 +125,6 @@ export const destaques: Destaque[] = [
     cta: "Sobre o estúdio",
   },
   {
-    eyebrow: "Fundador", titulo: "Henrique Borges",
-    texto: "Henrique Borges criou o Syntropic Studio para trabalhar onde código, marca e inteligência artificial se encontram. Cursa Ciência da Computação no Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas Gerais e conduz cada projeto de ponta a ponta.",
-    link: link("d-fundador", "Henrique Borges", "/sobre#fundador"),
-    linhas: [{ label: "Formação", valor: "Ciência da Computação" }, { label: "Projetos", valor: "De ponta a ponta" }],
-    cta: "Conheça o fundador",
-  },
-  {
     eyebrow: "Agenda", titulo: "Recebendo novos projetos.",
     texto: "Atendemos a partir de Passos, MG, em português, inglês e espanhol. Conte o que você precisa e a gente responde com clareza.",
     link: link("d-agenda", "Recebendo novos projetos.", "/contato"),
