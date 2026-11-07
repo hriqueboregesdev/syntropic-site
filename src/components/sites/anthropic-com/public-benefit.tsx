@@ -18,15 +18,20 @@ const TROCA_MS = 3200;
 
 /** Uma peça: a imagem nova entra por cima da anterior em fade; depois a anterior sai. */
 function Peca({ src }: { src: string }) {
-  const [camadas, setCamadas] = useState<string[]>([src]);
-  useEffect(() => { setCamadas((c) => (c[c.length - 1] === src ? c : [c[c.length - 1], src])); }, [src]);
+  // padrão "guardar o valor anterior durante a renderização" (sem setState dentro de efeito)
+  const [atual, setAtual] = useState(src);
+  const [anterior, setAnterior] = useState<string | null>(null);
+  if (src !== atual) { setAnterior(atual); setAtual(src); }
   return (
     <>
-      {camadas.map((s, i) => (
-        <div key={s} className={i === 1 ? "s-peca-troca absolute inset-0" : "absolute inset-0"} onAnimationEnd={i === 1 ? () => setCamadas([s]) : undefined}>
-          <Image src={s} alt="" fill sizes="(min-width: 768px) 13vw, 25vw" className="object-cover" />
+      {anterior && (
+        <div key={anterior} className="absolute inset-0">
+          <Image src={anterior} alt="" fill sizes="(min-width: 768px) 13vw, 25vw" className="object-cover" />
         </div>
-      ))}
+      )}
+      <div key={atual} className={anterior ? "s-peca-troca absolute inset-0" : "absolute inset-0"} onAnimationEnd={() => setAnterior(null)}>
+        <Image src={atual} alt="" fill sizes="(min-width: 768px) 13vw, 25vw" className="object-cover" />
+      </div>
     </>
   );
 }
