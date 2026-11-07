@@ -28,12 +28,12 @@ export function LearnMore() {
         >
           {learnMore.map((c, i) => (
             <li key={c.title} className="a-card a-learn-slide relative shrink-0 pl-4" data-index={i}>
-              <div className="a-meta relative z-20 flex h-9 items-center gap-4 text-[var(--s-texto-2)]">
+              <div className="a-meta relative z-20 flex h-9 items-center justify-between gap-4 text-[var(--s-texto-2)]">
                 <span>{c.category.label}</span>
+                {c.estado !== "referencia-aprovada" && <span className="s-estado">estudo em revisão</span>}
               </div>
               <div className="relative aspect-square bg-[var(--s-ivory)]">
                 <Image src={c.image} alt={c.alt} fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 42vw, 75vw" className="object-contain" />
-                {c.estado !== "referencia-aprovada" && <span className="s-estado">estudo em revisão</span>}
               </div>
               <h3 className="a-h3 a-card-title mt-4 text-[#2f2e2c]"><SiteLink to={c.link} className="a-card-link">{c.title}</SiteLink></h3>
               <p className="a-meta a-card-desc mt-2 text-[var(--s-texto-2)]">{c.body}</p>

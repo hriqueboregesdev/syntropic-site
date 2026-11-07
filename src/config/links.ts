@@ -124,11 +124,18 @@ export const destaques: Destaque[] = [];
  */
 export interface LearnCard { category: SiteLinkDef; link: SiteLinkDef; title: string; body: string; image: string; alt: string; estado: "referencia-aprovada" | "estudo-em-revisao" }
 const ART = "/syntropic/ilustracao";
+/**
+ * Lote "Como pensamos" do Codex: syntropic-studio, branch codex/como-pensamos-cenas @ c4a5251 (PR #60), copiado sem alteração.
+ * Os nomes dos arquivos seguem o pedido anterior; os temas do HTML seguem o roteiro v2 (sem IA, nacional):
+ * 03_conceito_produto → Produto inteiro · 01_sintropia_metodo → Feito para durar ·
+ * 02_ia_supervisao_humana (pessoa conferindo uma lista) → Clareza antes de tudo · 04_passos_mundo (carta e envelopes) → Para todo o Brasil.
+ */
+const CP = `${ART}/como-pensamos`;
 export const learnMore: LearnCard[] = [
-  { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, no mesmo estúdio.", image: `${ART}/01_criacao_em_conjunto.png`, alt: "", estado: "estudo-em-revisao" },
-  { category: link("lm-durar-cat", "Qualidade", "/sobre#feito-para-durar"), link: link("lm-durar", "Feito para durar", "/sobre#feito-para-durar"), title: "Feito para durar", body: "Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em produto.", image: `${ART}/03_negocio_crescendo_estudo_v04.png`, alt: "", estado: "estudo-em-revisao" },
-  { category: link("lm-clareza-cat", "Comunicação", "/sobre#clareza"), link: link("lm-clareza", "Clareza antes de tudo", "/sobre#clareza"), title: "Clareza antes de tudo", body: "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança.", image: `${ART}/02_clareza_para_decidir.png`, alt: "", estado: "estudo-em-revisao" },
-  { category: link("lm-brasil-cat", "Atendimento", "/sobre#todo-o-brasil"), link: link("lm-brasil", "Para todo o Brasil", "/sobre#todo-o-brasil"), title: "Para todo o Brasil", body: "Atendimento a distância, para negócios de qualquer lugar do país.", image: `${ART}/02_resposta_na_hora_estudo_v01.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, no mesmo estúdio.", image: `${CP}/03_conceito_produto-estudo-v01.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-durar-cat", "Qualidade", "/sobre#feito-para-durar"), link: link("lm-durar", "Feito para durar", "/sobre#feito-para-durar"), title: "Feito para durar", body: "Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em produto.", image: `${CP}/01_sintropia_metodo-estudo-v01.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-clareza-cat", "Comunicação", "/sobre#clareza"), link: link("lm-clareza", "Clareza antes de tudo", "/sobre#clareza"), title: "Clareza antes de tudo", body: "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança.", image: `${CP}/02_ia_supervisao_humana-estudo-v03.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-brasil-cat", "Atendimento", "/sobre#todo-o-brasil"), link: link("lm-brasil", "Para todo o Brasil", "/sobre#todo-o-brasil"), title: "Para todo o Brasil", body: "Atendimento a distância, para negócios de qualquer lugar do país.", image: `${CP}/04_passos_mundo-estudo-v07.png`, alt: "", estado: "estudo-em-revisao" },
 ];
 
 /* ───────── footer e menu ───────── */

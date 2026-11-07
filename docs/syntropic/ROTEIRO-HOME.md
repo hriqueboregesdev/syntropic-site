@@ -73,3 +73,17 @@ Também, para a futura página de serviços, no lugar de "Estrutura para crescer
 
   As imagens atuais são estudos do catálogo usados de forma provisória, até o Codex entregar as cenas novas. Duas delas (Negócio crescendo e Resposta na hora) mostram o quadrado de superfície raster sobre o Ivory.
 - A home não fica esperando o Codex: a estrutura e os textos já estão no ar, e as imagens são trocadas quando chegarem.
+
+---
+
+## Versão 3 (07/11/2026): cenas do Codex aplicadas e ideia registrada
+
+- **Como pensamos:** recebeu os 4 PNGs do lote do Codex (syntropic-studio `codex/como-pensamos-cenas` @ `c4a5251`, PR #60), copiados sem alteração para `public/syntropic/ilustracao/como-pensamos/`. Hashes conferidos com `verificacao-tecnica.json`.
+  - Os nomes dos arquivos seguem o pedido 4 original. Os temas do HTML seguem a v2:
+    - conceito/produto → Produto inteiro
+    - método → Feito para durar
+    - lista conferida → Clareza antes de tudo
+    - carta → Para todo o Brasil
+  - As imagens não mostram IA nem cidade.
+  - A etiqueta "estudo em revisão" saiu de cima da arte e foi para a linha da categoria.
+- **Ideia salva (Henrique):** uma página só para **modelos de sites já criados**, para mostrar a futuros clientes. Ainda não será construída. Quando for, ela entra como rota preparada (ex.: `/modelos`), com link na navegação e no rodapé, e com imagens reais dos sites. Peças novas ficam com o Codex.
