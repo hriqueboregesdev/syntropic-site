@@ -20,13 +20,16 @@ export interface SiteLinkDef {
   status: LinkStatus;
 }
 
+/** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
+export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato"];
+const implementada = (original: string) => ROTAS_IMPLEMENTADAS.includes(original.split("#")[0]);
 const link = (id: string, label: string, original: string): SiteLinkDef => ({
   id,
   label,
   original,
   kind: /^(https?:|mailto:)/.test(original) ? "externo" : "interno",
-  local: original === "/" ? "/" : undefined,
-  status: original === "/" ? "implementada" : "pendente",
+  local: implementada(original) ? original : undefined,
+  status: implementada(original) ? "implementada" : "pendente",
 });
 
 export function resolveHref(def: Pick<SiteLinkDef, "local" | "original">): string {
@@ -51,9 +54,12 @@ export interface NavGroup {
 /* ───────── fatos reais (TEXTOS-RASCUNHO.md · DESIGN-SYSTEM.md) ───────── */
 export const WHATSAPP = "+55 35 98403-8390";
 const WA = "https://wa.me/5535984038390";
+/** WhatsApp real: externo; segue para /destino-pendente até o Henrique autorizar links que saem do site. */
+export const linkWhatsApp = link("pg-whatsapp", "WhatsApp", WA);
 
 export const home = link("home", "Syntropic Studio", "/");
 export const newsLink = link("sobre", "Sobre", "/sobre");
+export const linkContato = link("pg-contato", "Contato", "/contato");
 
 /* Seis frentes da proposta v5 (aprovada em 30/10/2026). Ficam na página /servicos, não na home. */
 export const servicos = [

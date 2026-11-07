@@ -1,0 +1,78 @@
+/**
+ * Conteúdo das páginas internas, no molde da página "Company" de anthropic.com (conferida em 07/11/2026):
+ * abertura em duas colunas → rótulo + grade de itens → bloco cinza → lista → faixa escura com chamada final.
+ * Textos tirados de syntropic-studio (TEXTOS-RASCUNHO.md, VOZ-DA-MARCA.md), sem IA e sem cidade (decisões do Henrique).
+ * Onde o texto foi adaptado, há nota `adaptado`.
+ */
+import { WHATSAPP } from "./links";
+
+export interface Item { id?: string; titulo: string; texto: string; lista?: { rotulo: string; itens: string[] }[] }
+
+export const sobre = {
+  titulo: "Design e tecnologia com propósito.",
+  apoio: "A Syntropic Studio é um estúdio brasileiro que constrói o produto inteiro: estratégia, marca, interface e código.",
+  cta: "Fale com a gente",
+  rotuloPrincipios: "Como pensamos",
+  principios: [
+    { id: "produto-inteiro", titulo: "Produto inteiro", texto: "Estratégia, marca, interface e código pensados juntos, no mesmo estúdio." },
+    { id: "feito-para-durar", titulo: "Feito para durar", texto: "Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em produto." },
+    { id: "clareza", titulo: "Clareza antes de tudo", texto: "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança." },
+    { id: "todo-o-brasil", titulo: "Para todo o Brasil", texto: "Atendimento a distância, para negócios de qualquer lugar do país." },
+  ] as Item[],
+  quem: {
+    titulo: "Quem conduz",
+    texto: "Cada projeto é conduzido de ponta a ponta pela mesma pessoa, do primeiro contato à entrega.",
+    nome: "Henrique Borges",
+    /* adaptado da bio aprovada em 30/10/2026: retirada a menção a inteligência artificial (decisão de 07/11/2026) */
+    bio: "Henrique Borges criou a Syntropic Studio para trabalhar onde código e marca se encontram. Cursa Ciência da Computação no Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas Gerais e conduz cada projeto de ponta a ponta.",
+    /* imagem nova (não repetir as da home): aguardando a escolha do Henrique entre as candidatas pesquisadas */
+    imagem: undefined as string | undefined,
+  },
+  sintropia: {
+    titulo: "Sintropia",
+    texto: "Sintropia é a tendência de um sistema a se organizar. É o nosso critério: menos ruído, mais sentido, com tecnologia a serviço das pessoas.",
+  },
+  fatos: {
+    titulo: "O estúdio",
+    texto: "Um estúdio pequeno, com atendimento direto e um único responsável por projeto.",
+    grupos: [
+      { rotulo: "Atendimento", itens: ["Todo o Brasil, a distância", "Português, English, Español"] },
+      { rotulo: "Agenda", itens: ["Recebendo novos projetos"] },
+    ],
+  },
+  fechamento: { titulo: "Quer ver o que dá para melhorar no seu projeto?", cta: "Me chama no WhatsApp" },
+};
+
+/* Proposta v5 (aprovada em 30/10/2026), sem a frente "IA & automação" e sem ferramentas de IA (decisão de 07/11/2026). */
+export const servicos = {
+  titulo: "Serviços",
+  apoio: "Sites, sistemas, SaaS e CRMs: da arquitetura ao deploy, em um único estúdio.",
+  cta: "Fale com a gente",
+  rotulo: "O que fazemos",
+  frentes: [
+    { id: "sites", titulo: "Sites e experiências web", texto: "Sites institucionais, e-commerce, landing pages de alta conversão e experiências de marca com motion e 3D.",
+      lista: [{ rotulo: "Capacidades", itens: ["Next.js e SEO técnico", "Design systems", "Performance medida (Core Web Vitals)", "Acessibilidade"] }, { rotulo: "Ferramentas", itens: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Three.js", "Vercel"] }] },
+    { id: "sistemas", titulo: "Sistemas e plataformas", texto: "ERPs leves, portais de cliente, painéis administrativos, sistemas de gestão e agendamento.",
+      lista: [{ rotulo: "Capacidades", itens: ["Arquitetura multiusuário", "Perfis e permissões", "Dashboards e relatórios", "Fluxos de aprovação"] }, { rotulo: "Ferramentas", itens: ["Next.js", "Node.js", "PostgreSQL", "Prisma", "Supabase", "Docker"] }] },
+    { id: "saas-crm", titulo: "SaaS e CRM", texto: "Produtos por assinatura e CRMs com funil, automações e cobrança.",
+      lista: [{ rotulo: "Capacidades", itens: ["Planos e cobrança recorrente", "Multi-tenant", "Funis e pipelines de vendas", "Métricas de produto"] }, { rotulo: "Ferramentas", itens: ["Stripe", "Mercado Pago", "Pix", "PostgreSQL", "Redis", "PostHog"] }] },
+    { id: "integracoes", titulo: "Integrações e dados", texto: "APIs, webhooks, autenticação e conexão com WhatsApp, pagamentos, ERPs e serviços de terceiros.",
+      lista: [{ rotulo: "Capacidades", itens: ["APIs REST e GraphQL", "OAuth e SSO", "Filas e webhooks", "Observabilidade"] }, { rotulo: "Ferramentas", itens: ["Node.js", "tRPC", "WhatsApp Business API", "Auth.js", "Sentry"] }] },
+    { id: "motion", titulo: "Motion, WebGL e 3D", texto: "Scroll storytelling, shaders e cenas em tempo real com orçamento de desempenho.",
+      lista: [{ rotulo: "Ferramentas", itens: ["GSAP", "ScrollTrigger", "Three.js", "React Three Fiber", "GLSL", "Blender"] }] },
+  ] as Item[],
+  fechamento: { titulo: "Quer ver o que dá para melhorar no seu projeto?", cta: "Me chama no WhatsApp" },
+};
+
+export const contato = {
+  titulo: "Contato",
+  apoio: "Uma conversa direta pelo WhatsApp. Conte o que você precisa e a gente responde com clareza.",
+  cta: "Me chama no WhatsApp",
+  rotulo: "Fale com a gente",
+  canais: [
+    { id: "whatsapp", titulo: "WhatsApp", texto: WHATSAPP },
+    { id: "atendimento", titulo: "Atendimento", texto: "Todo o Brasil, a distância." },
+    { id: "idiomas", titulo: "Idiomas", texto: "Português, English, Español." },
+    { id: "agenda", titulo: "Agenda", texto: "Recebendo novos projetos." },
+  ] as Item[],
+};

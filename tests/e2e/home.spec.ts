@@ -47,10 +47,17 @@ test.describe("home — navegação e rede", () => {
     expect(hrefs.filter((h) => /^https?:|^\/\//.test(h))).toEqual([]);
   });
 
-  test("rotas preparadas abrem a página de destino pendente", async ({ page }) => {
+  test("links para páginas prontas vão direto; as ainda não construídas abrem o destino pendente", async ({ page }) => {
     await open(page);
     await page.locator("main a", { hasText: "Conheça o estúdio" }).first().click();
-    await expect(page).toHaveURL(/\/destino-pendente\?ref=%2Fsobre/);
+    await expect(page).toHaveURL(/\/sobre$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Design e tecnologia com propósito.");
+    await page.goto("/");
+    await expect(page.locator("footer a", { hasText: "Política de privacidade" })).toHaveAttribute("href", /destino-pendente\?ref=%2Fprivacidade/);
+    await page.goto("/sobre");
+    await page.locator("main a", { hasText: "Fale com a gente" }).click();
+    await expect(page).toHaveURL(/\/contato$/);
+    await page.goto("/destino-pendente?ref=%2Fprivacidade");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("ainda não foi implementada");
   });
 
@@ -265,4 +272,23 @@ test.describe("Syntropic — demonstração de diagnóstico (estudo)", () => {
       expect(h2).toEqual(["Newsreader", "500", "normal"]);
     });
   }
+});
+
+test.describe("páginas internas (molde Company da referência)", () => {
+  for (const [rota, h1, item] of [["/sobre", "Design e tecnologia com propósito.", "Quem conduz"], ["/servicos", "Serviços", "Sites e experiências web"], ["/contato", "Contato", "WhatsApp"]] as const) {
+    for (const width of [360, 768, 1440]) {
+      test(`${rota} em ${width}px: título, conteúdo, sem rolagem lateral, sem IA nem cidade`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await open(page, rota);
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
+        await expect(page.getByRole("heading", { name: item, exact: true }).first()).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+        await expect(page.locator("main")).not.toContainText(/intelig[eê]ncia artificial|\bIA\b|Passos|Anthropic|Claude/);
+      });
+    }
+  }
+  test("âncoras dos cards de Como pensamos existem em /sobre", async ({ page }) => {
+    await open(page, "/sobre");
+    for (const id of ["produto-inteiro", "feito-para-durar", "clareza", "todo-o-brasil", "fundador", "sintropia"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  });
 });

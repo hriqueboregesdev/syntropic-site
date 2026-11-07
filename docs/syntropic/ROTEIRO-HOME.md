@@ -131,3 +131,18 @@ Também, para a futura página de serviços, no lugar de "Estrutura para crescer
 - O mosaico tem 15 peças, com entrada em sequência (70 ms entre peças, 0,7 s cada, sem loop). Créditos completos em `public/syntropic/editorial/creditos.json`.
 - Capturas do palco visto na tela: `scripts/shots-palco.mjs` gera `palco-{1440,768,360}.png`.
 - **Atualização:** o favo de mel (P22) e as amostras de tecido (P23) baixaram na nova tentativa, 15 minutos depois e do jeito normal. O mosaico agora tem **17 peças** a partir de 768 px (14 no celular), com os créditos completos.
+
+---
+
+## Versão 7 (07/11/2026): páginas internas com o conteúdo que já existe
+
+Molde: página "Company" de anthropic.com (conferida no navegador do app): abertura em 2 colunas, rótulo e grade 2×2, bloco cinza, listas e faixa escura com a chamada final.
+
+- **/sobre:** abertura, Como pensamos (com âncoras para os 4 cards da home), Quem conduz (Henrique), Sintropia, O estúdio (atendimento, idiomas, agenda) e a chamada final para o WhatsApp.
+  - A bio aprovada foi **adaptada**: saiu "inteligência artificial", pela regra de não citar IA. O Henrique precisa confirmar.
+  - A imagem de "Quem conduz" saiu porque repetia uma peça da home e não fazia sentido. Candidatas novas foram apresentadas para escolha.
+- **/servicos:** as frentes da proposta v5 aprovada, sem "IA & automação" e sem ferramentas de IA, cada uma com capacidades e ferramentas.
+- **/contato:** WhatsApp, atendimento, idiomas e agenda.
+- **Links:** Sobre, Serviços, Contato e as âncoras agora vão direto para essas páginas. O WhatsApp e os demais links externos continuam em /destino-pendente até autorização.
+- **Ainda sem conteúdo:** /como-trabalhamos, /privacidade, /termos, /en, /es, /modelos, Novidades e o handle do Instagram.
+- **Regra nova:** nenhuma imagem se repete entre as páginas.
