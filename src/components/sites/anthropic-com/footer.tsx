@@ -88,7 +88,7 @@ export function Footer() {
           </section>
         </div>
         <div className="order-last max-md:mt-[41px] md:order-none md:mb-[6px] md:col-span-4 md:col-start-1 md:row-start-2 md:self-end min-[1512px]:col-span-3 min-[1512px]:row-start-1">
-          <p className="text-[11px] leading-4 tracking-[0.01em] text-[var(--color-gray-500)]">© 2026 Syntropic Studio · Passos, MG</p>
+          <p className="text-[11px] leading-4 tracking-[0.01em] text-[var(--color-gray-500)]">© 2026 Syntropic Studio</p>
           <p className="mt-[21px] text-[11px] leading-4 tracking-[0.01em] text-[var(--color-gray-400)]">Português · English · Español</p>
         </div>
       </div>

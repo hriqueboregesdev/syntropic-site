@@ -12,7 +12,7 @@ const syntropicDisplay = localFont({
 export const metadata: Metadata = {
   title: "Syntropic Studio · Design e tecnologia com propósito",
   description:
-    "Estúdio de Passos, MG, que constrói o produto inteiro: estratégia, marca, interface e código. Em preparação; não publicado.",
+    "Estúdio brasileiro de design e tecnologia que constrói o produto inteiro: estratégia, marca, interface e código. Em preparação; não publicado.",
   robots: { index: false, follow: false },
 };
 

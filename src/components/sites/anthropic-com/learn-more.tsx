@@ -19,7 +19,7 @@ export function LearnMore() {
   return (
     <section className="mt-8 overflow-x-clip bg-[var(--color-gray-050)] pb-12 xl:pb-24">
       <div className="a-container">
-        <h2 className="a-meta flex items-center border-y border-[var(--color-gray-250)] py-4 font-bold">Conheça</h2>
+        <h2 className="a-meta flex items-center border-y border-[var(--color-gray-250)] py-4 font-bold">Como pensamos</h2>
         <ul
           className="a-learn-track -ml-4 mt-8 flex touch-pan-y xl:transform-none"
           style={{ "--i": slide } as React.CSSProperties}
@@ -29,7 +29,7 @@ export function LearnMore() {
           {learnMore.map((c, i) => (
             <li key={c.title} className="a-card a-learn-slide relative shrink-0 pl-4" data-index={i}>
               <div className="a-meta relative z-20 flex h-9 items-center gap-4 text-[var(--s-texto-2)]">
-                <SiteLink to={c.category} className="hover:underline">{c.category.label}</SiteLink>
+                <span>{c.category.label}</span>
               </div>
               <div className="relative aspect-square bg-[var(--s-ivory)]">
                 <Image src={c.image} alt={c.alt} fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 42vw, 75vw" className="object-contain" />

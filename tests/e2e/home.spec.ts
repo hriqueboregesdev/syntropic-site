@@ -8,13 +8,15 @@ async function open(page: Page, url = "/") {
 }
 
 test.describe("home — conteúdo institucional", () => {
-  test("abre falando da empresa (PT): hero, Sintropia e cartões do estúdio; sem fundador nem serviços na home", async ({ page }) => {
+  test("abre falando da empresa (PT): hero, Sintropia e Como pensamos; sem anúncios, serviços, IA ou Passos", async ({ page }) => {
     await open(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Design e tecnologia com propósito.");
     await expect(page.getByRole("heading", { name: "Sintropia" })).toBeVisible();
-    for (const t of ["Construímos o produto inteiro.", "Recebendo novos projetos."]) await expect(page.getByRole("heading", { name: t })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Henrique Borges" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Como pensamos" })).toBeVisible();
+    for (const t of ["Produto inteiro", "Feito para durar", "Clareza antes de tudo", "Para todo o Brasil"]) await expect(page.getByRole("heading", { name: t, exact: true })).toBeAttached();
+    await expect(page.locator("main article")).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText(/intelig[eê]ncia artificial|\bIA\b|Passos/);
     await expect(page.locator("main #diagnostico")).toHaveCount(0);
     await expect(page.locator("main")).not.toContainText(/Anthropic|Claude/);
   });
@@ -46,7 +48,7 @@ test.describe("home — navegação e rede", () => {
 
   test("rotas preparadas abrem a página de destino pendente", async ({ page }) => {
     await open(page);
-    await page.locator("main article a", { hasText: "Sobre o estúdio" }).first().click();
+    await page.locator("main a", { hasText: "Conheça o estúdio" }).first().click();
     await expect(page).toHaveURL(/\/destino-pendente\?ref=%2Fsobre/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("ainda não foi implementada");
   });
@@ -70,7 +72,7 @@ test.describe("home — header e menu", () => {
     const contato = page.getByRole("button", { name: "Contato", exact: true }).first();
     await servicos.click();
     await expect(servicos).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator("#nav-panel-servicos a")).toHaveCount(7);
+    await expect(page.locator("#nav-panel-servicos a")).toHaveCount(6);
     await contato.click();
     await expect(servicos).toHaveAttribute("aria-expanded", "false");
     await expect(contato).toHaveAttribute("aria-expanded", "true");
@@ -127,7 +129,7 @@ test.describe("home — header e menu", () => {
     await expect(letter).toHaveCSS("opacity", "1");
   });
 
-  test("dropdown Serviços em colunas (3 + 4) e chevron gira", async ({ page }) => {
+  test("dropdown Serviços em colunas (3 + 3) e chevron gira", async ({ page }) => {
     await open(page);
     const btn = page.locator("header").getByRole("button", { name: "Serviços" }).first();
     await btn.click();
@@ -147,7 +149,7 @@ test.describe("home — header e menu", () => {
     const servicos = dialog.getByRole("button", { name: "Serviços" }).first();
     await servicos.click();
     await expect(servicos).toHaveAttribute("aria-expanded", "true");
-    await expect(dialog.locator("#menu-nav-servicos").getByRole("link", { name: "IA e automação" })).toBeVisible();
+    await expect(dialog.locator("#menu-nav-servicos").getByRole("link", { name: "SaaS e CRM" })).toBeVisible();
     await dialog.getByRole("button", { name: "Termos e políticas" }).click();
     await expect(dialog.getByRole("button", { name: "Preferências de privacidade" })).toBeVisible();
     await page.keyboard.press("Escape");
@@ -222,7 +224,7 @@ test.describe("home — seções", () => {
 });
 
 test.describe("home — mobile @mobile", () => {
-  test("carrossel do Conheça: contador e botões", async ({ page }) => {
+  test("carrossel do Como pensamos: contador e botões", async ({ page }) => {
     await open(page);
     const next = page.getByRole("button", { name: "Próximo" }).first();
     await next.scrollIntoViewIfNeeded();

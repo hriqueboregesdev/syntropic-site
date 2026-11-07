@@ -61,7 +61,6 @@ export const servicos = [
   link("sv-sistemas", "Sistemas e plataformas", "/servicos#sistemas"),
   link("sv-saas", "SaaS e CRM", "/servicos#saas-crm"),
   link("sv-integracoes", "Integrações e dados", "/servicos#integracoes"),
-  link("sv-ia", "IA e automação", "/servicos#ia"),
   link("sv-motion", "Motion, WebGL e 3D", "/servicos#motion"),
 ];
 
@@ -87,7 +86,7 @@ const navGroupsRaw: NavGroup[] = [
     ],
     contacts: [
       { icon: "support", label: "WhatsApp", detail: WHATSAPP, link: link("co-wa-card", "WhatsApp", WA) },
-      { icon: "press", label: "Onde estamos", detail: "Passos, MG", link: link("co-base", "Onde estamos", "/contato#onde-estamos") },
+      { icon: "press", label: "Atendimento", detail: "Todo o Brasil", link: link("co-base", "Atendimento", "/contato#atendimento") },
       { icon: "download", label: "Agenda", detail: "Recebendo novos projetos", link: link("co-agenda", "Agenda", "/contato") },
     ],
   },
@@ -105,45 +104,31 @@ export const idiomas = [
 /* ───────── home ───────── */
 export const hero = {
   titulo: "Design e tecnologia com propósito.",
-  apoio: "Construímos o produto inteiro: estratégia, marca, interface e código, com tecnologia e inteligência artificial a serviço das pessoas.",
+  apoio: "A Syntropic Studio é um estúdio brasileiro que constrói o produto inteiro: estratégia, marca, interface e código.",
 };
 
 export const sintropia = {
   titulo: "Sintropia",
-  texto: "Sintropia é a tendência de um sistema a se organizar. É o nosso critério: menos ruído, mais sentido, com tecnologia e inteligência artificial a serviço das pessoas.",
+  texto: "Sintropia é a tendência de um sistema a se organizar. É o nosso critério: menos ruído, mais sentido, com tecnologia a serviço das pessoas.",
 };
 export const heroCta = link("sintropia-cta", "Conheça o estúdio", "/sobre");
 
 export interface DestaqueLinha { label: string; valor: string; link?: SiteLinkDef }
 export interface Destaque { eyebrow: string; titulo: string; texto: string; link: SiteLinkDef; linhas: DestaqueLinha[]; cta: string }
-export const destaques: Destaque[] = [
-  {
-    eyebrow: "O estúdio", titulo: "Construímos o produto inteiro.",
-    texto: "Estratégia, marca, interface e código. Sites, plataformas, SaaS e CRMs que carregam rápido, escalam com o negócio e têm o acabamento de quem pensa em produto.",
-    link: link("d-estudio", "Construímos o produto inteiro.", "/sobre"),
-    linhas: [{ label: "Base", valor: "Passos, MG" }, { label: "Idiomas", valor: "PT · EN · ES" }],
-    cta: "Sobre o estúdio",
-  },
-  {
-    eyebrow: "Agenda", titulo: "Recebendo novos projetos.",
-    texto: "Atendemos a partir de Passos, MG, em português, inglês e espanhol. Conte o que você precisa e a gente responde com clareza.",
-    link: link("d-agenda", "Recebendo novos projetos.", "/contato"),
-    linhas: [{ label: "WhatsApp", valor: WHATSAPP, link: link("d-wa", WHATSAPP, WA) }, { label: "Atendimento", valor: "PT · EN · ES" }],
-    cta: "Me chama no WhatsApp",
-  },
-];
+/** Novidades (função dos "Announcements" da referência): vazio até existirem anúncios reais com data. Com a lista vazia a seção não aparece. */
+export const destaques: Destaque[] = [];
 
 /**
- * "Conheça": as outras páginas. Arte do catálogo de syntropic-studio (codex/consolidar-arte-original @ 2da9e00),
+ * "Como pensamos" (função do "Learn more" da referência: páginas permanentes de valores, sem tom de venda). Arte do catálogo de syntropic-studio (codex/consolidar-arte-original @ 2da9e00),
  * copiada sem alteração; `estado` vem do catalogo.json e aparece no card enquanto não houver aprovação do Henrique.
  */
 export interface LearnCard { category: SiteLinkDef; link: SiteLinkDef; title: string; body: string; image: string; alt: string; estado: "referencia-aprovada" | "estudo-em-revisao" }
 const ART = "/syntropic/ilustracao";
 export const learnMore: LearnCard[] = [
-  { category: link("lm-servicos-cat", "Serviços", "/servicos"), link: link("lm-servicos", "O que fazemos", "/servicos"), title: "O que fazemos", body: "Sites, sistemas, SaaS e CRMs com inteligência artificial: da arquitetura ao deploy, em um único estúdio.", image: `${ART}/03_estrutura_para_crescer.png`, alt: "", estado: "estudo-em-revisao" },
-  { category: link("lm-processo-cat", "Como trabalhamos", "/como-trabalhamos"), link: link("lm-processo", "Do conceito ao produto no ar", "/como-trabalhamos"), title: "Do conceito ao produto no ar", body: "Um único estúdio conduz estratégia, marca, interface e código, de ponta a ponta.", image: `${ART}/01_criacao_em_conjunto.png`, alt: "", estado: "estudo-em-revisao" },
-  { category: link("lm-diag-cat", "Diagnóstico", "/como-trabalhamos#diagnostico"), link: link("lm-diag", "Quero ver o que dá para melhorar", "/como-trabalhamos#diagnostico"), title: "Quero ver o que dá para melhorar", body: "Um diagnóstico grátis: o que já funciona e o que vale fazer primeiro, sem compromisso.", image: `${ART}/02_clareza_para_decidir.png`, alt: "", estado: "estudo-em-revisao" },
-  { category: link("lm-contato-cat", "Contato", "/contato"), link: link("lm-contato", "Me chama no WhatsApp", "/contato"), title: "Me chama no WhatsApp", body: "Uma conversa direta, em português, inglês ou espanhol.", image: `${ART}/02_resposta_na_hora_estudo_v01.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, no mesmo estúdio.", image: `${ART}/01_criacao_em_conjunto.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-durar-cat", "Qualidade", "/sobre#feito-para-durar"), link: link("lm-durar", "Feito para durar", "/sobre#feito-para-durar"), title: "Feito para durar", body: "Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em produto.", image: `${ART}/03_negocio_crescendo_estudo_v04.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-clareza-cat", "Comunicação", "/sobre#clareza"), link: link("lm-clareza", "Clareza antes de tudo", "/sobre#clareza"), title: "Clareza antes de tudo", body: "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança.", image: `${ART}/02_clareza_para_decidir.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-brasil-cat", "Atendimento", "/sobre#todo-o-brasil"), link: link("lm-brasil", "Para todo o Brasil", "/sobre#todo-o-brasil"), title: "Para todo o Brasil", body: "Atendimento a distância, para negócios de qualquer lugar do país.", image: `${ART}/02_resposta_na_hora_estudo_v01.png`, alt: "", estado: "estudo-em-revisao" },
 ];
 
 /* ───────── footer e menu ───────── */

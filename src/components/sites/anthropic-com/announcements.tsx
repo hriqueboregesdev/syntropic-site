@@ -2,10 +2,11 @@ import { SiteLink } from "./site-link";
 import { ArrowRight } from "./icons";
 import { destaques } from "@/config/links";
 
-/** Três cartões no lugar dos anúncios da referência: o estúdio, o fundador e a agenda (fatos reais, sem notícias inventadas). */
+/** Novidades (função dos "Announcements" da referência). Só aparece quando `destaques` tiver anúncios reais com data. */
 export function Announcements() {
+  if (destaques.length === 0) return null;
   return (
-    <section className="pb-8 lg:pb-12" aria-label="O estúdio">
+    <section className="pb-8 lg:pb-12" aria-label="Novidades">
       <div className="a-container grid gap-4 xl:grid-cols-3">
         {destaques.map((d) => (
           <article key={d.titulo} className="a-card flex flex-col rounded-2xl bg-[var(--color-gray-100)] p-8 xl:min-h-[445px]">

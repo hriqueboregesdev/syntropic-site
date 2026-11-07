@@ -54,3 +54,22 @@ Também, para a futura página de serviços, no lugar de "Estrutura para crescer
 1. Aprovar este mapa seção a seção, principalmente os rótulos do header.
 2. Fornecer ou confirmar as 3 novidades e as datas.
 3. Aprovar as frases de "Como pensamos" e a continuação do h1.
+
+---
+
+## Versão 2 (07/11/2026): decisões do Henrique
+
+- **Nada de IA** no site e na comunicação da empresa. Saíram "IA e automação" dos serviços e "inteligência artificial" do h1 e de Sintropia. O tema "IA com supervisão humana" foi descartado.
+- **Nada de Passos:** o posicionamento é nacional. O h1 agora diz "estúdio brasileiro", o cartão de contato diz "Atendimento: Todo o Brasil" e o rodapé ficou só "© 2026 Syntropic Studio".
+- **Novidades:** a seção sai da home até existirem anúncios reais com data. O componente continua pronto: basta preencher `destaques` em `src/config/links.ts` para a seção voltar (até 3, como na referência). Não usar "em breve".
+- **Como pensamos** (4 cards, mesma função do "Learn more"):
+
+  | Categoria | Título | Frase |
+  |---|---|---|
+  | Método | Produto inteiro | Estratégia, marca, interface e código pensados juntos, no mesmo estúdio. |
+  | Qualidade | Feito para durar | Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em produto. |
+  | Comunicação | Clareza antes de tudo | Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança. |
+  | Atendimento | Para todo o Brasil | Atendimento a distância, para negócios de qualquer lugar do país. |
+
+  As imagens atuais são estudos do catálogo usados de forma provisória, até o Codex entregar as cenas novas. Duas delas (Negócio crescendo e Resposta na hora) mostram o quadrado de superfície raster sobre o Ivory.
+- A home não fica esperando o Codex: a estrutura e os textos já estão no ar, e as imagens são trocadas quando chegarem.
