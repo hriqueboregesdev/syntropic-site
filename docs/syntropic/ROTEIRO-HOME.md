@@ -166,3 +166,7 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
   - **Saíram 5:** duas pranchas de Haeckel em preto e branco, o segundo floco, uma planta de Blossfeldt e o favo.
   - **Trocas:** uma peça troca de imagem a cada 3,2 s, em fade cruzado de 700 ms (gesto "cartão que troca"). Há botão de pausa (WCAG 2.2.2), e as trocas param fora da tela, com a aba oculta e em movimento reduzido.
   - **Reserva provisória:** Haeckel Spumellaria e Acanthus. S4 e S7 aguardam download por causa do limite do Wikimedia.
+- **Ajuste (Henrique):**
+  - Saíram Byrne, o estojo de desenho e os prumos. Entraram o círculo cromático de Chevreul (1864), Haeckel Phaeodaria e Blossfeldt (Rijksmuseum).
+  - **O botão de pausa saiu.** Para cumprir a WCAG 2.2.2 sem botão, as trocas viraram uma rajada curta: 4 trocas, uma a cada 1,1 s, que só acontecem quando o palco entra na tela (menos de 5 s, então não exige pausa). A rajada recomeça a cada nova entrada.
+  - Prévias em vídeo: `docs/syntropic/capturas/palco-previa-{1440,360}.mp4` (script `scripts/video-palco.mjs`).

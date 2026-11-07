@@ -140,8 +140,9 @@ const ED = "/syntropic/editorial";
  * Palco: 17 peças de temas misturados (escolha do Henrique, 07/11/2026: "diversifique, não tudo de um sentido"),
  * mais 2 de reserva que entram nas trocas. As 14 primeiras aparecem também no celular.
  */
-export const palco = [8, 26, 18, 6, 28, 12, 3, 23, 19, 17, 25, 5, 22, 27, 13, 29, 20].map((n) => `${ED}/palco-${n}.jpg`);
-/* reserva provisória (S4 e S7 aguardam download): Haeckel Spumellaria e Blossfeldt Acanthus */
+/* 07/11/2026: Byrne (8), estojo (12) e prumos (13) trocados por Chevreul (30), Haeckel Phaeodaria (24) e Blossfeldt (21), a pedido do Henrique */
+export const palco = [30, 26, 18, 6, 28, 24, 3, 23, 19, 17, 25, 5, 22, 27, 21, 29, 20].map((n) => `${ED}/palco-${n}.jpg`);
+/* reserva das trocas: Haeckel Spumellaria e Blossfeldt Acanthus */
 export const palcoReserva = [2, 4].map((n) => `${ED}/palco-${n}.jpg`);
 export const learnMore: LearnCard[] = [
   { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, no mesmo estúdio.", image: `${ED}/produto-inteiro.jpg`, alt: "" },

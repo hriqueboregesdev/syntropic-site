@@ -3,18 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import { SiteLink } from "./site-link";
 import Image from "next/image";
-import { Pause, Play } from "./icons";
 import { heroCta, palco, palcoReserva, sintropia } from "@/config/links";
 
 /**
  * Palco "Sintropia" no lugar do palco do relatório da referência: mesma moldura em largura total que cresce com a rolagem
  * (recuo 30/32/52px → 0) e o texto centralizado. Ao redor, uma grade de 17 imagens reais de domínio público/CC0, de temas
  * misturados (geometria, máquinas, natureza, minerais, tecidos, instrumentos; créditos em public/syntropic/editorial/creditos.json).
- * "Vivo": a cada ~3,2 s uma peça troca de imagem em fade cruzado de 700 ms (gesto "cartão que troca" da direção audiovisual,
- * Nível 1/2). Movimento contínuo → botão de pausa (WCAG 2.2.2), como o palco da referência. Para quando fora da tela,
- * com a aba oculta e em prefers-reduced-motion.
+ * "Vivo": quando o palco entra na tela, 4 peças trocam de imagem em fade cruzado de 700 ms, uma a cada 1,1 s
+ * (gesto "cartão que troca" da direção audiovisual). A rajada dura menos de 5 s, então não precisa de botão de pausa
+ * (WCAG 2.2.2); recomeça a cada nova entrada na tela. Nada troca com a aba oculta nem em prefers-reduced-motion.
+ * O botão de pausa saiu a pedido do Henrique (07/11/2026).
  */
-const TROCA_MS = 3200;
+const TROCA_MS = 1100, TROCAS_POR_ENTRADA = 4;
 
 /** Uma peça: a imagem nova entra por cima da anterior em fade; depois a anterior sai. */
 function Peca({ src }: { src: string }) {
@@ -44,7 +44,6 @@ export function PublicBenefit() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [pecas, setPecas] = useState(palco);
   const reserva = useRef([...palcoReserva]);
-  const [tocando, setTocando] = useState(true);
   const [reduzido, setReduzido] = useState(false);
 
   useEffect(() => {
@@ -55,12 +54,11 @@ export function PublicBenefit() {
   }, []);
 
   useEffect(() => {
-    if (!tocando || reduzido) return;
-    let visivel = true;
-    const io = new IntersectionObserver(([e]) => { visivel = e.isIntersecting; });
-    if (sectionRef.current) io.observe(sectionRef.current);
-    const id = window.setInterval(() => {
-      if (!visivel || document.hidden || reserva.current.length === 0) return;
+    if (reduzido) return;
+    let id = 0, restantes = 0;
+    const troca = () => {
+      if (restantes <= 0 || document.hidden || reserva.current.length === 0) { window.clearInterval(id); id = 0; return; }
+      restantes--;
       const max = window.innerWidth >= 768 ? palco.length : 14; // no celular aparecem 14
       const i = Math.floor(Math.random() * max);
       setPecas((atual) => {
@@ -70,9 +68,14 @@ export function PublicBenefit() {
         nova[i] = entra;
         return nova;
       });
-    }, TROCA_MS);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !id) { restantes = TROCAS_POR_ENTRADA; id = window.setInterval(troca, TROCA_MS); }
+      if (!e.isIntersecting && id) { window.clearInterval(id); id = 0; }
+    }, { threshold: 0.35 });
+    if (sectionRef.current) io.observe(sectionRef.current);
     return () => { window.clearInterval(id); io.disconnect(); };
-  }, [tocando, reduzido]);
+  }, [reduzido]);
 
   useEffect(() => {
     const section = sectionRef.current, stage = stageRef.current;
@@ -117,12 +120,6 @@ export function PublicBenefit() {
             })}
           </div>
         </div>
-        {!reduzido && (
-          <button type="button" onClick={() => setTocando((t) => !t)} aria-label={tocando ? "Pausar a troca de imagens" : "Retomar a troca de imagens"} aria-pressed={!tocando}
-            className="absolute bottom-4 right-4 z-10 grid size-9 place-items-center rounded-lg border border-[var(--color-gray-200)] bg-[var(--s-ivory)] text-[var(--color-gray-700)] transition-colors duration-150 hover:bg-[var(--s-soft-gray)] md:bottom-6 md:right-12">
-            {tocando ? <Pause className="size-5" /> : <Play className="size-5" />}
-          </button>
-        )}
         <div className="relative grid h-full min-h-[calc(100svh-84px-64px)] w-full place-items-center py-16 md:min-h-0 md:py-12">
           <div className="a-pbr-copy s-palco-texto flex flex-col items-center text-center">
             <h2 id="sintropia-title" className="a-h2-display w-full">{sintropia.titulo}</h2>

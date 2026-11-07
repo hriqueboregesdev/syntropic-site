@@ -18,6 +18,7 @@ const NOMES = { "1A": "produto-inteiro", "2A": "feito-para-durar", "3A": "clarez
 ["P6", "P7", "P8", "P10", "P11", "P12", "P13", "P15", "P16", "P19", "P22", "P23"].forEach((k, i) => { NOMES[k] = `palco-${i + 6}`; });
 // terceiro lote do palco (S1…S12 → palco-18…palco-29), escolhido pelo Henrique em 07/11/2026
 ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12"].forEach((k, i) => { NOMES[k] = `palco-${i + 18}`; });
+NOMES.C3 = "palco-30"; // círculo cromático de Chevreul (troca pedida pelo Henrique)
 // espaço (Trouvelot) só no Nível 3 (direção audiovisual, regra 4): fora do site
 const FORA = new Set(["P10", "P11", "P12"]);
 

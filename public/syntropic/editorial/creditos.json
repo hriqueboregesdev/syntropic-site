@@ -202,72 +202,6 @@
       "tipo": "arquivo"
     },
     {
-      "id": "P8",
-      "arquivo": "palco-8.jpg",
-      "titulo": "The First Six Books of the Elements of Euclid (1847): Pitágoras",
-      "autor": "Oliver Byrne (1810-1880); fotografia da página: Mirko Junge",
-      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Byrne_1847_Pythagoras_Querformat.jpg",
-      "original": {
-        "largura": 4220,
-        "altura": 2862,
-        "sha256": "8fd7882505692866a51b0b1f9b053e9786715dc803757b0eec2f0eb5801c4cad"
-      },
-      "derivado": {
-        "largura": 2400,
-        "altura": 1628,
-        "bytes": 162571,
-        "sha256": "e2ff4ecb0bf378a97bdb6dcf4fb6a382ca83b1fc4e8baf231690bf2d8155d702",
-        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
-      },
-      "uso": "/ (palco Sintropia, mosaico)",
-      "tipo": "arquivo"
-    },
-    {
-      "id": "P13",
-      "arquivo": "palco-12.jpg",
-      "titulo": "Pocket set of drawing instruments",
-      "autor": "Peter Dollond · The Metropolitan Museum of Art (DP232308)",
-      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Pocket_set_of_drawing_instruments_MET_DP232308.jpg",
-      "original": {
-        "largura": 4000,
-        "altura": 3094,
-        "sha256": "9ddf9d76ff9c55e5824b734ca7d67eb049b19f8f454a842da6af35536f64994c"
-      },
-      "derivado": {
-        "largura": 2400,
-        "altura": 1856,
-        "bytes": 187067,
-        "sha256": "6942447d99b0ab8b261b96a8b076ff80de623c6af6bdbd8a93dbf673f40c88b1",
-        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
-      },
-      "uso": "/ (palco Sintropia, mosaico)",
-      "tipo": "arquivo"
-    },
-    {
-      "id": "P15",
-      "arquivo": "palco-13.jpg",
-      "titulo": "Many plumb bobs",
-      "autor": "Ejtack (Wikimedia Commons)",
-      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Many_Plumb_Bobs.jpg",
-      "original": {
-        "largura": 1835,
-        "altura": 2962,
-        "sha256": "c7dd25eb4c72b3ed791ca3150005a9c3ebda2f6144e4120447707ad942a45644"
-      },
-      "derivado": {
-        "largura": 1487,
-        "altura": 2400,
-        "bytes": 313770,
-        "sha256": "29288752ed44b0568caea5488304c8ef82d5d55ccc2775d27b9a76df8db6dcf7",
-        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
-      },
-      "uso": "/ (palco Sintropia, mosaico)",
-      "tipo": "arquivo"
-    },
-    {
       "id": "P23",
       "arquivo": "palco-17.jpg",
       "titulo": "Sample Book, Cotton Prints Samples, 1845–60 (CH 18482013-13)",
@@ -530,6 +464,72 @@
         "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
       },
       "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S4",
+      "arquivo": "palco-21.jpg",
+      "titulo": "Plantstudie, Urformen der Kunst (RP-F-2008-51-2170-43)",
+      "autor": "Karl Blossfeldt (1865-1932) · Rijksmuseum",
+      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plantstudie_Urformen_der_Kunst_(serietitel),_RP-F-2008-51-2170-43.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 4230,
+        "altura": 5188,
+        "sha256": "e4f5347b662749d980698833ac4bdc8bc8967edecf915fe82a9a70aa05296145"
+      },
+      "derivado": {
+        "largura": 1957,
+        "altura": 2400,
+        "bytes": 433811,
+        "sha256": "32028639da7e4618139bd041548c1e056f92fe0cf5dd2e9146d88f7d4a7a83a4",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S7",
+      "arquivo": "palco-24.jpg",
+      "titulo": "Kunstformen der Natur: Phaeodaria (pr. 1)",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Phaeodaria_1.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 2320,
+        "altura": 3284,
+        "sha256": "a4e3273ae0a0472f8eb4a7ba34ac949baae18daa824837b5e3b71b6fe94a3d67"
+      },
+      "derivado": {
+        "largura": 1695,
+        "altura": 2400,
+        "bytes": 685684,
+        "sha256": "7bf74b78a66d4c82d08a183af22dddecb4777b302ddfb0ca666155d084893e39",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "C3",
+      "arquivo": "palco-30.jpg",
+      "titulo": "Cercle chromatique (Des couleurs et de leurs applications aux arts industriels, 1864)",
+      "autor": "Michel-Eugène Chevreul (1786-1889)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cercle_chromatique_Chevreul_3.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 1728,
+        "altura": 1866,
+        "sha256": "ba354d6381dd3e335d54091be51f552af876ab9948f059c3d422d58b53327d26"
+      },
+      "derivado": {
+        "largura": 1728,
+        "altura": 1866,
+        "bytes": 392736,
+        "sha256": "accfcdebc88bdebc5c7dacc9d24691f2ee4eb7ca780ee1725d71fc5e31cd8dbd",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
     }
   ],
   "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 baixadas depois, numa nova tentativa, após limite temporário do Wikimedia)",
@@ -551,6 +551,14 @@
         "P7"
       ],
       "motivo": "Troca pedida pelo Henrique em 07/11/2026: diversificar os temas do palco (saíram Haeckel Diatomea e Cyrtoidea, o segundo floco de Bentley, uma planta de Blossfeldt e o favo)."
+    },
+    {
+      "ids": [
+        "P13",
+        "P15",
+        "P8"
+      ],
+      "motivo": "Troca pedida pelo Henrique em 07/11/2026 (Byrne, estojo de desenho e prumos)."
     }
   ],
   "tratamento": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs",

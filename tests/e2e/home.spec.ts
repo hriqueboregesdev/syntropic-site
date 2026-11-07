@@ -301,22 +301,20 @@ test.describe("páginas internas (molde Company da referência)", () => {
 });
 
 test.describe("palco vivo", () => {
-  test("peças trocam em fade e o botão pausa as trocas", async ({ page }) => {
+  test("ao entrar na tela, algumas peças trocam em fade e param em menos de 5 s; sem botão de pausa", async ({ page }) => {
     await open(page);
     const sec = page.locator('section[aria-labelledby="sintropia-title"]');
     await sec.scrollIntoViewIfNeeded();
     const srcs = () => sec.locator(".s-peca img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src")).join("|"));
     const antes = await srcs();
-    await expect.poll(srcs, { timeout: 9000 }).not.toBe(antes);
-    const pausa = sec.getByRole("button", { name: "Pausar a troca de imagens" });
-    await pausa.click();
-    await expect(sec.getByRole("button", { name: "Retomar a troca de imagens" })).toHaveAttribute("aria-pressed", "true");
-    await page.waitForTimeout(900);
+    await expect.poll(srcs, { timeout: 4000 }).not.toBe(antes);
+    await page.waitForTimeout(5200);
     const parado = await srcs();
-    await page.waitForTimeout(4000);
+    await page.waitForTimeout(3000);
     expect(await srcs()).toBe(parado);
+    await expect(sec.locator("button")).toHaveCount(0);
   });
-  test("movimento reduzido: sem trocas e sem botão", async ({ browser }) => {
+  test("movimento reduzido: sem trocas", async ({ browser }) => {
     const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.addInitScript((k) => localStorage.setItem(k, "t"), COOKIE_KEY);
