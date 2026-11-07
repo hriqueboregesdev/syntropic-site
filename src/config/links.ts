@@ -21,7 +21,7 @@ export interface SiteLinkDef {
 }
 
 /** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
-export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato"];
+export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos"];
 const implementada = (original: string) => ROTAS_IMPLEMENTADAS.includes(original.split("#")[0]);
 const link = (id: string, label: string, original: string): SiteLinkDef => ({
   id,

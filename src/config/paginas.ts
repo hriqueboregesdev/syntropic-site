@@ -77,3 +77,32 @@ export const contato = {
     { id: "agenda", titulo: "Agenda", texto: "Recebendo novos projetos." },
   ] as Item[],
 };
+
+/**
+ * /como-trabalhamos — molde: seções "How we hire" e "Frequently asked questions" da página Careers de anthropic.com.
+ * RASCUNHO PARA APROVAÇÃO DO HENRIQUE: os 3 passos foram escritos por Claude 02 na voz da marca (VOZ-DA-MARCA.md);
+ * as respostas usam só fatos do repositório (diagnóstico grátis e sem compromisso, todo o Brasil, PT/EN/ES, condução de ponta a ponta)
+ * e não mostram preço (BRIEF-PAGINA-EMPRESA.md: sem preços até aprovação).
+ */
+export const comoTrabalhamos = {
+  titulo: "Como trabalhamos",
+  apoio: "Do conceito ao produto no ar. Uma pessoa acompanha o seu projeto do primeiro contato à entrega.",
+  cta: "Fazer o diagnóstico grátis",
+  rotulo: "O processo",
+  passos: [
+    { id: "diagnostico", titulo: "Diagnóstico", texto: "Você conta como o negócio funciona hoje. A gente mostra o que já funciona e o que vale fazer primeiro. É grátis e sem compromisso." },
+    { id: "projeto", titulo: "Projeto", texto: "Estratégia, marca, interface e código pensados juntos. Você acompanha cada etapa e aprova antes de seguir." },
+    { id: "no-ar", titulo: "No ar", texto: "O site ou sistema vai ao ar rápido, abre bem no celular e cresce com o negócio. Depois da entrega, você sabe com quem falar." },
+  ] as Item[],
+  perguntas: {
+    titulo: "Perguntas frequentes",
+    itens: [
+      { titulo: "O diagnóstico é pago?", texto: "Não. É grátis e sem compromisso." },
+      { titulo: "Vocês atendem a minha cidade?", texto: "Sim. Atendemos todo o Brasil, a distância." },
+      { titulo: "Quem cuida do meu projeto?", texto: "Henrique Borges conduz cada projeto de ponta a ponta." },
+      { titulo: "Em que idiomas posso ser atendido?", texto: "Português, inglês e espanhol." },
+      { titulo: "Quanto custa?", texto: "Depende do projeto. O valor vem na proposta, antes de começar, junto com o que está incluído e o prazo." },
+    ] as Item[],
+  },
+  fechamento: { titulo: "Me fala o nome do seu negócio que eu te mostro o que dá para melhorar.", cta: "Me chama no WhatsApp" },
+};

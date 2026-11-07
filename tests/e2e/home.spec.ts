@@ -275,7 +275,7 @@ test.describe("Syntropic — demonstração de diagnóstico (estudo)", () => {
 });
 
 test.describe("páginas internas (molde Company da referência)", () => {
-  for (const [rota, h1, item] of [["/sobre", "Design e tecnologia com propósito.", "Quem conduz"], ["/servicos", "Serviços", "Sites e experiências web"], ["/contato", "Contato", "WhatsApp"]] as const) {
+  for (const [rota, h1, item] of [["/sobre", "Design e tecnologia com propósito.", "Quem conduz"], ["/servicos", "Serviços", "Sites e experiências web"], ["/contato", "Contato", "WhatsApp"], ["/como-trabalhamos", "Como trabalhamos", "Diagnóstico"]] as const) {
     for (const width of [360, 768, 1440]) {
       test(`${rota} em ${width}px: título, conteúdo, sem rolagem lateral, sem IA nem cidade`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
@@ -287,6 +287,13 @@ test.describe("páginas internas (molde Company da referência)", () => {
       });
     }
   }
+  test("Diagnóstico grátis no menu leva ao passo do diagnóstico", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Como trabalhamos", exact: true }).first().click();
+    await page.locator("#nav-panel-como-trabalhamos").getByRole("link", { name: "Diagnóstico grátis" }).click();
+    await expect(page).toHaveURL(/\/como-trabalhamos#diagnostico$/);
+    await expect(page.locator("#diagnostico")).toBeVisible();
+  });
   test("âncoras dos cards de Como pensamos existem em /sobre", async ({ page }) => {
     await open(page, "/sobre");
     for (const id of ["produto-inteiro", "feito-para-durar", "clareza", "todo-o-brasil", "fundador", "sintropia"]) await expect(page.locator(`#${id}`)).toHaveCount(1);

@@ -117,3 +117,44 @@ export function Fechamento({ titulo, cta, ctaLink }: { titulo: string; cta: stri
     </section>
   );
 }
+
+/** Passos numerados (molde "How we hire" da referência): números em Instrument Sans tabular, sem mono. */
+export function Passos({ rotulo, itens }: { rotulo: string; itens: Item[] }) {
+  return (
+    <section className="pb-16 md:pb-24">
+      <div className="a-container">
+        <h2 className="s-pg-rotulo">{rotulo}</h2>
+        <ol className="mt-6 grid gap-x-4 gap-y-10 md:grid-cols-3">
+          {itens.map((it, i) => (
+            <li key={it.titulo} id={it.id} className="scroll-mt-28 border-t border-[var(--color-gray-250)] pt-4">
+              <span className="s-dado" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="s-pg-h3 mt-3">{it.titulo}</h3>
+              <p className="s-pg-texto mt-2 max-w-[40ch]">{it.texto}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/** Perguntas frequentes (molde "Frequently asked questions" da referência): título à esquerda, perguntas à direita. */
+export function Perguntas({ titulo, itens }: { titulo: string; itens: Item[] }) {
+  return (
+    <section className="pb-16 md:pb-24">
+      <div className="a-container">
+        <div className="grid gap-8 border-t border-[var(--color-gray-250)] pt-8 md:grid-cols-2">
+          <h2 className="s-pg-h2">{titulo}</h2>
+          <dl className="grid gap-6">
+            {itens.map((it) => (
+              <div key={it.titulo}>
+                <dt className="s-pg-h3">{it.titulo}</dt>
+                <dd className="s-pg-texto mt-1">{it.texto}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}

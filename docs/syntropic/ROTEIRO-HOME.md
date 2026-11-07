@@ -146,3 +146,6 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 - **Links:** Sobre, Serviços, Contato e as âncoras agora vão direto para essas páginas. O WhatsApp e os demais links externos continuam em /destino-pendente até autorização.
 - **Ainda sem conteúdo:** /como-trabalhamos, /privacidade, /termos, /en, /es, /modelos, Novidades e o handle do Instagram.
 - **Regra nova:** nenhuma imagem se repete entre as páginas.
+- **/como-trabalhamos** (molde: seções "How we hire" e FAQ da página Careers de anthropic.com, conferida no navegador do app):
+  - Estrutura: abertura com "Fazer o diagnóstico grátis", "O processo" em 3 passos numerados (Diagnóstico com a âncora `#diagnostico`, Projeto, No ar), perguntas frequentes e uma chamada final retirada de VOZ-DA-MARCA.
+  - **Os textos dos 3 passos e a abertura são rascunho do Claude 02 e precisam da aprovação do Henrique.** As respostas das perguntas usam só fatos do repositório e não mostram preço.

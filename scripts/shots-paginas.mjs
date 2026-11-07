@@ -4,7 +4,7 @@ import { readdirSync } from "node:fs"; import { homedir } from "node:os"; import
 const root = join(homedir(), ".cache", "ms-playwright"); const d = readdirSync(root).filter((x) => x.startsWith("chromium-")).sort().pop();
 const OUT = process.argv[2] ?? "docs/syntropic/capturas";
 const b = await chromium.launch({ executablePath: join(root, d, "chrome-linux64", "chrome") });
-for (const rota of ["sobre", "servicos", "contato"]) for (const W of [360, 768, 1440]) {
+for (const rota of (process.argv[3] ?? "sobre,servicos,contato,como-trabalhamos").split(",")) for (const W of [360, 768, 1440]) {
   const p = await b.newPage({ viewport: { width: W, height: 900 } });
   const erros = []; p.on("console", (m) => m.type() === "error" && erros.push(m.text()));
   await p.addInitScript(() => localStorage.setItem("syntropic-cookie-choice", "test"));
