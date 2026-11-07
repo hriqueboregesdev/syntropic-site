@@ -422,6 +422,27 @@
         "sha256": "5745396de2c289c16ee0010621413e2fa3f129ca797f2d8920c8a80d0020b7e1",
         "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração"
       }
+    },
+    {
+      "id": "Q5",
+      "arquivo": "quem-conduz.jpg",
+      "titulo": "World chart, Portolan atlas and nautical almanac (HM 46), França, 1543",
+      "autor": "Guillaume Brouscon · Huntington Library",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Guillaume_Brouscon._World_chart,_which_includes_America_and_a_large_Terra_Java_(Australia)._HM_46._PORTOLAN_ATLAS_and_NAUTICAL_ALMANAC._France,_1543.A.jpg",
+      "original": {
+        "largura": 3513,
+        "altura": 2232,
+        "sha256": "2db8fbf6640a1b921ce42719176d37d1c41a55dd0202e9cd15cff9ecb857a9a6"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1525,
+        "bytes": 690238,
+        "sha256": "a6a4c131beeb2f8847d7ffcea1708383cf674932eba1cbec840cb6b4063be591",
+        "processo": "redimensionado (lado maior ≤ 2400 px), JPEG q82 sRGB; sem crop, filtro ou recoloração; no site, enquadrado na rosa dos ventos maior (object-position 20% 50%)"
+      },
+      "uso": "/sobre, bloco Quem conduz (escolha do Henrique: Q5)"
     }
   ],
   "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 baixadas depois, numa nova tentativa, após limite temporário do Wikimedia)"

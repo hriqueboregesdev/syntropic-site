@@ -15,7 +15,7 @@ export default function Sobre() {
       <main id="main-content">
         <Abertura titulo={sobre.titulo} apoio={sobre.apoio} cta={sobre.cta} ctaLink={linkContato} />
         <Grade rotulo={sobre.rotuloPrincipios} itens={sobre.principios} />
-        <BlocoCinza id="fundador" titulo={sobre.quem.titulo} texto={sobre.quem.texto} nome={sobre.quem.nome} bio={sobre.quem.bio} imagem={sobre.quem.imagem} />
+        <BlocoCinza id="fundador" titulo={sobre.quem.titulo} texto={sobre.quem.texto} nome={sobre.quem.nome} bio={sobre.quem.bio} imagem={sobre.quem.imagem} posicao={sobre.quem.posicao} />
         <Texto id="sintropia" titulo={sobre.sintropia.titulo} texto={sobre.sintropia.texto} />
         <Listas titulo={sobre.fatos.titulo} texto={sobre.fatos.texto} grupos={sobre.fatos.grupos} />
       </main>

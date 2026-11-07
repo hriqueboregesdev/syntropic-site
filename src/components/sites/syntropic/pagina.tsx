@@ -49,7 +49,7 @@ export function Grade({ rotulo, itens }: { rotulo: string; itens: Item[] }) {
   );
 }
 
-export function BlocoCinza({ id, titulo, texto, nome, bio, imagem }: { id?: string; titulo: string; texto: string; nome: string; bio: string; imagem?: string }) {
+export function BlocoCinza({ id, titulo, texto, nome, bio, imagem, posicao }: { id?: string; titulo: string; texto: string; nome: string; bio: string; imagem?: string; posicao?: string }) {
   return (
     <section id={id} className="scroll-mt-28 pb-16 md:pb-24">
       <div className="a-container">
@@ -60,7 +60,7 @@ export function BlocoCinza({ id, titulo, texto, nome, bio, imagem }: { id?: stri
           </div>
           {imagem ? (
             <div className="relative aspect-[4/5] overflow-hidden bg-[var(--s-ivory)]">
-              <Image src={imagem} alt="" fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover" />
+              <Image src={imagem} alt="" fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover" style={{ objectPosition: posicao }} />
             </div>
           ) : <div aria-hidden className="hidden md:block" />}
           <div>

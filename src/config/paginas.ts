@@ -25,8 +25,9 @@ export const sobre = {
     nome: "Henrique Borges",
     /* adaptado da bio aprovada em 30/10/2026: retirada a menção a inteligência artificial (decisão de 07/11/2026) */
     bio: "Henrique Borges criou a Syntropic Studio para trabalhar onde código e marca se encontram. Cursa Ciência da Computação no Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas Gerais e conduz cada projeto de ponta a ponta.",
-    /* imagem nova (não repetir as da home): aguardando a escolha do Henrique entre as candidatas pesquisadas */
-    imagem: undefined as string | undefined,
+    /* carta náutica de Guillaume Brouscon, 1543 (domínio público; escolha do Henrique, Q5): conduzir = navegar de um ponto a outro */
+    imagem: "/syntropic/editorial/quem-conduz.jpg" as string | undefined,
+    posicao: "20% 50%",
   },
   sintropia: {
     titulo: "Sintropia",
