@@ -92,28 +92,6 @@
       "tipo": "arquivo"
     },
     {
-      "id": "P1",
-      "arquivo": "palco-1.jpg",
-      "titulo": "Kunstformen der Natur: Diatomea",
-      "autor": "Ernst Haeckel (1834-1919)",
-      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Diatomea.jpg",
-      "original": {
-        "largura": 2327,
-        "altura": 3276,
-        "sha256": "f62030482bfe068a23e0ed08be4b2c0fc53c27a4cde0650fff6e7a48ab03e3d3"
-      },
-      "derivado": {
-        "largura": 1705,
-        "altura": 2400,
-        "bytes": 844873,
-        "sha256": "c3dcb8015749e800260080dbc600e5e44334e7f898f498e61d26c03d788c9cb0",
-        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
-      },
-      "uso": "/ (palco Sintropia, mosaico)",
-      "tipo": "arquivo"
-    },
-    {
       "id": "P2",
       "arquivo": "palco-2.jpg",
       "titulo": "Kunstformen der Natur: Spumellaria",
@@ -132,7 +110,7 @@
         "sha256": "f3e44b40245fe85dfc39e7d1083bb07e34c34bb9614051c6eb98169d9351731e",
         "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
       },
-      "uso": "/ (palco Sintropia, mosaico)",
+      "uso": "/ (palco Sintropia, reserva das trocas)",
       "tipo": "arquivo"
     },
     {
@@ -176,7 +154,7 @@
         "sha256": "a79afdc25fd029deca606015ba3ef2286c70d7a320771917cf61cf695d6aaa7d",
         "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
       },
-      "uso": "/ (palco Sintropia, mosaico)",
+      "uso": "/ (palco Sintropia, reserva das trocas)",
       "tipo": "arquivo"
     },
     {
@@ -218,28 +196,6 @@
         "altura": 2075,
         "bytes": 480070,
         "sha256": "203dd73d5a0be5147a5022b557162fc9948adecf3472fca73437f3143020f7f1",
-        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
-      },
-      "uso": "/ (palco Sintropia, mosaico)",
-      "tipo": "arquivo"
-    },
-    {
-      "id": "P7",
-      "arquivo": "palco-7.jpg",
-      "titulo": "Snowflake, ca. 1905 (Museum of Photographic Arts)",
-      "autor": "Wilson A. Bentley (1865-1931)",
-      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Snowflake_-_By_Wilson_Bentley_ca._1905_-_MoPA.jpg",
-      "original": {
-        "largura": 1908,
-        "altura": 2000,
-        "sha256": "f18a6fa627856fef142762b97e7c20583dd47ddbc8dab4378037cc53625bc57a"
-      },
-      "derivado": {
-        "largura": 1908,
-        "altura": 2000,
-        "bytes": 231853,
-        "sha256": "bcbc7510dcf72f4cdb9bfbdaae41699be7344a0c7d0639a4a15fe05c2c4a1586",
         "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
       },
       "uso": "/ (palco Sintropia, mosaico)",
@@ -312,72 +268,6 @@
       "tipo": "arquivo"
     },
     {
-      "id": "P16",
-      "arquivo": "palco-14.jpg",
-      "titulo": "Kunstformen der Natur: Cyrtoidea",
-      "autor": "Ernst Haeckel (1834-1919)",
-      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Cyrtoidea.jpg",
-      "original": {
-        "largura": 2309,
-        "altura": 3271,
-        "sha256": "d852ad615b7d141b98db1d553ac803122cc9540623442f349295329b852d033c"
-      },
-      "derivado": {
-        "largura": 1694,
-        "altura": 2400,
-        "bytes": 694774,
-        "sha256": "f3572de28a91ab46a40125a99e40625650eeb69bf07bb81424f116214d364c5d",
-        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
-      },
-      "uso": "/ (palco Sintropia, mosaico)",
-      "tipo": "arquivo"
-    },
-    {
-      "id": "P19",
-      "arquivo": "palco-15.jpg",
-      "titulo": "Plantstudie, Urformen der Kunst (RP-F-2008-51-2170-10)",
-      "autor": "Karl Blossfeldt (1865-1932) · Rijksmuseum",
-      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Plantstudie_Urformen_der_Kunst_(serietitel),_RP-F-2008-51-2170-10.jpg",
-      "original": {
-        "largura": 5232,
-        "altura": 4230,
-        "sha256": "2a6646aa008e094cd972c418b9cf9b47a2af85dcf72a1501b1d8645dafb741a4"
-      },
-      "derivado": {
-        "largura": 2400,
-        "altura": 1940,
-        "bytes": 370148,
-        "sha256": "8d7ba549ce22bb5c7f3c7068e6c9392bdc4c93ad3ebc8c11687b0bfd28da120d",
-        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
-      },
-      "uso": "/ (palco Sintropia, mosaico)",
-      "tipo": "arquivo"
-    },
-    {
-      "id": "P22",
-      "arquivo": "palco-16.jpg",
-      "titulo": "Plate I. Worker-comb",
-      "autor": "Isaac Hopkins",
-      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Plate_I._Worker-comb.jpg",
-      "original": {
-        "largura": 2350,
-        "altura": 1328,
-        "sha256": "6982814b6508e9f5d11ed0fa6b5b0bc15a25d4aa8d5f153838aaca342037637e"
-      },
-      "derivado": {
-        "largura": 2350,
-        "altura": 1328,
-        "bytes": 456117,
-        "sha256": "d5a305dc5dea022ea6ce0f44f0392bbe4381ea30256e50d6daf6503e8093e859",
-        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
-      },
-      "uso": "/ (palco Sintropia, mosaico)",
-      "tipo": "arquivo"
-    },
-    {
       "id": "P23",
       "arquivo": "palco-17.jpg",
       "titulo": "Sample Book, Cotton Prints Samples, 1845–60 (CH 18482013-13)",
@@ -420,6 +310,226 @@
       },
       "uso": "/sobre, bloco Quem conduz (escolha do Henrique: Q5)",
       "tipo": "arquivo"
+    },
+    {
+      "id": "S1",
+      "arquivo": "palco-18.jpg",
+      "titulo": "US Patent 253,868, figuras 2 e 3 (colorizada)",
+      "autor": "Anthony Iske (patente); coloração: MichaelFrey (Wikimedia Commons)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:US253868-Figure_2_and_3.png",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 1968,
+        "altura": 1752,
+        "sha256": "cae09d3527d02aa6e1f7b5b5ccb7427129846856cf6db9164100f4f4418b2d4b"
+      },
+      "derivado": {
+        "largura": 1968,
+        "altura": 1752,
+        "bytes": 276635,
+        "sha256": "e456f06797555bc10cca60522e6944c7f5ef33afdb97e1ec4b5870f66112d3d3",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S2",
+      "arquivo": "palco-19.jpg",
+      "titulo": "Eastside Plant: vista de cima da turbina (HAER ID-39-AMFA,1-45)",
+      "autor": "Historic American Engineering Record (Library of Congress)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:EASTSIDE_PLANT-_GENERAL_VIEW_OF_TOP_OF_TURBINE_-_American_Falls_Water,_Power_and_Light_Company,_Island_Power_Plant,_Snake_River,_below_American_Falls_Dam,_American_Falls,_Power_HAER_ID,39-AMFA,1-45.tif",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 4933,
+        "altura": 3928,
+        "sha256": "5a4528fae7314abc92976bd2c0099d0f54c6ad5cebe3467d140b769a1215d3dc"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1911,
+        "bytes": 357775,
+        "sha256": "50769d761e8cda84a994c786fe3290cfbbd4743e370972278e91321d255db0bf",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S3",
+      "arquivo": "palco-20.jpg",
+      "titulo": "Plantstudie, Urformen der Kunst (RP-F-2008-51-2170-35)",
+      "autor": "Karl Blossfeldt (1865-1932) · Rijksmuseum",
+      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plantstudie_Urformen_der_Kunst_(serietitel),_RP-F-2008-51-2170-35.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 4230,
+        "altura": 5242,
+        "sha256": "fa671609c026e7e1f483b1ee10570dfbed2692966280efbf55435ac5e9938ab7"
+      },
+      "derivado": {
+        "largura": 1937,
+        "altura": 2400,
+        "bytes": 274965,
+        "sha256": "a76df65ee7ff46515298bc009ead9499f88dc452ca966458b5ee9d80ecca4d34",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S5",
+      "arquivo": "palco-22.jpg",
+      "titulo": "Slide rule (Keuffel & Esser), William J. Powell, p. 11",
+      "autor": "Keuffel & Esser Company · Smithsonian via DPLA",
+      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Slide_Rule,_William_J._Powell_-_DPLA_-_661e1c576bcf9db101d7bd163aebe0e2_(page_11).jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 1699,
+        "altura": 2000,
+        "sha256": "241b30fdea7d648e3f9a38973a28c1e0a7b1c1d2266d9e80a7dd5ccff59ea483"
+      },
+      "derivado": {
+        "largura": 1699,
+        "altura": 2000,
+        "bytes": 185427,
+        "sha256": "8897dab982c380409a2278d2bf6553cf06a56688038b767b449de1d25373bcc8",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S6",
+      "arquivo": "palco-23.jpg",
+      "titulo": "Allgemeine Abhandlung von den Fischereyen, prancha III",
+      "autor": "Duhamel du Monceau; L. H. de La Marre; D. G. Schreber · via Biodiversity Heritage Library",
+      "licenca": "Domínio público (obra do séc. XVIII; a direção pede conferir licenças da BHL caso a caso — Commons marca domínio público)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Allgemeine_Abhandlung_von_den_Fischereyen,_und_Geschichte_der_Fische_(Plate_III)_BHL5330348.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 1872,
+        "altura": 2823,
+        "sha256": "77b2027ca1c665268868bbdaf3d04f9d5709dce5183916bd4f67cb5d72542429"
+      },
+      "derivado": {
+        "largura": 1591,
+        "altura": 2400,
+        "bytes": 475371,
+        "sha256": "a0570671612922032b1487276f2ec57c538068daa13f191ee2f45144a97f7e0b",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S8",
+      "arquivo": "palco-25.jpg",
+      "titulo": "Kunstformen der Natur: Phaeodaria (pr. 61)",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Phaeodaria_61.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 2314,
+        "altura": 3290,
+        "sha256": "c90bdb2fe0ee454b1bf1ed889abc9b9d2ea8ce9c2a4700d18d35f8c9238a3792"
+      },
+      "derivado": {
+        "largura": 1688,
+        "altura": 2400,
+        "bytes": 660187,
+        "sha256": "90b27227f035c8e21d3ffb6165c5e6cd298929c773003573b90f92db2f232f48",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S9",
+      "arquivo": "palco-26.jpg",
+      "titulo": "Kunstformen der Natur: Filicinae",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Filicinae.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 2323,
+        "altura": 3212,
+        "sha256": "89fb7f2c39d9110251d475fec8dc6eed33f77464fac88411cadc0acef70fadd0"
+      },
+      "derivado": {
+        "largura": 1736,
+        "altura": 2400,
+        "bytes": 714875,
+        "sha256": "ceee589d61e39de952e0f981aae02a24ebb0fc8052b40dcc83ec386de6aec6a8",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S10",
+      "arquivo": "palco-27.jpg",
+      "titulo": "Kunstformen der Natur: Filicinae (pr. 92)",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Filicinae_92.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 2396,
+        "altura": 3363,
+        "sha256": "872f878d9c42033f46f04ee5319765cd8f698dd484560552eeefbb95417d1d2a"
+      },
+      "derivado": {
+        "largura": 1710,
+        "altura": 2400,
+        "bytes": 853464,
+        "sha256": "47fac59656ae81aaee22e564fbfae270cdacbaca4981caf3cb530fb3b7f75607",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S11",
+      "arquivo": "palco-28.jpg",
+      "titulo": "Plate XVI: Copper, Malachite",
+      "autor": "J. G. Kurr (1798-1870) · via DPLA",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plate_XVI-_Copper,_Malachite_-_DPLA_-_7d63fa8d962f50f3bd86588b67cfc20a.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 6460,
+        "altura": 9095,
+        "sha256": "ebed9e627de016c4d9189baacd06792c2808342c167dd4881a17b2bcf4882ac1"
+      },
+      "derivado": {
+        "largura": 1705,
+        "altura": 2400,
+        "bytes": 397678,
+        "sha256": "5f19b3674cde76b49975ae93991dfbf9b0917b2918cee13c10cfb580f9b8ecef",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S12",
+      "arquivo": "palco-29.jpg",
+      "titulo": "Plate XX: Galena, Cerussite, Anglesite… Zinc Ores",
+      "autor": "J. G. Kurr (1798-1870) · via DPLA",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plate_XX-_Galena,_Cerussite,_Anglesite,_Pyromorphite,_Molybdate,_Chromate,_Tin_Ore,_Zinc_Ores_-_DPLA_-_a5eef0c3a6f7477af22a3c38dc15bde9.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 6460,
+        "altura": 9095,
+        "sha256": "702e6d0e5319c49528af2eb993462f36bee0c9dac827e4bee4bea9811587bdef"
+      },
+      "derivado": {
+        "largura": 1705,
+        "altura": 2400,
+        "bytes": 397128,
+        "sha256": "e0039090a869649e9cee3deccf6c6167fc0e4516b1ee9d99637e6c209bc910f4",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
     }
   ],
   "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 baixadas depois, numa nova tentativa, após limite temporário do Wikimedia)",
@@ -431,7 +541,18 @@
         "P12"
       ],
       "motivo": "Desenhos astronômicos de Trouvelot: espaço só no Nível 3 (direção audiovisual oficial, regra 4, PR #61 de 07/11/2026)."
+    },
+    {
+      "ids": [
+        "P1",
+        "P16",
+        "P19",
+        "P22",
+        "P7"
+      ],
+      "motivo": "Troca pedida pelo Henrique em 07/11/2026: diversificar os temas do palco (saíram Haeckel Diatomea e Cyrtoidea, o segundo floco de Bentley, uma planta de Blossfeldt e o favo)."
     }
   ],
-  "tratamento": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+  "tratamento": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs",
+  "escolha_3": "Henrique, 07/11/2026: 'todas do anexo 1 estão melhores… diversifique as imagens, não tudo de um sentido'. Entraram S1, S2, S3, S5, S6, S8, S9, S10, S11 e S12; S4 e S7 aguardam download (limite do Wikimedia)."
 }

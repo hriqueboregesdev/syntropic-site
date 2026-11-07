@@ -346,3 +346,6 @@ body *, body *::before, body *::after { font-style: normal !important; } /* zero
 .s-pg-lista li { padding-block: 6px; border-bottom: 1px solid var(--s-soft-gray); }
 .s-botao-claro { display: inline-flex; align-items: center; height: 44px; padding-inline: 22px; border-radius: 999px; background: var(--s-ivory); color: var(--s-dark); font-weight: 680; font-stretch: 96%; font-size: 15px; transition: background-color .15s ease-out; white-space: nowrap; }
 .s-botao-claro:hover { background: var(--s-soft-gray); }
+.s-peca-troca { animation: s-troca .7s cubic-bezier(.65,0,.35,1) both; }
+@keyframes s-troca { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .s-peca-troca { animation: none; } }

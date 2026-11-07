@@ -16,6 +16,8 @@ mkdirSync(out, { recursive: true });
 
 const NOMES = { "1A": "produto-inteiro", "2A": "feito-para-durar", "3A": "clareza", "4A": "todo-o-brasil", P1: "palco-1", P2: "palco-2", P3: "palco-3", P4: "palco-4", P5: "palco-5", Q5: "quem-conduz" };
 ["P6", "P7", "P8", "P10", "P11", "P12", "P13", "P15", "P16", "P19", "P22", "P23"].forEach((k, i) => { NOMES[k] = `palco-${i + 6}`; });
+// terceiro lote do palco (S1…S12 → palco-18…palco-29), escolhido pelo Henrique em 07/11/2026
+["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12"].forEach((k, i) => { NOMES[k] = `palco-${i + 18}`; });
 // espaço (Trouvelot) só no Nível 3 (direção audiovisual, regra 4): fora do site
 const FORA = new Set(["P10", "P11", "P12"]);
 
@@ -36,14 +38,16 @@ function grao(w, h, seed) {
 }
 
 const vistos = new Set();
+const SO = process.env.SO ? new Set(process.env.SO.split(",")) : null; // SO=S1,S2 processa só esses
 for (const dir of fontes) {
-  for (const f of readdirSync(dir).filter((x) => /\.jpg$/.test(x)).sort()) {
-    const k = f.replace(/\.jpg$/, ""), nome = NOMES[k];
-    if (!nome || FORA.has(k) || vistos.has(k)) continue;
+  for (const f of readdirSync(dir).filter((x) => /\.(jpe?g|png|tiff?)$/i.test(x)).sort()) {
+    const k = f.replace(/\.[a-z]+$/i, ""), nome = NOMES[k];
+    if (!nome || FORA.has(k) || vistos.has(k) || (SO && !SO.has(k))) continue;
     vistos.add(k);
     const buf = readFileSync(join(dir, f));
-    const base = sharp(buf).resize({ width: 2400, height: 2400, fit: "inside", withoutEnlargement: true }).toColorspace("srgb").removeAlpha();
-    const { data, info } = await base
+    // 1º passo: redimensiona e garante RGB de 3 canais (há originais em tons de cinza e com alfa)
+    const rgb = await sharp(buf).resize({ width: 2400, height: 2400, fit: "inside", withoutEnlargement: true }).flatten({ background: "#FAF9F5" }).toColorspace("srgb").png().toBuffer();
+    const { data, info } = await sharp(rgb).removeAlpha()
       .modulate({ saturation: SAT })
       .linear(DARK.map((d, c) => (IVORY[c] - d) / 255), DARK)
       .raw().toBuffer({ resolveWithObject: true });

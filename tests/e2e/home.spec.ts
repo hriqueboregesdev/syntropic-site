@@ -24,7 +24,7 @@ test.describe("home — conteúdo institucional", () => {
   test("imagens editoriais reais: 4 cards 4:5 em sangria e mosaico do palco", async ({ page }) => {
     await open(page);
     await expect(page.locator("main .a-learn-slide img")).toHaveCount(4);
-    await expect(page.locator("main .s-peca img")).toHaveCount(14);
+    await expect(page.locator("main .s-peca img")).toHaveCount(17);
     const fits = await page.locator("main img").evaluateAll((els) => els.map((e) => getComputedStyle(e).objectFit));
     expect(new Set(fits)).toEqual(new Set(["cover"]));
     const boxes = await page.locator("main .a-learn-slide .aspect-\\[4\\/5\\]").evaluateAll((els) => els.map((e) => { const b = e.getBoundingClientRect(); return Math.round((b.width / b.height) * 100) / 100; }));
@@ -297,5 +297,31 @@ test.describe("páginas internas (molde Company da referência)", () => {
   test("âncoras dos cards de Como pensamos existem em /sobre", async ({ page }) => {
     await open(page, "/sobre");
     for (const id of ["produto-inteiro", "feito-para-durar", "clareza", "todo-o-brasil", "fundador", "sintropia"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  });
+});
+
+test.describe("palco vivo", () => {
+  test("peças trocam em fade e o botão pausa as trocas", async ({ page }) => {
+    await open(page);
+    const sec = page.locator('section[aria-labelledby="sintropia-title"]');
+    await sec.scrollIntoViewIfNeeded();
+    const srcs = () => sec.locator(".s-peca img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src")).join("|"));
+    const antes = await srcs();
+    await expect.poll(srcs, { timeout: 9000 }).not.toBe(antes);
+    const pausa = sec.getByRole("button", { name: "Pausar a troca de imagens" });
+    await pausa.click();
+    await expect(sec.getByRole("button", { name: "Retomar a troca de imagens" })).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(900);
+    const parado = await srcs();
+    await page.waitForTimeout(4000);
+    expect(await srcs()).toBe(parado);
+  });
+  test("movimento reduzido: sem trocas e sem botão", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.addInitScript((k) => localStorage.setItem(k, "t"), COOKIE_KEY);
+    await page.goto("/");
+    await expect(page.locator('section[aria-labelledby="sintropia-title"] button')).toHaveCount(0);
+    await ctx.close();
   });
 });

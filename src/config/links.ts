@@ -136,8 +136,13 @@ export interface LearnCard { category: SiteLinkDef; link: SiteLinkDef; title: st
  */
 const ED = "/syntropic/editorial";
 /** Peças do mosaico do palco, na ordem de leitura (mistura cor, gravura, foto e objeto, como a grade da referência). */
-/* palco-9/10/11 (Trouvelot, espaço) saíram: espaço só no Nível 3 da direção audiovisual */
-export const palco = [8, 1, 3, 6, 12, 2, 14, 4, 7, 17, 5, 13, 15, 16].map((n) => `${ED}/palco-${n}.jpg`);
+/**
+ * Palco: 17 peças de temas misturados (escolha do Henrique, 07/11/2026: "diversifique, não tudo de um sentido"),
+ * mais 2 de reserva que entram nas trocas. As 14 primeiras aparecem também no celular.
+ */
+export const palco = [8, 26, 18, 6, 28, 12, 3, 23, 19, 17, 25, 5, 22, 27, 13, 29, 20].map((n) => `${ED}/palco-${n}.jpg`);
+/* reserva provisória (S4 e S7 aguardam download): Haeckel Spumellaria e Blossfeldt Acanthus */
+export const palcoReserva = [2, 4].map((n) => `${ED}/palco-${n}.jpg`);
 export const learnMore: LearnCard[] = [
   { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, no mesmo estúdio.", image: `${ED}/produto-inteiro.jpg`, alt: "" },
   { category: link("lm-durar-cat", "Qualidade", "/sobre#feito-para-durar"), link: link("lm-durar", "Feito para durar", "/sobre#feito-para-durar"), title: "Feito para durar", body: "Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em produto.", image: `${ED}/feito-para-durar.jpg`, alt: "" },

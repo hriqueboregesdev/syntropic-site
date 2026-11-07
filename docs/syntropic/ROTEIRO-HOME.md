@@ -160,3 +160,9 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
   - script: `scripts/tratar-editorial.mjs`.
 - **Procedência (04 §3):** `public/syntropic/editorial/ASSETS.md` no formato da biblioteca (arquivo, fonte, autor, licença, tipo, alterações, uso). Os SHA-256 continuam em `creditos.json`.
 - **Ainda dependem do Henrique:** os tokens de movimento do doc 06 §5, o limite de 3 imagens por página (o palco em mosaico conta como uma imagem?), a abertura de Nível 2 e o bloco de Nível 3 em /sobre.
+- **Palco diversificado e vivo** (pedido do Henrique: "diversifique, não tudo de um sentido; deixe vivo e estético como no site da Anthropic"):
+  - **Entraram 10:** patente colorida, turbina (HAER), Blossfeldt, régua de cálculo, prancha de pesca (séc. XVIII), Haeckel Phaeodaria, samambaias e palmeiras de Haeckel, e duas pranchas de minerais de Kurr.
+  - **Ficaram 7:** Byrne, Blossfeldt Cucurbita, floco de Bentley, estojo de desenho, tecidos, Lapis Polaris e prumos.
+  - **Saíram 5:** duas pranchas de Haeckel em preto e branco, o segundo floco, uma planta de Blossfeldt e o favo.
+  - **Trocas:** uma peça troca de imagem a cada 3,2 s, em fade cruzado de 700 ms (gesto "cartão que troca"). Há botão de pausa (WCAG 2.2.2), e as trocas param fora da tela, com a aba oculta e em movimento reduzido.
+  - **Reserva provisória:** Haeckel Spumellaria e Acanthus. S4 e S7 aguardam download por causa do limite do Wikimedia.
