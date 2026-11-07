@@ -1,8 +1,12 @@
 /**
- * Configuração centralizada de navegação da home de anthropic.com (reconstrução local privada).
- * `original` é só referência documental: NUNCA vira href real. Destinos não implementados
- * apontam para /destino-pendente. Para ativar uma rota local, preencha `local` e `status`.
- * Capturado em 2026-11-02 de https://www.anthropic.com/
+ * Navegação e conteúdo do site oficial da Syntropic Studio. A estrutura segue a home de anthropic.com,
+ * que serve de referência editorial (preservada nas tags `referencia-anthropic-home*`).
+ * Textos tirados de syntropic-studio: TEXTOS-RASCUNHO.md (hero, bio e proposta v5 aprovados; "Sobre o estúdio" v3)
+ * e VOZ-DA-MARCA.md (CTAs). Nada inventado: sem clientes, números ou notícias.
+ *
+ * Rotas internas PREPARADAS (ainda não implementadas, aguardam aprovação do Henrique):
+ * /sobre · /servicos · /como-trabalhamos · /contato · /privacidade · /termos.
+ * `original` guarda o destino previsto; enquanto `local` estiver vazio, o link abre /destino-pendente.
  */
 export type LinkStatus = "implementada" | "pendente";
 export type LinkKind = "interno" | "externo";
@@ -36,190 +40,140 @@ export interface NavGroup {
   id: string;
   label: string;
   align: "left" | "right";
+  /** onde o grupo aparece no header: à esquerda do nome ou à direita */
+  side: "left" | "right";
   items: SiteLinkDef[];
-  /** colunas com título (Company, desde 2026-11-07) */
   columns?: NavColumn[];
-  /** cartões de contato exibidos só no menu em tela cheia */
   contacts?: NavContact[];
-  /** itens na 1ª coluna (dropdown e menu); medido: Research 5+4, Commitments 4+2 */
   split?: number;
 }
 
-export const home = link("home", "Anthropic", "/");
-export const newsLink = link("news", "News", "/news");
-export const searchLink = link("search", "Search", "/search");
+/* ───────── fatos reais (TEXTOS-RASCUNHO.md · DESIGN-SYSTEM.md) ───────── */
+export const WHATSAPP = "+55 35 98403-8390";
+const WA = "https://wa.me/5535984038390";
+
+export const home = link("home", "Syntropic Studio", "/");
+export const newsLink = link("sobre", "Sobre", "/sobre");
+
+/* Seis frentes da proposta v5 (aprovada em 30/10/2026). Ficam na página /servicos, não na home. */
+export const servicos = [
+  link("sv-sites", "Sites e experiências web", "/servicos#sites"),
+  link("sv-sistemas", "Sistemas e plataformas", "/servicos#sistemas"),
+  link("sv-saas", "SaaS e CRM", "/servicos#saas-crm"),
+  link("sv-integracoes", "Integrações e dados", "/servicos#integracoes"),
+  link("sv-ia", "IA e automação", "/servicos#ia"),
+  link("sv-motion", "Motion, WebGL e 3D", "/servicos#motion"),
+];
 
 const navGroupsRaw: NavGroup[] = [
   {
-    id: "research", label: "Research", align: "left", split: 5,
+    id: "servicos", label: "Serviços", align: "left", side: "left", split: 3,
+    items: [link("sv-todos", "Todos os serviços", "/servicos"), ...servicos],
+  },
+  {
+    id: "como-trabalhamos", label: "Como trabalhamos", align: "left", side: "left",
     items: [
-      link("research-overview", "Overview", "/research"),
-      link("research-alignment", "Alignment", "/research/team/alignment"),
-      link("research-interpretability", "Interpretability", "/research/team/interpretability"),
-      link("research-engineering", "Engineering", "/engineering"),
-      link("research-science", "Science", "/science"),
-      link("research-institute", "The Anthropic Institute", "/institute"),
-      link("research-economics", "Economics", "/research/team/economics"),
-      link("research-frt", "Frontier Red Team", "/research/team/frontier-red-team"),
-      link("research-societal", "Societal Impacts", "/research/team/societal-impacts"),
+      link("ct-processo", "Do conceito ao produto no ar", "/como-trabalhamos"),
+      link("ct-diagnostico", "Diagnóstico grátis", "/como-trabalhamos#diagnostico"),
     ],
   },
   {
-    id: "policy", label: "Policy", align: "left",
-    items: [
-      link("policy-overview", "Overview", "/policy"),
-      link("policy-exponential", "Policy on the AI Exponential", "/policy-on-the-ai-exponential"),
-    ],
-  },
-  {
-    id: "commitments", label: "Commitments", align: "left", split: 4,
-    items: [
-      link("c-constitution", "Claude’s Constitution", "/constitution"),
-      link("c-deployments", "Beneficial Deployments", "/beneficial-deployments"),
-      link("c-rsp", "Responsible Scaling Policy", "/responsible-scaling-policy"),
-      link("c-roadmap", "Frontier Safety Roadmap", "/responsible-scaling-policy/roadmap"),
-      link("c-transparency", "Transparency", "/transparency"),
-      link("c-threat", "Threat Intelligence", "/threat-intelligence"),
-    ],
-  },
-  {
-    id: "company", label: "Company", align: "right",
+    id: "contato", label: "Contato", align: "right", side: "right",
     items: [],
     columns: [
-      { heading: "Who we are", items: [
-        link("co-about", "About us", "/company"),
-        link("co-leadership", "Leadership", "/company/leadership"),
-        link("co-pbr", "Public benefit report", "/public-benefit-report"),
-        link("co-customers", "Customers", "https://claude.com/customers"),
-      ] },
-      { heading: "Join us", items: [link("co-careers", "Careers", "/careers"), link("co-events", "Events", "/events")] },
-      { heading: "Programs", items: [link("co-corps", "Claude Corps", "/claude-corps"), link("co-economic", "Economic Futures", "/economic-futures")] },
+      { heading: "Estúdio", items: [link("co-sobre", "Sobre o estúdio", "/sobre"), link("co-fundador", "Fundador", "/sobre#fundador")] },
+      { heading: "Fale com a gente", items: [link("co-whatsapp", "WhatsApp", WA), link("co-contato", "Contato", "/contato")] },
+      { heading: "Redes", items: [link("co-instagram", "Instagram", "/contato#instagram")] },
     ],
     contacts: [
-      { icon: "press", label: "Press", detail: "press@anthropic.com", link: link("co-press", "Press", "mailto:press@anthropic.com") },
-      { icon: "support", label: "Support", detail: "support.claude.com", link: link("co-support", "Support", "https://support.claude.com/en/articles/9015913-how-to-get-support") },
-      { icon: "download", label: "Media assets", detail: "Download press kit", link: link("co-press-kit", "Media assets", "/press-kit") },
-    ],
-  },
-  {
-    id: "try-claude", label: "Try Claude", align: "left",
-    items: [
-      link("try-claude-ai", "Claude AI", "https://claude.ai/"),
-      link("try-console", "Console", "https://platform.claude.com/login?returnTo=%2F%3F"),
+      { icon: "support", label: "WhatsApp", detail: WHATSAPP, link: link("co-wa-card", "WhatsApp", WA) },
+      { icon: "press", label: "Onde estamos", detail: "Passos, MG", link: link("co-base", "Onde estamos", "/contato#onde-estamos") },
+      { icon: "download", label: "Agenda", detail: "Recebendo novos projetos", link: link("co-agenda", "Agenda", "/contato") },
     ],
   },
 ];
 
-/** `items` sempre traz a lista plana (útil para testes e para o mapa de rotas). */
 export const navGroups: NavGroup[] = navGroupsRaw.map((g) => (g.columns ? { ...g, items: g.columns.flatMap((c) => c.items) } : g));
 
-export const heroCta = link("pbr-cta", "Learn more", "/public-benefit-charter");
-
-export interface Announcement {
-  date: string;
-  title: string;
-  body: string;
-  model: string;
-  post: SiteLinkDef;
-  category: SiteLinkDef;
-  modelPage: SiteLinkDef;
-  systemCard: SiteLinkDef;
-}
-const ann = (date: string, name: string, slug: string, body: string): Announcement => ({
-  date,
-  title: `Introducing Claude ${name} 5.5`,
-  body,
-  model: name,
-  post: link(`ann-${slug}`, `Introducing Claude ${name} 5.5`, `/claude-${slug}-5-5`),
-  category: link("ann-category", "Announcements", "/news/announcements"),
-  modelPage: link(`model-${slug}`, name, `/claude/${slug}`),
-  systemCard: link(`card-${slug}`, "View", `/document/claude-${slug}-5-5-system-card`),
-});
-export const announcements: Announcement[] = [
-  ann("Oct 7, 2026", "Haiku", "haiku", "Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume work like summarization, subagents, and browser use."),
-  ann("Sep 28, 2026", "Sonnet", "sonnet", "Claude Sonnet 5.5 is a clear upgrade over Claude Sonnet 5, runs 30%+ faster, and costs up to 30% less for most work."),
-  ann("Sep 22, 2026", "Opus", "opus", "Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads."),
+/* Idiomas: PT é o principal; EN e ES ficam preparados (traduções a validar com o Henrique). */
+export const idiomas = [
+  { code: "pt", label: "Português", link: link("lang-pt", "Português", "/") },
+  { code: "en", label: "English", link: link("lang-en", "English", "/en") },
+  { code: "es", label: "Español", link: link("lang-es", "Español", "/es") },
 ];
 
-export interface LearnCard {
-  category: SiteLinkDef;
-  link: SiteLinkDef;
-  title: string;
-  body: string;
-  image: string;
-  imageW: number;
-  imageH: number;
-}
-export const learnMore: LearnCard[] = [
-  { category: link("lm-institute-cat", "Institute", "/search?topic=institute"), link: link("lm-institute", "The Anthropic Institute", "/institute"), title: "The Anthropic Institute", body: "Our effort to confront the most significant challenges that powerful AI will pose to our societies.", image: "learn-institute.jpg", imageW: 1712, imageH: 2139 },
-  { category: link("lm-alignment-cat", "Alignment", "/research/team/alignment"), link: link("lm-constitution", "Claude's Constitution", "/constitution"), title: "Claude’s Constitution", body: "A detailed description of our vision for Claude’s values and behavior.", image: "learn-alignment.png", imageW: 642, imageH: 803 },
-  { category: link("lm-rsp-cat", "Responsible Scaling Policy", "/search?topic=responsible-scaling-policy"), link: link("lm-rsp", "Responsible scaling policy", "/responsible-scaling-policy"), title: "Responsible scaling policy", body: "Our voluntary framework for managing catastrophic risks from advanced AI systems.", image: "learn-rsp.jpg", imageW: 1712, imageH: 2139 },
-  { category: link("lm-policy-cat", "Policy", "/news/policy"), link: link("lm-core-views", "Core views on AI safety", "/news/core-views-on-ai-safety"), title: "Core views on AI safety", body: "Why we believe AI safety research is critical, and how we approach it at Anthropic.", image: "learn-policy.jpg", imageW: 1712, imageH: 2139 },
-];
+/* ───────── home ───────── */
+export const hero = {
+  titulo: "Design e tecnologia com propósito.",
+  apoio: "Construímos o produto inteiro: estratégia, marca, interface e código, com tecnologia e inteligência artificial a serviço das pessoas.",
+};
 
-/** `privacy` = botão "Privacy choices" (reabre as preferências de cookies; não é link) */
-export interface FooterGroup { id: string; label: string; items: SiteLinkDef[]; privacy?: boolean }
-const L = (p: string, label: string, o: string) => link(`f-${p}-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, label, o);
-const CL = "https://claude.com";
-export const footerGroups: FooterGroup[] = [
-  { id: "research", label: "Research", items: [L("r", "Research", "/research"), L("r", "Alignment", "/research/team/alignment"), L("r", "Interpretability", "/research/team/interpretability"), L("r", "Engineering", "/engineering"), L("r", "Science", "/science"), L("r", "The Anthropic Institute", "/institute"), L("r", "Economics", "/research/team/economics"), L("r", "Frontier Red Team", "/research/team/frontier-red-team"), L("r", "Societal Impacts", "/research/team/societal-impacts")] },
-  { id: "policy", label: "Policy", items: [L("p", "Overview", "/policy"), L("p", "Policy on the AI Exponential", "/policy-on-the-ai-exponential")] },
-  { id: "commitments", label: "Commitments", items: [L("cm", "Claude’s Constitution", "/constitution"), L("cm", "Beneficial Deployments", "/beneficial-deployments"), L("cm", "Responsible Scaling Policy", "/responsible-scaling-policy"), L("cm", "Frontier Safety Roadmap", "/responsible-scaling-policy/roadmap"), L("cm", "Transparency", "/transparency"), L("cm", "Threat Intelligence", "/threat-intelligence")] },
-  { id: "company", label: "Company", items: [L("co", "About us", "/company"), L("co", "Leadership", "/company/leadership"), L("co", "Public benefit report", "/public-benefit-report"), L("co", "Customers", `${CL}/customers`), L("co", "News", "/news"), L("co", "Careers", "/careers"), L("co", "Policy", "/policy"), L("co", "Economic Futures", "/economic-futures"), L("co", "Claude's Constitution", "/constitution"), L("co", "Policy on the AI Exponential", "/policy-on-the-ai-exponential"), L("co", "Responsible Scaling Policy", "/responsible-scaling-policy"), L("co", "Security and compliance", "https://trust.anthropic.com/"), L("co", "Transparency", "/transparency")] },
-  { id: "products", label: "Products", items: [L("pr", "Claude", `${CL}/product/overview`), L("pr", "Claude Code", `${CL}/product/claude-code`), L("pr", "Claude Code Enterprise", `${CL}/product/claude-code/enterprise`), L("pr", "Claude Cowork", `${CL}/product/cowork`), L("pr", "@Claude", `${CL}/product/tag`), L("pr", "Claude Design", `${CL}/product/design`), L("pr", "Claude Duet", `${CL}/product/claude-duet`), L("pr", "Claude Science", `${CL}/product/claude-science`), L("pr", "Claude Security", `${CL}/product/claude-security`), L("pr", "Claude for Chrome", `${CL}/claude-for-chrome`), L("pr", "Claude for Microsoft 365", `${CL}/claude-for-microsoft-365`), L("pr", "Skills", `${CL}/skills`), L("pr", "Pricing", `${CL}/pricing`), L("pr", "Claude Platform", `${CL}/platform/api`)] },
-  { id: "models", label: "Models", items: [L("m", "Mythos", "/claude/mythos"), L("m", "Fable", "/claude/fable"), L("m", "Opus", "/claude/opus"), L("m", "Sonnet", "/claude/sonnet"), L("m", "Haiku", "/claude/haiku")] },
-  { id: "solutions", label: "Solutions", items: [["AI agents", "agents"], ["Code modernization", "code-modernization"], ["Coding", "coding"], ["Customer support", "customer-support"], ["Cybersecurity", "cybersecurity"], ["Enterprise", "enterprise"], ["Financial advisors", "financial-advisors"], ["Financial services", "financial-services"], ["Government", "government"], ["Healthcare", "healthcare"], ["Higher education", "education"], ["K-12 teachers", "teachers"], ["Legal", "legal"], ["Life sciences", "life-sciences"]].map(([l, s]) => L("s", l, `${CL}/solutions/${s}`)).concat([L("s", "Managed Agents", `${CL}/platform/claude-managed-agents`), L("s", "Nonprofits", `${CL}/solutions/nonprofits`), L("s", "Small business", `${CL}/solutions/small-business`)]) },
-  { id: "help", label: "Help and security", items: [L("h", "Availability", "/legal/supported-regions"), L("h", "Check files", `${CL}/check-files`), L("h", "Regional compliance", `${CL}/regional-compliance`), L("h", "Report abuse", `${CL}/form/anthropic-content-reporting`), L("h", "Status", "https://status.claude.com/"), L("h", "Support center", "https://support.claude.com/en/"), L("h", "Security and compliance", "https://trust.anthropic.com/")] },
-  { id: "terms", label: "Terms and policies", privacy: true, items: [L("t", "Legal center", "/legal"), L("t", "Privacy policy", "/legal/privacy"), L("t", "Responsible disclosure policy", "/responsible-disclosure-policy"), L("t", "Terms of service: Commercial", "/legal/commercial-terms"), L("t", "Terms of service: Consumer", "/legal/consumer-terms"), L("t", "Terms of service: US K-12", "/legal/k12-terms"), L("t", "Consumer health data privacy policy", "/legal/consumer-health-data-privacy-policy"), L("t", "Usage policy", "/legal/aup")] },
+export const sintropia = {
+  titulo: "Sintropia",
+  texto: "Sintropia é a tendência de um sistema a se organizar. É o nosso critério: menos ruído, mais sentido, com tecnologia e inteligência artificial a serviço das pessoas.",
+};
+export const heroCta = link("sintropia-cta", "Conheça o estúdio", "/sobre");
+
+export interface DestaqueLinha { label: string; valor: string; link?: SiteLinkDef }
+export interface Destaque { eyebrow: string; titulo: string; texto: string; link: SiteLinkDef; linhas: DestaqueLinha[]; cta: string }
+export const destaques: Destaque[] = [
+  {
+    eyebrow: "O estúdio", titulo: "Construímos o produto inteiro.",
+    texto: "Estratégia, marca, interface e código. Sites, plataformas, SaaS e CRMs que carregam rápido, escalam com o negócio e têm o acabamento de quem pensa em produto.",
+    link: link("d-estudio", "Construímos o produto inteiro.", "/sobre"),
+    linhas: [{ label: "Base", valor: "Passos, MG" }, { label: "Idiomas", valor: "PT · EN · ES" }],
+    cta: "Sobre o estúdio",
+  },
+  {
+    eyebrow: "Fundador", titulo: "Henrique Borges",
+    texto: "Henrique Borges criou o Syntropic Studio para trabalhar onde código, marca e inteligência artificial se encontram. Cursa Ciência da Computação no Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas Gerais e conduz cada projeto de ponta a ponta.",
+    link: link("d-fundador", "Henrique Borges", "/sobre#fundador"),
+    linhas: [{ label: "Formação", valor: "Ciência da Computação" }, { label: "Projetos", valor: "De ponta a ponta" }],
+    cta: "Conheça o fundador",
+  },
+  {
+    eyebrow: "Agenda", titulo: "Recebendo novos projetos.",
+    texto: "Atendemos a partir de Passos, MG, em português, inglês e espanhol. Conte o que você precisa e a gente responde com clareza.",
+    link: link("d-agenda", "Recebendo novos projetos.", "/contato"),
+    linhas: [{ label: "WhatsApp", valor: WHATSAPP, link: link("d-wa", WHATSAPP, WA) }, { label: "Atendimento", valor: "PT · EN · ES" }],
+    cta: "Me chama no WhatsApp",
+  },
 ];
 
 /**
- * Acordeões do menu em tela cheia: conteúdo e ordem próprios (≠ footer), capturados em 2026-11-07.
- * `columns` = coluna esquerda / direita exatamente como aparecem; `privacy` abre a coluna esquerda.
+ * "Conheça": as outras páginas. Arte do catálogo de syntropic-studio (codex/consolidar-arte-original @ 2da9e00),
+ * copiada sem alteração; `estado` vem do catalogo.json e aparece no card enquanto não houver aprovação do Henrique.
  */
+export interface LearnCard { category: SiteLinkDef; link: SiteLinkDef; title: string; body: string; image: string; alt: string; estado: "referencia-aprovada" | "estudo-em-revisao" }
+const ART = "/syntropic/ilustracao";
+export const learnMore: LearnCard[] = [
+  { category: link("lm-servicos-cat", "Serviços", "/servicos"), link: link("lm-servicos", "O que fazemos", "/servicos"), title: "O que fazemos", body: "Sites, sistemas, SaaS e CRMs com inteligência artificial: da arquitetura ao deploy, em um único estúdio.", image: `${ART}/03_estrutura_para_crescer.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-processo-cat", "Como trabalhamos", "/como-trabalhamos"), link: link("lm-processo", "Do conceito ao produto no ar", "/como-trabalhamos"), title: "Do conceito ao produto no ar", body: "Um único estúdio conduz estratégia, marca, interface e código, de ponta a ponta.", image: `${ART}/01_criacao_em_conjunto.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-diag-cat", "Diagnóstico", "/como-trabalhamos#diagnostico"), link: link("lm-diag", "Quero ver o que dá para melhorar", "/como-trabalhamos#diagnostico"), title: "Quero ver o que dá para melhorar", body: "Um diagnóstico grátis: o que já funciona e o que vale fazer primeiro, sem compromisso.", image: `${ART}/02_clareza_para_decidir.png`, alt: "", estado: "estudo-em-revisao" },
+  { category: link("lm-contato-cat", "Contato", "/contato"), link: link("lm-contato", "Me chama no WhatsApp", "/contato"), title: "Me chama no WhatsApp", body: "Uma conversa direta, em português, inglês ou espanhol.", image: `${ART}/02_resposta_na_hora_estudo_v01.png`, alt: "", estado: "estudo-em-revisao" },
+];
+
+/* ───────── footer e menu ───────── */
+export interface FooterGroup { id: string; label: string; items: SiteLinkDef[]; privacy?: boolean }
+export const footerGroups: FooterGroup[] = [
+  { id: "servicos", label: "Serviços", items: [link("f-sv-todos", "Todos os serviços", "/servicos"), ...servicos.map((s) => ({ ...s, id: `f-${s.id}` }))] },
+  { id: "como-trabalhamos", label: "Como trabalhamos", items: [link("f-ct-processo", "Do conceito ao produto no ar", "/como-trabalhamos"), link("f-ct-diag", "Diagnóstico grátis", "/como-trabalhamos#diagnostico")] },
+  { id: "estudio", label: "Estúdio", items: [link("f-sobre", "Sobre o estúdio", "/sobre"), link("f-fundador", "Fundador", "/sobre#fundador"), link("f-contato", "Contato", "/contato")] },
+  { id: "termos", label: "Termos e políticas", privacy: true, items: [link("f-privacidade", "Política de privacidade", "/privacidade"), link("f-termos", "Termos de uso", "/termos")] },
+];
+
 export interface MenuGroup { id: string; label: string; columns: SiteLinkDef[][]; privacy?: boolean }
-const fg = (id: string) => footerGroups.find((g) => g.id === id)!.items;
-const byLabel = (id: string, labels: string[]) => labels.map((l) => fg(id).find((i) => i.label === l) ?? L(id, l, "/"));
-const alternate = (items: SiteLinkDef[]) => [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
-const solutionsMenu = fg("solutions").filter((i) => i.label !== "Managed Agents");
-solutionsMenu.splice(solutionsMenu.findIndex((i) => i.label === "Nonprofits") + 1, 0, L("s", "Sales", `${CL}/solutions/sales`));
-export const menuGroups: MenuGroup[] = [
-  { id: "products", label: "Products", columns: alternate(fg("products")) },
-  { id: "models", label: "Models", columns: [fg("models")] },
-  { id: "solutions", label: "Solutions", columns: alternate(solutionsMenu) },
-  { id: "help", label: "Help and security", columns: [
-    byLabel("help", ["Availability", "Check files", "Regional compliance", "Report abuse"]),
-    [...byLabel("help", ["Security and compliance"]), L("hm", "Status", "https://status.anthropic.com/"), ...byLabel("help", ["Support center"])],
-  ] },
-  { id: "terms", label: "Terms and policies", privacy: true, columns: [
-    byLabel("terms", ["Privacy policy", "Responsible disclosure policy", "Terms of service: Consumer", "Terms of service: Commercial"]),
-    byLabel("terms", ["Legal center", "Consumer health data privacy policy", "Usage policy", "Terms of service: US K-12"]),
-  ] },
-];
+const half = (items: SiteLinkDef[]) => [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
+export const menuGroups: MenuGroup[] = footerGroups.map((g) => ({ id: g.id, label: g.label, privacy: g.privacy, columns: g.items.length > 3 ? half(g.items) : [g.items] }));
 
-// texto alterado no original entre 2026-11-02 e 2026-11-07 (ver docs/research/anthropic-com/10-mudancas-no-original.md)
-export const footerMission = "Anthropic is a Public Benefit Corporation. Our mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity.";
-export const footerLogin = [link("login-claude", "Claude.ai", "https://claude.ai/"), link("login-console", "Claude console", "https://platform.claude.com/")];
-export const socials = [
-  link("social-youtube", "YouTube", "https://www.youtube.com/@anthropic-ai"),
-  link("social-x", "X", "https://x.com/AnthropicAI"),
-  link("social-linkedin", "LinkedIn", "https://www.linkedin.com/company/anthropicresearch"),
-];
-export const cookiePolicy = link("cookie-policy", "here", "https://www.anthropic.com/legal/cookies");
+export const footerMissionTitle = "Design e tecnologia com propósito.";
+export const footerMission = sintropia.texto;
+export const footerContactTitle = "Fale com a gente";
+export const footerLogin = [link("ft-wa", "WhatsApp", WA), link("ft-instagram", "Instagram", "/contato#instagram")];
+export const socials: SiteLinkDef[] = [];
+export const cookiePolicy = link("cookie-policy", "aqui", "/privacidade");
 
-/** Menu em tela cheia (botão hambúrguer) — conteúdo capturado em 2026-11-07. */
+/** Cards da coluna lateral do menu em tela cheia: as mesmas páginas de "Conheça" (não há notícias inventadas). */
 export interface MenuNewsItem { date: string; title: string; category?: SiteLinkDef; link: SiteLinkDef; image: string }
-const news = (date: string, title: string, original: string, image: string, category?: SiteLinkDef): MenuNewsItem => ({
-  date, title, image, category, link: link(`menu-news-${image.replace(/\.jpg$/, "")}`, title, original),
-});
-export const menuNews: MenuNewsItem[] = [
-  news("Nov 6, 2026", "The components of agent memory", "/research/components-of-agent-memory", "menu-agent-memory.jpg"),
-  news("Nov 6, 2026", "Teaching AI to build scientific models", "/research/teaching-ai-to-build-scientific-models", "menu-scientific-models.jpg"),
-  news("Nov 5, 2026", "AI for scientific discovery: How researchers use Claude", "/research/how-researchers-use-claude", "menu-researchers-claude.jpg"),
-  news("Nov 4, 2026", "Investigating vault particles with Claude", "/research/investigating-vault-particles-with-claude", "menu-vault-particles.jpg"),
-  news("Oct 28, 2026", "AI for Science expands to foundations and research institutions", "/news/ai-for-science-expands-foundations-research-institutions", "menu-ai-for-science.jpg", link("menu-news-cat", "Announcements", "/news/announcements")),
-];
-export const menuActions = [
-  link("menu-contact-sales", "Contact Sales", "https://claude.com/contact-sales"),
-  link("menu-download-app", "Download app", "https://claude.com/download"),
-];
+export const menuNews: MenuNewsItem[] = learnMore.map((c) => ({ date: c.category.label, title: c.title, link: { ...c.link, id: `menu-${c.link.id}` }, image: c.image }));
+export const menuActions = [link("menu-whatsapp", "Me chama no WhatsApp", WA)];

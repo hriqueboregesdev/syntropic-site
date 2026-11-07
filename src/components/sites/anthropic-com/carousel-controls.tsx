@@ -11,9 +11,9 @@ export function CarouselControls({ index, count, onPrev, onNext, tone = "light" 
   const base = `grid size-7 place-items-center rounded-lg border transition-colors duration-200 disabled:opacity-40 disabled:pointer-events-none ${btn}`;
   return (
     <div className="flex h-7 items-center justify-between">
-      <button type="button" aria-label="Previous slide" disabled={index === 0} onClick={onPrev} className={base}><ArrowLeft className="size-4" /></button>
+      <button type="button" aria-label="Anterior" disabled={index === 0} onClick={onPrev} className={base}><ArrowLeft className="size-4" /></button>
       <span className="a-mono text-[11px] leading-[16.5px] text-[var(--color-gray-600)]" aria-live="polite">{pad(index + 1)} / {pad(count)}</span>
-      <button type="button" aria-label="Next slide" disabled={index === count - 1} onClick={onNext} className={base}><ArrowRight className="size-4" /></button>
+      <button type="button" aria-label="Próximo" disabled={index === count - 1} onClick={onNext} className={base}><ArrowRight className="size-4" /></button>
     </div>
   );
 }

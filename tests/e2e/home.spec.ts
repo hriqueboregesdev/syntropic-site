@@ -1,12 +1,32 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const COOKIE_KEY = "anthropic-replica-cookie-choice";
-const freeze = "/?collage=final";
+const COOKIE_KEY = "syntropic-cookie-choice";
 
-async function open(page: Page, url = freeze) {
+async function open(page: Page, url = "/") {
   await page.addInitScript((k) => localStorage.setItem(k, "test"), COOKIE_KEY);
   await page.goto(url);
 }
+
+test.describe("home — conteúdo institucional", () => {
+  test("abre falando da empresa (PT): hero, Sintropia, estúdio, fundador e agenda; sem serviços na home", async ({ page }) => {
+    await open(page);
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Design e tecnologia com propósito.");
+    await expect(page.getByRole("heading", { name: "Sintropia" })).toBeVisible();
+    for (const t of ["Construímos o produto inteiro.", "Henrique Borges", "Recebendo novos projetos."]) await expect(page.getByRole("heading", { name: t })).toBeVisible();
+    await expect(page.locator("main #diagnostico")).toHaveCount(0);
+    await expect(page.locator("main")).not.toContainText(/Anthropic|Claude/);
+  });
+
+  test("arte do catálogo inteira (contain) e estudos identificados", async ({ page }) => {
+    await open(page);
+    const imgs = page.locator("main img");
+    await expect(imgs).toHaveCount(5);
+    const fits = await imgs.evaluateAll((els) => els.map((e) => [getComputedStyle(e).objectFit, getComputedStyle(e).filter, getComputedStyle(e).mixBlendMode]));
+    for (const f of fits) expect(f).toEqual(["contain", "none", "normal"]);
+    await expect(page.locator("main .s-estado")).toHaveCount(4);
+  });
+});
 
 test.describe("home — navegação e rede", () => {
   test("sem erros de console, sem requisições externas e sem links externos", async ({ page }) => {
@@ -23,11 +43,11 @@ test.describe("home — navegação e rede", () => {
     expect(hrefs.filter((h) => /^https?:|^\/\//.test(h))).toEqual([]);
   });
 
-  test("links pendentes abrem a rota local de destino pendente", async ({ page }) => {
+  test("rotas preparadas abrem a página de destino pendente", async ({ page }) => {
     await open(page);
-    await page.locator("main article a", { hasText: "Read announcement" }).first().click();
-    await expect(page).toHaveURL(/\/destino-pendente\?ref=%2Fclaude-haiku-5-5/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("ainda não foi reconstruída");
+    await page.locator("main article a", { hasText: "Sobre o estúdio" }).first().click();
+    await expect(page).toHaveURL(/\/destino-pendente\?ref=%2Fsobre/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("ainda não foi implementada");
   });
 
   test("todos os recursos visuais carregam", async ({ page }) => {
@@ -45,45 +65,51 @@ test.describe("home — navegação e rede", () => {
 test.describe("home — header e menu", () => {
   test("dropdowns abrem, trocam, fecham com Esc e clique fora", async ({ page }) => {
     await open(page);
-    const research = page.getByRole("button", { name: "Research", exact: true }).first();
-    const company = page.getByRole("button", { name: "Company", exact: true }).first();
-    await research.click();
-    await expect(research).toHaveAttribute("aria-expanded", "true");
-    await expect(page.locator("#nav-panel-research a")).toHaveCount(9);
-    await company.click();
-    await expect(research).toHaveAttribute("aria-expanded", "false");
-    await expect(company).toHaveAttribute("aria-expanded", "true");
+    const servicos = page.getByRole("button", { name: "Serviços", exact: true }).first();
+    const contato = page.getByRole("button", { name: "Contato", exact: true }).first();
+    await servicos.click();
+    await expect(servicos).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#nav-panel-servicos a")).toHaveCount(7);
+    await contato.click();
+    await expect(servicos).toHaveAttribute("aria-expanded", "false");
+    await expect(contato).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");
-    await expect(company).toHaveAttribute("aria-expanded", "false");
-    await research.click();
+    await expect(contato).toHaveAttribute("aria-expanded", "false");
+    await servicos.click();
     await page.mouse.click(700, 500);
-    await expect(research).toHaveAttribute("aria-expanded", "false");
+    await expect(servicos).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("Company: colunas tituladas e cartões de contato no menu", async ({ page }) => {
+  test("seletor de idioma por extenso: Português, English, Español", async ({ page }) => {
     await open(page);
-    await page.getByRole("button", { name: "Company", exact: true }).first().click();
-    const panel = page.locator("#nav-panel-company");
-    for (const h of ["Who we are", "Join us", "Programs"]) await expect(panel.getByText(h, { exact: true })).toBeVisible();
-    await expect(panel.getByRole("link", { name: "Customers" })).toHaveAttribute("href", /destino-pendente\?ref=https%3A%2F%2Fclaude\.com%2Fcustomers/);
+    await page.getByRole("button", { name: "Português", exact: true }).first().click();
+    const panel = page.locator("#nav-panel-idioma");
+    for (const l of ["Português", "English", "Español"]) await expect(panel.getByRole("link", { name: l })).toBeVisible();
+    await expect(panel.getByRole("link", { name: "English" })).toHaveAttribute("href", /destino-pendente\?ref=%2Fen/);
+  });
+
+  test("Contato: colunas e cartões com dados reais no menu", async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: "Contato", exact: true }).first().click();
+    const panel = page.locator("#nav-panel-contato");
+    for (const h of ["Estúdio", "Fale com a gente", "Redes"]) await expect(panel.getByText(h, { exact: true })).toBeVisible();
     await page.keyboard.press("Escape");
-    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("button", { name: "Abrir menu" }).click();
     const dialog = page.getByRole("dialog", { name: "Menu" });
-    await dialog.getByRole("button", { name: "Company" }).click();
-    await expect(dialog.getByRole("link", { name: /Press/ })).toBeVisible();
-    await expect(dialog.getByRole("link", { name: /Media assets/ })).toHaveAttribute("href", /press-kit/);
+    await dialog.getByRole("button", { name: "Contato" }).click();
+    await expect(dialog.getByText("+55 35 98403-8390")).toBeVisible();
   });
 
   test("header compacto entre 768 e 1099px", async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 });
     await open(page);
-    await expect(page.locator("header").getByRole("link", { name: "News" })).toBeHidden();
-    await expect(page.getByRole("button", { name: "Try Claude" }).first()).toBeVisible();
+    await expect(page.locator("header").getByRole("link", { name: "Sobre" })).toBeHidden();
+    await expect(page.getByRole("button", { name: "Português" }).first()).toBeVisible();
     const logo = await page.locator("header a[data-logo]").first().boundingBox();
     expect(Math.round(logo!.x)).toBe(48);
-    expect(Math.round(logo!.width)).toBeGreaterThan(150); // nome Syntropic (Sora 800 20px); o wordmark original tem 170
+    expect(Math.round(logo!.width)).toBeGreaterThan(150);
     await page.setViewportSize({ width: 1100, height: 768 });
-    await expect(page.locator("header").getByRole("link", { name: "News" })).toBeVisible();
+    await expect(page.locator("header").getByRole("link", { name: "Sobre" })).toBeVisible();
   });
 
   test("nome Syntropic: começa inteiro, recolhe para S/ ao rolar e reabre no topo", async ({ page }) => {
@@ -100,57 +126,38 @@ test.describe("home — header e menu", () => {
     await expect(letter).toHaveCSS("opacity", "1");
   });
 
-  test("?logo=anthropic mantém o logo original para comparação", async ({ page }) => {
-    await page.goto("/?collage=final&logo=anthropic");
-    const word = page.locator("header a[data-logo=anthropic] svg").first();
-    await expect(word).toHaveCSS("opacity", "1");
-    await page.evaluate(() => window.scrollTo(0, 400));
-    await expect(word).toHaveCSS("opacity", "0");
-  });
-
-  test("dropdowns: colunas medidas (Research 5+4, Commitments 4+2) e chevron gira", async ({ page }) => {
+  test("dropdown Serviços em colunas (3 + 4) e chevron gira", async ({ page }) => {
     await open(page);
-    const btn = page.locator("header").getByRole("button", { name: "Commitments" }).first();
+    const btn = page.locator("header").getByRole("button", { name: "Serviços" }).first();
     await btn.click();
-    const panel = page.locator("#nav-panel-commitments");
-    const xs = await panel.getByRole("link").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x)));
-    expect(xs.filter((x) => x === xs[0]).length).toBe(4);
-    expect(await btn.locator("svg").evaluate((e) => getComputedStyle(e).rotate)).toBe("180deg");
+    const xs = await page.locator("#nav-panel-servicos").getByRole("link").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x)));
+    expect(xs.filter((x) => x === xs[0]).length).toBe(3);
+    await expect.poll(() => btn.locator("svg").evaluate((e) => getComputedStyle(e).rotate)).toBe("180deg");
   });
 
-  test("menu em tela cheia: Solutions inclui Sales; Terms abre com Privacy choices", async ({ page }) => {
+  test("menu em tela cheia: abre, trava scroll, expande, Termos com preferências de privacidade, fecha", async ({ page }) => {
     await open(page);
-    await page.getByRole("button", { name: "Open menu" }).click();
-    const dialog = page.getByRole("dialog", { name: "Menu" });
-    await dialog.getByRole("button", { name: "Solutions" }).click();
-    await expect(dialog.getByRole("link", { name: "Sales", exact: true })).toBeVisible();
-    await dialog.getByRole("button", { name: "Terms and policies" }).click();
-    await expect(dialog.getByRole("button", { name: "Privacy choices" })).toBeVisible();
-  });
-
-  test("menu em tela cheia: abre, trava scroll, expande, navega por teclado e fecha", async ({ page }) => {
-    await open(page);
-    const opener = page.getByRole("button", { name: "Open menu" });
+    const opener = page.getByRole("button", { name: "Abrir menu" });
     await opener.click();
     const dialog = page.getByRole("dialog", { name: "Menu" });
     await expect(dialog).toBeVisible();
-    await expect(page.getByRole("button", { name: "Close menu" })).toBeFocused();
+    await expect(page.getByRole("button", { name: "Fechar menu" })).toBeFocused();
     expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe("hidden");
-    const research = dialog.getByRole("button", { name: "Research" });
-    await research.click();
-    await expect(research).toHaveAttribute("aria-expanded", "true");
-    await expect(dialog.locator("#menu-nav-research").getByRole("link", { name: "Alignment" })).toBeVisible();
-    await dialog.getByRole("button", { name: "Products" }).click();
-    await expect(dialog.getByRole("button", { name: "Products" })).toHaveAttribute("aria-expanded", "true");
+    const servicos = dialog.getByRole("button", { name: "Serviços" }).first();
+    await servicos.click();
+    await expect(servicos).toHaveAttribute("aria-expanded", "true");
+    await expect(dialog.locator("#menu-nav-servicos").getByRole("link", { name: "IA e automação" })).toBeVisible();
+    await dialog.getByRole("button", { name: "Termos e políticas" }).click();
+    await expect(dialog.getByRole("button", { name: "Preferências de privacidade" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(opener).toBeFocused();
     expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe("hidden");
   });
 
-  test("coluna de notícias do menu avança em loop com a roda do mouse", async ({ page }) => {
+  test("coluna lateral do menu avança em loop com a roda do mouse", async ({ page }) => {
     await open(page);
-    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("button", { name: "Abrir menu" }).click();
     const first = page.locator('[role=dialog] section a').nth(5);
     const y0 = (await first.boundingBox())!.y;
     await page.mouse.move(300, 400);
@@ -162,84 +169,63 @@ test.describe("home — header e menu", () => {
 test.describe("home — seções", () => {
   test("acordeões do footer abrem e fecham; subitens na linha do gatilho (≥768)", async ({ page }) => {
     await open(page);
-    const btn = page.locator("footer button[aria-controls^=footer-]").nth(3);
+    const btn = page.locator("footer button[aria-controls=footer-estudio]");
     await btn.scrollIntoViewIfNeeded();
     await btn.click();
     await expect(btn).toHaveAttribute("aria-expanded", "true");
-    const region = page.locator("#footer-company");
-    await expect(region.getByRole("link", { name: "Customers" })).toBeVisible();
+    const region = page.locator("#footer-estudio");
+    await expect(region.getByRole("link", { name: "Fundador" })).toBeVisible();
     const [b, first] = [await btn.boundingBox(), await region.locator("li").first().boundingBox()];
     expect(Math.round(first!.y)).toBe(Math.round(b!.y));
-    // como no original, o 1º subitem cobre a metade direita do gatilho: fecha-se clicando no rótulo
     await btn.click({ position: { x: 20, y: 26 } });
     await expect(btn).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("footer: Privacy choices reabre as preferências de cookies; header escurece sobre o footer", async ({ page }) => {
+  test("footer: preferências de privacidade reabrem o banner; header escurece sobre o footer", async ({ page }) => {
     await open(page);
-    await expect(page.getByRole("dialog", { name: "Cookie Settings" })).toBeHidden();
-    const terms = page.locator("footer button[aria-controls=footer-terms]");
+    await expect(page.getByRole("dialog", { name: "Preferências de cookies" })).toBeHidden();
+    const terms = page.locator("footer button[aria-controls=footer-termos]");
     await terms.scrollIntoViewIfNeeded();
     await terms.click();
-    await page.locator("#footer-terms").getByRole("button", { name: "Privacy choices" }).click();
-    await expect(page.getByRole("dialog", { name: "Cookie Settings" })).toBeVisible();
+    await page.locator("#footer-termos").getByRole("button", { name: "Preferências de privacidade" }).click();
+    await expect(page.getByRole("dialog", { name: "Preferências de cookies" })).toBeVisible();
+    // a home é curta: com 900px de altura o footer não chega sob o header; numa janela baixa ele chega
+    await page.getByRole("button", { name: "Aceitar todos" }).click();
+    await page.setViewportSize({ width: 1440, height: 380 });
     await page.evaluate(() => { const f = document.querySelector("footer")!; window.scrollTo(0, f.getBoundingClientRect().top + window.scrollY - 40); });
     await expect(page.locator(".a-header-dark")).toBeVisible();
   });
 
-  test("chip ··· abre Related articles com conteúdo do original; Esc fecha e devolve o foco", async ({ page }) => {
-    await open(page);
-    const chip = page.getByRole("button", { name: "Related to Introducing Claude Sonnet 5.5" });
-    await chip.scrollIntoViewIfNeeded();
-    await chip.click();
-    const pop = page.getByRole("dialog", { name: "Related articles" });
-    await expect(pop).toBeVisible();
-    await expect(pop.getByRole("link", { name: "Introducing Claude Mythos and Fable 5.1" }).first()).toBeVisible();
-    await expect(pop.locator("svg a")).toHaveCount(5);
-    await expect(pop.getByRole("link", { name: /View more/ })).toHaveAttribute("href", /destino-pendente/);
-    await expect(chip).toHaveAttribute("aria-expanded", "true");
-    await page.keyboard.press("Escape");
-    await expect(pop).toBeHidden();
-    await expect(chip).toBeFocused();
-    const box = await pop.count();
-    expect(box).toBe(0);
-  });
-
-  test("pause/play do collage e cookie banner", async ({ page }) => {
-    await page.goto(freeze);
-    await expect(page.getByRole("dialog", { name: "Cookie Settings" })).toBeVisible();
-    await page.getByRole("button", { name: "Accept all cookies" }).click();
-    await expect(page.getByRole("dialog", { name: "Cookie Settings" })).toBeHidden();
-    const toggle = page.getByRole("button", { name: /animation$/ });
-    await toggle.click();
-    await expect(toggle).toHaveAccessibleName(/Pause animation|Play animation/);
-  });
-
-  test("movimento reduzido: collage em estado final e copy visível", async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
-    const page = await ctx.newPage();
-    await page.addInitScript((k) => localStorage.setItem(k, "t"), COOKIE_KEY);
+  test("banner de cookies em PT: aceitar fecha", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#pbr-title")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Play animation" })).toBeVisible();
-    await ctx.close();
+    await expect(page.getByRole("dialog", { name: "Preferências de cookies" })).toBeVisible();
+    await page.getByRole("button", { name: "Aceitar todos" }).click();
+    await expect(page.getByRole("dialog", { name: "Preferências de cookies" })).toBeHidden();
   });
 
-  test("foco por teclado usa o anel azul medido no original", async ({ page }) => {
+  test("palco Sintropia cresce até a largura total ao rolar", async ({ page }) => {
+    await open(page);
+    const stage = page.locator('section[aria-labelledby="sintropia-title"] > div > div').first();
+    const w0 = (await stage.boundingBox())!.width;
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await expect.poll(async () => Math.round((await stage.boundingBox())!.width)).toBeGreaterThan(Math.round(w0));
+  });
+
+  test("foco por teclado usa anel visível", async ({ page }) => {
     await open(page);
     await page.keyboard.press("Tab");
     await page.keyboard.press("Tab");
-    const ring = await page.evaluate(() => { const c = getComputedStyle(document.activeElement as Element); return `${c.outlineStyle} ${c.outlineWidth} ${c.outlineColor}`; });
-    expect(ring).toBe("solid 2px rgb(21, 76, 146)");
+    const ring = await page.evaluate(() => { const c = getComputedStyle(document.activeElement as Element); return `${c.outlineStyle} ${c.outlineWidth}`; });
+    expect(ring).toBe("solid 2px");
   });
 });
 
 test.describe("home — mobile @mobile", () => {
-  test("carrossel do Learn more: contador e botões", async ({ page }) => {
+  test("carrossel do Conheça: contador e botões", async ({ page }) => {
     await open(page);
-    const next = page.getByRole("button", { name: "Next slide" }).first();
+    const next = page.getByRole("button", { name: "Próximo" }).first();
     await next.scrollIntoViewIfNeeded();
-    await expect(page.getByRole("button", { name: "Previous slide" }).first()).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Anterior" }).first()).toBeDisabled();
     await expect(page.getByText("01 / 04")).toBeVisible();
     await next.click();
     await expect(page.getByText("02 / 04")).toBeVisible({ timeout: 4000 });
@@ -256,7 +242,7 @@ test.describe("Syntropic — demonstração de diagnóstico (estudo)", () => {
   for (const width of [360, 768, 1440]) {
     test(`arte inteira 1:1, sem filtro e sem rolagem horizontal em ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      await open(page, "/");
+      await open(page, "/estudos/diagnostico");
       const sec = page.locator("#diagnostico");
       await sec.scrollIntoViewIfNeeded();
       await expect(sec.getByRole("heading", { level: 2 })).toHaveText("Clareza para decidir o próximo passo.");

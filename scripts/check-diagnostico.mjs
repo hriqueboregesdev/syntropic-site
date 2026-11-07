@@ -12,7 +12,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
 const report = [];
 for (const W of [360, 768, 1440]) {
   const p = await b.newPage({ viewport: { width: W, height: 900 } });
-  await p.goto("http://localhost:3101/", { waitUntil: "networkidle" });
+  await p.goto("http://localhost:3101/estudos/diagnostico", { waitUntil: "networkidle" });
   await p.getByRole("button", { name: /Reject/ }).click().catch(() => {});
   const sec = p.locator("#diagnostico");
   await sec.scrollIntoViewIfNeeded();

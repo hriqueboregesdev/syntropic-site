@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SiteLink } from "./site-link";
-import { ChevronDown, External, MarkA, Menu, Search, Wordmark } from "./icons";
+import { ChevronDown, External, Menu } from "./icons";
 import { MenuOverlay } from "./menu-overlay";
 import { SyntropicName, type SyntropicNameMode } from "../syntropic/syntropic-name";
-import { useAnthropicLogo } from "../syntropic/use-logo-choice";
-import { home, navGroups, newsLink, searchLink, type NavGroup, type SiteLinkDef } from "@/config/links";
+import { home, idiomas, navGroups, newsLink, type NavGroup, type SiteLinkDef } from "@/config/links";
 
 function PanelLink({ item, onClose }: { item: SiteLinkDef; onClose: () => void }) {
   return (
@@ -62,7 +61,6 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [darkInset, setDarkInset] = useState<number | null>(null);
   const bucket = useSyncExternalStore(subscribeMq, readBucket, () => "nav" as Bucket);
-  const anthropicLogo = useAnthropicLogo();
   const menuBtnRef = useRef<HTMLButtonElement>(null);
   const closeMenu = () => { setMenuOpen(false); menuBtnRef.current?.focus(); };
   const ref = useRef<HTMLElement>(null);
@@ -91,43 +89,34 @@ export function Header() {
   }, [openId]);
 
   const toggle = (id: string) => setOpenId((cur) => (cur === id ? null : id));
-  const left = navGroups.filter((g) => ["research", "policy", "commitments"].includes(g.id));
-  const right = navGroups.filter((g) => ["company", "try-claude"].includes(g.id));
+  const left = navGroups.filter((g) => g.side === "left");
+  const right = navGroups.filter((g) => g.side === "right");
+  /* seletor de idioma por extenso, sem bandeiras (DESIGN-SYSTEM): mesmo lugar do "Try Claude" da referência */
+  const lang: NavGroup = { id: "idioma", label: "Português", align: "right", side: "right", items: idiomas.map((i) => i.link) };
   const logoMode: SyntropicNameMode = bucket === "nav" && scrolled ? "mark" : "full";
 
   const bar = (dark: boolean) => (
-    <nav className="a-container relative flex h-full items-center justify-between" aria-label={dark ? undefined : "Main"}>
+    <nav className="a-container relative flex h-full items-center justify-between" aria-label={dark ? undefined : "Principal"}>
       <div className="hidden items-center gap-2 nav:flex">
-        <SiteLink to={newsLink} tabIndex={dark ? -1 : undefined} className="a-pill">News</SiteLink>
+        <SiteLink to={newsLink} tabIndex={dark ? -1 : undefined} className="a-pill">{newsLink.label}</SiteLink>
         {left.map((g) => (<NavMenu key={g.id} group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} />))}
       </div>
-      <SiteLink to={home} tabIndex={dark ? -1 : undefined} aria-label={anthropicLogo ? "Anthropic" : "Syntropic Studio"} data-logo={anthropicLogo ? "anthropic" : "syntropic"} className="nav:absolute nav:left-1/2 nav:top-1/2 nav:-translate-x-1/2 nav:-translate-y-1/2">
-        {anthropicLogo ? (
-          /* original: caixa 170×24 a partir de 768px; <1024 mark à esquerda; ≥1100 wordmark que vira mark ao rolar */
-          <span className={`relative block h-6 w-[35px] md:w-[170px] ${dark ? "text-[var(--color-gray-050)]" : "text-[var(--color-gray-950)]"}`}>
-            <Wordmark className={`absolute inset-0 m-auto hidden h-[19px] w-[170px] transition-opacity duration-300 lg:block ${scrolled ? "nav:opacity-0" : "opacity-100"}`} />
-            <MarkA className={`absolute inset-y-0 left-0 my-auto transition-opacity nav:inset-x-0 nav:mx-auto duration-300 lg:opacity-0 ${scrolled ? "nav:opacity-100" : ""}`} />
-          </span>
-        ) : (
-          /* altura 24 como a caixa do logo original; < 1024px só o "S" à esquerda */
-          <>
-            {/* as duas variantes saem no HTML e o CSS escolhe: antes da hidratação o nome completo não estoura 360 px */}
-            <span className="flex h-6 items-center lg:hidden"><SyntropicName mode="mark-left" dark={dark} /></span>
-            <span className="hidden h-6 items-center lg:flex"><SyntropicName mode={logoMode} dark={dark} /></span>
-          </>
-        )}
+      <SiteLink to={home} tabIndex={dark ? -1 : undefined} aria-label="Syntropic Studio, início" data-logo="syntropic" className="nav:absolute nav:left-1/2 nav:top-1/2 nav:-translate-x-1/2 nav:-translate-y-1/2">
+        {/* as duas variantes saem no HTML e o CSS escolhe: antes da hidratação o nome completo não estoura 360 px */}
+        <span className="flex h-6 items-center lg:hidden"><SyntropicName mode="mark-left" dark={dark} /></span>
+        <span className="hidden h-6 items-center lg:flex"><SyntropicName mode={logoMode} dark={dark} /></span>
       </SiteLink>
       <div className="flex items-center gap-2">
-        {right.map((g) => (<div key={g.id} className={g.id === "company" ? "hidden nav:block" : ""}><NavMenu group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} /></div>))}
-        <SiteLink to={searchLink} tabIndex={dark ? -1 : undefined} aria-label="Search" className="a-pill !size-7 !justify-center !p-0"><Search className="size-5" /></SiteLink>
-        <button ref={dark ? undefined : menuBtnRef} type="button" tabIndex={dark ? -1 : undefined} aria-label="Open menu" aria-expanded={menuOpen} aria-haspopup="dialog" className="a-pill !size-7 !justify-center !p-0" onClick={() => { setOpenId(null); setMenuOpen(true); }}><Menu className="size-5" /></button>
+        {right.map((g) => (<div key={g.id} className="hidden nav:block"><NavMenu group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} /></div>))}
+        <NavMenu group={lang} decorative={dark} open={openId === lang.id} onToggle={() => toggle(lang.id)} onClose={() => setOpenId(null)} />
+        <button ref={dark ? undefined : menuBtnRef} type="button" tabIndex={dark ? -1 : undefined} aria-label="Abrir menu" aria-expanded={menuOpen} aria-haspopup="dialog" className="a-pill !size-7 !justify-center !p-0" onClick={() => { setOpenId(null); setMenuOpen(true); }}><Menu className="size-5" /></button>
       </div>
     </nav>
   );
 
   return (
     <header ref={ref} className="sticky top-0 z-40 h-[84px] bg-[var(--color-gray-050)]">
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to main content</a>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Pular para o conteúdo</a>
       {bar(false)}
       {darkInset !== null && (
         <div aria-hidden className="a-header-dark absolute inset-0 bg-[var(--color-gray-950)]" style={{ clipPath: `inset(${darkInset}px 0 0 0)` }}>{bar(true)}</div>

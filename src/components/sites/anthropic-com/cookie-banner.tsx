@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { SiteLink } from "./site-link";
 import { cookiePolicy } from "@/config/links";
 
-const KEY = "anthropic-replica-cookie-choice";
+const KEY = "syntropic-cookie-choice";
 
 const listeners = new Set<() => void>();
 let memory: string | null = null;
@@ -30,15 +30,15 @@ export function CookieBanner() {
   if (!visible) return null;
   const btn = "h-10 rounded-lg border border-white px-4  text-white transition-colors hover:bg-white/15";
   return (
-    <div role="dialog" aria-label="Cookie Settings" className="fixed bottom-2 left-2 right-2 z-50 rounded-3xl bg-[var(--color-gray-950)] p-8 text-white md:left-auto md:right-6 md:w-[440px]">
-      <h2 className=" font-medium leading-[25px]">Cookie Settings</h2>
+    <div role="dialog" aria-label="Preferências de cookies" className="fixed bottom-2 left-2 right-2 z-50 rounded-3xl bg-[var(--color-gray-950)] p-8 text-white md:left-auto md:right-6 md:w-[440px]">
+      <h2 className=" font-medium leading-[25px]">Preferências de cookies</h2>
       <p className="mt-4 text-[0.88em] leading-5">
-        We use cookies to deliver and improve our services, analyze site usage, and if you agree, to customize or personalize your experience and market our services to you. You can read our Cookie Policy <SiteLink to={cookiePolicy} className="underline">here</SiteLink>.
+        Usamos cookies para o site funcionar e, se você concordar, para entender como ele é usado. Você pode ler a nossa política de privacidade <SiteLink to={cookiePolicy} className="underline">aqui</SiteLink>.
       </p>
       <div className="mt-4 grid grid-cols-3 gap-2 md:grid-cols-2">
-        <button type="button" className={`${btn} col-span-1 md:col-span-2`} onClick={() => choose("customize")}><span className="md:hidden">Customize</span><span className="hidden md:inline">Customize cookie settings</span></button>
-        <button type="button" className={btn} onClick={() => choose("reject")}><span className="md:hidden">Reject</span><span className="hidden md:inline">Reject all cookies</span></button>
-        <button type="button" className={`${btn} !bg-white !text-[var(--color-gray-950)] hover:!bg-[var(--color-gray-150)] [transition:background-color_.2s_cubic-bezier(.77,0,.175,1),color_.2s_cubic-bezier(.77,0,.175,1)]`} onClick={() => choose("accept")}><span className="md:hidden">Accept</span><span className="hidden md:inline">Accept all cookies</span></button>
+        <button type="button" className={`${btn} col-span-1 md:col-span-2`} onClick={() => choose("customize")}><span className="md:hidden">Ajustar</span><span className="hidden md:inline">Ajustar preferências</span></button>
+        <button type="button" className={btn} onClick={() => choose("reject")}><span className="md:hidden">Recusar</span><span className="hidden md:inline">Recusar todos</span></button>
+        <button type="button" className={`${btn} !bg-white !text-[var(--color-gray-950)] hover:!bg-[var(--color-gray-150)] [transition:background-color_.2s_cubic-bezier(.77,0,.175,1),color_.2s_cubic-bezier(.77,0,.175,1)]`} onClick={() => choose("accept")}><span className="md:hidden">Aceitar</span><span className="hidden md:inline">Aceitar todos</span></button>
       </div>
     </div>
   );

@@ -4,13 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { SiteLink } from "./site-link";
 import { CarouselControls } from "./carousel-controls";
 import { MenuMarquee, NewsCard } from "./menu-marquee";
-import { ArrowRight, ChevronDown, CloseX, Download, External, LinkedIn, MarkA, Press, Support, XIcon, Youtube } from "./icons";
+import { ArrowRight, ChevronDown, CloseX, External } from "./icons";
 import { openCookieSettings } from "./cookie-banner";
 import { SyntropicName } from "../syntropic/syntropic-name";
-import { useAnthropicLogo } from "../syntropic/use-logo-choice";
-import { home, menuActions, menuGroups, menuNews, navGroups, newsLink, socials, type NavGroup, type SiteLinkDef } from "@/config/links";
+import { home, idiomas, menuActions, menuGroups, menuNews, navGroups, newsLink, type NavGroup, type SiteLinkDef } from "@/config/links";
 
-const socialIcon = { YouTube: Youtube, X: XIcon, LinkedIn } as const;
 
 /** Colunas exatamente como no original (esquerda/direita); `privacy` = botão "Privacy choices" no topo da 1ª coluna. */
 function SubLinks({ columns, onNavigate, tone, privacy }: { columns: SiteLinkDef[][]; onNavigate: () => void; tone: "nav" | "acc"; privacy?: boolean }) {
@@ -19,7 +17,7 @@ function SubLinks({ columns, onNavigate, tone, privacy }: { columns: SiteLinkDef
     <div className="grid grid-cols-2 gap-x-4 py-4">
       {columns.map((col, c) => (
         <ul key={c}>
-          {privacy && c === 0 && (<li><button type="button" onClick={() => { openCookieSettings(); onNavigate(); }} className={`${cls} text-left`}>Privacy choices</button></li>)}
+          {privacy && c === 0 && (<li><button type="button" onClick={() => { openCookieSettings(); onNavigate(); }} className={`${cls} text-left`}>Preferências de privacidade</button></li>)}
           {col.map((l) => (
             <li key={l.id}>
               <SiteLink to={l} onClick={onNavigate} className={cls}>{l.label}{l.kind === "externo" && <External />}</SiteLink>
@@ -32,7 +30,6 @@ function SubLinks({ columns, onNavigate, tone, privacy }: { columns: SiteLinkDef
 }
 const navColumns = (g: NavGroup) => (g.split ? [g.items.slice(0, g.split), g.items.slice(g.split)] : [g.items]);
 
-const contactIcon = { press: Press, support: Support, download: Download } as const;
 
 /** Grupo com colunas tituladas + cartões de contato (Company). */
 function GroupBody({ group, onNavigate }: { group: NavGroup; onNavigate: () => void }) {
@@ -49,14 +46,14 @@ function GroupBody({ group, onNavigate }: { group: NavGroup; onNavigate: () => v
       </div>
       {group.contacts && (
         <ul className="mt-4 grid gap-2 md:grid-cols-3">
-          {group.contacts.map((c) => { const Icon = contactIcon[c.icon]; return (
+          {group.contacts.map((c) => (
             <li key={c.label}>
               <SiteLink to={c.link} onClick={onNavigate} className="block rounded-xl bg-[var(--color-gray-850)] px-4 py-3 text-[11px] leading-[17px] transition-colors duration-150 hover:bg-[var(--color-gray-800)]">
-                <span className="flex items-center gap-3 text-[var(--color-gray-050)]"><Icon className="size-5" />{c.label}</span>
+                <span className="flex items-center gap-3 text-[var(--color-gray-050)]">{c.label}</span>
                 <span className="mt-1.5 block text-[var(--color-gray-500)]">{c.detail}</span>
               </SiteLink>
             </li>
-          ); })}
+          ))}
         </ul>
       )}
     </div>
@@ -72,7 +69,6 @@ function Collapse({ open, id, children }: { open: boolean; id: string; children:
 }
 
 export function MenuOverlay({ onClose }: { onClose: () => void }) {
-  const anthropicLogo = useAnthropicLogo();
   const [openNav, setOpenNav] = useState<string | null>(null);
   const [openAcc, setOpenAcc] = useState<string | null>(null);
   const [tryOpen, setTryOpen] = useState(false);
@@ -98,9 +94,8 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
     return () => { document.body.style.overflow = prevOverflow; document.removeEventListener("keydown", onKey); };
   }, [onClose]);
 
-  const nav = navGroups.filter((g) => g.id !== "try-claude");
+  const nav = navGroups;
   const acc = menuGroups;
-  const tryGroup = navGroups.find((g) => g.id === "try-claude");
   const goStrip = (i: number) => { const ul = stripRef.current; if (!ul) return; const n = Math.max(0, Math.min(menuNews.length - 1, i)); const li = ul.children[n] as HTMLElement; ul.scrollTo({ left: li.offsetLeft - ul.offsetLeft, behavior: "smooth" }); setSlide(n); };
   const itemCls = "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px]";
 
@@ -109,17 +104,17 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
       <h2 id="menu-title" className="sr-only">Menu</h2>
       <MenuMarquee />
       <div className="a-container relative z-10 flex h-[84px] w-full shrink-0 items-center justify-between">
-        <SiteLink to={home} onClick={onClose} aria-label={anthropicLogo ? "Anthropic" : "Syntropic Studio"} data-logo={anthropicLogo ? "anthropic" : "syntropic"} className="md:invisible">
-          {anthropicLogo ? <MarkA /> : <span className="flex h-6 items-center"><SyntropicName mode="mark-left" dark /></span>}
+        <SiteLink to={home} onClick={onClose} aria-label="Syntropic Studio, início" data-logo="syntropic" className="md:invisible">
+          <span className="flex h-6 items-center"><SyntropicName mode="mark-left" dark /></span>
         </SiteLink>
-        <button ref={closeRef} type="button" aria-label="Close menu" onClick={onClose} className="grid size-7 place-items-center rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-950)] text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-800)] focus-visible:outline-[var(--color-sky-interactive,#90c3f6)]"><CloseX /></button>
+        <button ref={closeRef} type="button" aria-label="Fechar menu" onClick={onClose} className="grid size-7 place-items-center rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-950)] text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-800)] focus-visible:outline-[var(--color-sky-interactive,#90c3f6)]"><CloseX /></button>
       </div>
       <div className="relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]">
         <div className="a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16">
-          <nav className="pointer-events-auto flex w-full flex-col md:w-[45%]" aria-label="Menu">
+          <nav className="pointer-events-auto flex w-full flex-col md:w-[45%]" aria-label="Menu do site">
             <div className="flex flex-col gap-4">
-              <SiteLink to={home} onClick={onClose} className={`${itemCls} w-fit text-[var(--color-gray-050)]`}>Home</SiteLink>
-              <SiteLink to={newsLink} onClick={onClose} className={`${itemCls} w-fit text-[var(--color-gray-500)] transition-colors duration-150 hover:text-[var(--color-gray-050)]`}>News</SiteLink>
+              <SiteLink to={home} onClick={onClose} className={`${itemCls} w-fit text-[var(--color-gray-050)]`}>Início</SiteLink>
+              <SiteLink to={newsLink} onClick={onClose} className={`${itemCls} w-fit text-[var(--color-gray-500)] transition-colors duration-150 hover:text-[var(--color-gray-050)]`}>{newsLink.label}</SiteLink>
               {nav.map((g) => {
                 const open = openNav === g.id;
                 return (
@@ -161,23 +156,21 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
               <div className="a-meta flex flex-wrap items-center gap-4">
                 <div className="relative">
                   <button type="button" aria-expanded={tryOpen} onClick={() => setTryOpen((v) => !v)} className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-800)] px-4 text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-750)]">
-                    Try Claude<ChevronDown className="-mr-1 size-4" />
+                    Português<ChevronDown className="-mr-1 size-4" />
                   </button>
-                  {tryOpen && tryGroup && (
+                  {tryOpen && (
                     <ul className="absolute bottom-full left-0 mb-2 min-w-[162px] rounded-2xl border border-[var(--color-gray-700)] bg-[var(--color-gray-800)] p-2.5">
-                      {tryGroup.items.map((l) => (<li key={l.id}><SiteLink to={l} onClick={onClose} className="flex h-7 items-center rounded-lg px-4 hover:bg-[var(--color-gray-750)]">{l.label}</SiteLink></li>))}
+                      {idiomas.map((i) => (<li key={i.code}><SiteLink to={i.link} lang={i.code} onClick={onClose} className="flex h-7 items-center rounded-lg px-4 hover:bg-[var(--color-gray-750)]">{i.label}</SiteLink></li>))}
                     </ul>
                   )}
                 </div>
                 {menuActions.map((l) => (
                   <SiteLink key={l.id} to={l} onClick={onClose} className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-800)] px-4 text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-750)]">
-                    {l.label}{l.id === "menu-contact-sales" && <ArrowRight className="size-4" />}
+                    {l.label}<ArrowRight className="size-4" />
                   </SiteLink>
                 ))}
               </div>
-              <ul className="flex items-center gap-6 text-[var(--color-gray-400)]">
-                {socials.map((s) => { const Icon = socialIcon[s.label as keyof typeof socialIcon]; return (<li key={s.id}><SiteLink to={s} aria-label={s.label} className="block transition-colors duration-150 hover:text-[var(--color-gray-050)]"><Icon className="size-4" /></SiteLink></li>); })}
-              </ul>
+              <p className="a-meta text-[var(--color-gray-500)]">Design e tecnologia com propósito.</p>
             </div>
           </nav>
         </div>
