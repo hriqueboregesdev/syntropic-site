@@ -398,6 +398,17 @@ test.describe("abertura de marca", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await ctx.close();
   });
+
+  test("uma vez por visita: recarregar não repete a abertura", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto("/contato");
+    await expect(page.locator(".s-abre")).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator(".s-abre")).toHaveCount(0);
+    await ctx.close();
+  });
 });
 
 test.describe("celular @mobile", () => {

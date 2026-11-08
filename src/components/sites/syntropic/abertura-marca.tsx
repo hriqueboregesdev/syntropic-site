@@ -3,7 +3,7 @@
  * (a barra se endireita e vira o I), segura o nome e entrega a página. Portada do site "Em breve"
  * (Repositório/site-em-breve/index.html, função abertura()).
  * Roda num script inline no começo do <body>, antes da página pintar: cobre a tela em Ivory já no primeiro quadro.
- * Clique, Esc, Enter ou espaço pulam. Com movimento reduzido não aparece. React 19 ignora o nó extra no <body>.
+ * Roda uma vez por visita (sessionStorage). Clique, Esc, Enter ou espaço pulam. Com movimento reduzido não aparece. React 19 ignora o nó extra no <body>.
  */
 const css = `
 .s-abre{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;cursor:pointer;background:#FAF9F5;color:#141413}
@@ -16,6 +16,8 @@ const css = `
 const js = `(function(){
   /* testes automáticos pulam com window.__semAbertura */
   if (window.__semAbertura || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+  /* uma vez por visita: recarregar ou abrir outra aba na mesma sessão não repete a abertura */
+  try { if (sessionStorage.getItem('s-abertura')) return; sessionStorage.setItem('s-abertura', '1'); } catch (e) {}
   var abre = document.createElement('div');
   abre.className = 's-abre'; abre.setAttribute('aria-hidden', 'true');
   var mk = document.createElement('div'); mk.className = 'mk';

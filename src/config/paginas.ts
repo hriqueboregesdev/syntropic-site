@@ -6,7 +6,7 @@
  */
 import { WHATSAPP } from "./links";
 
-export interface Item { id?: string; titulo: string; texto: string; lista?: { rotulo: string; itens: string[] }[] }
+export interface Item { id?: string; titulo: string; texto: string; href?: string; lista?: { rotulo: string; itens: string[] }[] }
 
 export const sobre = {
   titulo: "Design e tecnologia com propósito.",
@@ -71,7 +71,9 @@ export const contato = {
   cta: "Me chama no WhatsApp",
   rotulo: "Fale com a gente",
   canais: [
-    { id: "whatsapp", titulo: "WhatsApp", texto: WHATSAPP },
+    { id: "whatsapp", titulo: "WhatsApp", texto: WHATSAPP, href: "https://wa.me/5535984038390" },
+    { id: "email", titulo: "E-mail", texto: "contato@syntropicstudio.com.br", href: "mailto:contato@syntropicstudio.com.br" },
+    { id: "instagram", titulo: "Instagram", texto: "@syntropicstudio", href: "https://instagram.com/syntropicstudio" },
     { id: "atendimento", titulo: "Atendimento", texto: "Todo o Brasil, a distância." },
     { id: "idiomas", titulo: "Idiomas", texto: "Português, English, Español." },
     { id: "agenda", titulo: "Agenda", texto: "Recebendo novos projetos." },

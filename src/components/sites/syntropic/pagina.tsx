@@ -30,7 +30,11 @@ export function Grade({ rotulo, itens }: { rotulo: string; itens: Item[] }) {
           {itens.map((it) => (
             <article key={it.titulo} id={it.id} className="scroll-mt-28 border-t border-[var(--color-gray-250)] pt-4">
               <h3 className="s-pg-h3">{it.titulo}</h3>
-              <p className="s-pg-texto mt-2 max-w-[52ch]">{it.texto}</p>
+              <p className="s-pg-texto mt-2 max-w-[52ch]">
+                {it.href ? (
+                  <a href={it.href} className="underline decoration-1 underline-offset-4 hover:decoration-2" {...(it.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{it.texto}</a>
+                ) : it.texto}
+              </p>
               {it.lista && (
                 <dl className="mt-5 grid gap-4 sm:grid-cols-2">
                   {it.lista.map((l) => (
