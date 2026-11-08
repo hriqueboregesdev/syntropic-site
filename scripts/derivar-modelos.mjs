@@ -8,10 +8,10 @@ const jobs = [
   // seção "O que oferecemos" (sem rosto): o topo do modelo mostra uma pessoa, e rosto só entra com autorização escrita
   { de: "climatizacao-1440-inteira.png", para: "climatizacao-computador.jpg", w: 1920, recorte: { left: 0, top: 3560, width: 2880, height: 1800 } },
   { de: "climatizacao-390-inteira.png", para: "climatizacao-celular.jpg", w: 780, recorteCel: true },
-  { de: "provador-1440-dobra.png", para: "provador-computador.jpg", w: 1920 },
-  { de: "provador-390-dobra.png", para: "provador-celular.jpg", w: 780 },
-  { de: "arquitetura-1440-dobra.png", para: "arquitetura-computador.jpg", w: 1920 },
-  { de: "arquitetura-390-dobra.png", para: "arquitetura-celular.jpg", w: 780 },
+  { de: "acervo-vhs-1440-dobra.png", para: "acervo-vhs-computador.jpg", w: 1920 },
+  { de: "solar-1440-dobra.png", para: "solar-computador.jpg", w: 1920 },
+  // Casa Vell: recorte 16:10 abaixo dos rostos das modelos (rostos gerados por imagem, fora da vitrine do estúdio)
+  { de: "casa-vell-1440-dobra.png", para: "casa-vell-computador.jpg", w: 1920, recorte: { left: 1080, top: 676, width: 1800, height: 1124 } },
 ];
 for (const j of jobs) {
   let s = sharp(`${src}/${j.de}`);

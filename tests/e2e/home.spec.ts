@@ -325,40 +325,60 @@ test.describe("palco vivo", () => {
 });
 
 test.describe("/modelos", () => {
-  test("modelos identificados como fictícios, telas reais carregadas, links dos modelos ainda pendentes", async ({ page }) => {
+  test("templates identificados como fictícios, telas reais carregadas, links dos templates", async ({ page }) => {
     await open(page, "/modelos");
-    await expect(page.getByText("Modelo de demonstração · negócio fictício")).toHaveCount(4);
+    await expect(page.getByText("Template · negócio fictício")).toHaveCount(5);
     const imgs = await page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth));
-    expect(imgs.length).toBe(5);
+    expect(imgs.length).toBe(6);
     expect(imgs.every((w) => w > 0)).toBe(true);
-    await expect(page.getByRole("link", { name: "Ateliê Prova" })).toHaveAttribute("href", "/modelos-demo/provador/index.html");
-    await expect(page.getByRole("link", { name: "Ver o modelo" })).toHaveAttribute("href", /destino-pendente\?ref=%2Fmodelos%2Fcaixa-quente/);
+    await expect(page.getByRole("link", { name: "Acervo Leon Vasari" })).toHaveAttribute("href", "/modelos-demo/acervo-vhs/index.html");
+    await expect(page.getByRole("link", { name: "Lume Telhados Solares" })).toHaveAttribute("href", "/modelos-demo/solar/index.html");
+    await expect(page.getByRole("link", { name: "Casa Vell" })).toHaveAttribute("href", "/modelos-demo/casa-vell/index.html");
+    await expect(page.getByRole("link", { name: "Ver o template" })).toHaveAttribute("href", /destino-pendente\?ref=%2Fmodelos%2Fcaixa-quente/);
     await page.goto("/");
     await page.getByRole("button", { name: "Serviços", exact: true }).first().click();
     await expect(page.locator("#nav-panel-servicos").getByRole("link", { name: "Modelos de sites" })).toHaveAttribute("href", "/modelos");
   });
 });
 
-test.describe("modelos de demonstração", () => {
-  test("Ateliê Prova: carrossel troca de look, painel e sacola funcionam", async ({ page }) => {
-    await page.goto("/modelos-demo/provador/index.html");
-    await expect(page.getByRole("heading", { name: "Prove o look." })).toBeVisible();
-    await page.getByRole("button", { name: "Próximo look" }).click();
-    await expect(page.locator(".tick[aria-current=true]")).toHaveAttribute("aria-label", "Look 2: Noite de teatro");
-    await expect(page.locator("[data-itens] .nome").first()).toHaveText("Arranjo de cabelo");
-    await page.getByRole("button", { name: "Adicionar o look completo" }).click();
-    await expect(page.locator("[data-conta]")).toHaveText("3");
-    await expect(page.locator("body")).not.toContainText(/Nike|Jordan/);
-  });
-  test("Traço Arquitetura: faixa anda sozinha e menu abre e fecha", async ({ page }) => {
-    await page.goto("/modelos-demo/arquitetura/index.html");
-    const tr = page.locator("[data-trilho]");
-    const t0 = await tr.evaluate((e) => e.style.transform);
-    await expect.poll(() => tr.evaluate((e) => e.style.transform)).not.toBe(t0);
-    await page.getByRole("button", { name: "Abrir menu" }).click();
-    await expect(page.getByRole("dialog", { name: "Menu" })).toHaveAttribute("aria-hidden", "false");
+test.describe("templates", () => {
+  test("Acervo Leon Vasari: setas trocam o filme e a ficha abre e fecha", async ({ page }) => {
+    await page.goto("/modelos-demo/acervo-vhs/index.html");
+    await expect(page.locator("#c-title")).toHaveText("Meio-Dia em Cinzas");
+    await page.getByRole("button", { name: "Próximo filme" }).click();
+    await expect(page.locator("#c-title")).toHaveText("O Observador");
+    await page.locator("#stage").focus(); // Enter na prateleira abre a ficha (no botão, Enter aciona o botão)
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(page.locator("#d-title")).toHaveText("O Observador");
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog", { name: "Menu", includeHidden: true })).toHaveAttribute("aria-hidden", "true");
-    await expect(page.locator("body")).not.toContainText(/Bespoke/);
+    await expect(page.locator("#sheet")).toBeHidden();
+    await expect(page.locator("body")).toContainText("Template · acervo fictício");
+  });
+  test("Lume: troca para a noite, calculadora em R$ e cotação em 3 passos sem envio", async ({ page }) => {
+    await page.goto("/modelos-demo/solar/index.html");
+    await page.getByRole("button", { name: "Manhã" }).click();
+    await expect(page.locator("body")).not.toHaveClass(/night/);
+    await page.waitForTimeout(1300); // a transição (240 + 820 ms) termina antes de aceitar outra troca
+    await page.getByRole("button", { name: "Noite" }).click();
+    await expect(page.locator("body")).toHaveClass(/night/, { timeout: 5000 });
+    await page.locator("#conta").fill("250");
+    await expect(page.locator("#r7")).toHaveText("R$ 21.000");
+    await page.getByRole("button", { name: "Garantir meus 7 anos" }).click();
+    await page.locator("#cep").fill("13010000");
+    await page.locator("#q-next").click();
+    await page.locator("#q-next").click();
+    await page.getByText("Metálico").click();
+    await page.locator("#contato").fill("teste@exemplo.com");
+    await page.locator("#q-next").click();
+    await expect(page.locator("#es-7")).toHaveText("R$ 21.000");
+    await expect(page.locator("body")).not.toContainText(/Lumen/);
+  });
+  test("Casa Vell: tudo em português, preços em R$ e sacola soma", async ({ page }) => {
+    await page.goto("/modelos-demo/casa-vell/index.html");
+    await expect(page.locator(".wait")).toHaveClass(/gone/);
+    await expect(page.locator("body")).not.toContainText(/Maison|Shop the look|Cart|\$\d/);
+    await page.getByRole("button", { name: "Adicionar Jaqueta de Plumas à sacola" }).click();
+    await expect(page.locator("#cart")).toHaveText("1");
   });
 });

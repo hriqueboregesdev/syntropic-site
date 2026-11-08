@@ -1,18 +1,11 @@
-# Registro de procedência · modelos de demonstração
+# Registro de procedência · templates
 
-Modelos construídos pela Syntropic Studio em 07/11/2026 a partir dos prompts do Henrique ("Outfit Carousel Template" e "Custom Spaces Template"), com **marcas, textos, produtos e preços fictícios** e nenhuma marca de terceiros. Imagens conferidas no Wikimedia Commons em 07/11/2026.
+Templates construídos ou adaptados pela Syntropic Studio em 08/11/2026 a partir de prompts e pacotes do Henrique. Marcas, pessoas, filmes, produtos, números e preços são **fictícios**. Todo o texto está em português.
 
-| Arquivo | Fonte e link | Autor | Licença | Tipo | Alterações | Onde foi usada |
-|---|---|---|---|---|---|---|
-| `provador/img/look-1.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Journal_des_Dames_et_des_Modes_de_modetekenaars_Journal_des_Dames_et_des_Modes,_Costumes_Parisiens,_1913,_No._118_Toilette_de_promenade,_RP-P-2009-1849.jpg) · Journal des Dames et des Modes, 1913, nº 118 | Rijksmuseum | CC0 | arquivo | redimensionada (1400 px de altura) | Ateliê Prova, look 1 |
-| `provador/img/look-2.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Journal_des_Dames_et_des_Modes,_Costumes_Parisiens,_1913,_No._71_Manteau_de_Th%C3%A9%C3%A2tre,_RP-P-2009-1848.jpg) · 1913, nº 71 Manteau de Théâtre | Rijksmuseum | CC0 | arquivo | redimensionada | Ateliê Prova, look 2 |
-| `provador/img/look-3.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Journal_des_Dames_et_des_Modes_de_modetekenaars_Journal_des_Dames_et_des_Modes,_Costumes_Parisiens,_1913,_No._86_Habit_nouveau_par_Kriegck,_RP-P-2009-1847.jpg) · 1913, nº 86 | Rijksmuseum | CC0 | arquivo | redimensionada | Ateliê Prova, look 3 |
-| `provador/img/look-4.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Journal_des_Dames_et_des_Modes,_Costumes_Parisiens,_1913,_No._126_Une_Amazone,_RP-P-2009-1800.jpg) · 1913, nº 126 Une Amazone | Rijksmuseum | CC0 | arquivo | redimensionada | Ateliê Prova, look 4 |
-| `provador/img/look-5.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Journal_des_Dames_et_des_Modes,_Costumes_Parisiens,_1913,_No._117_Veste_de_velours_(..),_RP-P-2009-1793.jpg) · 1913, nº 117 | Rijksmuseum | CC0 | arquivo | redimensionada | Ateliê Prova, look 5 |
-| `provador/img/look-6.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Journal_des_Dames_et_des_Modes_de_modetekenaars_Journal_des_Dames_et_des_Modes,_Costumes_Parisiens,_1913,_No._96_Robe_de_chambre,_RP-P-2009-1779.jpg) · 1913, nº 96 | Rijksmuseum | CC0 | arquivo | redimensionada | Ateliê Prova, look 6 |
-| `arquitetura/img/1.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Mies_van_der_Rohe_photo_Farnsworth_House_Plano_USA_1.jpg) · Farnsworth House | Jack E. Boucher (HABS) | Domínio público | arquivo | redimensionada (1400 px de largura) | Traço Arquitetura, faixa |
-| `arquitetura/img/2.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Mies_van_der_Rohe_photo_Farnsworth_House_Plano_USA_4.jpg) · Farnsworth House | Jack E. Boucher (HABS) | Domínio público | arquivo | redimensionada | Traço Arquitetura, faixa |
-| `arquitetura/img/3.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Mies_van_der_Rohe_photo_Farnsworth_House_Plano_USA_5.jpg) · Farnsworth House | Jack E. Boucher (HABS) | Domínio público | arquivo | redimensionada | Traço Arquitetura, faixa |
-| `arquitetura/img/4.jpg` | [Commons](https://commons.wikimedia.org/wiki/File:Mies_van_der_Rohe_photo_Farnsworth_House_Plano_USA_6.jpg) · Farnsworth House | Jack E. Boucher (HABS) | Domínio público | arquivo | redimensionada | Traço Arquitetura, faixa |
+| Template | Pasta | Origem | Imagens | Alterações |
+|---|---|---|---|---|
+| Acervo Leon Vasari | `acervo-vhs/` | Prompt "Curved VHS Archive" do Henrique | 4 folhas (`img/capas.webp`, `lombadas.webp`, `fix.webp`, `fix2.webp`) geradas no Higgsfield (GPT Image) na conta do Henrique, baixadas dos links do próprio prompt em 08/11/2026 | Nenhuma nas imagens; os cartazes trazem os títulos em inglês e "A Leon Vasari Film" impressos, por isso o site mostra o título em português e o original do cartaz. Fontes Inter Tight, Newsreader e Noto Sans JP (SIL OFL) pelo Google Fonts |
+| Lume Telhados Solares | `solar/` | Prompt "Lumen Roof" do Henrique (empresa rebatizada) | 6 imagens (`img/ceu-*`, `foto-*`, `casa-*`) geradas no Higgsfield na conta do Henrique, baixadas dos links do prompt em 08/11/2026 | Nenhuma nas imagens. Valores em R$, garantia com ressalva da taxa mínima da distribuidora. Fonte Instrument Sans (SIL OFL) pelo Google Fonts. A cotação não envia dados |
+| Casa Vell | `casa-vell/` | Pacote "maison-vell-para-claude.zip" do Henrique (marca original "Maison Vell") | 2 sprites WebP embutidos no HTML, do próprio pacote; as modelos são pessoas geradas por imagem, não pessoas reais | Textos traduzidos, marca rebatizada para Casa Vell, preços em R$. Fontes Inter e Michroma embutidas, licenças em `casa-vell/licencas-fontes/` |
 
-O modelo "Traço Arquitetura" carrega a fonte Geist (SIL OFL) do Google Fonts. Scripts: `scripts/derivar-modelos-demo.mjs`, `scripts/capturar-modelo.mjs`, `scripts/derivar-modelos.mjs`.
+Capturas para a página /modelos: `scripts/capturar-modelo.mjs` e `scripts/derivar-modelos.mjs`. O card da Casa Vell é recortado abaixo dos rostos.

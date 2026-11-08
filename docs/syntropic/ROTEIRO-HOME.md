@@ -187,3 +187,10 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 - **Pendentes, com bloqueio:**
   - Outfit Carousel: a versão publicada é toda da marca Nike. Precisa trocar para uma marca fictícia antes de aparecer.
   - Custom Spaces: existe só como prompt; precisa ser construído.
+
+## /modelos como templates (08/11/2026)
+
+- "Ateliê Prova" trocado pelo **Acervo Leon Vasari** (prompt "Curved VHS Archive"): prateleira curva 3D de 36 fitas, ficha com revelação em tinta, linha do tempo 1955–1990. Títulos em português com o original do cartaz.
+- "Traço Arquitetura" trocado pela **Lume Telhados Solares** (prompt "Lumen Roof", empresa rebatizada): abertura dia/noite com névoa WebGL2 (reserva em CSS), telemetria, calculadora em R$, pilares, casos ilustrativos e cotação em 3 passos sem envio de dados.
+- Entrou a **Casa Vell** (pacote "Maison Vell", traduzido e rebatizado; preços em R$).
+- Página passa a chamar tudo de **template**: etiqueta "Template · negócio fictício", "Mais templates", "Ver o template". Créditos em `public/modelos-demo/ASSETS.md`; prévias em `docs/syntropic/capturas/templates/`.

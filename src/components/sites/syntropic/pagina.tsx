@@ -177,11 +177,11 @@ export function ModeloDestaque({ m, etiqueta, link }: { m: import("@/config/pagi
               ))}
             </dl>
             <p className="s-estado mt-4 inline-block">{etiqueta}</p>
-            <div className="mt-6"><SiteLink to={link} className="s-botao-escuro">Ver o modelo</SiteLink></div>
+            <div className="mt-6"><SiteLink to={link} className="s-botao-escuro">Ver o template</SiteLink></div>
           </div>
           <div className="s-telas">
-            <div className="s-tela-pc"><Image src={m.computador} alt={`Tela do modelo ${m.nome} no computador`} fill sizes="(min-width: 768px) 50vw, 90vw" className="object-cover object-top" /></div>
-            <div className="s-tela-cel"><Image src={m.celular} alt={`Tela do modelo ${m.nome} no celular`} fill sizes="(min-width: 768px) 14vw, 30vw" className="object-cover object-top" /></div>
+            <div className="s-tela-pc"><Image src={m.computador} alt={`Tela do template ${m.nome} no computador`} fill sizes="(min-width: 768px) 50vw, 90vw" className="object-cover object-top" /></div>
+            <div className="s-tela-cel"><Image src={m.celular} alt={`Tela do template ${m.nome} no celular`} fill sizes="(min-width: 768px) 14vw, 30vw" className="object-cover object-top" /></div>
           </div>
         </article>
       </div>
@@ -199,7 +199,7 @@ export function ModelosGrade({ rotulo, itens, etiqueta, links }: { rotulo: strin
           {itens.map((m) => (
             <li key={m.id} id={m.id} className="a-card relative scroll-mt-28">
               <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[var(--color-gray-250)] bg-[var(--s-ivory)]">
-                <Image src={m.computador} alt={`Tela do modelo ${m.nome}`} fill sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw" className="object-cover object-top" />
+                <Image src={m.computador} alt={`Tela do template ${m.nome}`} fill sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw" className="object-cover object-top" />
               </div>
               <p className="a-meta mt-4 text-[var(--s-texto-2)]">{m.tipo}</p>
               <h3 className="a-h3 a-card-title mt-1"><SiteLink to={links[m.id]} className="a-card-link">{m.nome}</SiteLink></h3>

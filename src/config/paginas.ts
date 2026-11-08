@@ -117,36 +117,43 @@ export interface Modelo { id: string; nome: string; tipo: string; texto: string;
 const MOD = "/syntropic/modelos";
 export const modelos = {
   titulo: "Modelos",
-  apoio: "Sites de demonstração feitos pelo estúdio para negócios fictícios. Mostram o acabamento que o seu projeto pode ter.",
+  apoio: "Templates de site criados pelo estúdio para negócios fictícios. São pontos de partida: no seu projeto, cada um ganha a sua marca, os seus textos e as suas imagens.",
   cta: "Fale com a gente",
-  etiqueta: "Modelo de demonstração · negócio fictício",
+  etiqueta: "Template · negócio fictício",
   destaque: {
     id: "caixa-quente", nome: "Caixa Quente Smash", tipo: "Hamburgueria e delivery",
-    texto: "Site completo de hamburgueria, com abertura, cardápio, preparo, entrega e chamada final. Pensado primeiro para o celular.",
+    texto: "Template completo de hamburgueria, com abertura, cardápio, preparo, entrega e chamada final. Pensado primeiro para o celular.",
     computador: `${MOD}/caixa-quente-computador.jpg`, celular: `${MOD}/caixa-quente-celular.jpg`,
     linhas: [{ label: "Seções", valor: "Abertura, cardápio, preparo, entrega" }, { label: "Testado em", valor: "360 a 1600 px" }],
   } as Modelo,
-  rotuloMais: "Mais modelos",
+  rotuloMais: "Mais templates",
   outros: [
     {
       id: "climatizacao", nome: "Climatização", tipo: "Instalação e manutenção de ar-condicionado",
-      texto: "Site para empresas de climatização, com serviços, aplicações, dúvidas frequentes e área de contato.",
+      texto: "Template para empresas de climatização, com serviços, aplicações, dúvidas frequentes e área de contato.",
       computador: `${MOD}/climatizacao-computador.jpg`, celular: `${MOD}/climatizacao-celular.jpg`,
       linhas: [{ label: "Seções", valor: "Serviços, aplicações, dúvidas" }],
     },
     {
-      /* construído pela Syntropic a partir do prompt "Outfit Carousel Template" do Henrique, sem marca de terceiros */
-      id: "atelie-prova", nome: "Ateliê Prova", tipo: "Loja de moda",
-      texto: "Provador de looks em carrossel 3D: cada look mostra as peças, os tamanhos e o preço do conjunto, com sacola.",
-      computador: `${MOD}/provador-computador.jpg`, celular: `${MOD}/provador-celular.jpg`,
-      linhas: [{ label: "Destaque", valor: "Carrossel 3D de looks" }], demo: "/modelos-demo/provador/index.html",
+      /* construído pela Syntropic a partir do prompt "Curved VHS Archive" do Henrique; diretor e filmes fictícios */
+      id: "acervo-leon-vasari", nome: "Acervo Leon Vasari", tipo: "Acervo de cinema",
+      texto: "Fitas VHS numa prateleira curva em 3D. A capa abre uma ficha do filme que surge como tinta, com linha do tempo de 1955 a 1990.",
+      computador: `${MOD}/acervo-vhs-computador.jpg`, celular: `${MOD}/acervo-vhs-computador.jpg`,
+      linhas: [{ label: "Destaque", valor: "Prateleira 3D e ficha em tinta" }], demo: "/modelos-demo/acervo-vhs/index.html",
     },
     {
-      /* construído pela Syntropic a partir do prompt "Custom Spaces Template" do Henrique, com marca e textos próprios */
-      id: "traco-arquitetura", nome: "Traço Arquitetura", tipo: "Estúdio de arquitetura",
-      texto: "Página de apresentação minimalista, com faixa de projetos que corre sozinha e pode ser arrastada.",
-      computador: `${MOD}/arquitetura-computador.jpg`, celular: `${MOD}/arquitetura-celular.jpg`,
-      linhas: [{ label: "Destaque", valor: "Faixa de projetos arrastável" }], demo: "/modelos-demo/arquitetura/index.html",
+      /* construído pela Syntropic a partir do prompt "Lumen Roof" do Henrique; empresa, números e casos fictícios */
+      id: "lume-solar", nome: "Lume Telhados Solares", tipo: "Energia solar",
+      texto: "Abertura que troca a casa entre manhã e noite atrás de uma névoa, telemetria ao vivo, calculadora de economia e cotação em 3 passos.",
+      computador: `${MOD}/solar-computador.jpg`, celular: `${MOD}/solar-computador.jpg`,
+      linhas: [{ label: "Destaque", valor: "Dia e noite com névoa em WebGL" }], demo: "/modelos-demo/solar/index.html",
+    },
+    {
+      /* pacote "Maison Vell" do Henrique, traduzido e rebatizado; marca, peças e preços fictícios */
+      id: "casa-vell", nome: "Casa Vell", tipo: "Moda e lookbook",
+      texto: "Passarela em profundidade: seis looks em fila e, a cada arraste, o próximo vem para a frente com as peças sincronizadas ao lado.",
+      computador: `${MOD}/casa-vell-computador.jpg`, celular: `${MOD}/casa-vell-computador.jpg`,
+      linhas: [{ label: "Destaque", valor: "Passarela com looks em fila" }], demo: "/modelos-demo/casa-vell/index.html",
     },
   ] as Modelo[],
   fechamento: { titulo: "Me fala o nome do seu negócio que eu te mostro o que dá para melhorar.", cta: "Me chama no WhatsApp" },
