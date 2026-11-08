@@ -356,6 +356,7 @@ test.describe("templates", () => {
   test("Acervo Leon Vasari: setas trocam o filme e a ficha abre e fecha", async ({ page }) => {
     await page.goto("/modelos-demo/acervo-vhs/index.html");
     await expect(page.locator("#c-title")).toHaveText("Meio-Dia em Cinzas");
+    await expect(page.locator(".play:visible")).toHaveCount(0); // sem botão de play sobre as fitas
     await page.getByRole("button", { name: "Próximo filme" }).click();
     await expect(page.locator("#c-title")).toHaveText("O Observador");
     await page.locator("#stage").focus(); // Enter na prateleira abre a ficha (no botão, Enter aciona o botão)
