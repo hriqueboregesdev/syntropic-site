@@ -5,7 +5,7 @@ import { Abertura, Grade } from "@/components/sites/syntropic/pagina";
 import { linkWhatsApp } from "@/config/links";
 import { contato } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Contato · Syntropic Studio", description: contato.apoio, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Contato · Syntropic Studio", description: contato.apoio };
 
 export default function Contato() {
   return (

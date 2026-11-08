@@ -11,10 +11,11 @@ const syntropicDisplay = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://syntropicstudio.com.br"),
+  openGraph: { type: "website", locale: "pt_BR", siteName: "Syntropic Studio" },
   title: "Syntropic Studio · Design e tecnologia com propósito",
   description:
     "Estúdio brasileiro de design e tecnologia que constrói o produto inteiro: estratégia, marca, interface e código.",
-  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

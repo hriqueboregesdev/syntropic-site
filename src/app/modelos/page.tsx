@@ -5,7 +5,7 @@ import { AberturaModelos, Fechamento, ModelosVitrine } from "@/components/sites/
 import { linkContato, linkDemo, linkModelo, linkWhatsApp } from "@/config/links";
 import { modelos } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Modelos · Syntropic Studio", description: modelos.apoio, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Modelos · Syntropic Studio", description: modelos.apoio };
 
 /** Molde: anthropic.com/research (abertura) + grade lado a lado. Só heros de templates (negócios fictícios). */
 export default function Modelos() {

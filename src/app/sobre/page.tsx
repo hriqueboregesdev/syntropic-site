@@ -5,7 +5,7 @@ import { Abertura, BlocoCinza, Fechamento, Grade, Listas, Texto } from "@/compon
 import { linkContato, linkWhatsApp } from "@/config/links";
 import { sobre } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Sobre · Syntropic Studio", description: sobre.apoio, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Sobre · Syntropic Studio", description: sobre.apoio };
 
 /** Molde: página "Company" de anthropic.com. */
 export default function Sobre() {

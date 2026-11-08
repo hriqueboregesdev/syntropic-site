@@ -5,7 +5,7 @@ import { Abertura, Fechamento, Passos, Perguntas } from "@/components/sites/synt
 import { linkContato, linkWhatsApp } from "@/config/links";
 import { comoTrabalhamos as ct } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Como trabalhamos · Syntropic Studio", description: ct.apoio, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Como trabalhamos · Syntropic Studio", description: ct.apoio };
 
 /** Molde: seções "How we hire" e FAQ da página Careers de anthropic.com. Textos em rascunho para aprovação. */
 export default function ComoTrabalhamos() {

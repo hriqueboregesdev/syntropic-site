@@ -210,4 +210,4 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 - Voltar para a página "Em breve": `npx wrangler rollback f0c23f25-55e6-4408-8356-c856e2376800`.
 - Abertura obrigatória "S\ → SYNTROPIC STUDIO" ao entrar (portada do site "Em breve"); nome do topo animado em todas as páginas.
 - WhatsApp liberado como link externo (abre em nova aba). As demais rotas previstas caem numa página "Em breve" própria.
-- O site segue fora dos buscadores (`noindex`) até o Henrique confirmar os textos pendentes.
+- Liberado para buscadores em 08/11/2026 (robots.txt e sitemap.xml); só a página "Em breve" segue com noindex.

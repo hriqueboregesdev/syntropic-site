@@ -5,7 +5,7 @@ import { Abertura, Fechamento, Grade } from "@/components/sites/syntropic/pagina
 import { linkContato, linkWhatsApp } from "@/config/links";
 import { servicos } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Serviços · Syntropic Studio", description: servicos.apoio, robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Serviços · Syntropic Studio", description: servicos.apoio };
 
 export default function Servicos() {
   return (
