@@ -211,3 +211,14 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 - Abertura obrigatória "S\ → SYNTROPIC STUDIO" ao entrar (portada do site "Em breve"); nome do topo animado em todas as páginas.
 - WhatsApp liberado como link externo (abre em nova aba). As demais rotas previstas caem numa página "Em breve" própria.
 - Liberado para buscadores em 08/11/2026 (robots.txt e sitemap.xml); só a página "Em breve" segue com noindex.
+
+## Pente fino no celular (08/11/2026)
+
+- Auditoria em 320, 375, 390 e 430 px (Chromium com emulação de celular) e no WebKit com iPhone SE, 13 e 15 Pro Max: sem rolagem lateral, sem erros, abertura de marca rodando.
+- Topo do celular: nome inteiro "Syntropic Studio" que recolhe em "S/" ao rolar; idioma passa para o menu; botão do menu 40×40.
+- Alvos de toque: setas do carrossel 40×40, links do rodapé com 40 px de altura, nome inteiro no rodapé.
+- /modelos: no celular os cards mostram a tela de celular de cada template (4:5).
+- Acervo: legenda e linha do tempo não se encostam em celulares baixos; selo curto "Template".
+- Casa Vell: textos de 11–12 px e botões de salvar/sacola com área de toque maior.
+- iOS: sem flash de toque e sem aumento automático de texto.
+- Limite conhecido: o WebKit de teste do Linux não desenha perspectiva 3D (vale para qualquer site); a prateleira do Acervo precisa ser vista num iPhone real.

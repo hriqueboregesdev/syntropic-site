@@ -130,12 +130,14 @@ test.describe("home — header e menu", () => {
   test("nome Syntropic: começa inteiro, recolhe para S/ ao rolar e reabre no topo", async ({ page }) => {
     await open(page);
     const logo = page.locator("header a[data-logo=syntropic]").first();
-    await expect(logo.locator(".s-name[data-mode]")).toHaveCSS("font-weight", "800");
-    const letter = logo.locator(".s-name-letter").first();
+    // o link tem duas variantes do nome (celular e computador); vale a que está visível
+    const nome = logo.locator(".s-name[data-mode]:visible");
+    await expect(nome).toHaveCSS("font-weight", "800");
+    const letter = nome.locator(".s-name-letter").first();
     await expect(letter).toHaveCSS("opacity", "1");
     await page.evaluate(() => window.scrollTo(0, 400));
-    await expect(logo.locator("[data-mode]")).toHaveAttribute("data-mode", "mark");
-    await expect(logo.locator(".s-name-slash")).toHaveCSS("opacity", "1");
+    await expect(nome).toHaveAttribute("data-mode", "mark");
+    await expect(nome.locator(".s-name-slash")).toHaveCSS("opacity", "1");
     await expect(letter).toHaveCSS("opacity", "0");
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(letter).toHaveCSS("opacity", "1");
@@ -331,11 +333,12 @@ test.describe("palco vivo", () => {
 test.describe("/modelos", () => {
   test("só heros de templates fictícios, lado a lado, com vaga \"em breve\" e nome animado no topo", async ({ page }) => {
     await open(page, "/modelos");
-    await expect(page.locator('header [data-logo="syntropic"] .is-full')).toBeVisible();
+    await expect(page.locator('header [data-logo="syntropic"] .is-full:visible')).toBeVisible();
     await page.mouse.wheel(0, 900);
-    await expect(page.locator('header [data-logo="syntropic"] .is-mark')).toBeVisible(); // nome animado igual à home
+    await expect(page.locator('header [data-logo="syntropic"] .is-mark:visible')).toBeVisible(); // nome animado igual à home
     await expect(page.getByText("Template · negócio fictício")).toHaveCount(3);
-    const imgs = await page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth));
+    // no computador aparecem as 3 telas 16:10 (as de celular ficam ocultas)
+    const imgs = await page.locator("main img:visible").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth));
     expect(imgs.length).toBe(3);
     expect(imgs.every((w) => w > 0)).toBe(true);
     await expect(page.getByRole("link", { name: "Caixa Quente Smash" })).toHaveAttribute("href", "/modelos-demo/caixa-quente/index.html");
@@ -393,5 +396,20 @@ test.describe("abertura de marca", () => {
     await expect(abre).toHaveCount(0, { timeout: 9000 });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await ctx.close();
+  });
+});
+
+test.describe("celular @mobile", () => {
+  test("topo com nome inteiro que recolhe ao rolar, botões de toque confortáveis e cards com tela de celular", async ({ page }) => {
+    await page.addInitScript(() => Object.assign(window, { __semAbertura: true }));
+    await page.goto("/modelos");
+    await expect(page.locator('header [data-logo="syntropic"] .is-full:visible')).toBeVisible();
+    const menu = await page.getByRole("button", { name: "Abrir menu" }).boundingBox();
+    expect(menu!.width).toBeGreaterThanOrEqual(40);
+    const imgs = await page.locator("main img:visible").evaluateAll((els) => els.map((e) => e.getAttribute("src") ?? ""));
+    expect(imgs.every((s) => s.includes("-celular.jpg"))).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    await page.mouse.wheel(0, 900);
+    await expect(page.locator('header [data-logo="syntropic"] .is-mark:visible')).toBeVisible();
   });
 });

@@ -11,12 +11,17 @@ const jobs = [
 ];
 const b = await chromium.launch({ executablePath: join(root, d, "chrome-linux64", "chrome") });
 for (const j of jobs) {
-  const p = await b.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
-  await p.goto(`http://localhost:3101${j.url}`, { waitUntil: "networkidle" });
-  await p.evaluate(() => document.fonts.ready);
-  await p.waitForTimeout(2000);
-  const r = await sharp(await p.screenshot()).resize({ width: 1920 }).jpeg({ quality: 84, mozjpeg: true }).toFile(`public/syntropic/modelos/${j.para}`);
-  console.log(j.para, r.width, r.height, r.size);
-  await p.close();
+  // computador (1440×900) e celular (390×844, card 4:5 cortado do topo)
+  for (const [W, H, saida, larg, corte] of [[1440, 900, j.para, 1920, null], [390, 844, j.para.replace("-capa.jpg", "-celular.jpg"), 780, { left: 0, top: 0, width: 780, height: 975 }]]) {
+    const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2, isMobile: W < 500, hasTouch: W < 500 });
+    await p.goto(`http://localhost:3101${j.url}`, { waitUntil: "networkidle" });
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(2000);
+    let img = sharp(await p.screenshot());
+    if (corte) img = img.extract(corte);
+    const r = await img.resize({ width: larg }).jpeg({ quality: 84, mozjpeg: true }).toFile(`public/syntropic/modelos/${saida}`);
+    console.log(saida, r.width, r.height, r.size);
+    await p.close();
+  }
 }
 await b.close();

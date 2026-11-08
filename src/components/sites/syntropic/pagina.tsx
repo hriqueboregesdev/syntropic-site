@@ -199,8 +199,12 @@ export function ModelosVitrine({ itens, etiqueta, links, breve }: {
         <ul className="grid gap-x-4 gap-y-12 md:grid-cols-2 md:gap-y-16">
           {itens.map((m) => (
             <li key={m.id} id={m.id} className="a-card group relative scroll-mt-28">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[var(--color-gray-250)] bg-[var(--s-ivory)]">
-                <Image src={m.computador} alt={`Abertura do template ${m.nome}`} fill sizes="(min-width: 768px) 46vw, 92vw" className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.015]" />
+              {/* celular: a tela do template no celular (4:5); a partir de 768 px, a tela do computador (16:10) */}
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-[var(--color-gray-250)] bg-[var(--s-ivory)] md:hidden">
+                <Image src={m.celular} alt={`Abertura do template ${m.nome} no celular`} fill sizes="92vw" className="object-cover object-top" />
+              </div>
+              <div className="relative hidden aspect-[16/10] overflow-hidden rounded-xl border border-[var(--color-gray-250)] bg-[var(--s-ivory)] md:block">
+                <Image src={m.computador} alt={`Abertura do template ${m.nome}`} fill sizes="46vw" className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.015]" />
               </div>
               <div className="mt-5 flex items-start justify-between gap-6">
                 <div className="min-w-0">

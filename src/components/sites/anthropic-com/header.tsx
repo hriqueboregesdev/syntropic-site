@@ -102,15 +102,16 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
         <SiteLink to={newsLink} tabIndex={dark ? -1 : undefined} className="a-pill">{newsLink.label}</SiteLink>
         {left.map((g) => (<NavMenu key={g.id} group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} />))}
       </div>
-      <SiteLink to={home} tabIndex={dark ? -1 : undefined} aria-label="Syntropic Studio, início" data-logo="syntropic" className="nav:absolute nav:left-1/2 nav:top-1/2 nav:-translate-x-1/2 nav:-translate-y-1/2">
+      <SiteLink to={home} tabIndex={dark ? -1 : undefined} aria-label="Syntropic Studio, início" data-logo="syntropic" className="max-lg:-my-2 max-lg:py-2 nav:absolute nav:left-1/2 nav:top-1/2 nav:-translate-x-1/2 nav:-translate-y-1/2">
         {/* as duas variantes saem no HTML e o CSS escolhe: antes da hidratação o nome completo não estoura 360 px */}
-        <span className="flex h-6 items-center lg:hidden"><SyntropicName mode="mark-left" dark={dark} /></span>
+        {/* celular/tablet: nome inteiro à esquerda que recolhe em "S/" ao rolar, como no computador */}
+        <span className="flex h-10 items-center lg:hidden"><SyntropicName mode={recolher && scrolled ? "mark" : "full"} esquerda dark={dark} /></span>
         <span className="hidden h-6 items-center lg:flex"><SyntropicName mode={logoMode} dark={dark} /></span>
       </SiteLink>
       <div className="flex items-center gap-2">
         {right.map((g) => (<div key={g.id} className="hidden nav:block"><NavMenu group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} /></div>))}
-        <NavMenu group={lang} decorative={dark} open={openId === lang.id} onToggle={() => toggle(lang.id)} onClose={() => setOpenId(null)} />
-        <button ref={dark ? undefined : menuBtnRef} type="button" tabIndex={dark ? -1 : undefined} aria-label="Abrir menu" aria-expanded={menuOpen} aria-haspopup="dialog" className="a-pill !size-7 !justify-center !p-0" onClick={() => { setOpenId(null); setMenuOpen(true); }}><Menu className="size-5" /></button>
+        <div className="hidden sm:block"><NavMenu group={lang} decorative={dark} open={openId === lang.id} onToggle={() => toggle(lang.id)} onClose={() => setOpenId(null)} /></div>
+        <button ref={dark ? undefined : menuBtnRef} type="button" tabIndex={dark ? -1 : undefined} aria-label="Abrir menu" aria-expanded={menuOpen} aria-haspopup="dialog" className="a-pill !size-10 !justify-center !p-0 sm:!size-7" onClick={() => { setOpenId(null); setMenuOpen(true); }}><Menu className="size-5" /></button>
       </div>
     </nav>
   );

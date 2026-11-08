@@ -20,7 +20,8 @@ const SLASH_GAP = 1; // px entre o S e a barra no "S/"
 
 type Geo = { sShift: number; slashFull: number; slashMark: number };
 
-export function SyntropicName({ mode, className = "", dark }: { mode: SyntropicNameMode; className?: string; dark?: boolean }) {
+/** esquerda: no "S/" recolhido, encosta à esquerda da caixa (topo do celular) em vez de centralizar. */
+export function SyntropicName({ mode, className = "", dark, esquerda = false }: { mode: SyntropicNameMode; className?: string; dark?: boolean; esquerda?: boolean }) {
   const boxRef = useRef<HTMLSpanElement>(null);
   const sRef = useRef<HTMLSpanElement>(null);
   const gapRef = useRef<HTMLSpanElement>(null);
@@ -33,7 +34,7 @@ export function SyntropicName({ mode, className = "", dark }: { mode: SyntropicN
     if (!box || !s || !gap || !slash) return;
     const measure = () => {
       const sw = s.offsetWidth, slw = slash.offsetWidth;
-      const markLeft = box.offsetWidth / 2 - (sw + SLASH_GAP + slw) / 2; // "S/" centralizado na caixa do nome
+      const markLeft = esquerda ? 0 : box.offsetWidth / 2 - (sw + SLASH_GAP + slw) / 2; // "S/" centralizado (ou à esquerda) na caixa do nome
       setGeo({
         sShift: markLeft - s.offsetLeft,
         slashFull: gap.offsetLeft + gap.offsetWidth / 2 - slw / 2,
@@ -45,7 +46,7 @@ export function SyntropicName({ mode, className = "", dark }: { mode: SyntropicN
     document.fonts?.ready.then(measure).catch(() => {});
     const ro = new ResizeObserver(measure); ro.observe(box);
     return () => { ro.disconnect(); cancelAnimationFrame(raf); };
-  }, []);
+  }, [esquerda]);
 
   const ink = dark ? "var(--color-gray-050)" : "var(--color-gray-950)";
   const ghost = dark ? "var(--color-gray-600)" : "var(--color-gray-400)";

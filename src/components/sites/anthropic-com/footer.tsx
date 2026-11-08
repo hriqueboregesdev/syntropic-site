@@ -63,10 +63,10 @@ export function Footer() {
   return (
     <footer ref={ref} className="theme-slate relative -mt-px bg-[var(--color-gray-950)] pb-[81px] pt-12 text-[var(--color-gray-400)] md:pt-20">
       <div className="a-container grid gap-y-10 md:grid-cols-12 md:gap-x-4 md:gap-y-0">
-        <div className={`max-md:mb-[69px] md:col-span-4 md:col-start-1 md:row-start-1 min-[1512px]:col-span-3 self-start transition-opacity duration-150 ease-out ${underNav ? "pointer-events-none opacity-0" : ""}`}>
-          {/* nome completo a partir de 768 px (pedido do Henrique), só "S/" no celular; nome em Ivory sobre o fundo escuro */}
+        <div className={`max-md:mb-8 md:col-span-4 md:col-start-1 md:row-start-1 min-[1512px]:col-span-3 self-start transition-opacity duration-150 ease-out ${underNav ? "pointer-events-none opacity-0" : ""}`}>
+          {/* nome completo em todas as larguras (o celular é o foco, pedido do Henrique); nome em Ivory sobre o fundo escuro */}
             <SiteLink to={home} aria-label="Syntropic Studio, início" data-logo="syntropic" className="inline-block">
-              <span className="flex h-6 items-center md:hidden"><SyntropicName mode="mark-left" dark /></span>
+              <span className="flex h-6 items-center md:hidden"><SyntropicName mode="full" dark /></span>
               <span className="hidden h-6 items-center md:flex"><SyntropicName mode="full" dark /></span>
             </SiteLink>
         </div>
@@ -82,7 +82,7 @@ export function Footer() {
             <h3 className="a-meta text-[var(--color-gray-050)]">{footerContactTitle}</h3>
             <ul className="mt-1">
               {footerLogin.map((l) => (
-                <li key={l.id}><SiteLink to={l} className="inline-flex items-center gap-1.5 a-meta text-[var(--color-gray-500)] transition-colors duration-150 hover:text-white">{l.label}<External /></SiteLink></li>
+                <li key={l.id}><SiteLink to={l} className="inline-flex min-h-10 items-center gap-1.5 a-meta text-[var(--color-gray-500)] transition-colors duration-150 hover:text-white md:min-h-0">{l.label}<External /></SiteLink></li>
               ))}
             </ul>
           </section>
