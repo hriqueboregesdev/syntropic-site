@@ -21,7 +21,7 @@ export interface SiteLinkDef {
 }
 
 /** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
-export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos"];
+export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos", "/privacidade", "/termos"];
 const implementada = (original: string) => ROTAS_IMPLEMENTADAS.includes(original.split("#")[0]);
 /** Links externos liberados para o site publicado (08/11/2026): só o WhatsApp do estúdio. */
 const externoLiberado = (original: string) => /^https:\/\/wa\.me\//.test(original);
@@ -128,7 +128,19 @@ export const heroCta = link("sintropia-cta", "Conheça o estúdio", "/sobre");
 export interface DestaqueLinha { label: string; valor: string; link?: SiteLinkDef }
 export interface Destaque { eyebrow: string; titulo: string; texto: string; link: SiteLinkDef; linhas: DestaqueLinha[]; cta: string }
 /** Novidades (função dos "Announcements" da referência): vazio até existirem anúncios reais com data. Com a lista vazia a seção não aparece. */
-export const destaques: Destaque[] = [];
+/* 08/11/2026 (Henrique pediu que a home diga o que o estúdio faz): as três frentes de /servicos, no lugar dos anúncios da referência. Sem preço. */
+const conversa = (id: string, assunto: string) => link(id, "Conversar no WhatsApp", `${WA}?text=${encodeURIComponent(`Olá! Quero conversar sobre ${assunto}.`)}`);
+export const destaques: Destaque[] = [
+  { eyebrow: "Sites", titulo: "Sites que trazem clientes", texto: "Site institucional, loja virtual ou página de campanha, rápido no celular e pronto para aparecer no Google.",
+    link: link("dq-sites", "Sites", "/servicos#sites"), cta: "Ver o que inclui",
+    linhas: [{ label: "Para", valor: "Negócios locais e marcas" }, { label: "Orçamento", valor: "Sem compromisso", link: conversa("dq-sites-wa", "um site") }] },
+  { eyebrow: "Sistemas", titulo: "Sistemas sob medida", texto: "Agendamento, portal do cliente, painel de gestão e relatórios, desenhados para o jeito que a sua empresa trabalha.",
+    link: link("dq-sistemas", "Sistemas", "/servicos#sistemas"), cta: "Ver o que inclui",
+    linhas: [{ label: "Para", valor: "Rotinas que vivem em planilha" }, { label: "Orçamento", valor: "Sem compromisso", link: conversa("dq-sistemas-wa", "um sistema") }] },
+  { eyebrow: "SaaS e CRM", titulo: "Produtos e CRM", texto: "Produtos por assinatura e CRMs com funil, automações e cobrança, da primeira versão ao crescimento.",
+    link: link("dq-saas", "SaaS e CRM", "/servicos#saas-crm"), cta: "Ver o que inclui",
+    linhas: [{ label: "Para", valor: "Quem vende e acompanha clientes" }, { label: "Orçamento", valor: "Sem compromisso", link: conversa("dq-saas-wa", "um SaaS ou CRM") }] },
+];
 
 /**
  * "Como pensamos" (função do "Learn more" da referência: páginas permanentes de valores, sem tom de venda). Arte do catálogo de syntropic-studio (codex/consolidar-arte-original @ 2da9e00),
@@ -163,7 +175,7 @@ export const footerGroups: FooterGroup[] = [
   { id: "servicos", label: "Serviços", items: [link("f-sv-todos", "Todos os serviços", "/servicos"), ...servicos.map((s) => ({ ...s, id: `f-${s.id}` }))] },
   { id: "como-trabalhamos", label: "Como trabalhamos", items: [link("f-ct-processo", "Do conceito ao produto no ar", "/como-trabalhamos"), link("f-ct-diag", "Diagnóstico grátis", "/como-trabalhamos#diagnostico")] },
   { id: "estudio", label: "Estúdio", items: [link("f-modelos", "Modelos", "/modelos"), link("f-sobre", "Sobre o estúdio", "/sobre"), link("f-fundador", "Fundador", "/sobre#fundador"), link("f-contato", "Contato", "/contato")] },
-  { id: "termos", label: "Termos e políticas", privacy: true, items: [link("f-privacidade", "Política de privacidade", "/privacidade"), link("f-termos", "Termos de uso", "/termos")] },
+  { id: "termos", label: "Termos e políticas", items: [link("f-privacidade", "Política de privacidade", "/privacidade"), link("f-termos", "Termos de uso", "/termos")] },
 ];
 
 export interface MenuGroup { id: string; label: string; columns: SiteLinkDef[][]; privacy?: boolean }

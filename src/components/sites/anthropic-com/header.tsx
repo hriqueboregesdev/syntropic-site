@@ -5,7 +5,7 @@ import { SiteLink } from "./site-link";
 import { ChevronDown, External, Menu } from "./icons";
 import { MenuOverlay } from "./menu-overlay";
 import { SyntropicName, type SyntropicNameMode } from "../syntropic/syntropic-name";
-import { home, idiomas, navGroups, newsLink, type NavGroup, type SiteLinkDef } from "@/config/links";
+import { home, navGroups, newsLink, type NavGroup, type SiteLinkDef } from "@/config/links";
 
 function PanelLink({ item, onClose }: { item: SiteLinkDef; onClose: () => void }) {
   return (
@@ -92,8 +92,7 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
   const toggle = (id: string) => setOpenId((cur) => (cur === id ? null : id));
   const left = navGroups.filter((g) => g.side === "left");
   const right = navGroups.filter((g) => g.side === "right");
-  /* seletor de idioma por extenso, sem bandeiras (DESIGN-SYSTEM): mesmo lugar do "Try Claude" da referência */
-  const lang: NavGroup = { id: "idioma", label: "Português", align: "right", side: "right", items: idiomas.map((i) => i.link) };
+  /* seletor de idioma sai até existirem as versões EN e ES (antes levava a uma página "Em breve") */
   const logoMode: SyntropicNameMode = recolher && bucket === "nav" && scrolled ? "mark" : "full";
 
   const bar = (dark: boolean) => (
@@ -110,7 +109,6 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
       </SiteLink>
       <div className="flex items-center gap-2">
         {right.map((g) => (<div key={g.id} className="hidden nav:block"><NavMenu group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} /></div>))}
-        <div className="hidden sm:block"><NavMenu group={lang} decorative={dark} open={openId === lang.id} onToggle={() => toggle(lang.id)} onClose={() => setOpenId(null)} /></div>
         <button ref={dark ? undefined : menuBtnRef} type="button" tabIndex={dark ? -1 : undefined} aria-label="Abrir menu" aria-expanded={menuOpen} aria-haspopup="dialog" className="a-pill !size-10 !justify-center !p-0 sm:!size-7" onClick={() => { setOpenId(null); setMenuOpen(true); }}><Menu className="size-5" /></button>
       </div>
     </nav>

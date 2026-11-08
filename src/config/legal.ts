@@ -1,0 +1,78 @@
+/**
+ * Política de privacidade e termos de uso publicados no site (08/11/2026).
+ * Base: Repositório/docs/juridico/publicos/ (rascunhos de 31/10/2026), adaptados ao site atual:
+ * hospedagem na Cloudflare, sem configurador, sem cookies. Pendente: revisão de advogado e CNPJ.
+ */
+export interface Secao { titulo: string; paragrafos: string[] }
+export interface DocumentoLegal { titulo: string; apoio: string; atualizado: string; secoes: Secao[] }
+
+const CONTATO = "contato@syntropicstudio.com.br";
+
+export const privacidade: DocumentoLegal = {
+  titulo: "Política de privacidade",
+  apoio: "Quais dados tratamos quando você visita o site ou fala com a gente, por quê, por quanto tempo e quais são os seus direitos.",
+  atualizado: "8 de novembro de 2026",
+  secoes: [
+    { titulo: "Quem somos", paragrafos: [
+      "Syntropic Studio, estúdio de design e tecnologia representado por Henrique Borges, Passos, Minas Gerais, Brasil. Somos os controladores dos dados tratados neste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).",
+      `Contato para assuntos de privacidade: ${CONTATO}.`,
+    ] },
+    { titulo: "O que coletamos e por quê", paragrafos: [
+      "Ao navegar: dados técnicos registrados pela hospedagem, como endereço IP, navegador, páginas acessadas, data e hora. Servem para manter o site no ar e seguro (legítimo interesse, art. 7º, IX). Medimos as visitas de forma agregada, sem cookies e sem identificar você.",
+      "Ao falar com a gente pelo WhatsApp ou por e-mail: nome, número ou e-mail e o que você escrever. Servem para responder e preparar uma proposta (procedimentos preliminares a contrato, art. 7º, V).",
+      "Se você virar cliente: dados de identificação e cobrança e as conversas do projeto, para executar o contrato e cumprir obrigações legais (art. 7º, II e V).",
+      "Não vendemos dados pessoais, não usamos rastreadores de publicidade e não tomamos decisões automatizadas sobre você.",
+    ] },
+    { titulo: "Cookies", paragrafos: [
+      "Este site não usa cookies. O único registro guardado no seu navegador é uma marcação temporária para a abertura animada não se repetir durante a mesma visita; ela some quando você fecha a aba.",
+    ] },
+    { titulo: "Com quem compartilhamos", paragrafos: [
+      "Somente com fornecedores necessários para operar: Cloudflare (hospedagem, segurança e medição agregada de visitas), WhatsApp/Meta (quando você escolhe conversar por lá) e o provedor de e-mail do domínio. Alguns ficam fora do Brasil; nesses casos a transferência segue as garantias do art. 33 da LGPD.",
+      "Também compartilhamos com contador e autoridades quando a lei exigir.",
+    ] },
+    { titulo: "Por quanto tempo guardamos", paragrafos: [
+      "Registros técnicos: pelo prazo da hospedagem e, quando aplicável, o mínimo exigido pelo Marco Civil da Internet. Conversas de quem não fechou projeto: até 12 meses após o último contato. Dados de clientes: durante o contrato e pelos prazos legais, em regra 5 anos.",
+    ] },
+    { titulo: "Seus direitos", paragrafos: [
+      "Você pode pedir confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamentos e revogação de consentimento (art. 18 da LGPD). Pessoas na União Europeia também têm os direitos do GDPR.",
+      `Para exercer qualquer direito, escreva para ${CONTATO}. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (gov.br/anpd).`,
+    ] },
+    { titulo: "Segurança", paragrafos: [
+      "Usamos conexão criptografada (HTTPS), acesso restrito com verificação em duas etapas e o mínimo de dados necessário. Se houver um incidente que possa causar risco relevante a você, avisaremos você e a ANPD nos prazos da regulamentação.",
+    ] },
+    { titulo: "Mudanças", paragrafos: ["Se esta política mudar, a data no topo é atualizada."] },
+  ],
+};
+
+export const termos: DocumentoLegal = {
+  titulo: "Termos de uso",
+  apoio: "As regras para usar este site. A contratação de qualquer serviço é feita por proposta e contrato próprios, que prevalecem sobre estes termos.",
+  atualizado: "8 de novembro de 2026",
+  secoes: [
+    { titulo: "Quem somos", paragrafos: [
+      `Syntropic Studio, representada por Henrique Borges, Passos, Minas Gerais, Brasil. Contato: ${CONTATO} e WhatsApp +55 35 98403-8390.`,
+    ] },
+    { titulo: "O que o site oferece", paragrafos: [
+      "Informações sobre o estúdio, os serviços e as formas de contratar, além de modelos de sites criados para demonstração.",
+    ] },
+    { titulo: "Modelos e demonstrações", paragrafos: [
+      "Os modelos usam marcas, pessoas e dados fictícios. Qualquer semelhança com empresas reais é coincidência. Eles ilustram o nosso trabalho e não são proposta, orçamento nem promessa de resultado. Escopo, prazo e valor só existem depois de proposta aceita e contrato assinado.",
+    ] },
+    { titulo: "Uso adequado", paragrafos: [
+      "Você concorda em não tentar invadir, sobrecarregar ou burlar a segurança do site, não copiar o site ou partes dele para uso comercial e não usá-lo para fins ilegais.",
+    ] },
+    { titulo: "Propriedade intelectual", paragrafos: [
+      "Textos, desenhos, código e a marca Syntropic Studio pertencem à Syntropic Studio ou são usados com licença. As imagens históricas do site são de domínio público. Fontes e bibliotecas abertas seguem suas próprias licenças. Você pode compartilhar links e citar trechos curtos com crédito.",
+    ] },
+    { titulo: "Links externos", paragrafos: [
+      "Links para outros serviços, como WhatsApp e redes sociais, levam a plataformas com regras próprias, pelas quais não respondemos.",
+    ] },
+    { titulo: "Disponibilidade e responsabilidade", paragrafos: [
+      "Trabalhamos para manter o site correto e no ar, mas ele pode ter interrupções. Na medida permitida pela lei, não respondemos por danos indiretos decorrentes do uso do site. Nada nestes termos limita direitos garantidos ao consumidor.",
+    ] },
+    { titulo: "Privacidade", paragrafos: ["O tratamento de dados pessoais segue a nossa Política de privacidade."] },
+    { titulo: "Lei e foro", paragrafos: [
+      "Valem as leis do Brasil. Fica eleito o foro da Comarca de Passos/MG, ressalvado o direito do consumidor de propor ação no foro do seu domicílio.",
+    ] },
+  ],
+};

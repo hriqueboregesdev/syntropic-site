@@ -11,14 +11,17 @@ async function open(page: Page, url = "/") {
 }
 
 test.describe("home — conteúdo institucional", () => {
-  test("abre falando da empresa (PT): hero, Sintropia e Como pensamos; sem anúncios, serviços, IA ou Passos", async ({ page }) => {
+  test("abre falando da empresa (PT): hero, Sintropia, o que fazemos e Como pensamos; sem IA ou Passos", async ({ page }) => {
     await open(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Design e tecnologia com propósito.");
     await expect(page.getByRole("heading", { name: "Sintropia" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Como pensamos" })).toBeVisible();
     for (const t of ["Produto inteiro", "Feito para durar", "Clareza antes de tudo", "Para todo o Brasil"]) await expect(page.getByRole("heading", { name: t, exact: true })).toBeAttached();
-    await expect(page.locator("main article")).toHaveCount(0);
+    // o que fazemos (08/11/2026): três frentes com link para /servicos e orçamento pelo WhatsApp
+    await expect(page.locator("main section[aria-label=Novidades] article")).toHaveCount(3);
+    for (const t of ["Sites que trazem clientes", "Sistemas sob medida", "Produtos e CRM"]) await expect(page.getByRole("heading", { name: t })).toBeVisible();
+    await expect(page.locator("main a", { hasText: "Sem compromisso" }).first()).toHaveAttribute("href", /^https:\/\/wa\.me\/5535984038390\?text=/);
     await expect(page.locator("body")).not.toContainText(/intelig[eê]ncia artificial|\bIA\b|Passos/);
     await expect(page.locator("main #diagnostico")).toHaveCount(0);
     await expect(page.locator("main")).not.toContainText(/Anthropic|Claude/);
@@ -51,18 +54,22 @@ test.describe("home — navegação e rede", () => {
     expect(hrefs.filter((h) => /^https?:|^\/\//.test(h) && !h.startsWith("https://wa.me/5535984038390"))).toEqual([]);
   });
 
-  test("links para páginas prontas vão direto; as ainda não construídas abrem o destino pendente", async ({ page }) => {
+  test("links para páginas prontas vão direto, inclusive privacidade e termos", async ({ page }) => {
     await open(page);
     await page.locator("main a", { hasText: "Conheça o estúdio" }).first().click();
     await expect(page).toHaveURL(/\/sobre$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Design e tecnologia com propósito.");
     await page.goto("/");
-    await expect(page.locator("footer a", { hasText: "Política de privacidade" })).toHaveAttribute("href", /destino-pendente\?ref=%2Fprivacidade/);
+    await expect(page.locator("footer a", { hasText: "Política de privacidade" })).toHaveAttribute("href", "/privacidade");
+    await expect(page.locator("footer a", { hasText: "Termos de uso" })).toHaveAttribute("href", "/termos");
     await page.goto("/sobre");
     await page.locator("main a", { hasText: "Fale com a gente" }).click();
     await expect(page).toHaveURL(/\/contato$/);
-    await page.goto("/destino-pendente?ref=%2Fprivacidade");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("está sendo preparada");
+    await page.goto("/privacidade");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Política de privacidade");
+    await expect(page.locator("main")).toContainText("Este site não usa cookies.");
+    await page.goto("/termos");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Termos de uso");
   });
 
   test("todos os recursos visuais carregam", async ({ page }) => {
@@ -95,12 +102,10 @@ test.describe("home — header e menu", () => {
     await expect(servicos).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("seletor de idioma por extenso: Português, English, Español", async ({ page }) => {
+  test("sem seletor de idioma enquanto não existirem EN e ES", async ({ page }) => {
     await open(page);
-    await page.getByRole("button", { name: "Português", exact: true }).first().click();
-    const panel = page.locator("#nav-panel-idioma");
-    for (const l of ["Português", "English", "Español"]) await expect(panel.getByRole("link", { name: l })).toBeVisible();
-    await expect(panel.getByRole("link", { name: "English" })).toHaveAttribute("href", /destino-pendente\?ref=%2Fen/);
+    await expect(page.getByRole("button", { name: "Português", exact: true })).toHaveCount(0);
+    await expect(page.locator("a[href*='destino-pendente']")).toHaveCount(0);
   });
 
   test("Contato: colunas e cartões com dados reais no menu", async ({ page }) => {
@@ -119,7 +124,6 @@ test.describe("home — header e menu", () => {
     await page.setViewportSize({ width: 1024, height: 768 });
     await open(page);
     await expect(page.locator("header").getByRole("link", { name: "Sobre" })).toBeHidden();
-    await expect(page.getByRole("button", { name: "Português" }).first()).toBeVisible();
     const logo = await page.locator("header a[data-logo]").first().boundingBox();
     expect(Math.round(logo!.x)).toBe(48);
     expect(Math.round(logo!.width)).toBeGreaterThan(150);
@@ -152,7 +156,7 @@ test.describe("home — header e menu", () => {
     await expect.poll(() => btn.locator("svg").evaluate((e) => getComputedStyle(e).rotate)).toBe("180deg");
   });
 
-  test("menu em tela cheia: abre, trava scroll, expande, Termos com preferências de privacidade, fecha", async ({ page }) => {
+  test("menu em tela cheia: abre, trava scroll, expande, Termos com privacidade e termos, fecha", async ({ page }) => {
     await open(page);
     const opener = page.getByRole("button", { name: "Abrir menu" });
     await opener.click();
@@ -165,7 +169,7 @@ test.describe("home — header e menu", () => {
     await expect(servicos).toHaveAttribute("aria-expanded", "true");
     await expect(dialog.locator("#menu-nav-servicos").getByRole("link", { name: "SaaS e CRM" })).toBeVisible();
     await dialog.getByRole("button", { name: "Termos e políticas" }).click();
-    await expect(dialog.getByRole("button", { name: "Preferências de privacidade" })).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "Política de privacidade" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(opener).toBeFocused();
@@ -198,26 +202,13 @@ test.describe("home — seções", () => {
     await expect(btn).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("footer: preferências de privacidade reabrem o banner; header escurece sobre o footer", async ({ page }) => {
-    await open(page);
-    await expect(page.getByRole("dialog", { name: "Preferências de cookies" })).toBeHidden();
-    const terms = page.locator("footer button[aria-controls=footer-termos]");
-    await terms.scrollIntoViewIfNeeded();
-    await terms.click();
-    await page.locator("#footer-termos").getByRole("button", { name: "Preferências de privacidade" }).click();
-    await expect(page.getByRole("dialog", { name: "Preferências de cookies" })).toBeVisible();
-    // a home é curta: com 900px de altura o footer não chega sob o header; numa janela baixa ele chega
-    await page.getByRole("button", { name: "Aceitar todos" }).click();
+  test("sem banner de cookies (o site não usa cookies); header escurece sobre o footer", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForTimeout(800);
+    await expect(page.getByRole("dialog", { name: "Preferências de cookies" })).toHaveCount(0);
     await page.setViewportSize({ width: 1440, height: 380 });
     await page.evaluate(() => { const f = document.querySelector("footer")!; window.scrollTo(0, f.getBoundingClientRect().top + window.scrollY - 40); });
     await expect(page.locator(".a-header-dark")).toBeVisible();
-  });
-
-  test("banner de cookies em PT: aceitar fecha", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("dialog", { name: "Preferências de cookies" })).toBeVisible();
-    await page.getByRole("button", { name: "Aceitar todos" }).click();
-    await expect(page.getByRole("dialog", { name: "Preferências de cookies" })).toBeHidden();
   });
 
   test("palco Sintropia cresce até a largura total ao rolar", async ({ page }) => {

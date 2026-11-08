@@ -238,3 +238,22 @@ export function ModelosVitrine({ itens, etiqueta, links, breve }: {
     </section>
   );
 }
+
+/** Documento longo (privacidade, termos): seções numeradas numa coluna de leitura confortável. */
+export function Documento({ atualizado, secoes }: { atualizado: string; secoes: { titulo: string; paragrafos: string[] }[] }) {
+  return (
+    <section className="pb-16 md:pb-24">
+      <div className="a-container">
+        <p className="s-pg-rotulo">Atualizado em {atualizado}</p>
+        <div className="mt-6 max-w-[68ch]">
+          {secoes.map((s, i) => (
+            <article key={s.titulo} className="border-t border-[var(--color-gray-250)] pb-8 pt-4">
+              <h2 className="s-pg-h3">{i + 1}. {s.titulo}</h2>
+              {s.paragrafos.map((p) => <p key={p.slice(0, 40)} className="s-pg-texto mt-3">{p}</p>)}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

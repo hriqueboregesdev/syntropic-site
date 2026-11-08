@@ -4,7 +4,6 @@ import { PublicBenefit } from "@/components/sites/anthropic-com/public-benefit";
 import { Announcements } from "@/components/sites/anthropic-com/announcements";
 import { LearnMore } from "@/components/sites/anthropic-com/learn-more";
 import { Footer } from "@/components/sites/anthropic-com/footer";
-import { CookieBanner } from "@/components/sites/anthropic-com/cookie-banner";
 
 export default function Home() {
   return (
@@ -17,7 +16,6 @@ export default function Home() {
         <LearnMore />
       </main>
       <Footer />
-      <CookieBanner />
     </>
   );
 }

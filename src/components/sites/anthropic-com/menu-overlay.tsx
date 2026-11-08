@@ -7,7 +7,7 @@ import { MenuMarquee, NewsCard } from "./menu-marquee";
 import { ArrowRight, ChevronDown, CloseX, External } from "./icons";
 import { openCookieSettings } from "./cookie-banner";
 import { SyntropicName } from "../syntropic/syntropic-name";
-import { home, idiomas, menuActions, menuGroups, menuNews, navGroups, newsLink, type NavGroup, type SiteLinkDef } from "@/config/links";
+import { home, menuActions, menuGroups, menuNews, navGroups, newsLink, type NavGroup, type SiteLinkDef } from "@/config/links";
 
 
 /** Colunas exatamente como no original (esquerda/direita); `privacy` = botão "Privacy choices" no topo da 1ª coluna. */
@@ -71,7 +71,6 @@ function Collapse({ open, id, children }: { open: boolean; id: string; children:
 export function MenuOverlay({ onClose }: { onClose: () => void }) {
   const [openNav, setOpenNav] = useState<string | null>(null);
   const [openAcc, setOpenAcc] = useState<string | null>(null);
-  const [tryOpen, setTryOpen] = useState(false);
   const [slide, setSlide] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -154,16 +153,6 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
             </div>
             <div className="mt-12 flex flex-wrap items-center justify-between gap-y-6">
               <div className="a-meta flex flex-wrap items-center gap-4">
-                <div className="relative">
-                  <button type="button" aria-expanded={tryOpen} onClick={() => setTryOpen((v) => !v)} className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-800)] px-4 text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-750)]">
-                    Português<ChevronDown className="-mr-1 size-4" />
-                  </button>
-                  {tryOpen && (
-                    <ul className="absolute bottom-full left-0 mb-2 min-w-[162px] rounded-2xl border border-[var(--color-gray-700)] bg-[var(--color-gray-800)] p-2.5">
-                      {idiomas.map((i) => (<li key={i.code}><SiteLink to={i.link} lang={i.code} onClick={onClose} className="flex h-7 items-center rounded-lg px-4 hover:bg-[var(--color-gray-750)]">{i.label}</SiteLink></li>))}
-                    </ul>
-                  )}
-                </div>
                 {menuActions.map((l) => (
                   <SiteLink key={l.id} to={l} onClick={onClose} className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-800)] px-4 text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-750)]">
                     {l.label}<ArrowRight className="size-4" />
