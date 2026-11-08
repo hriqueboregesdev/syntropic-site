@@ -194,3 +194,11 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 - "Traço Arquitetura" trocado pela **Lume Telhados Solares** (prompt "Lumen Roof", empresa rebatizada): abertura dia/noite com névoa WebGL2 (reserva em CSS), telemetria, calculadora em R$, pilares, casos ilustrativos e cotação em 3 passos sem envio de dados.
 - Entrou a **Casa Vell** (pacote "Maison Vell", traduzido e rebatizado; preços em R$).
 - Página passa a chamar tudo de **template**: etiqueta "Template · negócio fictício", "Mais templates", "Ver o template". Créditos em `public/modelos-demo/ASSETS.md`; prévias em `docs/syntropic/capturas/templates/`.
+
+## /modelos só com heros (08/11/2026, pedido do Henrique)
+
+- Nome "Syntropic Studio" fica sempre inteiro no topo das páginas internas; só a home recolhe em "S/" ao rolar.
+- Abertura refeita no molde de anthropic.com/research: rótulo, frase grande e fileira de 4 itens com fio fino.
+- Saíram o destaque, a Climatização e a Lume (não eram só hero). Ficaram Caixa Quente (hero do pacote novo), Acervo Leon Vasari e Casa Vell, lado a lado, com uma vaga "Mais templates a caminho" para não deixar buraco.
+- Casa Vell: a coluna lateral mostra só as 2 peças do look da modelo da frente; card com a primeira tela inteira.
+- Fechamento das páginas internas sem faixa escura: frase grande em fundo claro, fio fino no topo, botão à direita (como no fim das páginas da referência). Rodapé com o nome completo a partir de 768 px.

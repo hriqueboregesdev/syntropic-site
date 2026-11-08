@@ -117,44 +117,42 @@ export interface Modelo { id: string; nome: string; tipo: string; texto: string;
 const MOD = "/syntropic/modelos";
 export const modelos = {
   titulo: "Modelos",
-  apoio: "Templates de site criados pelo estúdio para negócios fictícios. São pontos de partida: no seu projeto, cada um ganha a sua marca, os seus textos e as suas imagens.",
-  cta: "Fale com a gente",
+  frase: "A primeira tela de um site decide se o cliente fica. Estas são algumas que o estúdio já fez.",
+  apoio: "Templates de abertura (hero) criados pelo estúdio para negócios fictícios. No seu projeto, cada um ganha a sua marca, os seus textos e as suas imagens.",
+  itens: [
+    { titulo: "Só a abertura", texto: "Cada template é a primeira tela de um site: o que aparece antes de rolar." },
+    { titulo: "Negócios fictícios", texto: "Marcas, produtos e preços inventados. No seu projeto, tudo passa a ser seu." },
+    { titulo: "Celular e computador", texto: "Pensados para as duas telas e testados de 360 a 1600 px de largura." },
+    { titulo: "Abra e teste", texto: "Cada um abre na própria página: clique, arraste e veja como responde." },
+  ],
   etiqueta: "Template · negócio fictício",
-  destaque: {
-    id: "caixa-quente", nome: "Caixa Quente Smash", tipo: "Hamburgueria e delivery",
-    texto: "Template completo de hamburgueria, com abertura, cardápio, preparo, entrega e chamada final. Pensado primeiro para o celular.",
-    computador: `${MOD}/caixa-quente-computador.jpg`, celular: `${MOD}/caixa-quente-celular.jpg`,
-    linhas: [{ label: "Seções", valor: "Abertura, cardápio, preparo, entrega" }, { label: "Testado em", valor: "360 a 1600 px" }],
-  } as Modelo,
-  rotuloMais: "Mais templates",
-  outros: [
+  heros: [
     {
-      id: "climatizacao", nome: "Climatização", tipo: "Instalação e manutenção de ar-condicionado",
-      texto: "Template para empresas de climatização, com serviços, aplicações, dúvidas frequentes e área de contato.",
-      computador: `${MOD}/climatizacao-computador.jpg`, celular: `${MOD}/climatizacao-celular.jpg`,
-      linhas: [{ label: "Seções", valor: "Serviços, aplicações, dúvidas" }],
+      /* pacote "caixa-quente-hero-para-claude.zip" do Henrique: só a hero, assets do próprio pacote */
+      id: "caixa-quente", nome: "Caixa Quente Smash", tipo: "Hamburgueria e delivery",
+      texto: "Céu aberto, tipografia condensada em azul e o smash no centro, com pedido em destaque e versão própria para o celular.",
+      computador: `${MOD}/caixa-quente-hero-computador.jpg`, celular: `${MOD}/caixa-quente-hero-computador.jpg`,
+      linhas: [], demo: "/modelos-demo/caixa-quente/index.html",
     },
     {
       /* construído pela Syntropic a partir do prompt "Curved VHS Archive" do Henrique; diretor e filmes fictícios */
       id: "acervo-leon-vasari", nome: "Acervo Leon Vasari", tipo: "Acervo de cinema",
       texto: "Fitas VHS numa prateleira curva em 3D. A capa abre uma ficha do filme que surge como tinta, com linha do tempo de 1955 a 1990.",
       computador: `${MOD}/acervo-vhs-computador.jpg`, celular: `${MOD}/acervo-vhs-computador.jpg`,
-      linhas: [{ label: "Destaque", valor: "Prateleira 3D e ficha em tinta" }], demo: "/modelos-demo/acervo-vhs/index.html",
+      linhas: [], demo: "/modelos-demo/acervo-vhs/index.html",
     },
     {
-      /* construído pela Syntropic a partir do prompt "Lumen Roof" do Henrique; empresa, números e casos fictícios */
-      id: "lume-solar", nome: "Lume Telhados Solares", tipo: "Energia solar",
-      texto: "Abertura que troca a casa entre manhã e noite atrás de uma névoa, telemetria ao vivo, calculadora de economia e cotação em 3 passos.",
-      computador: `${MOD}/solar-computador.jpg`, celular: `${MOD}/solar-computador.jpg`,
-      linhas: [{ label: "Destaque", valor: "Dia e noite com névoa em WebGL" }], demo: "/modelos-demo/solar/index.html",
-    },
-    {
-      /* pacote "Maison Vell" do Henrique, traduzido e rebatizado; marca, peças e preços fictícios */
+      /* pacote "Maison Vell" do Henrique, traduzido e rebatizado; marca, peças e preços fictícios; modelos geradas por imagem */
       id: "casa-vell", nome: "Casa Vell", tipo: "Moda e lookbook",
-      texto: "Passarela em profundidade: seis looks em fila e, a cada arraste, o próximo vem para a frente com as peças sincronizadas ao lado.",
-      computador: `${MOD}/casa-vell-computador.jpg`, celular: `${MOD}/casa-vell-computador.jpg`,
-      linhas: [{ label: "Destaque", valor: "Passarela com looks em fila" }], demo: "/modelos-demo/casa-vell/index.html",
+      texto: "Passarela em profundidade: seis looks em fila e, a cada arraste, o próximo vem para a frente com as duas peças do look ao lado.",
+      computador: `${MOD}/casa-vell-hero-computador.jpg`, celular: `${MOD}/casa-vell-hero-computador.jpg`,
+      linhas: [], demo: "/modelos-demo/casa-vell/index.html",
     },
   ] as Modelo[],
-  fechamento: { titulo: "Me fala o nome do seu negócio que eu te mostro o que dá para melhorar.", cta: "Me chama no WhatsApp" },
+  breve: { titulo: "Mais templates a caminho.", texto: "Estamos preparando novas aberturas. Quer ver uma pensada para o seu ramo?", cta: "Pedir um template" },
+  fechamento: {
+    titulo: "Me fala o nome do seu negócio que eu te mostro o que dá para melhorar.",
+    apoio: "Uma conversa curta, sem compromisso. Você sai com ideias claras para a primeira tela do seu site.",
+    cta: "Me chama no WhatsApp",
+  },
 };

@@ -64,10 +64,10 @@ export function Footer() {
     <footer ref={ref} className="theme-slate relative -mt-px bg-[var(--color-gray-950)] pb-[81px] pt-12 text-[var(--color-gray-400)] md:pt-20">
       <div className="a-container grid gap-y-10 md:grid-cols-12 md:gap-x-4 md:gap-y-0">
         <div className={`max-md:mb-[69px] md:col-span-4 md:col-start-1 md:row-start-1 min-[1512px]:col-span-3 self-start transition-opacity duration-150 ease-out ${underNav ? "pointer-events-none opacity-0" : ""}`}>
-          {/* mesma regra da referência: nome completo ≥1280, só "S/" abaixo; nome em Ivory sobre o fundo escuro */}
+          {/* nome completo a partir de 768 px (pedido do Henrique), só "S/" no celular; nome em Ivory sobre o fundo escuro */}
             <SiteLink to={home} aria-label="Syntropic Studio, início" data-logo="syntropic" className="inline-block">
-              <span className="flex h-6 items-center xl:hidden"><SyntropicName mode="mark-left" dark /></span>
-              <span className="hidden h-6 items-center xl:flex"><SyntropicName mode="full" dark /></span>
+              <span className="flex h-6 items-center md:hidden"><SyntropicName mode="mark-left" dark /></span>
+              <span className="hidden h-6 items-center md:flex"><SyntropicName mode="full" dark /></span>
             </SiteLink>
         </div>
         <div className="a-foot-groups border-b border-[var(--color-gray-700)] md:col-span-8 md:col-start-5 md:row-start-1 min-[1512px]:col-span-6 min-[1512px]:col-start-4">

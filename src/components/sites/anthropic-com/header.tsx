@@ -55,7 +55,8 @@ const subscribeMq = (cb: () => void) => {
 };
 const readBucket = (): Bucket => (window.matchMedia(mqNav).matches ? "nav" : window.matchMedia(mqLg).matches ? "lg" : "sm");
 
-export function Header() {
+/** recolher: só a home recolhe o nome em "S/" ao rolar (como a referência); nas páginas internas o nome fica sempre inteiro. */
+export function Header({ recolher = false }: { recolher?: boolean } = {}) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -93,7 +94,7 @@ export function Header() {
   const right = navGroups.filter((g) => g.side === "right");
   /* seletor de idioma por extenso, sem bandeiras (DESIGN-SYSTEM): mesmo lugar do "Try Claude" da referência */
   const lang: NavGroup = { id: "idioma", label: "Português", align: "right", side: "right", items: idiomas.map((i) => i.link) };
-  const logoMode: SyntropicNameMode = bucket === "nav" && scrolled ? "mark" : "full";
+  const logoMode: SyntropicNameMode = recolher && bucket === "nav" && scrolled ? "mark" : "full";
 
   const bar = (dark: boolean) => (
     <nav className="a-container relative flex h-full items-center justify-between" aria-label={dark ? undefined : "Principal"}>

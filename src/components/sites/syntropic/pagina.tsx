@@ -107,12 +107,19 @@ export function Listas({ titulo, texto, grupos }: { titulo: string; texto: strin
   );
 }
 
-export function Fechamento({ titulo, cta, ctaLink }: { titulo: string; cta: string; ctaLink: SiteLinkDef }) {
+export function Fechamento({ titulo, cta, ctaLink, apoio }: { titulo: string; cta: string; ctaLink: SiteLinkDef; apoio?: string }) {
+  /* fechamento claro (molde: fim das páginas de anthropic.com, conferido em 08/11/2026): sem faixa escura antes do
+     rodapé; fio fino no topo, frase grande à esquerda, apoio e botão à direita, alinhados pela base. */
   return (
-    <section className="theme-slate bg-[var(--color-gray-950)] py-16 text-[var(--color-gray-050)] md:py-20">
-      <div className="a-container flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-        <h2 className="s-pg-h2 max-w-[24ch] !text-[var(--color-gray-050)]">{titulo}</h2>
-        <SiteLink to={ctaLink} className="s-botao-claro">{cta}</SiteLink>
+    <section className="pb-20 md:pb-28">
+      <div className="a-container">
+        <div className="grid gap-8 border-t border-[var(--color-gray-250)] pt-10 md:grid-cols-12 md:items-end md:gap-4 md:pt-14">
+          <h2 className="s-pg-fecho md:col-span-7">{titulo}</h2>
+          <div className="md:col-span-4 md:col-start-9">
+            {apoio && <p className="s-pg-texto mb-6 max-w-[38ch]">{apoio}</p>}
+            <SiteLink to={ctaLink} className="s-botao-escuro">{cta}</SiteLink>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -159,54 +166,64 @@ export function Perguntas({ titulo, itens }: { titulo: string; itens: Item[] }) 
   );
 }
 
-/** Modelo em destaque (molde: história em destaque de claude.com/customers): texto à esquerda, telas reais à direita. */
-export function ModeloDestaque({ m, etiqueta, link }: { m: import("@/config/paginas").Modelo; etiqueta: string; link: SiteLinkDef }) {
+/** Abertura da /modelos (molde: anthropic.com/research, conferido em 08/11/2026): rótulo, frase grande em largura
+ *  generosa e uma fileira de itens com fio fino no topo. */
+export function AberturaModelos({ rotulo, frase, itens }: { rotulo: string; frase: string; itens: { titulo: string; texto: string }[] }) {
   return (
-    <section id={m.id} className="scroll-mt-28 pb-16 md:pb-24">
+    <section className="pb-14 pt-12 md:pb-20 md:pt-20">
       <div className="a-container">
-        <article className="grid gap-8 rounded-2xl bg-[var(--color-gray-100)] p-6 md:grid-cols-[1fr_1.4fr] md:items-center md:p-10">
-          <div>
-            <p className="s-pg-rotulo">{m.tipo}</p>
-            <h2 className="s-pg-h2 mt-3">{m.nome}</h2>
-            <p className="s-pg-texto mt-3 max-w-[44ch]">{m.texto}</p>
-            <dl className="mt-6">
-              {m.linhas.map((l) => (
-                <div key={l.label} className="flex items-center justify-between gap-4 border-t border-[var(--color-gray-250)] py-3 text-[15px]">
-                  <dt className="shrink-0 text-[var(--s-dark)]">{l.label}</dt><dd className="min-w-0 text-right font-medium text-[var(--s-texto-2)]">{l.valor}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="s-estado mt-4 inline-block">{etiqueta}</p>
-            <div className="mt-6"><SiteLink to={link} className="s-botao-escuro">Ver o template</SiteLink></div>
-          </div>
-          <div className="s-telas">
-            <div className="s-tela-pc"><Image src={m.computador} alt={`Tela do template ${m.nome} no computador`} fill sizes="(min-width: 768px) 50vw, 90vw" className="object-cover object-top" /></div>
-            <div className="s-tela-cel"><Image src={m.celular} alt={`Tela do template ${m.nome} no celular`} fill sizes="(min-width: 768px) 14vw, 30vw" className="object-cover object-top" /></div>
-          </div>
-        </article>
+        <p className="s-pg-rotulo">{rotulo}</p>
+        <h1 className="s-pg-frase mt-4 max-w-[23ch]">{frase}</h1>
+        <ul className="mt-12 grid gap-x-4 gap-y-8 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+          {itens.map((it) => (
+            <li key={it.titulo} className="border-t border-[var(--color-gray-250)] pt-4">
+              <h2 className="s-pg-h3">{it.titulo}</h2>
+              <p className="s-pg-texto mt-2 max-w-[34ch] text-[15px]">{it.texto}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-/** Grade de modelos (molde: "Browse more customer stories"): imagem 16:10 da tela real, tipo, nome e texto. */
-export function ModelosGrade({ rotulo, itens, etiqueta, links }: { rotulo: string; itens: import("@/config/paginas").Modelo[]; etiqueta: string; links: Record<string, SiteLinkDef> }) {
+/** Vitrine de heros lado a lado: tela real 16:10 de cada template; a última vaga vira "em breve" para não deixar buraco. */
+export function ModelosVitrine({ itens, etiqueta, links, breve }: {
+  itens: import("@/config/paginas").Modelo[]; etiqueta: string; links: Record<string, SiteLinkDef>;
+  breve: { titulo: string; texto: string; cta: string; link: SiteLinkDef };
+}) {
   return (
-    <section className="pb-16 md:pb-24">
+    <section className="pb-20 md:pb-28">
       <div className="a-container">
-        <h2 className="a-meta flex items-center border-y border-[var(--color-gray-250)] py-4 font-bold">{rotulo}</h2>
-        <ul className="mt-8 grid gap-x-4 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-x-4 gap-y-12 md:grid-cols-2 md:gap-y-16">
           {itens.map((m) => (
-            <li key={m.id} id={m.id} className="a-card relative scroll-mt-28">
+            <li key={m.id} id={m.id} className="a-card group relative scroll-mt-28">
               <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-[var(--color-gray-250)] bg-[var(--s-ivory)]">
-                <Image src={m.computador} alt={`Tela do template ${m.nome}`} fill sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw" className="object-cover object-top" />
+                <Image src={m.computador} alt={`Abertura do template ${m.nome}`} fill sizes="(min-width: 768px) 46vw, 92vw" className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.015]" />
               </div>
-              <p className="a-meta mt-4 text-[var(--s-texto-2)]">{m.tipo}</p>
-              <h3 className="a-h3 a-card-title mt-1"><SiteLink to={links[m.id]} className="a-card-link">{m.nome}</SiteLink></h3>
-              <p className="a-meta a-card-desc mt-2 text-[var(--s-texto-2)]">{m.texto}</p>
-              <p className="s-estado mt-3 inline-block">{etiqueta}</p>
+              <div className="mt-5 flex items-start justify-between gap-6">
+                <div className="min-w-0">
+                  <p className="a-meta text-[var(--s-texto-2)]">{m.tipo}</p>
+                  <h2 className="a-h3 a-card-title mt-1"><SiteLink to={links[m.id]} className="a-card-link">{m.nome}</SiteLink></h2>
+                  <p className="a-meta a-card-desc mt-2 max-w-[52ch] text-[var(--s-texto-2)]">{m.texto}</p>
+                </div>
+                <span aria-hidden className="mt-1 hidden size-9 shrink-0 place-items-center rounded-full border border-[var(--color-gray-250)] text-[var(--s-dark)] transition-colors duration-150 group-hover:bg-[var(--s-dark)] group-hover:text-[var(--s-ivory)] sm:grid">↗</span>
+              </div>
+              <p className="s-estado mt-4 inline-block">{etiqueta}</p>
             </li>
           ))}
+          {itens.length % 2 === 1 && (
+            <li className="flex flex-col">
+              <div className="flex flex-col justify-between gap-10 rounded-xl bg-[var(--color-gray-100)] p-6 md:aspect-[16/10] md:p-8">
+                <p className="s-pg-rotulo !text-[var(--s-texto-2)]">Em breve</p>
+                <div>
+                  <h2 className="s-pg-fecho max-w-[18ch] !text-[clamp(24px,1.2rem+1vw,34px)]">{breve.titulo}</h2>
+                  <p className="s-pg-texto mt-3 max-w-[40ch]">{breve.texto}</p>
+                  <SiteLink to={breve.link} className="s-botao-escuro mt-6">{breve.cta}</SiteLink>
+                </div>
+              </div>
+            </li>
+          )}
         </ul>
       </div>
     </section>

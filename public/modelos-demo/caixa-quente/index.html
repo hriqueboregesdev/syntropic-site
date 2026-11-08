@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0738bd">
+  <meta name="description" content="Template de hero para hamburguerias: identidade visual Caixa Quente Smash, com apresentação para desktop e celular.">
+  <title>Caixa Quente Smash — Template de hero</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/anton.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/teko.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/inter-extrabold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/sky.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hero.css">
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <main>
+    <section class="hero" id="inicio" aria-label="Caixa Quente Smash">
+      <header class="header">
+        <a class="brand" href="#inicio" aria-label="Caixa Quente Smash — início"><span>CAIXA</span><span>QUENTE</span><span>SMASH</span></a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+        <nav class="navigation" id="primary-navigation" aria-label="Navegação principal">
+          <a class="nav-link active" href="#inicio" aria-current="page">INÍCIO</a>
+          <button class="nav-link" type="button" data-preview="cardapio">CARDÁPIO</button>
+          <button class="nav-link" type="button" data-preview="entrega">ENTREGA</button>
+          <button class="nav-link" type="button" data-preview="lojas">LOJAS</button>
+        </nav>
+        <span class="brand-check" aria-hidden="true"><i></i><i></i><i></i></span>
+      </header>
+
+      <div class="composition" id="conteudo">
+        <h1 class="headline headline-left" aria-label="Smash feito na chapa.">
+          <svg class="mobile-headline" viewBox="0 0 420 480" aria-hidden="true">
+            <defs>
+              <linearGradient id="mobile-smash-blue" x2="1" y2="1"><stop stop-color="#0348c7"/><stop offset=".48" stop-color="#023ab8"/><stop offset="1" stop-color="#022ca7"/></linearGradient>
+              <linearGradient id="mobile-chapa-blue" x2="1" y2=".3"><stop stop-color="#0759ce"/><stop offset=".44" stop-color="#0753c8"/><stop offset=".46" stop-color="#0337b5"/><stop offset="1" stop-color="#022ba8"/></linearGradient>
+            </defs>
+            <text x="210" y="170" text-anchor="middle" font-size="260" textLength="400" lengthAdjust="spacingAndGlyphs" fill="url(#mobile-smash-blue)">SMASH</text>
+            <text x="210" y="318" text-anchor="middle" font-size="220" textLength="420" lengthAdjust="spacingAndGlyphs" fill="url(#mobile-smash-blue)">FEITO NA</text>
+            <text x="210" y="475" text-anchor="middle" font-size="234" textLength="385" lengthAdjust="spacingAndGlyphs" fill="url(#mobile-chapa-blue)">CHAPA.</text>
+          </svg>
+          <svg viewBox="0 0 400 460" role="img" aria-hidden="true">
+            <defs>
+              <!-- Separate ink fields preserve the reference's uneven horizontal and vertical shading. -->
+              <linearGradient id="smash-base" x1="0" y1="0" x2="1" y2=".2" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0242c0"/><stop offset=".3" stop-color="#023bb8"/><stop offset=".7" stop-color="#023fbc"/><stop offset="1" stop-color="#023bb7"/>
+              </linearGradient>
+              <radialGradient id="smash-light" cx=".16" cy="1.05" r=".95" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0755ce" stop-opacity=".85"/><stop offset="1" stop-color="#0755ce" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="ink-smash" width="1" height="1" patternContentUnits="objectBoundingBox">
+                <rect width="1" height="1" fill="url(#smash-base)"/><rect width="1" height="1" fill="url(#smash-light)"/>
+              </pattern>
+              <linearGradient id="feito-base" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0551cd"/><stop offset=".2" stop-color="#0346bf"/><stop offset=".52" stop-color="#032eac"/><stop offset="1" stop-color="#022aa7"/>
+              </linearGradient>
+              <linearGradient id="feito-shade" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#022eac" stop-opacity="0"/><stop offset=".34" stop-color="#022eac" stop-opacity="0"/><stop offset=".65" stop-color="#022eac" stop-opacity=".96"/><stop offset="1" stop-color="#022daa"/>
+              </linearGradient>
+              <pattern id="ink-feito" width="1" height="1" patternContentUnits="objectBoundingBox">
+                <rect width="1" height="1" fill="url(#feito-base)"/><rect width="1" height="1" fill="url(#feito-shade)"/>
+              </pattern>
+              <linearGradient id="chapa-base" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0857ce"/><stop offset=".3" stop-color="#0b59cf"/><stop offset=".44" stop-color="#0b56cb"/><stop offset=".455" stop-color="#0333b2"/><stop offset=".7" stop-color="#022ba9"/><stop offset="1" stop-color="#032aa7"/>
+              </linearGradient>
+              <linearGradient id="chapa-light" x1="0" y1="0" x2=".2" y2="1" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1266d9" stop-opacity="0"/><stop offset="1" stop-color="#1266d9" stop-opacity=".16"/>
+              </linearGradient>
+              <pattern id="ink-chapa" width="1" height="1" patternContentUnits="objectBoundingBox">
+                <rect width="1" height="1" fill="url(#chapa-base)"/><rect width=".445" height="1" fill="url(#chapa-light)"/>
+              </pattern>
+            </defs>
+            <text x="0" y="170" font-size="260" textLength="377" lengthAdjust="spacingAndGlyphs" fill="url(#ink-smash)">SMASH</text>
+            <text x="0" y="307" font-size="196" textLength="324" lengthAdjust="spacingAndGlyphs" fill="url(#ink-feito)">FEITO NA</text>
+            <text x="0" y="454" font-size="212" textLength="303" lengthAdjust="spacingAndGlyphs" fill="url(#ink-chapa)">CHAPA.</text>
+          </svg>
+        </h1>
+        <p class="headline headline-right" aria-label="Chega quente na sua porta.">
+          <svg viewBox="0 0 323 490" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="chega-base" x1="0" y1="1" x2="1" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0228a5"/><stop offset=".55" stop-color="#0128a3"/><stop offset="1" stop-color="#0332af"/>
+              </linearGradient>
+              <linearGradient id="quente-base" x1="0" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0450c7"/><stop offset=".18" stop-color="#0553cc"/><stop offset=".48" stop-color="#033cb4"/><stop offset=".62" stop-color="#0238b0"/><stop offset="1" stop-color="#022ba7"/>
+              </linearGradient>
+              <radialGradient id="quente-light" cx=".57" cy="0" r=".6" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0962db" stop-opacity=".65"/><stop offset="1" stop-color="#0962db" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="ink-quente" width="1" height="1" patternContentUnits="objectBoundingBox">
+                <rect width="1" height="1" fill="url(#quente-base)"/><rect width="1" height="1" fill="url(#quente-light)"/>
+              </pattern>
+              <linearGradient id="na-sua-base" x1="0" y1="0" x2="1" y2=".35" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0335b3"/><stop offset=".38" stop-color="#032da9"/><stop offset=".7" stop-color="#022ba6"/><stop offset="1" stop-color="#032ca9"/>
+              </linearGradient>
+              <linearGradient id="porta-base" x1="0" y1="0" x2="1" y2=".9" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0331ad"/><stop offset=".4" stop-color="#033bb6"/><stop offset=".72" stop-color="#0449c1"/><stop offset="1" stop-color="#0448bf"/>
+              </linearGradient>
+              <pattern id="ink-chega" width="1" height="1" patternContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#chega-base)"/></pattern>
+              <pattern id="ink-na-sua" width="1" height="1" patternContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#na-sua-base)"/></pattern>
+              <pattern id="ink-porta" width="1" height="1" patternContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#porta-base)"/></pattern>
+            </defs>
+            <text x="161.5" y="163" font-size="250" text-anchor="middle" textLength="315" lengthAdjust="spacingAndGlyphs" fill="url(#ink-chega)">CHEGA</text>
+            <text x="161.5" y="291" font-size="188" text-anchor="middle" textLength="296" lengthAdjust="spacingAndGlyphs" fill="url(#ink-quente)">QUENTE</text>
+            <text x="193" y="396" font-size="144" text-anchor="middle" textLength="217" lengthAdjust="spacingAndGlyphs" fill="url(#ink-na-sua)">NA SUA</text>
+            <text x="208.5" y="486" font-size="130" text-anchor="middle" textLength="209" lengthAdjust="spacingAndGlyphs" fill="url(#ink-porta)">PORTA.</text>
+          </svg>
+        </p>
+        <img class="burger" src="assets/hero-burger.webp" srcset="assets/hero-burger-small.webp 640w, assets/hero-burger.webp 1024w" sizes="(max-width:600px) 108vw, (max-width:900px) and (min-height:551px) 648px, (max-width:1800px) 40vw, 720px" width="1024" height="1536" fetchpriority="high" alt="Smash duplo com queijo derretido, picles e pão dourado na caixa azul Caixa Quente Smash, segurada por uma mão.">
+
+        <div class="delivery-signature">
+          <div class="courier-wrap"><svg class="courier" viewBox="170 635 265 147" aria-hidden="true"><defs><filter id="blue-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -6 0 0 0 2.8"/></filter><clipPath id="hero-courier-crop"><rect x="170" y="635" width="265" height="147"/></clipPath></defs><image href="assets/reference.png" width="1600" height="900" filter="url(#blue-ink)" clip-path="url(#hero-courier-crop)"/></svg><span class="rays rays-small" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <img class="courier-mobile-art" src="assets/courier.png" width="1536" height="1024" alt="">
+          <p class="hero-desktop-caption">Smash feito na chapa.<br>Chega <mark>quente na sua</mark> porta.</p>
+          <p class="hero-mobile-caption">Chega <mark>quente</mark><br>na sua porta.</p>
+        </div>
+        <div class="order-wrap">
+          <button class="order-button" type="button" data-preview="pedido" aria-label="Pedir meu smash: ver demonstração"><span>PEDIR<br>MEU<br>SMASH</span></button>
+          <span class="rays rays-order" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <div class="checkerboard" aria-hidden="true"></div>
+    </section>
+  </main>
+  <dialog class="info-dialog" aria-labelledby="panel-title">
+    <button class="close-dialog" aria-label="Fechar janela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <span class="dialog-eyebrow">CAIXA QUENTE SMASH</span>
+    <div id="panel-content"></div>
+    <div class="dialog-checker" aria-hidden="true"></div>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>

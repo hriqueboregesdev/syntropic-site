@@ -97,7 +97,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset
   .intro p{display:none}
   .tag{left:16px;bottom:18px}
   .look{font-size:22px;line-height:30px}.win,.roll b{height:30px}
-  .card{width:160px;height:100%;padding:12px}
+  .card{width:50%;height:100%;padding:12px}
   .fav{left:10px;top:10px}
 }
 
@@ -230,7 +230,7 @@ function wake(){if(!raf&&!document.hidden){last=0;raf=requestAnimationFrame(fram
 function size(){
   W=stage.clientWidth;H=stage.clientHeight;base=H*1.2;side=innerWidth<=820;
   people.forEach(m=>{m.e.style.width=base*m.r+'px';m.e.style.height=base+'px'});
-  cardS=side?160:rail.clientHeight/3;
+  cardS=side?rail.clientWidth/2:rail.clientHeight/2; // só as 2 peças do look atual
   cards.forEach(c=>c.style.height=side?'100%':cardS+'px');
   lineHeight=roll.firstChild.getBoundingClientRect().height;
   dirty=true;wake();

@@ -275,7 +275,7 @@ test.describe("Syntropic — demonstração de diagnóstico (estudo)", () => {
 });
 
 test.describe("páginas internas (molde Company da referência)", () => {
-  for (const [rota, h1, item] of [["/sobre", "Design e tecnologia com propósito.", "Quem conduz"], ["/servicos", "Serviços", "Sites e experiências web"], ["/contato", "Contato", "WhatsApp"], ["/como-trabalhamos", "Como trabalhamos", "Diagnóstico"], ["/modelos", "Modelos", "Caixa Quente Smash"]] as const) {
+  for (const [rota, h1, item] of [["/sobre", "Design e tecnologia com propósito.", "Quem conduz"], ["/servicos", "Serviços", "Sites e experiências web"], ["/contato", "Contato", "WhatsApp"], ["/como-trabalhamos", "Como trabalhamos", "Diagnóstico"], ["/modelos", "A primeira tela de um site decide se o cliente fica. Estas são algumas que o estúdio já fez.", "Caixa Quente Smash"]] as const) {
     for (const width of [360, 768, 1440]) {
       test(`${rota} em ${width}px: título, conteúdo, sem rolagem lateral, sem IA nem cidade`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
@@ -325,16 +325,21 @@ test.describe("palco vivo", () => {
 });
 
 test.describe("/modelos", () => {
-  test("templates identificados como fictícios, telas reais carregadas, links dos templates", async ({ page }) => {
+  test("só heros de templates fictícios, lado a lado, com vaga \"em breve\" e nome no topo", async ({ page }) => {
     await open(page, "/modelos");
-    await expect(page.getByText("Template · negócio fictício")).toHaveCount(5);
+    await expect(page.locator('header [data-logo="syntropic"] .is-full')).toBeVisible();
+    await page.mouse.wheel(0, 900);
+    await page.waitForTimeout(400);
+    await expect(page.locator('header [data-logo="syntropic"] .is-full')).toBeVisible();
+    await expect(page.getByText("Template · negócio fictício")).toHaveCount(3);
     const imgs = await page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth));
-    expect(imgs.length).toBe(6);
+    expect(imgs.length).toBe(3);
     expect(imgs.every((w) => w > 0)).toBe(true);
+    await expect(page.getByRole("link", { name: "Caixa Quente Smash" })).toHaveAttribute("href", "/modelos-demo/caixa-quente/index.html");
     await expect(page.getByRole("link", { name: "Acervo Leon Vasari" })).toHaveAttribute("href", "/modelos-demo/acervo-vhs/index.html");
-    await expect(page.getByRole("link", { name: "Lume Telhados Solares" })).toHaveAttribute("href", "/modelos-demo/solar/index.html");
     await expect(page.getByRole("link", { name: "Casa Vell" })).toHaveAttribute("href", "/modelos-demo/casa-vell/index.html");
-    await expect(page.getByRole("link", { name: "Ver o template" })).toHaveAttribute("href", /destino-pendente\?ref=%2Fmodelos%2Fcaixa-quente/);
+    await expect(page.getByText("Mais templates a caminho.")).toBeVisible();
+    await expect(page.locator("body")).not.toContainText(/Lume|Climatização/);
     await page.goto("/");
     await page.getByRole("button", { name: "Serviços", exact: true }).first().click();
     await expect(page.locator("#nav-panel-servicos").getByRole("link", { name: "Modelos de sites" })).toHaveAttribute("href", "/modelos");
@@ -355,30 +360,21 @@ test.describe("templates", () => {
     await expect(page.locator("#sheet")).toBeHidden();
     await expect(page.locator("body")).toContainText("Template · acervo fictício");
   });
-  test("Lume: troca para a noite, calculadora em R$ e cotação em 3 passos sem envio", async ({ page }) => {
-    await page.goto("/modelos-demo/solar/index.html");
-    await page.getByRole("button", { name: "Manhã" }).click();
-    await expect(page.locator("body")).not.toHaveClass(/night/);
-    await page.waitForTimeout(1300); // a transição (240 + 820 ms) termina antes de aceitar outra troca
-    await page.getByRole("button", { name: "Noite" }).click();
-    await expect(page.locator("body")).toHaveClass(/night/, { timeout: 5000 });
-    await page.locator("#conta").fill("250");
-    await expect(page.locator("#r7")).toHaveText("R$ 21.000");
-    await page.getByRole("button", { name: "Garantir meus 7 anos" }).click();
-    await page.locator("#cep").fill("13010000");
-    await page.locator("#q-next").click();
-    await page.locator("#q-next").click();
-    await page.getByText("Metálico").click();
-    await page.locator("#contato").fill("teste@exemplo.com");
-    await page.locator("#q-next").click();
-    await expect(page.locator("#es-7")).toHaveText("R$ 21.000");
-    await expect(page.locator("body")).not.toContainText(/Lumen/);
-  });
   test("Casa Vell: tudo em português, preços em R$ e sacola soma", async ({ page }) => {
     await page.goto("/modelos-demo/casa-vell/index.html");
     await expect(page.locator(".wait")).toHaveClass(/gone/);
     await expect(page.locator("body")).not.toContainText(/Maison|Shop the look|Cart|\$\d/);
     await page.getByRole("button", { name: "Adicionar Jaqueta de Plumas à sacola" }).click();
     await expect(page.locator("#cart")).toHaveText("1");
+    // só as 2 peças do look aparecem ao lado da modelo
+    const visiveis = await page.locator(".card:not([inert])").count();
+    expect(visiveis).toBe(2);
+  });
+  test("Caixa Quente: hero com marca, título e pedido", async ({ page }) => {
+    await page.goto("/modelos-demo/caixa-quente/index.html");
+    await expect(page.locator(".brand")).toBeVisible();
+    await expect(page.locator("body")).toContainText("PEDIR");
+    const quebradas = await page.locator("img").evaluateAll((els) => els.filter((e) => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth === 0).length);
+    expect(quebradas).toBe(0);
   });
 });

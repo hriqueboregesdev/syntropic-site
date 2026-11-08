@@ -9,7 +9,7 @@ import { CookieBanner } from "@/components/sites/anthropic-com/cookie-banner";
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header recolher />
       <main id="main-content">
         <HeroHeading />
         <PublicBenefit />
