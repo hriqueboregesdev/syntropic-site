@@ -55,8 +55,8 @@ const subscribeMq = (cb: () => void) => {
 };
 const readBucket = (): Bucket => (window.matchMedia(mqNav).matches ? "nav" : window.matchMedia(mqLg).matches ? "lg" : "sm");
 
-/** recolher: só a home recolhe o nome em "S/" ao rolar (como a referência); nas páginas internas o nome fica sempre inteiro. */
-export function Header({ recolher = false }: { recolher?: boolean } = {}) {
+/** recolher: o nome vira "S/" ao rolar em todas as páginas, como na home (pedido do Henrique, 08/11/2026). */
+export function Header({ recolher = true }: { recolher?: boolean } = {}) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

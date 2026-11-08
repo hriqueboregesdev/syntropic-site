@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const COOKIE_KEY = "syntropic-cookie-choice";
 
+// a abertura de marca (S\ → SYNTROPIC STUDIO) cobre a tela por ~4 s; os testes pulam, exceto o dela
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => Object.assign(window, { __semAbertura: true })); });
+
 async function open(page: Page, url = "/") {
   await page.addInitScript((k) => localStorage.setItem(k, "test"), COOKIE_KEY);
   await page.goto(url);
@@ -33,7 +36,7 @@ test.describe("home — conteúdo institucional", () => {
 });
 
 test.describe("home — navegação e rede", () => {
-  test("sem erros de console, sem requisições externas e sem links externos", async ({ page }) => {
+  test("sem erros de console, sem requisições externas e só o WhatsApp como link externo", async ({ page }) => {
     const errors: string[] = [];
     const external: string[] = [];
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
@@ -44,7 +47,8 @@ test.describe("home — navegação e rede", () => {
     expect(errors).toEqual([]);
     expect(external).toEqual([]);
     const hrefs = await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
-    expect(hrefs.filter((h) => /^https?:|^\/\//.test(h))).toEqual([]);
+    // único link externo liberado: o WhatsApp do estúdio
+    expect(hrefs.filter((h) => /^https?:|^\/\//.test(h) && !h.startsWith("https://wa.me/5535984038390"))).toEqual([]);
   });
 
   test("links para páginas prontas vão direto; as ainda não construídas abrem o destino pendente", async ({ page }) => {
@@ -58,7 +62,7 @@ test.describe("home — navegação e rede", () => {
     await page.locator("main a", { hasText: "Fale com a gente" }).click();
     await expect(page).toHaveURL(/\/contato$/);
     await page.goto("/destino-pendente?ref=%2Fprivacidade");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("ainda não foi implementada");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("está sendo preparada");
   });
 
   test("todos os recursos visuais carregam", async ({ page }) => {
@@ -275,7 +279,7 @@ test.describe("Syntropic — demonstração de diagnóstico (estudo)", () => {
 });
 
 test.describe("páginas internas (molde Company da referência)", () => {
-  for (const [rota, h1, item] of [["/sobre", "Design e tecnologia com propósito.", "Quem conduz"], ["/servicos", "Serviços", "Sites e experiências web"], ["/contato", "Contato", "WhatsApp"], ["/como-trabalhamos", "Como trabalhamos", "Diagnóstico"], ["/modelos", "A primeira tela de um site decide se o cliente fica. Estas são algumas que o estúdio já fez.", "Caixa Quente Smash"]] as const) {
+  for (const [rota, h1, item] of [["/sobre", "Design e tecnologia com propósito.", "Quem conduz"], ["/servicos", "Serviços", "Sites e experiências web"], ["/contato", "Contato", "WhatsApp"], ["/como-trabalhamos", "Como trabalhamos", "Diagnóstico"], ["/modelos", "Primeiras impressões feitas para o cliente ficar.", "Caixa Quente Smash"]] as const) {
     for (const width of [360, 768, 1440]) {
       test(`${rota} em ${width}px: título, conteúdo, sem rolagem lateral, sem IA nem cidade`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
@@ -325,12 +329,11 @@ test.describe("palco vivo", () => {
 });
 
 test.describe("/modelos", () => {
-  test("só heros de templates fictícios, lado a lado, com vaga \"em breve\" e nome no topo", async ({ page }) => {
+  test("só heros de templates fictícios, lado a lado, com vaga \"em breve\" e nome animado no topo", async ({ page }) => {
     await open(page, "/modelos");
     await expect(page.locator('header [data-logo="syntropic"] .is-full')).toBeVisible();
     await page.mouse.wheel(0, 900);
-    await page.waitForTimeout(400);
-    await expect(page.locator('header [data-logo="syntropic"] .is-full')).toBeVisible();
+    await expect(page.locator('header [data-logo="syntropic"] .is-mark')).toBeVisible(); // nome animado igual à home
     await expect(page.getByText("Template · negócio fictício")).toHaveCount(3);
     const imgs = await page.locator("main img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth));
     expect(imgs.length).toBe(3);
@@ -376,5 +379,19 @@ test.describe("templates", () => {
     await expect(page.locator("body")).toContainText("PEDIR");
     const quebradas = await page.locator("img").evaluateAll((els) => els.filter((e) => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth === 0).length);
     expect(quebradas).toBe(0);
+  });
+});
+
+test.describe("abertura de marca", () => {
+  test("ao entrar, S\\ vira SYNTROPIC STUDIO e entrega a página", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto("/modelos");
+    const abre = page.locator(".s-abre");
+    await expect(abre).toBeVisible();
+    await expect(abre).toHaveText("SYNTROPIC STUDIO");
+    await expect(abre).toHaveCount(0, { timeout: 9000 });
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await ctx.close();
   });
 });

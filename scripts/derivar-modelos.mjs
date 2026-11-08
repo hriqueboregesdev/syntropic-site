@@ -5,9 +5,9 @@ import sharp from "sharp";
 import { readdirSync } from "node:fs"; import { homedir } from "node:os"; import { join } from "node:path";
 const root = join(homedir(), ".cache", "ms-playwright"); const d = readdirSync(root).filter((x) => x.startsWith("chromium-")).sort().pop();
 const jobs = [
-  { url: "/modelos-demo/caixa-quente/index.html", para: "caixa-quente-hero-computador.jpg" },
-  { url: "/modelos-demo/acervo-vhs/index.html", para: "acervo-vhs-computador.jpg" },
-  { url: "/modelos-demo/casa-vell/index.html", para: "casa-vell-hero-computador.jpg" },
+  { url: "/modelos-demo/caixa-quente/index.html", para: "caixa-quente-capa.jpg" },
+  { url: "/modelos-demo/acervo-vhs/index.html", para: "acervo-vhs-capa.jpg" },
+  { url: "/modelos-demo/casa-vell/index.html", para: "casa-vell-capa.jpg" },
 ];
 const b = await chromium.launch({ executablePath: join(root, d, "chrome-linux64", "chrome") });
 for (const j of jobs) {

@@ -168,12 +168,13 @@ export function Perguntas({ titulo, itens }: { titulo: string; itens: Item[] }) 
 
 /** Abertura da /modelos (molde: anthropic.com/research, conferido em 08/11/2026): rótulo, frase grande em largura
  *  generosa e uma fileira de itens com fio fino no topo. */
-export function AberturaModelos({ rotulo, frase, itens }: { rotulo: string; frase: string; itens: { titulo: string; texto: string }[] }) {
+export function AberturaModelos({ rotulo, frase, apoio, itens }: { rotulo: string; frase: string; apoio?: string; itens: { titulo: string; texto: string }[] }) {
   return (
     <section className="pb-14 pt-12 md:pb-20 md:pt-20">
       <div className="a-container">
         <p className="s-pg-rotulo">{rotulo}</p>
         <h1 className="s-pg-frase mt-4 max-w-[23ch]">{frase}</h1>
+        {apoio && <p className="s-pg-texto mt-6 max-w-[52ch] text-[17px]">{apoio}</p>}
         <ul className="mt-12 grid gap-x-4 gap-y-8 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
           {itens.map((it) => (
             <li key={it.titulo} className="border-t border-[var(--color-gray-250)] pt-4">

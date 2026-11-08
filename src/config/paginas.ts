@@ -117,13 +117,13 @@ export interface Modelo { id: string; nome: string; tipo: string; texto: string;
 const MOD = "/syntropic/modelos";
 export const modelos = {
   titulo: "Modelos",
-  frase: "A primeira tela de um site decide se o cliente fica. Estas são algumas que o estúdio já fez.",
-  apoio: "Templates de abertura (hero) criados pelo estúdio para negócios fictícios. No seu projeto, cada um ganha a sua marca, os seus textos e as suas imagens.",
+  frase: "Primeiras impressões feitas para o cliente ficar.",
+  apoio: "Templates de abertura criados pelo estúdio para marcas fictícias. Um retrato do cuidado que colocamos em cada projeto.",
   itens: [
-    { titulo: "Só a abertura", texto: "Cada template é a primeira tela de um site: o que aparece antes de rolar." },
-    { titulo: "Negócios fictícios", texto: "Marcas, produtos e preços inventados. No seu projeto, tudo passa a ser seu." },
-    { titulo: "Celular e computador", texto: "Pensados para as duas telas e testados de 360 a 1600 px de largura." },
-    { titulo: "Abra e teste", texto: "Cada um abre na própria página: clique, arraste e veja como responde." },
+    { titulo: "Identidade primeiro", texto: "Cada abertura nasce da personalidade da marca, não de um molde pronto." },
+    { titulo: "Movimento com propósito", texto: "Animações que guiam o olhar e deixam a página leve." },
+    { titulo: "Feito para qualquer tela", texto: "O mesmo acabamento no celular e no computador." },
+    { titulo: "Pronto para ser seu", texto: "No seu projeto, cada detalhe ganha o seu nome, as suas cores e a sua voz." },
   ],
   etiqueta: "Template · negócio fictício",
   heros: [
@@ -131,21 +131,21 @@ export const modelos = {
       /* pacote "caixa-quente-hero-para-claude.zip" do Henrique: só a hero, assets do próprio pacote */
       id: "caixa-quente", nome: "Caixa Quente Smash", tipo: "Hamburgueria e delivery",
       texto: "Céu aberto, tipografia condensada em azul e o smash no centro, com pedido em destaque e versão própria para o celular.",
-      computador: `${MOD}/caixa-quente-hero-computador.jpg`, celular: `${MOD}/caixa-quente-hero-computador.jpg`,
+      computador: `${MOD}/caixa-quente-capa.jpg`, celular: `${MOD}/caixa-quente-capa.jpg`,
       linhas: [], demo: "/modelos-demo/caixa-quente/index.html",
     },
     {
       /* construído pela Syntropic a partir do prompt "Curved VHS Archive" do Henrique; diretor e filmes fictícios */
       id: "acervo-leon-vasari", nome: "Acervo Leon Vasari", tipo: "Acervo de cinema",
       texto: "Fitas VHS numa prateleira curva em 3D. A capa abre uma ficha do filme que surge como tinta, com linha do tempo de 1955 a 1990.",
-      computador: `${MOD}/acervo-vhs-computador.jpg`, celular: `${MOD}/acervo-vhs-computador.jpg`,
+      computador: `${MOD}/acervo-vhs-capa.jpg`, celular: `${MOD}/acervo-vhs-capa.jpg`,
       linhas: [], demo: "/modelos-demo/acervo-vhs/index.html",
     },
     {
       /* pacote "Maison Vell" do Henrique, traduzido e rebatizado; marca, peças e preços fictícios; modelos geradas por imagem */
       id: "casa-vell", nome: "Casa Vell", tipo: "Moda e lookbook",
       texto: "Passarela em profundidade: seis looks em fila e, a cada arraste, o próximo vem para a frente com as duas peças do look ao lado.",
-      computador: `${MOD}/casa-vell-hero-computador.jpg`, celular: `${MOD}/casa-vell-hero-computador.jpg`,
+      computador: `${MOD}/casa-vell-capa.jpg`, celular: `${MOD}/casa-vell-capa.jpg`,
       linhas: [], demo: "/modelos-demo/casa-vell/index.html",
     },
   ] as Modelo[],

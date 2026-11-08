@@ -14,7 +14,7 @@ export default function Modelos() {
     <>
       <Header />
       <main id="main-content">
-        <AberturaModelos rotulo={modelos.titulo} frase={modelos.frase} itens={modelos.itens} />
+        <AberturaModelos rotulo={modelos.titulo} frase={modelos.frase} apoio={modelos.apoio} itens={modelos.itens} />
         <ModelosVitrine itens={modelos.heros} etiqueta={modelos.etiqueta} links={links} breve={{ ...modelos.breve, link: linkContato }} />
       </main>
       <Fechamento titulo={modelos.fechamento.titulo} apoio={modelos.fechamento.apoio} cta={modelos.fechamento.cta} ctaLink={linkWhatsApp} />

@@ -202,3 +202,12 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 - Saíram o destaque, a Climatização e a Lume (não eram só hero). Ficaram Caixa Quente (hero do pacote novo), Acervo Leon Vasari e Casa Vell, lado a lado, com uma vaga "Mais templates a caminho" para não deixar buraco.
 - Casa Vell: a coluna lateral mostra só as 2 peças do look da modelo da frente; card com a primeira tela inteira.
 - Fechamento das páginas internas sem faixa escura: frase grande em fundo claro, fio fino no topo, botão à direita (como no fim das páginas da referência). Rodapé com o nome completo a partir de 768 px.
+
+## Publicado em syntropicstudio.com.br (08/11/2026, pedido do Henrique)
+
+- Site exportado como estático (`output: "export"`) e servido pelo Worker `syntropic-studio` do Cloudflare (mesmo Worker que mostrava a página "Em breve").
+- Publicar: `npm run build && node scripts/preparar-publicacao.mjs && npx wrangler deploy`. O preparo tira de `out/` as fontes e imagens da Anthropic que sobraram da reconstrução (`public/sites`), a rota de estudo e pastas vazias.
+- Voltar para a página "Em breve": `npx wrangler rollback f0c23f25-55e6-4408-8356-c856e2376800`.
+- Abertura obrigatória "S\ → SYNTROPIC STUDIO" ao entrar (portada do site "Em breve"); nome do topo animado em todas as páginas.
+- WhatsApp liberado como link externo (abre em nova aba). As demais rotas previstas caem numa página "Em breve" própria.
+- O site segue fora dos buscadores (`noindex`) até o Henrique confirmar os textos pendentes.

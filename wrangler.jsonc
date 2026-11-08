@@ -1,0 +1,18 @@
+{
+  // Site oficial da Syntropic Studio: estático (Next.js export em out/), servido pelo Worker "syntropic-studio".
+  // Publicar: npm run build && node scripts/preparar-publicacao.mjs && npx wrangler deploy
+  // Voltar à versão anterior: npx wrangler rollback
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "syntropic-studio",
+  "compatibility_date": "2026-11-02",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "syntropicstudio.com.br", "custom_domain": true },
+    { "pattern": "www.syntropicstudio.com.br", "custom_domain": true }
+  ]
+}

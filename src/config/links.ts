@@ -23,13 +23,15 @@ export interface SiteLinkDef {
 /** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
 export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos"];
 const implementada = (original: string) => ROTAS_IMPLEMENTADAS.includes(original.split("#")[0]);
+/** Links externos liberados para o site publicado (08/11/2026): só o WhatsApp do estúdio. */
+const externoLiberado = (original: string) => /^https:\/\/wa\.me\//.test(original);
 const link = (id: string, label: string, original: string): SiteLinkDef => ({
   id,
   label,
   original,
   kind: /^(https?:|mailto:)/.test(original) ? "externo" : "interno",
-  local: implementada(original) ? original : undefined,
-  status: implementada(original) ? "implementada" : "pendente",
+  local: implementada(original) || externoLiberado(original) ? original : undefined,
+  status: implementada(original) || externoLiberado(original) ? "implementada" : "pendente",
 });
 
 export function resolveHref(def: Pick<SiteLinkDef, "local" | "original">): string {
@@ -54,7 +56,7 @@ export interface NavGroup {
 /* ───────── fatos reais (TEXTOS-RASCUNHO.md · DESIGN-SYSTEM.md) ───────── */
 export const WHATSAPP = "+55 35 98403-8390";
 const WA = "https://wa.me/5535984038390";
-/** WhatsApp real: externo; segue para /destino-pendente até o Henrique autorizar links que saem do site. */
+/** WhatsApp real: abre o wa.me em nova aba no site publicado. */
 export const linkWhatsApp = link("pg-whatsapp", "WhatsApp", WA);
 
 export const home = link("home", "Syntropic Studio", "/");
