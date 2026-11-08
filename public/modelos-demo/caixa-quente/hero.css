@@ -48,7 +48,7 @@
 
 /* Portrait layout follows the reference; a bounded stage also fits small tablets. */
 @media(max-width:600px), (min-width:601px) and (max-width:900px) and (min-height:551px){
- .hero{--mobile-stage:min(100vw,600px);height:calc(var(--mobile-stage) * 16 / 9);min-height:100vh;min-height:100svh;min-height:100dvh;background-image:url('assets/sky-mobile.webp');background-position:center}
+ .hero{--mobile-stage:min(100vw,600px);height:calc(var(--mobile-stage) * 16 / 9);min-height:100vh;min-height:100svh;background-image:url('assets/sky-mobile.webp');background-position:center}
  .hero .composition{width:min(100%,600px);max-width:none;container-type:inline-size}
  .hero .header{height:110px;z-index:8}
  .hero .brand{left:6.6%;top:clamp(18px,4.4vw,32px);font-size:clamp(22px,5.2vw,36px);line-height:.95;letter-spacing:-.07em}
@@ -65,7 +65,7 @@
  .hero .headline-left{top:15.3cqw;left:50%;width:46%;transform:translateX(-50%)}
  .hero .headline-left>svg:not(.mobile-headline),.hero .headline-right{display:none}
  .hero .headline-left .mobile-headline{display:block}
- .hero .burger{width:74%;width:clamp(74cqw,calc(70.82dvh - 51.7cqw),108cqw);max-width:none;bottom:6cqw}
+ .hero .burger{width:74%;width:clamp(74cqw,calc(70.82svh - 51.7cqw),108cqw);max-width:none;bottom:6cqw}
  .hero .order-wrap{left:auto;right:11%;top:auto;bottom:30cqw;width:27%}
  .hero .order-button{font-size:5.5cqw;border-width:.55cqw;line-height:1.04}
  .hero .rays-order{left:86%;top:-10%;width:9cqw;height:10cqw}
@@ -87,3 +87,8 @@
  .hero .rays-small i:nth-child(3){left:1.7cqw;top:1.6cqw;width:3cqw;transform:rotate(-24deg)}
  .hero .checkerboard{z-index:6;height:8.5cqw;background-size:8.4cqw 8.4cqw;background-position:0 0}
 }
+
+/* iPhone: sem desfoque pesado no céu (o Safari do iOS pode desenhar a camada filtrada em blocos), sem rolagem lateral e sem aumento automático de texto */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden}
+@media(max-width:900px){.hero::before{filter:none;inset:0}}
