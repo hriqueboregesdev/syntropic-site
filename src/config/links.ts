@@ -142,7 +142,6 @@ export const sintropia = {
   titulo: "Sintropia",
   texto: "Sintropia é a tendência de um sistema a se organizar. É o nosso critério: menos ruído, mais sentido, com tecnologia a serviço das pessoas.",
 };
-export const heroModelos = link("hero-modelos", "Ver modelos", "/modelos");
 export const heroCta = link("sintropia-cta", "Conheça o estúdio", "/sobre");
 
 export interface Destaque { eyebrow: string; titulo: string; texto: string; link: SiteLinkDef; entregas: string[]; imagem: string; cta: string }

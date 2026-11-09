@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { SiteLink } from "./site-link";
-import { hero, heroModelos, linkWhatsApp } from "@/config/links";
+import { hero } from "@/config/links";
 
 const palavras = `${hero.titulo} ${hero.apoio}`.split(" ");
 const totalLetras = palavras.join("").length;
@@ -43,10 +42,6 @@ export function HeroHeading() {
               </span>
             ))}
           </h1>
-          <div className="mt-8 flex flex-wrap items-center gap-3 md:mt-10">
-            <SiteLink to={linkWhatsApp} className="s-botao-escuro s-hero-acao">Conversar no WhatsApp</SiteLink>
-            <SiteLink to={heroModelos} className="s-botao-contorno s-hero-acao">{heroModelos.label}</SiteLink>
-          </div>
         </div>
       </div>
     </section>
