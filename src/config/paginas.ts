@@ -23,10 +23,9 @@ export const sobre = {
     texto: "Deixadas sozinhas, as coisas caminham para a desordem. Sintropia é o movimento contrário: intenção e energia colocadas para que um sistema ganhe forma. É o nosso critério em cada decisão: menos ruído, mais sentido, com tecnologia a serviço das pessoas.",
     inicio: "Ruído", fim: "Sentido",
   },
-  rotuloPrincipios: "Como pensamos",
   fraseprincipios: "Quatro convicções que aparecem em cada projeto.",
   principios: [
-    { id: "produto-inteiro", titulo: "Produto inteiro", texto: "Estratégia, marca, interface e código nascem na mesma mesa. Quem desenha sabe como vai ser construído, e quem constrói sabe por que foi desenhado assim.", imagem: `${G}/imprensa.jpg`, legenda: "Oficina de impressão na Encyclopédie, séc. XVIII. Do tipo à página, tudo no mesmo lugar." },
+    { id: "produto-inteiro", titulo: "Produto inteiro", texto: "Estratégia, marca, interface e código nascem na mesma mesa. Quem desenha sabe como vai ser construído, e quem constrói sabe por que foi desenhado assim.", imagem: `${G}/escrivaninha-mecanica.jpg`, legenda: "Projeto de escrivaninha mecânica, c. 1805. Forma e mecanismo pensados juntos." },
     { id: "feito-para-durar", titulo: "Feito para durar", texto: "Estrutura antes de enfeite. O que entregamos carrega rápido, aguenta o crescimento e continua fazendo sentido quando a moda passar.", imagem: `${G}/ponte-salario.jpg`, legenda: "Ponte Salario, Roma, por Piranesi, 1757. Pedra sobre pedra, séculos depois." },
     { id: "clareza", titulo: "Clareza antes de tudo", texto: "Cada escolha é explicada em linguagem simples, sem jargão. Você decide sabendo o que está decidindo, e o resultado também fala claro com quem usa.", imagem: `${G}/basic-isotype.jpg`, legenda: "Basic by Isotype, 1937. Regras explicadas com desenho, para qualquer pessoa entender." },
     { id: "todo-o-brasil", titulo: "Para todo o Brasil", texto: "Atendemos a distância, com o mesmo cuidado de quem está na sala ao lado. A distância até o estúdio nunca é um problema do projeto.", imagem: `${ED}/todo-o-brasil.jpg`, legenda: "Mapa do Brasil de S. A. Mitchell, 1850." },
@@ -63,7 +62,7 @@ export const servicos = {
     { id: "operacao", nome: "Operação", pergunta: "Como o trabalho acontece por dentro?", texto: "Toda empresa tem um jeito próprio de funcionar, e quase sempre ele está espalhado em planilhas e conversas. Transformamos esse jeito em uma ferramenta que a equipe gosta de usar.", imagem: `${G}/memoria-nucleo.jpg`, legenda: "Memória de núcleo trançada à mão. Cada fio no lugar certo.",
       quando: ["A rotina depende de planilhas e mensagens", "A informação mora na cabeça de poucas pessoas", "Cada novo cliente aumenta o retrabalho"],
       entrega: ["Agendas e fluxos de atendimento", "Portais para clientes", "Perfis, permissões e aprovações", "Painéis e relatórios"] },
-    { id: "crescimento", nome: "Crescimento", pergunta: "Como cada cliente volta?", texto: "Crescer não é só atrair gente nova. Desenhamos o caminho entre a primeira conversa, a compra e a renovação, para que nada se perca e cada decisão tenha um número por trás.", imagem: `${G}/delta-lena.jpg`, legenda: "Delta do rio Lena. O crescimento também tem desenho.",
+    { id: "crescimento", nome: "Crescimento", pergunta: "Como cada cliente volta?", texto: "Crescer não é só atrair gente nova. Desenhamos o caminho entre a primeira conversa, a compra e a renovação, para que nada se perca e cada decisão tenha um número por trás.", imagem: `${G}/germinacao.jpg`, legenda: "Germinação de uma semente, em prancha escolar de Émile Deyrolle. O crescimento também tem desenho.",
       quando: ["Oportunidades se perdem entre uma conversa e outra", "Você quer transformar um serviço em assinatura", "As decisões são tomadas sem números confiáveis"],
       entrega: ["Jornada comercial de ponta a ponta", "Cobrança recorrente com cartão e Pix", "Acompanhamento automático", "Indicadores do negócio"] },
   ] as Frente[],
@@ -116,10 +115,9 @@ export const comoTrabalhamos = {
   titulo: "Do primeiro diagnóstico ao produto em uso.",
   apoio: "Um processo curto, com cada etapa à vista. Você acompanha, aprova e sabe sempre o que vem depois.",
   cta: "Fazer o diagnóstico grátis",
-  rotulo: "O processo",
   passos: [
-    { id: "diagnostico", titulo: "Diagnóstico", texto: "Você conta como o negócio funciona hoje. Mostramos o que já funciona, o que atrapalha e o que vale fazer primeiro. É grátis e sem compromisso.", recebe: ["Leitura do momento da empresa", "Prioridades em ordem", "Proposta com valor e prazo"], imagem: `${G}/carta-minard.jpg`, legenda: "Antes de agir, um mapa claro do terreno." },
-    { id: "projeto", titulo: "Projeto", texto: "Estratégia, marca, interface e código avançam juntos. Você vê o trabalho tomando forma e aprova cada etapa antes de seguir.", recebe: ["Direção clara desde o início", "Protótipos para ver e testar", "Aprovação em cada etapa"], imagem: `${G}/imprensa.jpg`, legenda: "Cada parte feita já pensando na seguinte." },
+    { id: "diagnostico", titulo: "Diagnóstico", texto: "Você conta como o negócio funciona hoje. Mostramos o que já funciona, o que atrapalha e o que vale fazer primeiro. É grátis e sem compromisso.", recebe: ["Leitura do momento da empresa", "Prioridades em ordem", "Proposta com valor e prazo"], imagem: `${G}/carta-portulano.jpg`, legenda: "Carta náutica de Guillaume Brouscon. Antes de agir, um mapa claro do terreno." },
+    { id: "projeto", titulo: "Projeto", texto: "Estratégia, marca, interface e código avançam juntos. Você vê o trabalho tomando forma e aprova cada etapa antes de seguir.", recebe: ["Direção clara desde o início", "Protótipos para ver e testar", "Aprovação em cada etapa"], imagem: `${G}/oficio-maos.jpg`, legenda: "Prancha de Duhamel du Monceau, séc. XVIII. Cada parte feita já pensando na seguinte." },
     { id: "no-ar", titulo: "Em uso", texto: "O projeto chega rápido, funciona bem no celular e cresce com o negócio. Depois da entrega, você continua sabendo com quem falar.", recebe: ["Publicação acompanhada", "Orientação para a sua equipe", "Canal direto para ajustes"], imagem: `${G}/luzes-terra.jpg`, legenda: "Luzes da Terra à noite, NASA. O que foi construído, em uso." },
   ] as Passo[],
   perguntas: {
@@ -144,7 +142,6 @@ export const comoTrabalhamos = {
 export interface Modelo { id: string; nome: string; tipo: string; texto: string; computador: string; celular: string; linhas: { label: string; valor: string }[]; /** página do modelo já construída e servida pelo site */ demo?: string }
 const MOD = "/syntropic/modelos";
 export const modelos = {
-  titulo: "Modelos",
   frase: "Primeiras impressões feitas para o cliente ficar.",
   apoio: "Templates de abertura criados pelo estúdio para marcas fictícias. Um retrato do cuidado que colocamos em cada projeto.",
   itens: [
@@ -153,7 +150,7 @@ export const modelos = {
     { titulo: "Feito para qualquer tela", texto: "O mesmo acabamento no celular e no computador." },
     { titulo: "Pronto para ser seu", texto: "No seu projeto, cada detalhe ganha o seu nome, as suas cores e a sua voz." },
   ],
-  etiqueta: "Template · negócio fictício",
+  etiqueta: "Template de marca fictícia",
   heros: [
     {
       /* pacote "caixa-quente-hero-para-claude.zip": só a hero, assets do próprio pacote */

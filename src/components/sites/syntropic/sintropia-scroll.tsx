@@ -12,7 +12,7 @@ export function SintropiaScroll({ id, rotulo, titulo, texto, inicio, fim }: { id
       <div className="sticky top-[84px] h-[calc(100svh-84px)] overflow-hidden">
         <div className="a-container grid h-full items-center gap-6 md:grid-cols-2 md:gap-12">
           <div className="max-md:pt-6">
-            <p className="s-etiqueta-card !text-[var(--s-clay)]">{rotulo}</p>
+            <p className="s-rotulo-ed !text-[var(--color-gray-400)]">{rotulo}</p>
             <h2 className="s-pergunta mt-4 !text-[var(--s-ivory)] max-md:!text-[28px]">{titulo}</h2>
             <p className="mt-5 max-w-[46ch] text-[16px] leading-[1.55] text-[var(--color-gray-400)] md:text-[18px]">{texto}</p>
           </div>

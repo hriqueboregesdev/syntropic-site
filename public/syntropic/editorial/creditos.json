@@ -5,7 +5,7 @@
   "itens": [
     {
       "id": "1A",
-      "arquivo": "produto-inteiro.jpg",
+      "arquivo": "grande/escrivaninha-mecanica.jpg",
       "titulo": "Drawing, Design for Mechanical Furniture: Secretary Desk, ca. 1805",
       "autor": "Artista desconhecido · Cooper Hewitt, Smithsonian Design Museum (CH 18172147)",
       "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
@@ -27,7 +27,7 @@
     },
     {
       "id": "2A",
-      "arquivo": "feito-para-durar.jpg",
+      "arquivo": "grande/germinacao.jpg",
       "titulo": "Graine – germination (prancha escolar)",
       "autor": "Émile Deyrolle (1838-1917)",
       "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
@@ -225,7 +225,7 @@
     },
     {
       "id": "Q5",
-      "arquivo": "quem-conduz.jpg",
+      "arquivo": "grande/carta-portulano.jpg",
       "titulo": "World chart, Portolan atlas and nautical almanac (HM 46), França, 1543",
       "autor": "Guillaume Brouscon · Huntington Library",
       "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
@@ -335,7 +335,7 @@
     },
     {
       "id": "S6",
-      "arquivo": "palco-23.jpg",
+      "arquivo": "grande/oficio-maos.jpg",
       "titulo": "Allgemeine Abhandlung von den Fischereyen, prancha III",
       "autor": "Duhamel du Monceau; L. H. de La Marre; D. G. Schreber · via Biodiversity Heritage Library",
       "licenca": "Domínio público (obra do séc. XVIII; a direção pede conferir licenças da BHL caso a caso — Commons marca domínio público)",

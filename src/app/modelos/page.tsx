@@ -14,8 +14,8 @@ export default function Modelos() {
     <>
       <Header />
       <main id="main-content">
-        <AberturaModelos rotulo={modelos.titulo} frase={modelos.frase} apoio={modelos.apoio} itens={modelos.itens} />
-        <ModelosVitrine itens={modelos.heros} etiqueta={modelos.etiqueta} links={links} breve={{ ...modelos.breve, link: linkContato }} />
+        <AberturaModelos frase={modelos.frase} apoio={modelos.apoio} />
+        <ModelosVitrine itens={modelos.heros} etiqueta={modelos.etiqueta} links={links} breve={{ ...modelos.breve, link: linkContato }} criterios={modelos.itens} />
       </main>
       <Fechamento titulo={modelos.fechamento.titulo} apoio={modelos.fechamento.apoio} cta={modelos.fechamento.cta} ctaLink={linkWhatsAppCom("Olá! Vi os modelos no site da Syntropic Studio e quero algo nesse estilo para a minha empresa.")} />
       <Footer />

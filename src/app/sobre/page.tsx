@@ -15,7 +15,7 @@ export default function Sobre() {
       <main id="main-content">
         <AberturaEd titulo={sobre.titulo} apoio={sobre.apoio} cta={sobre.cta} ctaLink={linkContato} imagem={sobre.imagem} legenda={sobre.legenda} />
         <SintropiaScroll id="sintropia" {...sobre.sintropia} />
-        <Principios rotulo={sobre.rotuloPrincipios} frase={sobre.fraseprincipios} itens={sobre.principios} />
+        <Principios frase={sobre.fraseprincipios} itens={sobre.principios} />
         <Compromissos {...sobre.compromissos} />
         <Listas titulo={sobre.fatos.titulo} texto={sobre.fatos.texto} grupos={sobre.fatos.grupos} />
       </main>
