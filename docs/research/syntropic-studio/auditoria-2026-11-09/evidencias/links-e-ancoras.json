@@ -1,0 +1,220 @@
+[
+  {
+    "href": "#main-content",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/#main-content",
+    "contentType": "text/html",
+    "anchor": "main-content",
+    "anchorPresent": true
+  },
+  {
+    "href": "/sobre",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/sobre",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/contato",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/contato",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/servicos",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/servicos",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/servicos#sites",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/servicos#sites",
+    "contentType": "text/html",
+    "anchor": "sites",
+    "anchorPresent": true
+  },
+  {
+    "href": "/servicos#sistemas",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/servicos#sistemas",
+    "contentType": "text/html",
+    "anchor": "sistemas",
+    "anchorPresent": true
+  },
+  {
+    "href": "/servicos#saas-crm",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/servicos#saas-crm",
+    "contentType": "text/html",
+    "anchor": "saas-crm",
+    "anchorPresent": true
+  },
+  {
+    "href": "/servicos#integracoes",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/servicos#integracoes",
+    "contentType": "text/html",
+    "anchor": "integracoes",
+    "anchorPresent": true
+  },
+  {
+    "href": "/servicos#motion",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/servicos#motion",
+    "contentType": "text/html",
+    "anchor": "motion",
+    "anchorPresent": true
+  },
+  {
+    "href": "/como-trabalhamos",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/como-trabalhamos",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/como-trabalhamos#diagnostico",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/como-trabalhamos#diagnostico",
+    "contentType": "text/html",
+    "anchor": "diagnostico",
+    "anchorPresent": true
+  },
+  {
+    "href": "/modelos",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/modelos",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/sobre#fundador",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/sobre#fundador",
+    "contentType": "text/html",
+    "anchor": "fundador",
+    "anchorPresent": true
+  },
+  {
+    "href": "/privacidade",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/privacidade",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/termos",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/termos",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/contato#instagram",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/contato#instagram",
+    "contentType": "text/html",
+    "anchor": "instagram",
+    "anchorPresent": true
+  },
+  {
+    "href": "/sobre#produto-inteiro",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/sobre#produto-inteiro",
+    "contentType": "text/html",
+    "anchor": "produto-inteiro",
+    "anchorPresent": true
+  },
+  {
+    "href": "/sobre#feito-para-durar",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/sobre#feito-para-durar",
+    "contentType": "text/html",
+    "anchor": "feito-para-durar",
+    "anchorPresent": true
+  },
+  {
+    "href": "/sobre#clareza",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/sobre#clareza",
+    "contentType": "text/html",
+    "anchor": "clareza",
+    "anchorPresent": true
+  },
+  {
+    "href": "/sobre#todo-o-brasil",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/sobre#todo-o-brasil",
+    "contentType": "text/html",
+    "anchor": "todo-o-brasil",
+    "anchorPresent": true
+  },
+  {
+    "href": "/modelos-demo/caixa-quente/index.html",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/modelos-demo/acervo-vhs/index.html",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/modelos-demo/casa-vell/index.html",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/modelos-demo/casa-vell/",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  },
+  {
+    "href": "/robots.txt",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/robots.txt",
+    "contentType": "text/plain",
+    "anchor": null,
+    "anchorPresent": null,
+    "body": "User-Agent: *\nAllow: /\nDisallow: /destino-pendente\n\nSitemap: https://syntropicstudio.com.br/sitemap.xml\n"
+  },
+  {
+    "href": "/sitemap.xml",
+    "status": 200,
+    "finalUrl": "https://syntropicstudio.com.br/sitemap.xml",
+    "contentType": "application/xml",
+    "anchor": null,
+    "anchorPresent": null,
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url>\n<loc>https://syntropicstudio.com.br</loc>\n<changefreq>monthly</changefreq>\n<priority>1</priority>\n</url>\n<url>\n<loc>https://syntropicstudio.com.br/sobre</loc>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://syntropicstudio.com.br/servicos</loc>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://syntropicstudio.com.br/contato</loc>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://syntropicstudio.com.br/como-trabalhamos</loc>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://syntropicstudio.com.br/modelos</loc>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://syntropicstudio.com.br/privacidade</loc>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n<url>\n<loc>https://syntropicstudio.com.br/termos</loc>\n<changefreq>monthly</changefreq>\n<priority>0.7</priority>\n</url>\n</urlset>\n"
+  },
+  {
+    "href": "/esta-pagina-nao-existe-auditoria",
+    "status": 404,
+    "finalUrl": "https://syntropicstudio.com.br/esta-pagina-nao-existe-auditoria",
+    "contentType": "text/html",
+    "anchor": null,
+    "anchorPresent": null
+  }
+]

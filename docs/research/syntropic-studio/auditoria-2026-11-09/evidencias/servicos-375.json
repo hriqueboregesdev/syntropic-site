@@ -1,0 +1,2940 @@
+{
+  "capturedAt": "2026-11-09T11:52:33.894Z",
+  "route": "/servicos",
+  "width": 375,
+  "status": 200,
+  "url": "https://syntropicstudio.com.br/servicos",
+  "title": "Serviços · Syntropic Studio",
+  "lang": "pt-BR",
+  "text": "Pular para o conteúdo\nS\ny\nn\nt\nr\no\np\ni\nc\n \nS\nt\nu\nd\ni\no\n/\nServiços\n\nSites, sistemas, SaaS e CRMs: da arquitetura ao deploy, em um único estúdio.\n\nFale com a gente\nO QUE FAZEMOS\nSites e experiências web\n\nSites institucionais, e-commerce, landing pages de alta conversão e experiências de marca com motion e 3D.\n\nCAPACIDADES\nNext.js e SEO técnico\nDesign systems\nPerformance medida (Core Web Vitals)\nAcessibilidade\nFERRAMENTAS\nNext.js\nReact\nTypeScript\nTailwind CSS\nGSAP\nThree.js\nVercel\nSistemas e plataformas\n\nERPs leves, portais de cliente, painéis administrativos, sistemas de gestão e agendamento.\n\nCAPACIDADES\nArquitetura multiusuário\nPerfis e permissões\nDashboards e relatórios\nFluxos de aprovação\nFERRAMENTAS\nNext.js\nNode.js\nPostgreSQL\nPrisma\nSupabase\nDocker\nSaaS e CRM\n\nProdutos por assinatura e CRMs com funil, automações e cobrança.\n\nCAPACIDADES\nPlanos e cobrança recorrente\nMulti-tenant\nFunis e pipelines de vendas\nMétricas de produto\nFERRAMENTAS\nStripe\nMercado Pago\nPix\nPostgreSQL\nRedis\nPostHog\nIntegrações e dados\n\nAPIs, webhooks, autenticação e conexão com WhatsApp, pagamentos, ERPs e serviços de terceiros.\n\nCAPACIDADES\nAPIs REST e GraphQL\nOAuth e SSO\nFilas e webhooks\nObservabilidade\nFERRAMENTAS\nNode.js\ntRPC\nWhatsApp Business API\nAuth.js\nSentry\nMotion, WebGL e 3D\n\nScroll storytelling, shaders e cenas em tempo real com orçamento de desempenho.\n\nFERRAMENTAS\nGSAP\nScrollTrigger\nThree.js\nReact Three Fiber\nGLSL\nBlender\nQuer ver o que dá para melhorar no seu projeto?\nMe chama no WhatsApp\nS\ny\nn\nt\nr\no\np\ni\nc\n \nS\nt\nu\nd\ni\no\n/\nServiços\nTodos os serviços\nSites e experiências web\nSistemas e plataformas\nSaaS e CRM\nIntegrações e dados\nMotion, WebGL e 3D\nComo trabalhamos\nDo conceito ao produto no ar\nDiagnóstico grátis\nEstúdio\nModelos\nSobre o estúdio\nFundador\nContato\nTermos e políticas\nPolítica de privacidade\nTermos de uso\nDesign e tecnologia com propósito.\n\nSintropia é a tendência de um sistema a se organizar. É o nosso critério: menos ruído, mais sentido, com tecnologia a serviço das pessoas.\n\nFale com a gente\nWhatsApp\nInstagram\n\n© 2026 Syntropic Studio\n\nPortuguês · English · Español",
+  "viewport": {
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 812,
+    "scrollHeight": 4461
+  },
+  "meta": [
+    {
+      "charset": "utf-8"
+    },
+    {
+      "name": "viewport",
+      "content": "width=device-width, initial-scale=1"
+    },
+    {
+      "name": "description",
+      "content": "Sites, sistemas, SaaS e CRMs: da arquitetura ao deploy, em um único estúdio."
+    },
+    {
+      "property": "og:title",
+      "content": "Serviços · Syntropic Studio"
+    },
+    {
+      "property": "og:description",
+      "content": "Sites, sistemas, SaaS e CRMs: da arquitetura ao deploy, em um único estúdio."
+    },
+    {
+      "property": "og:url",
+      "content": "https://syntropicstudio.com.br/servicos"
+    },
+    {
+      "property": "og:site_name",
+      "content": "Syntropic Studio"
+    },
+    {
+      "property": "og:locale",
+      "content": "pt_BR"
+    },
+    {
+      "property": "og:image",
+      "content": "https://syntropicstudio.com.br/opengraph-image.png?opengraph-image.3-67d3aae0z5t.png"
+    },
+    {
+      "property": "og:image:type",
+      "content": "image/png"
+    },
+    {
+      "property": "og:image:width",
+      "content": "1200"
+    },
+    {
+      "property": "og:image:height",
+      "content": "630"
+    },
+    {
+      "property": "og:image:alt",
+      "content": "Syntropic Studio · Design e tecnologia com propósito\n"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "twitter:title",
+      "content": "Serviços · Syntropic Studio"
+    },
+    {
+      "name": "twitter:description",
+      "content": "Sites, sistemas, SaaS e CRMs: da arquitetura ao deploy, em um único estúdio."
+    },
+    {
+      "name": "twitter:image",
+      "content": "https://syntropicstudio.com.br/twitter-image.png?twitter-image.3-67d3aae0z5t.png"
+    },
+    {
+      "name": "twitter:image:alt",
+      "content": "Syntropic Studio · Design e tecnologia com propósito\n"
+    },
+    {
+      "name": "twitter:image:type",
+      "content": "image/png"
+    },
+    {
+      "name": "twitter:image:width",
+      "content": "1200"
+    },
+    {
+      "name": "twitter:image:height",
+      "content": "630"
+    },
+    {
+      "name": "next-size-adjust",
+      "content": ""
+    }
+  ],
+  "canonical": "https://syntropicstudio.com.br/servicos",
+  "structuredData": [
+    "{\"@context\":\"https://schema.org\",\"@type\":\"ProfessionalService\",\"name\":\"Syntropic Studio\",\"url\":\"https://syntropicstudio.com.br\",\"description\":\"Estúdio brasileiro de design e tecnologia que constrói o produto inteiro: estratégia, marca, interface e código.\",\"founder\":{\"@type\":\"Person\",\"name\":\"Henrique Borges\"},\"areaServed\":\"BR\",\"telephone\":\"+55-35-98403-8390\",\"email\":\"contato@syntropicstudio.com.br\",\"sameAs\":[\"https://instagram.com/syntropicstudio\",\"https://www.tiktok.com/@syntropic.studio\"],\"knowsLanguage\":[\"pt-BR\",\"en\",\"es\"]}"
+  ],
+  "headings": [
+    {
+      "tag": "H1",
+      "text": "Serviços",
+      "rect": {
+        "x": 32,
+        "y": 132,
+        "width": 311,
+        "height": 44.96875
+      },
+      "style": {
+        "font": "Newsreader, Georgia, serif",
+        "size": "43.25px",
+        "weight": "500",
+        "lineHeight": "44.98px",
+        "color": "rgb(20, 20, 19)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H2",
+      "text": "O QUE FAZEMOS",
+      "rect": {
+        "x": 32,
+        "y": 412.96875,
+        "width": 311,
+        "height": 19.1875
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "12px",
+        "weight": "680",
+        "lineHeight": "19.2px",
+        "color": "rgb(165, 70, 43)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Sites e experiências web",
+      "rect": {
+        "x": 32,
+        "y": 473.15625,
+        "width": 311,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "18px",
+        "weight": "680",
+        "lineHeight": "23.4px",
+        "color": "rgb(20, 20, 19)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Sistemas e plataformas",
+      "rect": {
+        "x": 32,
+        "y": 1116.8125,
+        "width": 311,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "18px",
+        "weight": "680",
+        "lineHeight": "23.4px",
+        "color": "rgb(20, 20, 19)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "SaaS e CRM",
+      "rect": {
+        "x": 32,
+        "y": 1724.96875,
+        "width": 311,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "18px",
+        "weight": "680",
+        "lineHeight": "23.4px",
+        "color": "rgb(20, 20, 19)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Integrações e dados",
+      "rect": {
+        "x": 32,
+        "y": 2308.328125,
+        "width": 311,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "18px",
+        "weight": "680",
+        "lineHeight": "23.4px",
+        "color": "rgb(20, 20, 19)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Motion, WebGL e 3D",
+      "rect": {
+        "x": 32,
+        "y": 2880.984375,
+        "width": 311,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "18px",
+        "weight": "680",
+        "lineHeight": "23.4px",
+        "color": "rgb(20, 20, 19)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H2",
+      "text": "Quer ver o que dá para melhorar no seu projeto?",
+      "rect": {
+        "x": 32,
+        "y": 3351.953125,
+        "width": 311,
+        "height": 97.171875
+      },
+      "style": {
+        "font": "Newsreader, Georgia, serif",
+        "size": "30px",
+        "weight": "500",
+        "lineHeight": "32.4px",
+        "color": "rgb(20, 20, 19)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Serviços",
+      "rect": {
+        "x": 32,
+        "y": 3744.59375,
+        "width": 311,
+        "height": 52
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Como trabalhamos",
+      "rect": {
+        "x": 32,
+        "y": 3796.59375,
+        "width": 311,
+        "height": 52
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Estúdio",
+      "rect": {
+        "x": 32,
+        "y": 3848.59375,
+        "width": 311,
+        "height": 52
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Termos e políticas",
+      "rect": {
+        "x": 32,
+        "y": 3900.59375,
+        "width": 311,
+        "height": 52
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Design e tecnologia com propósito.",
+      "rect": {
+        "x": 32,
+        "y": 4033.59375,
+        "width": 311,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(250, 249, 245)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "Fale com a gente",
+      "rect": {
+        "x": 32,
+        "y": 4141.65625,
+        "width": 311,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(250, 249, 245)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    }
+  ],
+  "links": [
+    {
+      "text": "Pular para o conteúdo",
+      "label": null,
+      "href": "#main-content",
+      "rect": {
+        "x": -1,
+        "y": -1,
+        "width": 1,
+        "height": 1
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(20, 20, 19)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Sobre",
+      "label": null,
+      "href": "/sobre",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20px",
+        "color": "rgb(61, 61, 58)",
+        "background": "rgb(245, 244, 237)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "S\ny\nn\nt\nr\no\np\ni\nc\n \nS\nt\nu\nd\ni\no\n/",
+      "label": "Syntropic Studio, início",
+      "href": "/",
+      "rect": {
+        "x": 32,
+        "y": 14,
+        "width": 166.09375,
+        "height": 56
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(20, 20, 19)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Fale com a gente",
+      "label": null,
+      "href": "/contato",
+      "rect": {
+        "x": 32,
+        "y": 308.96875,
+        "width": 154.53125,
+        "height": 40
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "15px",
+        "weight": "680",
+        "lineHeight": "22.95px",
+        "color": "rgb(250, 249, 245)",
+        "background": "rgb(20, 20, 19)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Me chama no WhatsApp",
+      "label": null,
+      "href": "https://wa.me/5535984038390",
+      "rect": {
+        "x": 32,
+        "y": 3481.125,
+        "width": 206.46875,
+        "height": 40
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "15px",
+        "weight": "680",
+        "lineHeight": "22.95px",
+        "color": "rgb(250, 249, 245)",
+        "background": "rgb(20, 20, 19)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "S\ny\nn\nt\nr\no\np\ni\nc\n \nS\nt\nu\nd\ni\no\n/",
+      "label": "Syntropic Studio, início",
+      "href": "/",
+      "rect": {
+        "x": 32,
+        "y": 3648.125,
+        "width": 166.09375,
+        "height": 24
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Todos os serviços",
+      "label": null,
+      "href": "/servicos",
+      "rect": {
+        "x": 56,
+        "y": 3812.59375,
+        "width": 106.453125,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Sites e experiências web",
+      "label": null,
+      "href": "/servicos#sites",
+      "rect": {
+        "x": 56,
+        "y": 3865.609375,
+        "width": 147.828125,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Sistemas e plataformas",
+      "label": null,
+      "href": "/servicos#sistemas",
+      "rect": {
+        "x": 56,
+        "y": 3918.625,
+        "width": 140.921875,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "SaaS e CRM",
+      "label": null,
+      "href": "/servicos#saas-crm",
+      "rect": {
+        "x": 56,
+        "y": 3971.640625,
+        "width": 73.171875,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Integrações e dados",
+      "label": null,
+      "href": "/servicos#integracoes",
+      "rect": {
+        "x": 56,
+        "y": 4024.65625,
+        "width": 121.890625,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Motion, WebGL e 3D",
+      "label": null,
+      "href": "/servicos#motion",
+      "rect": {
+        "x": 56,
+        "y": 4077.671875,
+        "width": 126.390625,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Do conceito ao produto no ar",
+      "label": null,
+      "href": "/como-trabalhamos",
+      "rect": {
+        "x": 56,
+        "y": 3864.59375,
+        "width": 175.796875,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Diagnóstico grátis",
+      "label": null,
+      "href": "/como-trabalhamos#diagnostico",
+      "rect": {
+        "x": 56,
+        "y": 3917.609375,
+        "width": 110.109375,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Modelos",
+      "label": null,
+      "href": "/modelos",
+      "rect": {
+        "x": 56,
+        "y": 3916.59375,
+        "width": 52.359375,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Sobre o estúdio",
+      "label": null,
+      "href": "/sobre",
+      "rect": {
+        "x": 56,
+        "y": 3969.609375,
+        "width": 94.578125,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Fundador",
+      "label": null,
+      "href": "/sobre#fundador",
+      "rect": {
+        "x": 56,
+        "y": 4022.625,
+        "width": 58.828125,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Contato",
+      "label": null,
+      "href": "/contato",
+      "rect": {
+        "x": 56,
+        "y": 4075.640625,
+        "width": 49.6875,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Política de privacidade",
+      "label": null,
+      "href": "/privacidade",
+      "rect": {
+        "x": 56,
+        "y": 3968.59375,
+        "width": 136.375,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Termos de uso",
+      "label": null,
+      "href": "/termos",
+      "rect": {
+        "x": 56,
+        "y": 4021.609375,
+        "width": 88.6875,
+        "height": 20.015625
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(176, 174, 165)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "WhatsApp",
+      "label": null,
+      "href": "https://wa.me/5535984038390",
+      "rect": {
+        "x": 32,
+        "y": 4165.671875,
+        "width": 81.859375,
+        "height": 40
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(135, 134, 127)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Instagram",
+      "label": null,
+      "href": "/contato#instagram",
+      "rect": {
+        "x": 32,
+        "y": 4205.671875,
+        "width": 77.6875,
+        "height": 40
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20.02px",
+        "color": "rgb(135, 134, 127)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Serviços",
+      "label": null,
+      "expanded": "false",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20px",
+        "color": "rgb(61, 61, 58)",
+        "background": "rgb(245, 244, 237)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Como trabalhamos",
+      "label": null,
+      "expanded": "false",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20px",
+        "color": "rgb(61, 61, 58)",
+        "background": "rgb(245, 244, 237)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Contato",
+      "label": null,
+      "expanded": "false",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20px",
+        "color": "rgb(61, 61, 58)",
+        "background": "rgb(245, 244, 237)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Abrir menu",
+      "expanded": "false",
+      "rect": {
+        "x": 303,
+        "y": 22,
+        "width": 40,
+        "height": 40
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "20px",
+        "color": "rgb(61, 61, 58)",
+        "background": "rgb(245, 244, 237)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Serviços",
+      "label": null,
+      "expanded": "false",
+      "rect": {
+        "x": 32,
+        "y": 3744.59375,
+        "width": 311,
+        "height": 52
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(135, 134, 127)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Como trabalhamos",
+      "label": null,
+      "expanded": "false",
+      "rect": {
+        "x": 32,
+        "y": 3796.59375,
+        "width": 311,
+        "height": 52
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(135, 134, 127)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Estúdio",
+      "label": null,
+      "expanded": "false",
+      "rect": {
+        "x": 32,
+        "y": 3848.59375,
+        "width": 311,
+        "height": 52
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(135, 134, 127)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    },
+    {
+      "text": "Termos e políticas",
+      "label": null,
+      "expanded": "false",
+      "rect": {
+        "x": 32,
+        "y": 3900.59375,
+        "width": 311,
+        "height": 52
+      },
+      "style": {
+        "font": "\"Instrument Sans\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24.48px",
+        "color": "rgb(135, 134, 127)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5) none 3px"
+      }
+    }
+  ],
+  "ids": [
+    {
+      "id": "main-content",
+      "rect": {
+        "x": 0,
+        "y": 84,
+        "width": 375,
+        "height": 3226.953125
+      }
+    },
+    {
+      "id": "sites",
+      "rect": {
+        "x": 32,
+        "y": 456.15625,
+        "width": 311,
+        "height": 603.65625
+      }
+    },
+    {
+      "id": "sistemas",
+      "rect": {
+        "x": 32,
+        "y": 1099.8125,
+        "width": 311,
+        "height": 568.15625
+      }
+    },
+    {
+      "id": "saas-crm",
+      "rect": {
+        "x": 32,
+        "y": 1707.96875,
+        "width": 311,
+        "height": 543.359375
+      }
+    },
+    {
+      "id": "integracoes",
+      "rect": {
+        "x": 32,
+        "y": 2291.328125,
+        "width": 311,
+        "height": 532.65625
+      }
+    },
+    {
+      "id": "motion",
+      "rect": {
+        "x": 32,
+        "y": 2863.984375,
+        "width": 311,
+        "height": 382.96875
+      }
+    },
+    {
+      "id": "footer-servicos",
+      "rect": {
+        "x": 32,
+        "y": 3796.59375,
+        "width": 311,
+        "height": 0
+      }
+    },
+    {
+      "id": "footer-como-trabalhamos",
+      "rect": {
+        "x": 32,
+        "y": 3848.59375,
+        "width": 311,
+        "height": 0
+      }
+    },
+    {
+      "id": "footer-estudio",
+      "rect": {
+        "x": 32,
+        "y": 3900.59375,
+        "width": 311,
+        "height": 0
+      }
+    },
+    {
+      "id": "footer-termos",
+      "rect": {
+        "x": 32,
+        "y": 3952.59375,
+        "width": 311,
+        "height": 0
+      }
+    },
+    {
+      "id": "_R_",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    }
+  ],
+  "images": [],
+  "fonts": [
+    {
+      "family": "syntropicDisplay",
+      "weight": "800",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "syntropicDisplay Fallback",
+      "weight": "normal",
+      "status": "unloaded",
+      "display": "auto"
+    },
+    {
+      "family": "Newsreader",
+      "weight": "200 800",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Newsreader",
+      "weight": "200 800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Instrument Sans",
+      "weight": "400 700",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Instrument Sans",
+      "weight": "400 700",
+      "status": "unloaded",
+      "display": "swap"
+    }
+  ],
+  "resources": [
+    {
+      "name": "https://syntropicstudio.com.br/_next/static/media/sora_syntropic_800-s.p.2d6tdrpvoq-d5.woff2",
+      "entryType": "resource",
+      "startTime": 95.70000000018626,
+      "duration": 98.5999999998603,
+      "navigationId": 5858,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 95.70000000018626,
+      "domainLookupStart": 95.70000000018626,
+      "domainLookupEnd": 95.70000000018626,
+      "connectStart": 95.70000000018626,
+      "secureConnectionStart": 95.70000000018626,
+      "connectEnd": 95.70000000018626,
+      "requestStart": 110.80000000004657,
+      "responseStart": 186.30000000004657,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 186.30000000004657,
+      "responseEnd": 194.30000000004657,
+      "transferSize": 15124,
+      "encodedBodySize": 14824,
+      "decodedBodySize": 14824,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/_next/static/chunks/0utaqo5x4nvtp.css",
+      "entryType": "resource",
+      "startTime": 96.30000000004657,
+      "duration": 109.60000000009313,
+      "navigationId": 5858,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "blocking",
+      "contentType": "text/css",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 96.30000000004657,
+      "domainLookupStart": 96.30000000004657,
+      "domainLookupEnd": 96.30000000004657,
+      "connectStart": 96.30000000004657,
+      "secureConnectionStart": 96.30000000004657,
+      "connectEnd": 96.30000000004657,
+      "requestStart": 108.9000000001397,
+      "responseStart": 196.70000000018626,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 196.70000000018626,
+      "responseEnd": 205.9000000001397,
+      "transferSize": 14129,
+      "encodedBodySize": 13829,
+      "decodedBodySize": 61712,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/_next/static/chunks/3s6nzrbk-8mnv.js",
+      "entryType": "resource",
+      "startTime": 96.4000000001397,
+      "duration": 99.69999999995343,
+      "navigationId": 5858,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 96.4000000001397,
+      "domainLookupStart": 96.4000000001397,
+      "domainLookupEnd": 96.4000000001397,
+      "connectStart": 96.4000000001397,
+      "secureConnectionStart": 96.4000000001397,
+      "connectEnd": 96.4000000001397,
+      "requestStart": 112.4000000001397,
+      "responseStart": 191,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 191,
+      "responseEnd": 196.10000000009313,
+      "transferSize": 2433,
+      "encodedBodySize": 2133,
+      "decodedBodySize": 5598,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/_next/static/chunks/19mx3mg6lkumu.js",
+      "entryType": "resource",
+      "startTime": 96.5,
+      "duration": 88.20000000018626,
+      "navigationId": 5858,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 96.5,
+      "domainLookupStart": 96.5,
+      "domainLookupEnd": 96.5,
+      "connectStart": 96.5,
+      "secureConnectionStart": 96.5,
+      "connectEnd": 96.5,
+      "requestStart": 112.60000000009313,
+      "responseStart": 180.10000000009313,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 180.10000000009313,
+      "responseEnd": 184.70000000018626,
+      "transferSize": 8382,
+      "encodedBodySize": 8082,
+      "decodedBodySize": 28907,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/_next/static/chunks/3kmozkq6tgqnz.js",
+      "entryType": "resource",
+      "startTime": 96.70000000018626,
+      "duration": 404.89999999990687,
+      "navigationId": 5858,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 96.70000000018626,
+      "domainLookupStart": 96.70000000018626,
+      "domainLookupEnd": 96.70000000018626,
+      "connectStart": 96.70000000018626,
+      "secureConnectionStart": 96.70000000018626,
+      "connectEnd": 96.70000000018626,
+      "requestStart": 112.70000000018626,
+      "responseStart": 497,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 497,
+      "responseEnd": 501.60000000009313,
+      "transferSize": 73510,
+      "encodedBodySize": 73210,
+      "decodedBodySize": 228922,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/_next/static/chunks/1eh83f1trsv72.js",
+      "entryType": "resource",
+      "startTime": 96.80000000004657,
+      "duration": 96.80000000004657,
+      "navigationId": 5858,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 96.80000000004657,
+      "domainLookupStart": 96.80000000004657,
+      "domainLookupEnd": 96.80000000004657,
+      "connectStart": 96.80000000004657,
+      "secureConnectionStart": 96.80000000004657,
+      "connectEnd": 96.80000000004657,
+      "requestStart": 113,
+      "responseStart": 170.80000000004657,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 170.80000000004657,
+      "responseEnd": 193.60000000009313,
+      "transferSize": 46255,
+      "encodedBodySize": 45955,
+      "decodedBodySize": 165160,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/_next/static/chunks/turbopack-0ewssgmc2dw5s.js",
+      "entryType": "resource",
+      "startTime": 96.9000000001397,
+      "duration": 53.699999999953434,
+      "navigationId": 5858,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 96.9000000001397,
+      "domainLookupStart": 96.9000000001397,
+      "domainLookupEnd": 96.9000000001397,
+      "connectStart": 96.9000000001397,
+      "secureConnectionStart": 96.9000000001397,
+      "connectEnd": 96.9000000001397,
+      "requestStart": 113.20000000018626,
+      "responseStart": 143.4000000001397,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 143.4000000001397,
+      "responseEnd": 150.60000000009313,
+      "transferSize": 4350,
+      "encodedBodySize": 4050,
+      "decodedBodySize": 9721,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/_next/static/chunks/3fntmmi971322.js",
+      "entryType": "resource",
+      "startTime": 97.10000000009313,
+      "duration": 57.89999999990687,
+      "navigationId": 5858,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 97.10000000009313,
+      "domainLookupStart": 97.10000000009313,
+      "domainLookupEnd": 97.10000000009313,
+      "connectStart": 97.10000000009313,
+      "secureConnectionStart": 97.10000000009313,
+      "connectEnd": 97.10000000009313,
+      "requestStart": 113.4000000001397,
+      "responseStart": 152.10000000009313,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 152.10000000009313,
+      "responseEnd": 155,
+      "transferSize": 4153,
+      "encodedBodySize": 3853,
+      "decodedBodySize": 14377,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/_next/static/chunks/34bkoq7-ygl6y.js",
+      "entryType": "resource",
+      "startTime": 97.20000000018626,
+      "duration": 97.79999999981374,
+      "navigationId": 5858,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 97.20000000018626,
+      "domainLookupStart": 97.20000000018626,
+      "domainLookupEnd": 97.20000000018626,
+      "connectStart": 97.20000000018626,
+      "secureConnectionStart": 97.20000000018626,
+      "connectEnd": 97.20000000018626,
+      "requestStart": 113.60000000009313,
+      "responseStart": 188.9000000001397,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 188.9000000001397,
+      "responseEnd": 195,
+      "transferSize": 19845,
+      "encodedBodySize": 19545,
+      "decodedBodySize": 56334,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "entryType": "resource",
+      "startTime": 97.4000000001397,
+      "duration": 106.69999999995343,
+      "navigationId": 5858,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "gzip",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 97.4000000001397,
+      "domainLookupStart": 0,
+      "domainLookupEnd": 0,
+      "connectStart": 0,
+      "secureConnectionStart": 0,
+      "connectEnd": 0,
+      "requestStart": 0,
+      "responseStart": 0,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 0,
+      "responseEnd": 204.10000000009313,
+      "transferSize": 0,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 200,
+      "serverTiming": []
+    },
+    {
+      "name": "https://syntropicstudio.com.br/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2",
+      "entryType": "resource",
+      "startTime": 240.5,
+      "duration": 85.9000000001397,
+      "navigationId": 5858,
+      "initiatorType": "css",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 240.5,
+      "domainLookupStart": 240.5,
+      "domainLookupEnd": 240.5,
+      "connectStart": 240.5,
+      "secureConnectionStart": 240.5,
+      "connectEnd": 240.5,
+      "requestStart": 283.5,
+      "responseStart": 320.80000000004657,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 320.80000000004657,
+      "responseEnd": 326.4000000001397,
+      "transferSize": 132300,
+      "encodedBodySize": 132000,
+      "decodedBodySize": 132000,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/fonts/syntropic/v5-editorial/instrument-sans-latin-wdth-normal.woff2",
+      "entryType": "resource",
+      "startTime": 248.10000000009313,
+      "duration": 72.30000000004657,
+      "navigationId": 5858,
+      "initiatorType": "css",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 248.10000000009313,
+      "domainLookupStart": 248.10000000009313,
+      "domainLookupEnd": 248.10000000009313,
+      "connectStart": 248.10000000009313,
+      "secureConnectionStart": 248.10000000009313,
+      "connectEnd": 248.10000000009313,
+      "requestStart": 283.80000000004657,
+      "responseStart": 316.60000000009313,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 316.60000000009313,
+      "responseEnd": 320.4000000001397,
+      "transferSize": 57632,
+      "encodedBodySize": 57332,
+      "decodedBodySize": 57332,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/cdn-cgi/rum?",
+      "entryType": "resource",
+      "startTime": 593.4000000001397,
+      "duration": 15.099999999860302,
+      "navigationId": 5858,
+      "initiatorType": "xmlhttprequest",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/plain",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 593.4000000001397,
+      "domainLookupStart": 593.4000000001397,
+      "domainLookupEnd": 593.4000000001397,
+      "connectStart": 593.4000000001397,
+      "secureConnectionStart": 593.4000000001397,
+      "connectEnd": 593.4000000001397,
+      "requestStart": 594.2000000001863,
+      "responseStart": 606.6000000000931,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 606.6000000000931,
+      "responseEnd": 608.5,
+      "transferSize": 300,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 204,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/icon.svg?icon.3g1c0kcum5utp.svg",
+      "entryType": "resource",
+      "startTime": 599.5,
+      "duration": 29.5,
+      "navigationId": 5858,
+      "initiatorType": "other",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/svg+xml",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 599.5,
+      "domainLookupStart": 599.5,
+      "domainLookupEnd": 599.5,
+      "connectStart": 599.5,
+      "secureConnectionStart": 599.5,
+      "connectEnd": 599.5,
+      "requestStart": 600.7000000001863,
+      "responseStart": 627.1000000000931,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 627.1000000000931,
+      "responseEnd": 629,
+      "transferSize": 4771,
+      "encodedBodySize": 4471,
+      "decodedBodySize": 10622,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/",
+      "entryType": "resource",
+      "startTime": 663.1000000000931,
+      "duration": 28.699999999953434,
+      "navigationId": 5858,
+      "initiatorType": "fetch",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 663.1000000000931,
+      "domainLookupStart": 663.1000000000931,
+      "domainLookupEnd": 663.1000000000931,
+      "connectStart": 663.1000000000931,
+      "secureConnectionStart": 663.1000000000931,
+      "connectEnd": 663.1000000000931,
+      "requestStart": 663.7000000001863,
+      "responseStart": 690.4000000001397,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 690.4000000001397,
+      "responseEnd": 691.8000000000466,
+      "transferSize": 300,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/contato",
+      "entryType": "resource",
+      "startTime": 663.9000000001397,
+      "duration": 30.399999999906868,
+      "navigationId": 5858,
+      "initiatorType": "fetch",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 663.9000000001397,
+      "domainLookupStart": 663.9000000001397,
+      "domainLookupEnd": 663.9000000001397,
+      "connectStart": 663.9000000001397,
+      "secureConnectionStart": 663.9000000001397,
+      "connectEnd": 663.9000000001397,
+      "requestStart": 664.5,
+      "responseStart": 692.2000000001863,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 692.2000000001863,
+      "responseEnd": 694.3000000000466,
+      "transferSize": 300,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/__next._tree.txt?_rsc=5WsOXC_SDLK1eoeL",
+      "entryType": "resource",
+      "startTime": 694,
+      "duration": 50.4000000001397,
+      "navigationId": 5858,
+      "initiatorType": "fetch",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/plain",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 694,
+      "domainLookupStart": 694,
+      "domainLookupEnd": 694,
+      "connectStart": 694,
+      "secureConnectionStart": 694,
+      "connectEnd": 694,
+      "requestStart": 696.7000000001863,
+      "responseStart": 742.8000000000466,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 742.8000000000466,
+      "responseEnd": 744.4000000001397,
+      "transferSize": 566,
+      "encodedBodySize": 266,
+      "decodedBodySize": 365,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/contato/__next._tree.txt?_rsc=5WsOXC_SDLK1eoeL",
+      "entryType": "resource",
+      "startTime": 695.5,
+      "duration": 46.800000000046566,
+      "navigationId": 5858,
+      "initiatorType": "fetch",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/plain",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 695.5,
+      "domainLookupStart": 695.5,
+      "domainLookupEnd": 695.5,
+      "connectStart": 695.5,
+      "secureConnectionStart": 695.5,
+      "connectEnd": 695.5,
+      "requestStart": 696.9000000001397,
+      "responseStart": 740.6000000000931,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 740.6000000000931,
+      "responseEnd": 742.3000000000466,
+      "transferSize": 578,
+      "encodedBodySize": 278,
+      "decodedBodySize": 439,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/contato/__next._index.txt?_rsc=0h3NYmOSbTDBOLOp",
+      "entryType": "resource",
+      "startTime": 749.6000000000931,
+      "duration": 32.5,
+      "navigationId": 5858,
+      "initiatorType": "fetch",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/plain",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 749.6000000000931,
+      "domainLookupStart": 749.6000000000931,
+      "domainLookupEnd": 749.6000000000931,
+      "connectStart": 749.6000000000931,
+      "secureConnectionStart": 749.6000000000931,
+      "connectEnd": 749.6000000000931,
+      "requestStart": 752.7000000001863,
+      "responseStart": 780.4000000001397,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 780.4000000001397,
+      "responseEnd": 782.1000000000931,
+      "transferSize": 3486,
+      "encodedBodySize": 3186,
+      "decodedBodySize": 6728,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/contato/__next.contato.__PAGE__.txt?_rsc=2Hfuf4uDhamYgw5n",
+      "entryType": "resource",
+      "startTime": 749.9000000001397,
+      "duration": 64,
+      "navigationId": 5858,
+      "initiatorType": "fetch",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/plain",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 749.9000000001397,
+      "domainLookupStart": 749.9000000001397,
+      "domainLookupEnd": 749.9000000001397,
+      "connectStart": 749.9000000001397,
+      "secureConnectionStart": 749.9000000001397,
+      "connectEnd": 749.9000000001397,
+      "requestStart": 753.3000000000466,
+      "responseStart": 811.7000000001863,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 811.7000000001863,
+      "responseEnd": 813.9000000001397,
+      "transferSize": 2431,
+      "encodedBodySize": 2131,
+      "decodedBodySize": 7626,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/__next.__PAGE__.txt?_rsc=3cCuf2tpcu9vuCGt",
+      "entryType": "resource",
+      "startTime": 752.3000000000466,
+      "duration": 27.699999999953434,
+      "navigationId": 5858,
+      "initiatorType": "fetch",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/plain",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 752.3000000000466,
+      "domainLookupStart": 752.3000000000466,
+      "domainLookupEnd": 752.3000000000466,
+      "connectStart": 752.3000000000466,
+      "secureConnectionStart": 752.3000000000466,
+      "connectEnd": 752.3000000000466,
+      "requestStart": 753.6000000000931,
+      "responseStart": 777.8000000000466,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 777.8000000000466,
+      "responseEnd": 780,
+      "transferSize": 3266,
+      "encodedBodySize": 2966,
+      "decodedBodySize": 15516,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/_next/static/chunks/2cox2e2kiug7b.js",
+      "entryType": "resource",
+      "startTime": 782,
+      "duration": 34.10000000009313,
+      "navigationId": 5858,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 782,
+      "domainLookupStart": 782,
+      "domainLookupEnd": 782,
+      "connectStart": 782,
+      "secureConnectionStart": 782,
+      "connectEnd": 782,
+      "requestStart": 782.9000000001397,
+      "responseStart": 814.2000000001863,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 814.2000000001863,
+      "responseEnd": 816.1000000000931,
+      "transferSize": 2824,
+      "encodedBodySize": 2524,
+      "decodedBodySize": 5867,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "name": "https://syntropicstudio.com.br/servicos",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 584.6000000000931,
+      "navigationId": 5858,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 1.9000000001396984,
+      "domainLookupStart": 3.4000000001396984,
+      "domainLookupEnd": 3.4000000001396984,
+      "connectStart": 3.4000000001396984,
+      "secureConnectionStart": 3.4000000001396984,
+      "connectEnd": 19.300000000046566,
+      "requestStart": 19.4000000001397,
+      "responseStart": 77.10000000009313,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 77.10000000009313,
+      "responseEnd": 79.10000000009313,
+      "transferSize": 11534,
+      "encodedBodySize": 11234,
+      "decodedBodySize": 58504,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfCacheStatus",
+          "duration": 0,
+          "description": "HIT"
+        },
+        {
+          "name": "cfEdge",
+          "duration": 30,
+          "description": ""
+        },
+        {
+          "name": "cfOrigin",
+          "duration": 0,
+          "description": ""
+        },
+        {
+          "name": "cfWorker",
+          "duration": 9,
+          "description": ""
+        },
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 281.30000000004657,
+      "domContentLoadedEventStart": 288.80000000004657,
+      "domContentLoadedEventEnd": 288.80000000004657,
+      "domComplete": 584.3000000000466,
+      "loadEventStart": 584.4000000001397,
+      "loadEventEnd": 584.6000000000931,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null,
+      "confidence": {
+        "randomizedTriggerRate": 0.4994798,
+        "value": "low"
+      }
+    }
+  ],
+  "observations": {
+    "lcp": [
+      {
+        "name": "",
+        "entryType": "largest-contentful-paint",
+        "startTime": 316,
+        "duration": 0,
+        "navigationId": 5858,
+        "paintTime": 291.60000000009313,
+        "presentationTime": 316,
+        "size": 26319,
+        "renderTime": 316,
+        "loadTime": 0,
+        "id": "",
+        "url": "",
+        "element": "<p class=\"s-pg-texto mt-2 max-w-[52ch]\">Sites institucionais, e-commerce, landing pages de alta conversão e experiências de marca com motion e 3D.</p>"
+      }
+    ],
+    "shifts": [
+      {
+        "name": "",
+        "entryType": "layout-shift",
+        "startTime": 344.5,
+        "duration": 0,
+        "navigationId": 5858,
+        "value": 0.006930978682346898,
+        "hadRecentInput": true,
+        "lastInputTime": 228.9000000001397,
+        "sources": [
+          {
+            "previousRect": {
+              "x": 31,
+              "y": 623.734375,
+              "width": 312,
+              "height": 188.265625,
+              "top": 623.734375,
+              "right": 343,
+              "bottom": 812,
+              "left": 31
+            },
+            "currentRect": {
+              "x": 32,
+              "y": 598.9375,
+              "width": 311,
+              "height": 213.0625,
+              "top": 598.9375,
+              "right": 343,
+              "bottom": 812,
+              "left": 32
+            }
+          }
+        ]
+      }
+    ],
+    "events": []
+  },
+  "overflow": [],
+  "errors": [],
+  "failed": [
+    {
+      "url": "https://syntropicstudio.com.br/",
+      "error": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/contato",
+      "error": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/sobre",
+      "error": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    }
+  ],
+  "responses": [
+    {
+      "url": "https://syntropicstudio.com.br/servicos",
+      "status": 200,
+      "type": "document",
+      "headers": {
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "cf-cache-status": "HIT",
+        "cf-ray": "a57c9c826c3ca535-GRU",
+        "content-encoding": "zstd",
+        "content-type": "text/html",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "priority": "u=0,i",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ZPKhZ0Jq5HcGqlasjIAJk5vRl7OTRRLgzEC%2FbEy%2BW8T5IiKsU6PZHQHzzdwVIIvVOykjGqJR187yYGtPRMXqxqvybtXlxzHoH%2FUYw5gpGcQ5BTMhmFM3VlXpAkooWN%2Bddw0O%2BzyNP8Aq\"}]}",
+        "server": "cloudflare",
+        "server-timing": "cfCacheStatus;desc=\"HIT\"\ncfEdge;dur=30,cfOrigin;dur=0,cfWorker;dur=9\ncfExtPri",
+        "strict-transport-security": "max-age=31536000",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/_next/static/chunks/turbopack-0ewssgmc2dw5s.js",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"3f15d2f011dc5fa5e30bbfc6cff5b46c\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=c1NqRC1YjSwrG7v7e7yhaOH79O5YS%2BSWdkpeHeNPO689oYivtXg6yMA%2F4XjHvqCFh%2Be4IzXXPJdlSoE0lUwR%2FGl9wSegSSpQr%2Fay2fdM6Dgh0sXnGZQme6saJ8rpKAI62zJffj8mTfjr\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/javascript",
+        "priority": "u=3,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c82fc53a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/_next/static/chunks/3fntmmi971322.js",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"19f06a4bee1bb0d64714c48bfce2c389\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=xa1ArOThovt7EYqiED2IU1Ge1DR6ilXUcASJ3h2uUS9ILCxJJxAqV%2BbD%2FrjnqCYeAoPeKTLd%2BYYkVTz22zMmFY44vFFO9CV8t04PDJqKdUMpljt8c2YKA7vrkHCLKHEmWE6vN7lRE72W\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/javascript",
+        "priority": "u=3,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c82fc54a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/_next/static/chunks/19mx3mg6lkumu.js",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"7dfdd4fcfe3f9692254ded6d03fb0b04\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Lu61k8AdvtzcqLvuP5qP%2FRtqmPMLkSZay%2BnXGygGzfc9k6j%2BwezsdZPCB0fMVAwpp9MEkZ7sHgRhIweci1fOrEmiHvoBW%2BGlQls3AmfT2fqI5%2Bypb8t477TiMqBBVBkaaI0jggwwi28W\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/javascript",
+        "priority": "u=3,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c82fc50a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/_next/static/chunks/0utaqo5x4nvtp.css",
+      "status": 200,
+      "type": "stylesheet",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"f2e68afb2ed3a9262578d5f5dce1de16\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=0wXYQHQLySePjzLOQPcTFVhMc15bOyOtKp%2FHI3Za3KuNW0v1CGwbyU0PfRAyvUxqG%2BHAsJn7Sp%2B%2Ba%2F71oOwPDc5f0fwhNkTsYExDhgGeLoR0%2BmD05z6ty33E0NdBhwfDyGXMTj%2By4O%2BW\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/css",
+        "priority": "u=0,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c82fc4da535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/_next/static/media/sora_syntropic_800-s.p.2d6tdrpvoq-d5.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"4bb4744be48c4ba5c5f3f9195a91ad6d\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=70tbPSHMQuUMfPVU2CVQ0XRJZNykcbTeOByNEpC%2FK76lV6F0V8gK%2BNxTrMXrwrru85LBO8OfcejnHWyn6ndRe2ATpZRqdm9Nm427AP9OlZqHVUYVKNyBF%2FVi%2FmzGzv0XTOJivBORpqWi\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "font/woff2",
+        "priority": "u=1,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c82fc4ea535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "14824",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/_next/static/chunks/3s6nzrbk-8mnv.js",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"e5dc0e22473fc91c9edc999964475d4a\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2BfifM%2BZSII8nY7q5zkmVGDRtnlwvU%2FEno1ADSSg%2BbeHOh3QlYfGLt%2Fs3G2T7Bp5zDGckHIpQ%2BiLnkPOe0czBhmEKo5A6kybPNyprrTXIiFTDYkbDxw9Ie4e7oJXnzYAASNu%2F8OJDkNEk\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/javascript",
+        "priority": "u=3,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c82fc4fa535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/_next/static/chunks/34bkoq7-ygl6y.js",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"c157d3984cd687c438cfb6d085845f05\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dHpHUG98ca2cXTmMN3HrmsfN0sJPOvpC48e3v%2FxkOaLvWb8SmnmZGa0KqRDNWy0aWDek6PiLB%2FbLx9HqnqGOWoD%2BE%2FfR7oOzLVWSRfMN%2B3WdvadiTqLA1L%2FNV3T9ljMACdN81wvJkk1s\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/javascript",
+        "priority": "u=3,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c82fc55a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/_next/static/chunks/1eh83f1trsv72.js",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"9b814312615e4f54383639e26120ab37\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=8dwEk0e%2BFc6T2PYN3xzTo%2BKRGrYsGbkPy%2F%2BDzZr5OMTowPxWb2dl3QvTGP1Om218tAFq2ISc%2FVrGJ9g9xHYecq9PUwSw6Mh%2F5cer4dXxlAYVY%2BxvhJ3anRj%2B7iFsUcm6VEMS97f2qH4T\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/javascript",
+        "priority": "u=3,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c82fc52a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-encoding": "gzip",
+        "etag": "W/\"2026.10.1\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "cf-ray": "a57c9c833a80d457-GRU",
+        "access-control-allow-origin": "*",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/javascript;charset=UTF-8",
+        "last-modified": "Thu, 15 Oct 2026 18:26:54 GMT",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/fonts/syntropic/v5-editorial/instrument-sans-latin-wdth-normal.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"782472a304ae0ade639423561f1f823a\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=mOt9%2BOCP4fJLRnfMO%2B3YKtdh%2FXq8eUpaT4hOTW%2BV2nI6tUsGNnI13GOToKGe1vtBoQNqWjK3eTD9M8k62AJksB7eDUMYmM%2Fh0yzvnqMpRtXrfijvDoZFEwVB5WicE9E2B78Rka7jrQ1M\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "font/woff2",
+        "priority": "u=0,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c840c81a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "57332",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"499623e8845cd92c586ff4a021abadd6\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=g8wN72YTFMfDLxNJEhbnfataf%2FzBjr3l7u6VPXBZpWLXeUaqWDyZl%2Fq8Q7J32dTFb%2Fp0EUvC1uhSOT%2FAKaabgK%2FJxTX%2B%2FTziNHmtqkIlTMjnAOI7HfdQRxgmGH8nN7ztyVIAey%2FvgrKg\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "font/woff2",
+        "priority": "u=0,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c840c80a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "132000",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/_next/static/chunks/3kmozkq6tgqnz.js",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"3ef58eee041a0943a1826fe474bec2a3\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=yimE3T%2F%2FPHOCEo5J1AfOx6x7QHmzBpTo6Q0oXRjeTwWNvYK%2BfZJ%2BUGIoKctAL8j7cQx2JfsY6cVXKo1UVq0BZ%2BOPcOHsMtBj5%2FHAcaUGOUNzSz8ynaZs5vMcpEIaYRPD%2B9UiHs3BMtG1\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/javascript",
+        "priority": "u=3,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c82fc51a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/cdn-cgi/rum?",
+      "status": 204,
+      "type": "xhr",
+      "headers": {
+        "access-control-max-age": "86400",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=BvmlNrYlZdrCCFkxIWxhi9PMoSFSNEWCADiRfp8Rp4nqh3NEhqYvXVIeypaMTY190uzTM4UtTKJu3yamEhMQTVWDLVAo99ydjBP8%2BLXCVWyaOGCrd5U9YBjmTgPmzYqI8oS%2FwsfboPMw\"}]}",
+        "access-control-allow-credentials": "true",
+        "access-control-allow-methods": "POST,OPTIONS",
+        "cf-ray": "a57c9c85fcd6a535-GRU",
+        "access-control-allow-origin": "https://syntropicstudio.com.br",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/plain",
+        "vary": "Origin",
+        "server": "cloudflare",
+        "priority": "u=1,i"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/icon.svg?icon.3g1c0kcum5utp.svg",
+      "status": 200,
+      "type": "other",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"c1ba32efd30c57fda48ce12f9e263a73\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=QTVhgyKyzc5GaY7TdKvmYZsVzY7s9UKgYEF5RyzyBiXRv7kaFmJ%2BgH7DmsAAIOryNB8sUEabpoWoibCHoQkJ6ReJT8IfXC94jyN7BVeRnc7lEW8i6HTqwTUn6sfjJjb%2B4wBwKHjmof9h\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "image/svg+xml",
+        "priority": "u=1,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c860cd9a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/",
+      "status": 200,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=6tTsC2XiNSJQsySMhDqvfWimV4pnwMC1iC6UQgQEtw0QoLhmkIK%2F5KTbgCa1ttCMu8v2ZVQFLnESak079E4MwFxkqYLuUuvnebrn5jATVFZHr8i5YCDuBlXNKEcFeEXdmygdMma1Wbq7\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/html",
+        "priority": "u=1,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c866ceea535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/contato",
+      "status": 200,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=tuKId9idnXJpn2vcFqxrloTx0Q24ydnKjd9Fi%2BEdzy3ExjU1T%2Fb2RHWV6EEY4Ogtw6BUkZN7NxTNeJ3qz4ojKZ5%2FKXb75XdkakiQvZd0qeqPRL45CwEURdEmZKyT6YrFWSgEIWiu2W%2Fu\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/html",
+        "priority": "u=1,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c866cefa535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/contato/__next._tree.txt?_rsc=5WsOXC_SDLK1eoeL",
+      "status": 200,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"b73b0dc07b8f489f2900ebbf6cbbcf1a\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=5b%2Ba5EyFfNaa4NPS3TjcLbiCeCGymmtx%2BKnsdDD0szTucWNTL9WDUfzHbCknW5ekZG9XPpKP4870Hiazdskr3IJBSal%2BFZYpw0Ju3Nm3SVT1stHmxAcl7iXMFxZhmfI8GTJvq4eBtZJF\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/plain",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c869cf7a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/__next._tree.txt?_rsc=5WsOXC_SDLK1eoeL",
+      "status": 200,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"41b790af6e4a8b9c245b55c8cb473b29\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=2mYIvDZ8EAPh210pzqqS1oPPmF5dOs0w9IzVdiQRTQNV8ExX6QVnb0kgHweP38hYxGzNV2mTToNwvdUioJNfLbLqoIBMC5sw4lbTDgOAkuNJBcRB3%2BAvJc2cj8WKQDeNOHN%2Ft4W0pfi0\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:27 GMT",
+        "content-type": "text/plain",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c869cf8a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/__next.__PAGE__.txt?_rsc=3cCuf2tpcu9vuCGt",
+      "status": 200,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"29b62a2d7758b8aa75e476844a7db2dd\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=CDq6y1330aFCfVug0coieYadBc5Sm%2BGyqfROMCZCqH8LxiFKss4FrCcRZtu6Q1AIcB0DQXJTNhwhs9%2BJ0v7kpqtGfG6r2kjrNLrky5aUcLaM3TGAIbDBCqgTakHcnUFnruhTvRqSXTUx\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:28 GMT",
+        "content-type": "text/plain",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c86fd00a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/contato/__next._index.txt?_rsc=0h3NYmOSbTDBOLOp",
+      "status": 200,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"f1a20a12d0402355e24fd147c449f1e2\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=6IuZdPK%2FxpE1E%2B0F5NUpTsQayixzhg8pk%2FqdfFSTs3rHBrCk%2BrWPylfKodHhSRlVfZTUD8JWbhkBd8QDf0snECppEJS57ZeA9AFUY4Twd2ws1iObhGyxD4DwznWMg1YCw7bXqpL19%2B5R\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:28 GMT",
+        "content-type": "text/plain",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c86fcfea535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/contato/__next.contato.__PAGE__.txt?_rsc=2Hfuf4uDhamYgw5n",
+      "status": 200,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"db962365d020023badb7bc4a9b5427ff\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dIMZmCJzediN9tC%2FOuB1wOaxnVzbAph7tAju8wVL9AtmuOc32n7bR0jIuXOvHqBlbUOnq6aI6ozGvTDGfF9heUT%2BFoMSIo6Tr0NCyCrhgwBBwWQzqFsT6aGlPgdCTe1ubMGzKpD8wcPC\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:28 GMT",
+        "content-type": "text/plain",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c86fcffa535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/_next/static/chunks/2cox2e2kiug7b.js",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"4df4c1b037eee634bbceafeeb765a5c0\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=C3xNNaR6wb7TNcNEWmIBL7b9cQ2dNJGndveWYNNrn0dUUPCE5%2B5V7sP1CE0X6x924GEngofbXl7DKubu5A58Gtv5iXe5k77w7JcuuSSsTFT3AaqvX97RZWCNvATOGEc1E7EEcCrcUjL0\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:28 GMT",
+        "content-type": "text/javascript",
+        "priority": "u=3,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9c872d07a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/syntropic/editorial/clareza.jpg",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"4f79b30d7b9ae661dd2ef4bcbf8a7e99\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Um2zNIz13xBrfWyivLIYZUfB33ba0kQiwVhOyvitYp29pGuwh1WlthKr8CviUKtzxyj78F9TD%2Fw64ZhMDS1vjQO1irVzmqMg1CAzt1yjUcwMCG3yTfWNPXZzIeEy%2BvZIUxCICwNn9O4C\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:52:33 GMT",
+        "content-type": "image/jpeg",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9ca8cb7fa535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "140250",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/syntropic/editorial/feito-para-durar.jpg",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"b448cd51ad2f56ba8bbffeaf5b48b744\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=0E8RgedhR4p68OoYkVuQQlO2D9ltRr7PvOZKJZkY6wqMXqxvdCFDHfP7avOMbvEhLnyP8GubS9a%2Fv52pGNw2HjAipy7vdrvzLXfKA7LTwsV9JHaFvr9blnm8Rbh7VGMY9A%2FBUnqRK4zA\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:52:33 GMT",
+        "content-type": "image/jpeg",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9ca8cb7da535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "207935",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/sobre",
+      "status": 200,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=zDIsoUdxMx1eeVSauVnKQ16JniTkNDailtqnci1%2BPqz7cRWnd3url3GsX7MrSo%2FlYOM2P%2FDfRtTgixUpryvf0olGAzmE4HnEg5L2JTmbTEmufRI1g4XN3pljSjxtxBf%2FW%2B7mdb7%2FxJDu\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:33 GMT",
+        "content-type": "text/html",
+        "priority": "u=1,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9ca8cb80a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/syntropic/editorial/produto-inteiro.jpg",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"df89b2f633544acd1bd69328919241b7\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=MRYRVPtETcI%2BQ14IDAUSZGw8gK4T96TS%2F%2FUhXGD2Scnur9tGdIpX5nfKxSTZ%2FzEtzO46y4nATZ835lbeDFL5F3YqP0NVh6OKIZ0YZesMLjPVMvOCRInhkUy0SC0%2BtaKTHkaxNQmisdck\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:52:33 GMT",
+        "content-type": "image/jpeg",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9ca8bb7ca535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "126107",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/syntropic/editorial/todo-o-brasil.jpg",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"dc5117660f291fc831d562074036dff4\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=azccoeJZbVsft8LFrGpWOFyAz3QtkZG3kR93if2WMpoI172ErZqCgbTBzYL1O%2FOZkyzTfCuk%2BMLXHV%2FJm43zHL5QgwZtJhnSGOhRvF63wiN8%2BUlgl7UJKeYbJvzN62xM7sPpBAZD3OFo\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:52:33 GMT",
+        "content-type": "image/jpeg",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9ca8cb7ea535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "429625",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/sobre/__next._tree.txt?_rsc=5WsOXC_SDLK1eoeL",
+      "status": 200,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"d826f2182a573a9afe83a948018b168b\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=fZFBQjcOMztDnD2Pf3U3dWZpW4W%2Fl3NbCjLV9pRhEO%2FZjtAUHh9OWJPTRJ18qwc6tUFSao5%2BMNcblFj3pHIil4qBpjw3Uxjk9x7jzNt95OHV7aCjTD1aD6dfMaWftHTAcWtNZVz6sjPe\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:33 GMT",
+        "content-type": "text/plain",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9ca91ba7a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/sobre/__next.sobre.__PAGE__.txt?_rsc=5yKxKtw4qGnfRhGZ",
+      "status": 200,
+      "type": "fetch",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"f6cb42a5d576b6b13b392e927ab9f03b\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ihVvzSVAKdLEqxZc1TdBsU5lLBaTqcBqOqfNK9e9Oezbb4zIfld3lKTglePYVcOr%2F%2Fs9no%2BPLO6b1IdXKNnpPpQURA%2Bv4ycGVm564erwBQYehFJeOa1S9orKIJ%2FkCdf9tjvKCr1nxINU\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:52:33 GMT",
+        "content-type": "text/plain",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9ca9cbc2a535-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    }
+  ]
+}

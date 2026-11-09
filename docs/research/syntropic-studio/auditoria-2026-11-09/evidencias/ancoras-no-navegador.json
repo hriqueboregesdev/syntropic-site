@@ -1,0 +1,77 @@
+[
+  {
+    "id": "sites",
+    "text": "Sites e experiências web\n\nSites institucionais, e-commerce, landing pages de alta conversão e experiências de marca com motion e 3D.\n\nCAPACIDADES\nNext.js e SEO técnico\nDesign systems\nPerformance medida (Core Web Vitals)\nAcessibilidade\nFERRAMENTAS\nNext.js\nReact\nTypeScript\nTailwind CSS\nGSAP\nThree.js\nVercel",
+    "rect": {
+      "x": 32,
+      "y": 112.15625,
+      "width": 296,
+      "height": 603.65625,
+      "top": 112.15625,
+      "right": 328,
+      "bottom": 715.8125,
+      "left": 32
+    },
+    "scrollY": 344
+  },
+  {
+    "id": "sistemas",
+    "text": "Sistemas e plataformas\n\nERPs leves, portais de cliente, painéis administrativos, sistemas de gestão e agendamento.\n\nCAPACIDADES\nArquitetura multiusuário\nPerfis e permissões\nDashboards e relatórios\nFluxos de aprovação\nFERRAMENTAS\nNext.js\nNode.js\nPostgreSQL\nPrisma\nSupabase\nDocker",
+    "rect": {
+      "x": 32,
+      "y": 111.8125,
+      "width": 296,
+      "height": 568.15625,
+      "top": 111.8125,
+      "right": 328,
+      "bottom": 679.96875,
+      "left": 32
+    },
+    "scrollY": 988
+  },
+  {
+    "id": "saas-crm",
+    "text": "SaaS e CRM\n\nProdutos por assinatura e CRMs com funil, automações e cobrança.\n\nCAPACIDADES\nPlanos e cobrança recorrente\nMulti-tenant\nFunis e pipelines de vendas\nMétricas de produto\nFERRAMENTAS\nStripe\nMercado Pago\nPix\nPostgreSQL\nRedis\nPostHog",
+    "rect": {
+      "x": 32,
+      "y": 111.96875,
+      "width": 296,
+      "height": 543.359375,
+      "top": 111.96875,
+      "right": 328,
+      "bottom": 655.328125,
+      "left": 32
+    },
+    "scrollY": 1596
+  },
+  {
+    "id": "integracoes",
+    "text": "Integrações e dados\n\nAPIs, webhooks, autenticação e conexão com WhatsApp, pagamentos, ERPs e serviços de terceiros.\n\nCAPACIDADES\nAPIs REST e GraphQL\nOAuth e SSO\nFilas e webhooks\nObservabilidade\nFERRAMENTAS\nNode.js\ntRPC\nWhatsApp Business API\nAuth.js\nSentry",
+    "rect": {
+      "x": 32,
+      "y": 112.328125,
+      "width": 296,
+      "height": 532.65625,
+      "top": 112.328125,
+      "right": 328,
+      "bottom": 644.984375,
+      "left": 32
+    },
+    "scrollY": 2179
+  },
+  {
+    "id": "motion",
+    "text": "Motion, WebGL e 3D\n\nScroll storytelling, shaders e cenas em tempo real com orçamento de desempenho.\n\nFERRAMENTAS\nGSAP\nScrollTrigger\nThree.js\nReact Three Fiber\nGLSL\nBlender",
+    "rect": {
+      "x": 32,
+      "y": 111.984375,
+      "width": 296,
+      "height": 382.96875,
+      "top": 111.984375,
+      "right": 328,
+      "bottom": 494.953125,
+      "left": 32
+    },
+    "scrollY": 2752
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "demo": "Caixa Quente",
+    "action": "Pedir meu smash",
+    "dialog": [
+      "\n    \n    CAIXA QUENTE SMASH\n    BORA PEDIR\nO SEU?Personalizamos este botão para o canal de pedidos do seu negócio.Prévia de template · somente a capa do site. Nenhum pedido é enviado nesta demonstração.\n    \n  "
+    ],
+    "visibleDialogsAfterEscape": 0
+  },
+  {
+    "demo": "Acervo VHS",
+    "action": "Próximo filme",
+    "before": "Meio-Dia em Cinzas",
+    "after": "O Observador"
+  },
+  {
+    "demo": "Casa Vell",
+    "action": "Seta direita",
+    "before": "CASA VELL\nPASSARELA\nA CASA\nLOOKBOOK\nLOJA\nENTRAR\nSACOLA (0)\nCOLEÇÕES\nROUPAS\nLOOKBOOK\nBELEZA\nACESSÓRIOS\nNOSSO MUNDO\nPRIMAVERA VERÃO 2027\n\nUm estudo entre leveza e força. A nova coleção da Casa Vell mistura texturas delicadas e silhuetas modernas, feitas para um amanhã mais bonito.\n\nLOOK\n15\n16\n17\n18\n19\n20\n15\nCOMPRAR O LOOK\n\nArraste para a direita ou use as setas para trocar de look. Role para explorar a coleção.\n\nLook 15 de 15 a 20.\n\nJAQUETA DE PLUMAS\nR$ 8.900\nCALÇA PANTALONA DE CETIM\nR$ 3.450\nVESTIDO PLISSADO\nR$ 5.200\nCINTO DOURADO\nR$ 980\nVESTIDO TRENCH DE CETIM\nR$ 5.650\nBOLSA DE ALÇA CURTA\nR$ 2.380\nBLUSA DE MANGAS BUFANTES\nR$ 1.960\nCALÇA COM AMARRAÇÃO\nR$ 1.740\nCASACO LONGO AZUL-PÓ\nR$ 4.980\nCALÇA RETA MARFIM\nR$ 1.590\nTOP ESCULPIDO COM BABADOS\nR$ 2.620\nSAIA LONGA PLISSADA\nR$ 3.140\n\nCASA VELL",
+    "after": "CASA VELL\nPASSARELA\nA CASA\nLOOKBOOK\nLOJA\nENTRAR\nSACOLA (0)\nCOLEÇÕES\nROUPAS\nLOOKBOOK\nBELEZA\nACESSÓRIOS\nNOSSO MUNDO\nPRIMAVERA VERÃO 2027\n\nUm estudo entre leveza e força. A nova coleção da Casa Vell mistura texturas delicadas e silhuetas modernas, feitas para um amanhã mais bonito.\n\nLOOK\n15\n16\n17\n18\n19\n20\n15\nCOMPRAR O LOOK\n\nArraste para a direita ou use as setas para trocar de look. Role para explorar a coleção.\n\nLook 16 de 15 a 20.\n\nJAQUETA DE PLUMAS\nR$ 8.900\nCALÇA PANTALONA DE CETIM\nR$ 3.450\nVESTIDO PLISSADO\nR$ 5.200\nCINTO DOURADO\nR$ 980\nVESTIDO TRENCH DE CETIM\nR$ 5.650\nBOLSA DE ALÇA CURTA\nR$ 2.380\nBLUSA DE MANGAS BUFANTES\nR$ 1.960\nCALÇA COM AMARRAÇÃO\nR$ 1.740\nCASACO LONGO AZUL-PÓ\nR$ 4.980\nCALÇA RETA MARFIM\nR$ 1.590\nTOP ESCULPIDO COM BABADOS\nR$ 2.620\nSAIA LONGA PLISSADA\nR$ 3.140",
+    "cart": "1",
+    "dialog": [
+      "Sacola (1)×Vestido Plissado · R$ 5.200 × 1Prévia de template. Sacola e salvos duram até recarregar a página. Não há pagamento conectado."
+    ],
+    "visibleDialogsAfterEscape": 0
+  }
+]

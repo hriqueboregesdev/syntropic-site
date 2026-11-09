@@ -1,0 +1,2080 @@
+{
+  "capturedAt": "2026-11-09T11:53:32.500Z",
+  "route": "/modelos-demo/casa-vell/",
+  "width": 1440,
+  "status": 200,
+  "url": "https://syntropicstudio.com.br/modelos-demo/casa-vell/",
+  "title": "Casa Vell · Template de moda",
+  "lang": "pt-BR",
+  "text": "CASA VELL\nPASSARELA\nA CASA\nLOOKBOOK\nLOJA\nENTRAR\nSACOLA (0)\nCOLEÇÕES\nROUPAS\nLOOKBOOK\nBELEZA\nACESSÓRIOS\nNOSSO MUNDO\nPRIMAVERA VERÃO 2027\n\nUm estudo entre leveza e força. A nova coleção da Casa Vell mistura texturas delicadas e silhuetas modernas, feitas para um amanhã mais bonito.\n\nLOOK\n15\n16\n17\n18\n19\n20\n15\nCOMPRAR O LOOK\n\nArraste para a direita ou use as setas para trocar de look. Role para explorar a coleção.\n\nLook 15 de 15 a 20.\n\nJAQUETA DE PLUMAS\nR$ 8.900\nCALÇA PANTALONA DE CETIM\nR$ 3.450\nVESTIDO PLISSADO\nR$ 5.200\nCINTO DOURADO\nR$ 980\nVESTIDO TRENCH DE CETIM\nR$ 5.650\nBOLSA DE ALÇA CURTA\nR$ 2.380\nBLUSA DE MANGAS BUFANTES\nR$ 1.960\nCALÇA COM AMARRAÇÃO\nR$ 1.740\nCASACO LONGO AZUL-PÓ\nR$ 4.980\nCALÇA RETA MARFIM\nR$ 1.590\nTOP ESCULPIDO COM BABADOS\nR$ 2.620\nSAIA LONGA PLISSADA\nR$ 3.140",
+  "viewport": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 900,
+    "scrollHeight": 900
+  },
+  "meta": [
+    {
+      "charset": "utf-8"
+    },
+    {
+      "name": "viewport",
+      "content": "width=device-width,initial-scale=1"
+    },
+    {
+      "name": "description",
+      "content": "Template de lookbook em passarela: seis looks enfileirados em profundidade; cada arraste traz o próximo para a frente. Marca fictícia."
+    }
+  ],
+  "structuredData": [],
+  "headings": [
+    {
+      "tag": "H1",
+      "text": "PRIMAVERA VERÃO 2027",
+      "rect": {
+        "x": 41.390625,
+        "y": 111.1875,
+        "width": 351,
+        "height": 23.75
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "19.8px",
+        "weight": "400",
+        "lineHeight": "23.76px",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "JAQUETA DE PLUMAS",
+      "rect": {
+        "x": 1126.796875,
+        "y": 441.71875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "CALÇA PANTALONA DE CETIM",
+      "rect": {
+        "x": 1126.796875,
+        "y": 852.21875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "VESTIDO PLISSADO",
+      "rect": {
+        "x": 1126.796875,
+        "y": 1262.71875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "CINTO DOURADO",
+      "rect": {
+        "x": 1126.796875,
+        "y": 1673.21875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "VESTIDO TRENCH DE CETIM",
+      "rect": {
+        "x": 1126.796875,
+        "y": 2083.71875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "BOLSA DE ALÇA CURTA",
+      "rect": {
+        "x": 1126.796875,
+        "y": 2494.21875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "BLUSA DE MANGAS BUFANTES",
+      "rect": {
+        "x": 1126.796875,
+        "y": 2904.71875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "CALÇA COM AMARRAÇÃO",
+      "rect": {
+        "x": 1126.796875,
+        "y": 3315.21875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "CASACO LONGO AZUL-PÓ",
+      "rect": {
+        "x": 1126.796875,
+        "y": 3725.71875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "CALÇA RETA MARFIM",
+      "rect": {
+        "x": 1126.796875,
+        "y": 4136.21875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "TOP ESCULPIDO COM BABADOS",
+      "rect": {
+        "x": 1126.796875,
+        "y": 4546.71875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H3",
+      "text": "SAIA LONGA PLISSADA",
+      "rect": {
+        "x": 1126.796875,
+        "y": 4957.21875,
+        "width": 268.21875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "tag": "H2",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "15px",
+        "weight": "700",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    }
+  ],
+  "links": [
+    {
+      "text": "CASA VELL",
+      "label": "Casa Vell",
+      "href": "#",
+      "rect": {
+        "x": 41.390625,
+        "y": 18,
+        "width": 418.171875,
+        "height": 20
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "13.95px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "PASSARELA",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 459.5625,
+        "y": 19,
+        "width": 132.3125,
+        "height": 18
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "13.05px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "A CASA",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 635.0625,
+        "y": 19,
+        "width": 83.578125,
+        "height": 18
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "13.05px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(164, 173, 184)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(164, 173, 184) none 3px"
+      }
+    },
+    {
+      "text": "LOOKBOOK",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 761.828125,
+        "y": 19,
+        "width": 119.03125,
+        "height": 18
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "13.05px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(164, 173, 184)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(164, 173, 184) none 3px"
+      }
+    },
+    {
+      "text": "LOJA",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 924.046875,
+        "y": 19,
+        "width": 56.375,
+        "height": 18
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "13.05px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(164, 173, 184)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(164, 173, 184) none 3px"
+      }
+    },
+    {
+      "text": "ENTRAR",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 1136.515625,
+        "y": 21.984375,
+        "width": 57.828125,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Buscar",
+      "href": "#",
+      "rect": {
+        "x": 1214.140625,
+        "y": 19.34375,
+        "width": 15.296875,
+        "height": 17.296875
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvos",
+      "href": "#",
+      "rect": {
+        "x": 1249.234375,
+        "y": 19.34375,
+        "width": 15.296875,
+        "height": 17.296875
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Sacola",
+      "href": "#",
+      "rect": {
+        "x": 1284.328125,
+        "y": 19.34375,
+        "width": 15.296875,
+        "height": 17.296875
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "SACOLA (0)",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 1319.421875,
+        "y": 21.984375,
+        "width": 79.1875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "COLEÇÕES",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 349.03125,
+        "y": 53.296875,
+        "width": 76.234375,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "ROUPAS",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 479.265625,
+        "y": 53.296875,
+        "width": 59.375,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "LOOKBOOK",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 592.640625,
+        "y": 53.296875,
+        "width": 77.96875,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "BELEZA",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 724.609375,
+        "y": 53.296875,
+        "width": 55.53125,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "ACESSÓRIOS",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 834.140625,
+        "y": 53.296875,
+        "width": 93.328125,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "NOSSO MUNDO",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 981.46875,
+        "y": 53.296875,
+        "width": 109.484375,
+        "height": 12
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "COMPRAR O LOOK",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 41.390625,
+        "y": 843.8125,
+        "width": 128.265625,
+        "height": 16.59375
+      },
+      "style": {
+        "font": "Michroma, sans-serif",
+        "size": "8.55px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    }
+  ],
+  "buttons": [
+    {
+      "text": "",
+      "label": "Salvar Jaqueta de Plumas",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 94.984375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Jaqueta de Plumas à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 449.71875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Calça Pantalona de Cetim",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 505.484375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Calça Pantalona de Cetim à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 860.21875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Vestido Plissado",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 915.984375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Vestido Plissado à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 1270.71875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Cinto Dourado",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 1326.484375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Cinto Dourado à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 1681.21875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Vestido Trench de Cetim",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 1736.984375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Vestido Trench de Cetim à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 2091.71875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Bolsa de Alça Curta",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 2147.484375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Bolsa de Alça Curta à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 2502.21875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Blusa de Mangas Bufantes",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 2557.984375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Blusa de Mangas Bufantes à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 2912.71875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Calça com Amarração",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 2968.484375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Calça com Amarração à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 3323.21875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Casaco Longo Azul-Pó",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 3378.984375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Casaco Longo Azul-Pó à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 3733.71875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Calça Reta Marfim",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 3789.484375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Calça Reta Marfim à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 4144.21875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Top Esculpido com Babados",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 4199.984375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Top Esculpido com Babados à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 4554.71875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Salvar Saia Longa Plissada",
+      "expanded": null,
+      "rect": {
+        "x": 1125,
+        "y": 4610.484375,
+        "width": 19.796875,
+        "height": 19.796875
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Adicionar Saia Longa Plissada à sacola",
+      "expanded": null,
+      "rect": {
+        "x": 1395.015625,
+        "y": 4965.21875,
+        "width": 23.390625,
+        "height": 23.390625
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "Tentar de novo",
+      "label": null,
+      "expanded": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgb(255, 255, 255)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    },
+    {
+      "text": "×",
+      "label": "Fechar janela",
+      "expanded": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "Inter, system-ui, sans-serif",
+        "size": "26px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(22, 25, 31)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(22, 25, 31) none 3px"
+      }
+    }
+  ],
+  "ids": [
+    {
+      "id": "cart",
+      "rect": {
+        "x": 1385.21875,
+        "y": 21.984375,
+        "width": 9.15625,
+        "height": 12
+      }
+    },
+    {
+      "id": "stage",
+      "rect": {
+        "x": 0,
+        "y": 78.796875,
+        "width": 1105.203125,
+        "height": 821.203125
+      }
+    },
+    {
+      "id": "line",
+      "rect": {
+        "x": 0,
+        "y": 78.796875,
+        "width": 1105.203125,
+        "height": 821.203125
+      }
+    },
+    {
+      "id": "roll",
+      "rect": {
+        "x": 170.609375,
+        "y": 797.921875,
+        "width": 57.40625,
+        "height": 239.3125
+      }
+    },
+    {
+      "id": "ring",
+      "rect": {
+        "x": -20.6875,
+        "y": 58.109375,
+        "width": 41.390625,
+        "height": 41.390625
+      }
+    },
+    {
+      "id": "instructions",
+      "rect": {
+        "x": -1,
+        "y": 77.796875,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "id": "current-look",
+      "rect": {
+        "x": -1,
+        "y": 77.796875,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "id": "rail",
+      "rect": {
+        "x": 1105.203125,
+        "y": 78.796875,
+        "width": 334.796875,
+        "height": 821.203125
+      }
+    },
+    {
+      "id": "wait",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "id": "load-message",
+      "rect": {
+        "x": 664.421875,
+        "y": 439.203125,
+        "width": 111.15625,
+        "height": 21.59375
+      }
+    },
+    {
+      "id": "retry",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "status",
+      "rect": {
+        "x": -1,
+        "y": 899,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "id": "details",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "detail-title",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "detail-body",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    }
+  ],
+  "images": [],
+  "fonts": [
+    {
+      "family": "Inter",
+      "weight": "400",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Michroma",
+      "weight": "400",
+      "status": "loaded",
+      "display": "swap"
+    }
+  ],
+  "resources": [
+    {
+      "name": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "entryType": "resource",
+      "startTime": 484.19999999995343,
+      "duration": 113.19999999995343,
+      "navigationId": 6818,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "gzip",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 484.19999999995343,
+      "domainLookupStart": 0,
+      "domainLookupEnd": 0,
+      "connectStart": 0,
+      "secureConnectionStart": 0,
+      "connectEnd": 0,
+      "requestStart": 0,
+      "responseStart": 0,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 0,
+      "responseEnd": 597.3999999999069,
+      "transferSize": 0,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 200,
+      "serverTiming": []
+    },
+    {
+      "name": "https://syntropicstudio.com.br/cdn-cgi/rum?",
+      "entryType": "resource",
+      "startTime": 1348.8999999999069,
+      "duration": 31.699999999953434,
+      "navigationId": 6818,
+      "initiatorType": "xmlhttprequest",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/plain",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 1348.8999999999069,
+      "domainLookupStart": 1348.8999999999069,
+      "domainLookupEnd": 1348.8999999999069,
+      "connectStart": 1348.8999999999069,
+      "secureConnectionStart": 1348.8999999999069,
+      "connectEnd": 1348.8999999999069,
+      "requestStart": 1355.6999999999534,
+      "responseStart": 1376.5999999998603,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 1376.5999999998603,
+      "responseEnd": 1380.5999999998603,
+      "transferSize": 300,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 204,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/favicon.ico",
+      "entryType": "resource",
+      "startTime": 1361,
+      "duration": 33.89999999990687,
+      "navigationId": 6818,
+      "initiatorType": "other",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/vnd.microsoft.icon",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 1361,
+      "domainLookupStart": 1361,
+      "domainLookupEnd": 1361,
+      "connectStart": 1361,
+      "secureConnectionStart": 1361,
+      "connectEnd": 1361,
+      "requestStart": 1368.0999999998603,
+      "responseStart": 1391.0999999998603,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 1391.0999999998603,
+      "responseEnd": 1394.8999999999069,
+      "transferSize": 8587,
+      "encodedBodySize": 8287,
+      "decodedBodySize": 8278,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/casa-vell/",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 716.7999999998137,
+      "navigationId": 6818,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 0.7999999998137355,
+      "domainLookupStart": 3.8999999999068677,
+      "domainLookupEnd": 3.8999999999068677,
+      "connectStart": 3.8999999999068677,
+      "secureConnectionStart": 3.8999999999068677,
+      "connectEnd": 28.199999999953434,
+      "requestStart": 28.299999999813735,
+      "responseStart": 88.69999999995343,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 88.69999999995343,
+      "responseEnd": 224,
+      "transferSize": 1249225,
+      "encodedBodySize": 1248925,
+      "decodedBodySize": 2090020,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfCacheStatus",
+          "duration": 0,
+          "description": "HIT"
+        },
+        {
+          "name": "cfEdge",
+          "duration": 14,
+          "description": ""
+        },
+        {
+          "name": "cfOrigin",
+          "duration": 0,
+          "description": ""
+        },
+        {
+          "name": "cfWorker",
+          "duration": 18,
+          "description": ""
+        },
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 484.79999999981374,
+      "domContentLoadedEventStart": 710.3999999999069,
+      "domContentLoadedEventEnd": 710.3999999999069,
+      "domComplete": 715.6999999999534,
+      "loadEventStart": 716.5999999998603,
+      "loadEventEnd": 716.7999999998137,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null,
+      "confidence": {
+        "randomizedTriggerRate": 0.4994798,
+        "value": "high"
+      }
+    }
+  ],
+  "observations": {
+    "lcp": [
+      {
+        "name": "",
+        "entryType": "largest-contentful-paint",
+        "startTime": 468,
+        "duration": 0,
+        "navigationId": 6818,
+        "paintTime": 341,
+        "presentationTime": 468,
+        "size": 18150,
+        "renderTime": 468,
+        "loadTime": 0,
+        "id": "",
+        "url": "",
+        "element": "<p>Um estudo entre leveza e força. A nova coleção da Casa Vell mistura texturas delicadas e silhuetas modernas, feitas para um amanhã mais bonito.</p>"
+      },
+      {
+        "name": "",
+        "entryType": "largest-contentful-paint",
+        "startTime": 1396,
+        "duration": 0,
+        "navigationId": 6818,
+        "paintTime": 461.5999999998603,
+        "presentationTime": 1396,
+        "size": 172911,
+        "renderTime": 1396,
+        "loadTime": 426.5999999998603,
+        "id": "",
+        "url": "data:image/webp;base64,UklGRiwwCQBXRUJQVlA4WAoAAAAQAAAA/w4AbwgAQUxQSEGMAwAB/yckSPD/eGtEpO4zvmXbrVvbt",
+        "element": "<image href=\"data:image/webp;base64,UklGRiwwCQBXRUJQVlA4WAoAAAAQAAAA/w4AbwgAQUxQSEGMAwAB/yckSPD/eGtEpO4zvmXbrVvbti2WQlkgGgr//4MJgrT7ZVyeIvo/Ae3/17sk+xsBfsZ7x5xnkt4TSWYnXZhHkuxMmlfkHZh/TiTBrOaamuMo8I4D9d7nPOnC+1zTPOodxprc3XUgd4AH3nvv48QdGFfUgXkFqvkVEtABVx2IBHghRALk90TSxRpJ8AoPuMjPXCIo2cmnQxd0MkjohnSghGeUhClJByTEA12YuiCRcTK0OA4itECQxIqJkE6Ccx60YCcvjM9BmwTV8T4FRkjCVrMgdeJ5S1Lv5PO+BQGdxPtWIHXyfd+3FgFTB1iSet/BLOtKALxP5hGxkHiZ9cBnAd5nExHRub4vd4reI6IDAjch95I+mXrvGZixCGR0x/5hoiUSatcjegoAynA0Zsb0l5DR3X3DHVmI2MTOdzN7f4K8xBMWYaHMQ4uZRQZtrKDfWu0L0AZZR/wVeKeznLUKd7EzcqMjZrzhNWMt7BIecmFIfYXFZoxM2SfEnfWMG9aQ"
+      }
+    ],
+    "shifts": [
+      {
+        "name": "",
+        "entryType": "layout-shift",
+        "startTime": 511.29999999981374,
+        "duration": 0,
+        "navigationId": 6818,
+        "value": 0.04120807157707476,
+        "hadRecentInput": false,
+        "lastInputTime": 0,
+        "sources": [
+          {
+            "previousRect": {
+              "x": 0,
+              "y": 74.09375,
+              "width": 1440,
+              "height": 825.90625,
+              "top": 74.09375,
+              "right": 1440,
+              "bottom": 900,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 78.796875,
+              "width": 1440,
+              "height": 821.203125,
+              "top": 78.796875,
+              "right": 1440,
+              "bottom": 900,
+              "left": 0
+            }
+          },
+          {
+            "previousRect": {
+              "x": 515.359375,
+              "y": 19.140625,
+              "width": 409.28125,
+              "height": 15,
+              "top": 19.140625,
+              "right": 924.640625,
+              "bottom": 34.140625,
+              "left": 515.359375
+            },
+            "currentRect": {
+              "x": 459.5625,
+              "y": 19,
+              "width": 520.859375,
+              "height": 18,
+              "top": 19,
+              "right": 980.421875,
+              "bottom": 37,
+              "left": 459.5625
+            }
+          },
+          {
+            "previousRect": {
+              "x": 1174.9375,
+              "y": 18,
+              "width": 223.671875,
+              "height": 17.296875,
+              "top": 18,
+              "right": 1398.609375,
+              "bottom": 35.296875,
+              "left": 1174.9375
+            },
+            "currentRect": {
+              "x": 1136.515625,
+              "y": 19.34375,
+              "width": 262.09375,
+              "height": 17.296875,
+              "top": 19.34375,
+              "right": 1398.609375,
+              "bottom": 36.640625,
+              "left": 1136.515625
+            }
+          },
+          {
+            "previousRect": {
+              "x": 948.765625,
+              "y": 50.59375,
+              "width": 78.703125,
+              "height": 10,
+              "top": 50.59375,
+              "right": 1027.46875,
+              "bottom": 60.59375,
+              "left": 948.765625
+            },
+            "currentRect": {
+              "x": 981.46875,
+              "y": 53.296875,
+              "width": 109.484375,
+              "height": 12,
+              "top": 53.296875,
+              "right": 1090.953125,
+              "bottom": 65.296875,
+              "left": 981.46875
+            }
+          },
+          {
+            "previousRect": {
+              "x": 826.265625,
+              "y": 50.59375,
+              "width": 68.5,
+              "height": 10,
+              "top": 50.59375,
+              "right": 894.765625,
+              "bottom": 60.59375,
+              "left": 826.265625
+            },
+            "currentRect": {
+              "x": 834.140625,
+              "y": 52.296875,
+              "width": 94,
+              "height": 13,
+              "top": 52.296875,
+              "right": 928.140625,
+              "bottom": 65.296875,
+              "left": 834.140625
+            }
+          }
+        ]
+      }
+    ],
+    "events": []
+  },
+  "overflow": [
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": 678.804931640625,
+        "y": 53.22465515136719,
+        "width": 1463.602783203125,
+        "height": 823.276611328125
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": 678.804931640625,
+        "y": 53.22465515136719,
+        "width": 1463.602783203125,
+        "height": 823.276611328125
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": -79.70916748046875,
+        "y": 309.72332763671875,
+        "width": 587.5142822265625,
+        "height": 330.476806640625
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": -79.70916748046875,
+        "y": 309.72332763671875,
+        "width": 587.5142822265625,
+        "height": 330.476806640625
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": -165.44749450683594,
+        "y": 350.0062255859375,
+        "width": 453.8763427734375,
+        "height": 255.305419921875
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": -165.44749450683594,
+        "y": 350.0062255859375,
+        "width": 453.8763427734375,
+        "height": 255.305419921875
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": -206.00299072265625,
+        "y": 390.48760986328125,
+        "width": 334.1888732910156,
+        "height": 187.98126220703125
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": -206.00299072265625,
+        "y": 390.48760986328125,
+        "width": 334.1888732910156,
+        "height": 187.98126220703125
+      }
+    },
+    {
+      "tag": "DIV",
+      "class": "ring",
+      "rect": {
+        "x": -20.6875,
+        "y": 58.109375,
+        "width": 41.390625,
+        "height": 41.390625
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": 1088.5047607421875,
+        "y": 86.55208587646484,
+        "width": 1413.8636474609375,
+        "height": 1060.397705078125
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": 1088.5047607421875,
+        "y": 86.55208587646484,
+        "width": 1413.8636474609375,
+        "height": 1060.397705078125
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": 704.5745849609375,
+        "y": 470.57769775390625,
+        "width": 1523.2008056640625,
+        "height": 1142.400634765625
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": 704.5745849609375,
+        "y": 470.57769775390625,
+        "width": 1523.2008056640625,
+        "height": 1142.400634765625
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": 389.7796630859375,
+        "y": 898.2688598632812,
+        "width": 1417.2391357421875,
+        "height": 1062.929443359375
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": 389.7796630859375,
+        "y": 898.2688598632812,
+        "width": 1417.2391357421875,
+        "height": 1062.929443359375
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": -163.145751953125,
+        "y": 1285.2698974609375,
+        "width": 1646.7352294921875,
+        "height": 1235.0513916015625
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": -163.145751953125,
+        "y": 1285.2698974609375,
+        "width": 1646.7352294921875,
+        "height": 1235.0513916015625
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": 1082.7640380859375,
+        "y": 1357.3092041015625,
+        "width": 1481.6590576171875,
+        "height": 1111.2442626953125
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": 1082.7640380859375,
+        "y": 1357.3092041015625,
+        "width": 1481.6590576171875,
+        "height": 1111.2442626953125
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": 457.006591796875,
+        "y": 1490.2718505859375,
+        "width": 2187.0703125,
+        "height": 1640.3028564453125
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": 457.006591796875,
+        "y": 1490.2718505859375,
+        "width": 2187.0703125,
+        "height": 1640.3028564453125
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": 314.8231201171875,
+        "y": 2173.591796875,
+        "width": 1537.5706787109375,
+        "height": 1153.177978515625
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": 314.8231201171875,
+        "y": 2173.591796875,
+        "width": 1537.5706787109375,
+        "height": 1153.177978515625
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": -52.265869140625,
+        "y": 2568.64404296875,
+        "width": 1523.200927734375,
+        "height": 1142.40087890625
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": -52.265869140625,
+        "y": 2568.64404296875,
+        "width": 1523.200927734375,
+        "height": 1142.40087890625
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": 1080.61474609375,
+        "y": 2611.037109375,
+        "width": 1523.200927734375,
+        "height": 1142.40087890625
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": 1080.61474609375,
+        "y": 2611.037109375,
+        "width": 1523.200927734375,
+        "height": 1142.40087890625
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": 712.97802734375,
+        "y": 3031.791748046875,
+        "width": 1509.09716796875,
+        "height": 1131.822998046875
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": 712.97802734375,
+        "y": 3031.791748046875,
+        "width": 1509.09716796875,
+        "height": 1131.822998046875
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": 99.798828125,
+        "y": 3208.66357421875,
+        "width": 1873.362060546875,
+        "height": 1405.021484375
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": 99.798828125,
+        "y": 3208.66357421875,
+        "width": 1873.362060546875,
+        "height": 1405.021484375
+      }
+    },
+    {
+      "tag": "svg",
+      "class": {},
+      "rect": {
+        "x": -39.9986572265625,
+        "y": 3849.64794921875,
+        "width": 1509.0972900390625,
+        "height": 1131.82275390625
+      }
+    },
+    {
+      "tag": "image",
+      "class": {},
+      "rect": {
+        "x": -39.9986572265625,
+        "y": 3849.64794921875,
+        "width": 1509.0972900390625,
+        "height": 1131.82275390625
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "responses": [
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/casa-vell/",
+      "status": 200,
+      "type": "document",
+      "headers": {
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "cf-cache-status": "HIT",
+        "cf-ray": "a57c9df20c8e9a86-GRU",
+        "content-encoding": "zstd",
+        "content-type": "text/html",
+        "date": "Mon, 09 Nov 2026 11:53:26 GMT",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "priority": "u=0,i",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cTC9KsNs9RhDpKSEFzgG97LQ%2FI%2BSeBXQQodSUY%2Bw5N2kaOCh2S91qonfQOgLKg7eU8iM75GF%2FieTdU3mABdrEXjI%2BhodCGxooARofJIWhgCfkiNd0YCDOgcg6XF3upbdOZkNL0E3BhXo\"}]}",
+        "server": "cloudflare",
+        "server-timing": "cfCacheStatus;desc=\"HIT\"\ncfEdge;dur=14,cfOrigin;dur=0,cfWorker;dur=18\ncfExtPri",
+        "strict-transport-security": "max-age=31536000",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-encoding": "gzip",
+        "etag": "W/\"2026.10.1\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "cf-ray": "a57c9df56d8857e6-GRU",
+        "access-control-allow-origin": "*",
+        "date": "Mon, 09 Nov 2026 11:53:26 GMT",
+        "content-type": "text/javascript;charset=UTF-8",
+        "last-modified": "Thu, 15 Oct 2026 18:26:54 GMT",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/cdn-cgi/rum?",
+      "status": 204,
+      "type": "xhr",
+      "headers": {
+        "access-control-max-age": "86400",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=aYTIbbywblQ%2FC3ULyOnwam0%2Fsh4%2BTBVIhTJa2Fn%2FxcFUf9Xtl36l0ciXNqYf5sH%2B8gerOCmCqt%2FVnE752JByb%2BZyTdeP%2FZbgg05rvtdyoUzRuKFjN4g8DQqlF9eacs%2Bc%2FzYduZcz48q5\"}]}",
+        "access-control-allow-credentials": "true",
+        "access-control-allow-methods": "POST,OPTIONS",
+        "cf-ray": "a57c9dfa49769a86-GRU",
+        "access-control-allow-origin": "https://syntropicstudio.com.br",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:53:27 GMT",
+        "content-type": "text/plain",
+        "vary": "Origin",
+        "server": "cloudflare",
+        "priority": "u=1,i"
+      }
+    }
+  ]
+}

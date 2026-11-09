@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /destino-pendente
+
+Sitemap: https://syntropicstudio.com.br/sitemap.xml

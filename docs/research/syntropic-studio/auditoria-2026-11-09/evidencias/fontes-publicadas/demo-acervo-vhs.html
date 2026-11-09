@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acervo Leon Vasari · Template de acervo em VHS</title>
+<meta name="description" content="Template de acervo de filmes: fitas VHS numa prateleira curva em 3D, ficha de detalhe com revelação em tinta e linha do tempo de 1955 a 1990. Diretor e filmes fictícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/capas.webp">
+<link rel="preload" as="image" href="img/lombadas.webp">
+<style>
+:root{
+  --paper:#ECE8E0;
+  --sheet:#F3F0EA;
+  --ink:#141414;
+  --muted:#6D6A63;
+  --cobalt:#1F3FB0;
+  --rule:rgba(20,20,20,0.9);
+  --ease:cubic-bezier(0.2,0.8,0.2,1);
+  --H:min(47vh,33vw);
+  --cy:41%;
+  --sans:"Inter Tight","Noto Sans JP",system-ui,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+}
+@media (max-width:767px){
+  :root{--H:min(68vw,40svh);--cy:46%}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+
+.lbl{font-family:var(--sans);font-weight:600;font-size:10.5px;line-height:1;letter-spacing:.14em;text-transform:uppercase}
+.box{display:inline-flex;align-items:center;height:21px;padding:0 8px;border:1px solid var(--rule)}
+
+/* papel */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:9000;mix-blend-mode:multiply;opacity:.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .4 0 0 0 0 .36 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px}
+
+/* kanji em retícula */
+.kanji{position:fixed;writing-mode:vertical-rl;font-family:"Noto Sans JP",var(--sans);font-weight:900;font-size:min(19vh,12.5vw);line-height:1.02;letter-spacing:.02em;color:transparent;
+  background:radial-gradient(circle at 50% 50%,rgba(64,82,138,.55) 0 36%,transparent 40%) 0 0/3px 3px,linear-gradient(rgba(110,122,160,.26),rgba(110,122,160,.26));
+  -webkit-background-clip:text;background-clip:text;pointer-events:none;user-select:none;z-index:0}
+.k-l{left:2.4vw;top:13vh}
+.k-r{right:2.4vw;top:9vh}
+
+/* cabeçalho */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 2.4vw}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-weight:600;font-size:15px;letter-spacing:.24em}
+.top nav{display:flex;align-items:center;gap:22px}
+.top nav a{position:relative;padding:4px 0}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.top nav a:hover::after{transform:scaleX(1)}
+.tpl{color:var(--cobalt);border-color:var(--cobalt)}
+
+/* palco 3D */
+.hero{position:fixed;inset:0;z-index:1}
+#probe{position:absolute;left:-9999px;top:0;width:1px;height:var(--H);visibility:hidden;pointer-events:none}
+.stage{position:absolute;inset:0;perspective:1400px;perspective-origin:50% var(--cy);touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+.arc{position:absolute;left:50%;top:var(--cy);width:0;height:0;transform-style:preserve-3d}
+.tape{position:absolute;left:0;top:0;width:var(--ws);height:var(--Hp);margin:calc(var(--Hp) / -2) 0 0 calc(var(--ws) / -2);transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;top:0;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:2px}
+.spine{left:0;width:100%;transform:translateZ(calc(var(--d) / 2))}
+.cover{left:calc((var(--ws) - var(--d)) / 2);width:var(--d);transform:rotateY(90deg) translateZ(calc(var(--ws) / 2));border-radius:3px}
+.side{left:calc((var(--ws) - var(--d)) / 2);width:var(--d);transform:rotateY(-90deg) translateZ(calc(var(--ws) / 2));background:linear-gradient(90deg,#1d1c1a,#2a2825 40%,#1a1917);border-radius:3px}
+.art{position:absolute;inset:0;background-repeat:no-repeat}
+.no-img .art{display:none}
+.shade{position:absolute;inset:0;background:#0f0e0c;opacity:0;pointer-events:none}
+/* reserva vetorial: aparece por baixo da arte e assume se a imagem falhar */
+.fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);color:var(--fbi,#efe8da);background:var(--fbb,#222)}
+.spine .fb{writing-mode:vertical-rl;font-size:calc(var(--ws) * .3);letter-spacing:.06em;text-transform:uppercase;border-left:2px solid rgba(255,255,255,.12)}
+.cover .fb{flex-direction:column;gap:8%;padding:12%;font-size:calc(var(--d) * .1);line-height:1;text-transform:uppercase}
+.cover .fb small{font-family:var(--sans);font-size:.36em;letter-spacing:.16em}
+.cover .fb i{display:block;width:44%;aspect-ratio:1;border-radius:50%;background:var(--fbd,#d9d1c2);opacity:.9}
+.play{position:absolute;left:7%;bottom:5%;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.92);background:rgba(20,20,20,.28);display:grid;place-items:center;transform:scale(0);transition:transform .5s var(--ease);pointer-events:none}
+.play::before{content:"";margin-left:3px;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff}
+/* sem botão de play sobre a fita (pedido do Henrique) */
+.play,.play::before{display:none!important}
+.floor{position:absolute;left:50%;top:calc(var(--cy) + var(--H) / 2);width:calc(var(--H) * .78);height:calc(var(--H) * .07);transform:translate(-50%,-30%);border-radius:50%;background:radial-gradient(closest-side,rgba(30,26,20,.38),rgba(30,26,20,0));filter:blur(6px);pointer-events:none}
+
+/* legenda */
+.caption{position:absolute;left:50%;top:calc(var(--cy) + var(--H) / 2 + 3.2vh);transform:translateX(-50%);display:flex;align-items:flex-start;gap:clamp(16px,3vw,48px);z-index:20;width:max-content;max-width:94vw}
+.cap{text-align:center;min-width:min(64vw,560px)}
+.m{display:block;overflow:hidden;padding-bottom:.08em}
+.m>span{display:block}
+.cap h1{font-weight:600;font-size:clamp(28px,4.1vw,62px);line-height:1;letter-spacing:-.02em;color:var(--cobalt)}
+.cap .orig{margin-top:10px;font-family:var(--serif);font-size:clamp(14px,1.25vw,18px);color:var(--muted)}
+.cap .orig .kj{font-family:"Noto Sans JP",var(--sans);font-weight:500;margin-left:.5em}
+.cap hr{width:34px;border:0;border-top:1px solid var(--rule);margin:12px auto}
+.arrow{width:44px;height:44px;margin-top:4px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;flex:none;transition:background .3s var(--ease),color .3s var(--ease)}
+.arrow:hover{background:var(--ink);color:var(--paper)}
+.arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+
+/* linha do tempo */
+.timeline{position:absolute;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(-50%);width:min(1100px,88vw);height:44px;z-index:20;touch-action:none;cursor:pointer}
+.ruler{position:absolute;left:0;right:0;top:14px;height:1px;background:var(--rule)}
+.tick{position:absolute;top:10px;width:1px;height:5px;background:var(--rule)}
+.tick.maj{top:6px;height:9px}
+.tick.film{top:2px;height:13px;background:var(--cobalt);width:2px;margin-left:-.5px}
+.yr{position:absolute;top:24px;transform:translateX(-50%);color:var(--muted)}
+.dot{position:absolute;top:14px;left:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 4px var(--paper)}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:1px solid var(--ink);pointer-events:none;z-index:9500;display:grid;place-items:center;transition:background-color .35s var(--ease),border-color .35s var(--ease);opacity:0}
+.cur span{font-weight:600;font-size:5px;letter-spacing:.12em;line-height:1.25;text-align:center;color:#fff;transform:scale(0);transition:transform .35s var(--ease)}
+.cur.open{background:var(--cobalt);border-color:var(--cobalt)}
+.cur.open span{transform:scale(1)}
+@media (hover:hover) and (pointer:fine){
+  body.has-cur,body.has-cur *{cursor:none!important}
+  .cur{opacity:1}
+}
+
+/* ficha de detalhe */
+.sheet{position:fixed;inset:0;z-index:8000;background:var(--sheet);display:none;overflow:auto;clip-path:inset(0)}
+.sheet.on{display:block}
+.sheet-in{min-height:100%;display:grid;grid-template-columns:auto minmax(0,560px);justify-content:center;align-items:center;gap:clamp(28px,6vw,96px);padding:88px 5vw 48px}
+.poster-svg{display:block;height:min(78vh,1000px);width:auto;aspect-ratio:474/900;filter:drop-shadow(0 18px 30px rgba(20,18,14,.22))}
+.close{position:fixed;top:22px;right:2.4vw;z-index:2;gap:8px;background:var(--sheet)}
+.d-meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.d-title{font-weight:600;font-size:clamp(34px,4.6vw,72px);line-height:.98;letter-spacing:-.02em;color:var(--cobalt)}
+.d-orig{margin-top:12px;font-family:var(--serif);font-size:clamp(16px,1.4vw,21px);color:var(--muted)}
+.d-syn{font-family:var(--serif);font-size:clamp(18px,1.55vw,23px);line-height:1.42;max-width:34em}
+.d-cred{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:9px 22px;font-size:14px}
+.d-cred dt{color:var(--muted)}
+.d-actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px;border:1px solid var(--rule);transition:background .3s var(--ease),color .3s var(--ease)}
+.btn:hover{background:var(--ink);color:var(--sheet)}
+.btn.pri{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn.pri:hover{background:var(--ink);border-color:var(--ink)}
+.note{margin-top:22px;color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:92px;z-index:9200;transform:translateX(-50%);overflow:hidden;pointer-events:none}
+.toast span{display:block;background:var(--ink);color:var(--paper);padding:10px 14px;transform:translateY(110%)}
+
+@media (max-width:767px){
+  .top{padding:16px}
+  .top nav a{display:none}
+  .brand .box{display:none}
+  .brand b{font-size:13px;white-space:nowrap}
+  .tpl-x{display:none}
+  .cap .orig .ro{display:none}
+  /* no celular os kanji ficam menores e acima da prateleira, sem cobrir as fitas */
+  .kanji{font-size:7.6vw;opacity:.85}
+  .k-l{left:16px;top:66px}
+  .k-r{right:16px;top:66px}
+  .caption{gap:10px;top:calc(var(--cy) + var(--H) / 2 + 2.6svh)}
+  .cap{min-width:0;width:62vw}
+  .cap .orig{font-size:13px}
+  .arrow{width:38px;height:38px}
+  .timeline{width:90vw}
+  .yr:nth-of-type(even){display:none}
+  .sheet-in{grid-template-columns:1fr;justify-items:center;padding:76px 20px 40px;gap:26px}
+  .poster-svg{height:auto;width:min(64vw,300px)}
+  .close{top:14px;right:16px}
+}
+/* celulares baixos (iPhone SE e afins): prateleira e legenda sobem para não encostar na linha do tempo */
+@media (max-width:767px) and (max-height:700px){
+  :root{--H:min(60vw,34svh);--cy:42%}
+  .caption{top:calc(var(--cy) + var(--H) / 2 + 1.6svh)}
+  .cap h1{font-size:26px}
+  .cap .orig{margin-top:6px}
+  .cap hr{margin:8px auto}
+  .timeline{bottom:12px}
+}
+@media (max-height:560px) and (min-width:768px){
+  .caption{top:calc(var(--cy) + var(--H) / 2 + 1.5vh)}
+  .cap h1{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body class="has-cur">
+<div class="kanji k-l" aria-hidden="true">映画</div>
+<div class="kanji k-r" aria-hidden="true">の記憶</div>
+
+<header class="top">
+  <div class="brand"><b>LEON VASARI</b><span class="lbl box">Acervo VHS</span><span class="lbl box">1955 — 1990</span></div>
+  <nav aria-label="Seções">
+    <a class="lbl" href="#" data-msg="Filmes: todo o acervo já está na prateleira.">Filmes</a>
+    <a class="lbl" href="#" data-msg="Biografia: seção de exemplo deste template.">Biografia</a>
+    <a class="lbl" href="#" data-msg="Contato: seção de exemplo deste template.">Contato</a>
+    <span class="lbl box tpl" title="Diretor, filmes e textos são fictícios">Template<span class="tpl-x"> · acervo fictício</span></span>
+  </nav>
+</header>
+
+<main class="hero">
+  <div id="probe" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="prateleira" aria-label="Prateleira de fitas. Arraste, role ou use as setas para trocar de filme; Enter abre a ficha." aria-describedby="live">
+    <div class="arc" id="arc"></div>
+  </div>
+  <div class="caption">
+    <button class="arrow" id="prev" aria-label="Filme anterior"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+    <div class="cap" id="cap">
+      <h1 class="m"><span id="c-title">Meio-Dia em Cinzas</span></h1>
+      <p class="orig m"><span id="c-orig">Noon in Ashes<span class="ro"> · Hai no Shōgo</span><span class="kj">灰の正午</span></span></p>
+      <hr>
+      <p class="m"><span class="lbl" id="c-meta">1973 — Faroeste</span></p>
+    </div>
+    <button class="arrow" id="next" aria-label="Próximo filme"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+  </div>
+  <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="Linha do tempo de 1955 a 1990" aria-valuemin="1955" aria-valuemax="1990" aria-valuenow="1973">
+    <div class="ruler"></div>
+    <div class="dot" id="dot"></div>
+  </div>
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+</main>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+  <button class="lbl box close" id="close">Fechar <span aria-hidden="true">✕</span></button>
+  <div class="sheet-in">
+    <svg viewBox="0 0 474 900" class="poster-svg" role="img" aria-label="Capa do filme">
+      <defs>
+        <filter id="inkFilter" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <mask id="detailMask" maskUnits="userSpaceOnUse" x="0" y="0" width="474" height="900">
+          <g filter="url(#inkFilter)" id="inkGroup"></g>
+        </mask>
+        <clipPath id="posterClip">
+          <rect x="0" y="0" width="474" height="900" rx="3"/>
+        </clipPath>
+      </defs>
+      <g clip-path="url(#posterClip)">
+        <rect x="0" y="0" width="474" height="900" fill="#E4DFD5"/>
+        <g mask="url(#detailMask)">
+          <image id="detailPosterImg" href="" x="0" y="0" width="474" height="900" preserveAspectRatio="none"/>
+        </g>
+      </g>
+    </svg>
+    <div class="d-text">
+      <p class="m"><span class="lbl" id="d-kicker">Acervo Leon Vasari · Fita 06 / 12</span></p>
+      <div class="d-meta m"><span><span class="lbl box" id="d-year"></span> <span class="lbl box" id="d-genre"></span> <span class="lbl box" id="d-dur"></span> <span class="lbl box">VHS · NTSC</span></span></div>
+      <h2 class="d-title m"><span id="d-title"></span></h2>
+      <p class="d-orig m"><span id="d-orig"></span></p>
+      <hr style="width:34px;border:0;border-top:1px solid var(--rule);margin:24px 0">
+      <p class="d-syn m"><span id="d-syn"></span></p>
+      <dl class="d-cred m"><span style="display:contents" id="d-cred"></span></dl>
+      <div class="d-actions m"><span>
+        <button class="btn pri lbl" id="d-trailer">Ver trailer</button>
+        <button class="btn lbl" id="d-next">Próxima fita →</button>
+      </span></div>
+      <p class="note m"><span class="lbl">Template de demonstração · diretor e filmes fictícios</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="cur" id="cur" aria-hidden="true"><span>ABRIR<br>開く</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+(()=>{
+'use strict';
+/* ---------- dados ---------- */
+const SHEET={
+  covers:{url:'img/capas.webp',w:1744,h:2336},
+  spines:{url:'img/lombadas.webp',w:2688,h:1152},
+  fix:{url:'img/fix.webp',w:1520,h:2688},
+  fix2:{url:'img/fix2.webp',w:1520,h:2688}
+};
+const CROP={
+  valley:{spine:['spines',266,31,189,1089],cover:['covers',497,72,344,659]},
+  bluehour:{spine:['spines',492,31,189,1089],cover:['covers',914,72,342,659]},
+  river:{spine:['fix',197,54,324,2566],cover:['covers',1332,72,344,659]},
+  summer:{spine:['spines',937,31,188,1089],cover:['covers',74,813,344,676]},
+  green:{spine:['spines',1157,31,185,1090],cover:['covers',497,815,344,674]},
+  noon:{spine:['spines',44,32,184,1088],cover:['covers',74,72,347,659]},
+  observer:{spine:['fix2',371,15,349,2655],cover:['covers',915,815,342,675]},
+  birds:{spine:['spines',1573,31,183,1089],cover:['covers',1331,815,345,675]},
+  storm:{spine:['fix2',808,15,347,2656],cover:['covers',74,1571,345,681]},
+  tide:{spine:['spines',2012,31,188,1089],cover:['covers',496,1577,343,678]},
+  war:{spine:['spines',2236,31,189,1089],cover:['covers',913,1579,343,676]},
+  door:{spine:['spines',2462,31,188,1089],cover:['covers',1331,1579,344,677]}
+};
+// fb: [fundo, tinta, disco] da reserva vetorial
+const FILMS=[
+  {id:'valley',pt:'O Vale Silencioso',en:'The Silent Valley',ro:'Shizuka na Tani',kj:'静かな谷',year:1958,genre:'Drama',dur:104,foto:'Mateus Orly',musica:'Hana Morel',
+   syn:'Um agrimensor chega a um vale onde ninguém fala desde a enchente. Ele mede cada encosta e cada casa, menos o silêncio que ficou.',fb:['#1f1e1c','#ece4d4','#d9d1c2']},
+  {id:'bluehour',pt:'A Hora Azul',en:'The Blue Hour',ro:'Aoi Jikan',kj:'青い時間',year:1961,genre:'Romance',dur:97,foto:'Mateus Orly',musica:'Hana Morel',
+   syn:'Uma pianista e um faroleiro trocam cartas durante um inverno inteiro, sempre escritas na mesma hora azul do entardecer.',fb:['#1d3fb4','#f2ede2','#9fb2ea']},
+  {id:'river',pt:'Rio de Sal',en:'River of Salt',ro:'Shio no Kawa',kj:'塩の川',year:1964,genre:'Drama',dur:118,foto:'Inês Tavora',musica:'Hana Morel',
+   syn:'Duas irmãs descem um rio que seca a cada curva, levando as cinzas do pai até o mar que ele nunca chegou a ver.',fb:['#e8e0cf','#1b1a18','#e2452f']},
+  {id:'summer',pt:'O Último Verão',en:'The Last Summer',ro:'Saigo no Natsu',kj:'最後の夏',year:1967,genre:'Suspense',dur:92,foto:'Inês Tavora',musica:'Caio Brandt',
+   syn:'Último verão antes da demolição de uma vila operária. Um incêndio sem autor muda para sempre o destino de três amigos.',fb:['#1b1a18','#ece4d4','#d4372b']},
+  {id:'green',pt:'A Estrada Verde',en:'The Green Road',ro:'Midori no Michi',kj:'緑の道',year:1970,genre:'Aventura',dur:101,foto:'Inês Tavora',musica:'Caio Brandt',
+   syn:'Um caminhoneiro aceita uma carga que não pode abrir e atravessa uma floresta onde a estrada parece crescer à noite.',fb:['#13594a','#efe7d6','#7fb8a3']},
+  {id:'noon',pt:'Meio-Dia em Cinzas',en:'Noon in Ashes',ro:'Hai no Shōgo',kj:'灰の正午',year:1973,genre:'Faroeste',dur:112,foto:'Mateus Orly',musica:'Caio Brandt',
+   syn:'Ao meio-dia, um cavaleiro volta à cidade que ajudou a queimar. Ele tem até o pôr do sol para pedir perdão a quem ficou.',fb:['#e9e5dc','#1f3fb0','#f6f3ec']},
+  {id:'observer',pt:'O Observador',en:'The Observer',ro:'Kansatsusha',kj:'観察者',year:1976,genre:'Thriller',dur:109,foto:'Rui Salles',musica:'Hana Morel',
+   syn:'Um técnico de som grava, por engano, uma conversa no apartamento vizinho e passa a viver dentro dela.',fb:['#e6dfd0','#1b1a18','#8e897f']},
+  {id:'birds',pt:'Os Pássaros Caídos',en:'The Fallen Birds',ro:'Ochita Tori',kj:'落ちた鳥',year:1979,genre:'Mistério',dur:95,foto:'Rui Salles',musica:'Hana Morel',
+   syn:'Numa aldeia do interior, os pássaros começam a cair do céu. A professora é a única que procura uma explicação.',fb:['#d9d2c3','#1b1a18','#57534c']},
+  {id:'storm',pt:'Luz na Tempestade',en:'Light in the Storm',ro:'Arashi no Hikari',kj:'嵐の光',year:1982,genre:'Drama',dur:121,foto:'Rui Salles',musica:'Caio Brandt',
+   syn:'O último faroleiro da costa se recusa a deixar o posto na noite em que a luz será desligada para sempre.',fb:['#ebe2d0','#1b1a18','#e2533a']},
+  {id:'tide',pt:'A Maré Longa',en:'The Long Tide',ro:'Nagai Shio',kj:'長い潮',year:1985,genre:'Romance',dur:99,foto:'Mateus Orly',musica:'Hana Morel',
+   syn:'Um casal separado há vinte anos se reencontra numa ilha que só pode ser alcançada na maré baixa.',fb:['#1d3fb4','#f2ede2','#f3efe4']},
+  {id:'war',pt:'Uma Guerra Silenciosa',en:'A Quiet War',ro:'Shizuka na Sensō',kj:'静かな戦争',year:1987,genre:'Guerra',dur:126,foto:'Inês Tavora',musica:'Caio Brandt',
+   syn:'Durante a ocupação, uma tradutora altera, palavra por palavra, as ordens que passam pela sua mesa.',fb:['#1b1a18','#ece4d4','#8e897f']},
+  {id:'door',pt:'A Porta Vermelha',en:'Red Door',ro:'Akai Tobira',kj:'赤い扉',year:1990,genre:'Terror',dur:88,foto:'Rui Salles',musica:'Hana Morel',
+   syn:'O zelador de um hotel descobre uma porta vermelha que não consta em nenhuma planta do prédio.',fb:['#5e1612','#f0d9cf','#d4372b']}
+];
+const N=FILMS.length, COPIES=3, TOTAL=N*COPIES, Y0=1955, Y1=1990;
+
+/* ---------- utilidades ---------- */
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const wrapN=v=>((v%N)+N)%N;
+function rel(v,s){let r=(v-s)%36;if(r<-18)r+=36;else if(r>=18)r-=36;return r}
+function smoothstep(t){const c=Math.max(0,Math.min(1,t));return c*c*(3-2*c)}
+function bezier(x1,y1,x2,y2){
+  const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const sx=t=>((ax*t+bx)*t+cx)*t,sy=t=>((ay*t+by)*t+cy)*t,dx=t=>(3*ax*t+2*bx)*t+cx;
+  return x=>{if(x<=0)return 0;if(x>=1)return 1;let t=x;for(let i=0;i<8;i++){const e=sx(t)-x,d=dx(t);if(Math.abs(e)<1e-5||Math.abs(d)<1e-6)break;t-=e/d}return sy(Math.max(0,Math.min(1,t)))};
+}
+const inkEase=bezier(.2,.8,.2,1);
+function faceStyle(el,[sheet,x,y,w,h]){
+  const S=SHEET[sheet];
+  el.style.backgroundImage=`url(${S.url})`;
+  el.style.backgroundSize=`${(S.w/w)*100}% ${(S.h/h)*100}%`;
+  el.style.backgroundPosition=`${(x/(S.w-w))*100}% ${(y/(S.h-h))*100}%`;
+  el.style.backgroundRepeat='no-repeat';
+}
+
+/* ---------- montagem das fitas ---------- */
+const arc=$('arc'), stage=$('stage');
+const tapes=[];
+for(let c=0;c<COPIES;c++){
+  for(let i=0;i<N;i++){
+    const f=FILMS[i], v=c*N+i;
+    const t=document.createElement('div');t.className='tape';t.dataset.v=v;
+    t.style.setProperty('--fbb',f.fb[0]);t.style.setProperty('--fbi',f.fb[1]);t.style.setProperty('--fbd',f.fb[2]);
+    t.innerHTML=
+      `<div class="face spine"><div class="fb">${f.en}</div><div class="art"></div><div class="shade"></div></div>`+
+      `<div class="face cover"><div class="fb"><small>Um filme de Leon Vasari</small>${f.en}<i></i></div><div class="art"></div><div class="shade"></div><span class="play"></span></div>`+
+      `<div class="face side"></div>`;
+    faceStyle(t.querySelector('.spine .art'),CROP[f.id].spine);
+    faceStyle(t.querySelector('.cover .art'),CROP[f.id].cover);
+    arc.append(t);
+    tapes.push({el:t,v,i,spineShade:t.querySelector('.spine .shade'),coverShade:t.querySelector('.cover .shade'),cover:t.querySelector('.cover'),play:t.querySelector('.play'),shown:true});
+  }
+}
+// pré-carrega as quatro folhas; se alguma falhar, a reserva vetorial assume
+let failed=0;
+Object.values(SHEET).forEach(S=>{const im=new Image();im.onerror=()=>{failed++;document.body.classList.add('no-img')};im.src=S.url});
+
+/* ---------- linha do tempo ---------- */
+const tl=$('timeline'), dot=$('dot');
+for(let y=Y0;y<=Y1;y++){
+  const k=document.createElement('i');k.className='tick'+(y%5===0?' maj':'');k.style.left=((y-Y0)/(Y1-Y0)*100)+'%';tl.append(k);
+  if(y%5===0){const l=document.createElement('span');l.className='yr lbl';l.style.left=k.style.left;l.textContent=y;tl.append(l)}
+}
+FILMS.forEach(f=>{const k=document.createElement('i');k.className='tick film';k.style.left=((f.year-Y0)/(Y1-Y0)*100)+'%';tl.append(k)});
+
+/* ---------- geometria ---------- */
+let H=0,ws=0,d=0,gap=0,U=0,P=1400,XS=new Float32Array(1),steps=0;
+function measure(){
+  H=$('probe').getBoundingClientRect().height;
+  ws=H*142/840; d=H*474/900; gap=H*0.035;
+  U=(window.innerWidth<=767)?H*1.05:H*1.3;
+  steps=Math.ceil((3*U)/2);
+  XS=new Float32Array(steps+1);
+  let sum=0;
+  for(let i=0;i<steps;i++){const u=i*2;sum+=2/(1+Math.pow(u/U,1.6));XS[i+1]=sum}
+  arc.style.setProperty('--ws',ws+'px');arc.style.setProperty('--d',d+'px');arc.style.setProperty('--Hp',H+'px');
+}
+function xsc(u){const idx=Math.min(steps,Math.floor(Math.abs(u)/2));return Math.sign(u)*XS[idx]}
+function B(r){if(Math.abs(r)<1)return (r+Math.sin(Math.PI*r)/Math.PI)/2;return Math.sign(r)*0.5}
+function F(r){return r*(ws+gap)+(d-ws+1.4*gap)*B(r)}
+function scl(u){return 1/(1+Math.pow(Math.abs(u)/U,1.6))}
+
+/* ---------- estado ---------- */
+let s=17,T=17,isDragging=false,lift=0,liftT=0,tiltX=0,tiltY=0,tiltXT=0,tiltYT=0;
+let active=-1,last=0,sheetOpen=false,anim=null;
+
+/* ---------- legenda ---------- */
+const capSpans=['c-title','c-orig','c-meta'].map($);
+function setCaption(i,first){
+  const f=FILMS[i];
+  $('c-title').textContent=f.pt;
+  $('c-orig').innerHTML=`${f.en}<span class="ro"> · ${f.ro}</span><span class="kj">${f.kj}</span>`;
+  $('c-meta').textContent=`${f.year} — ${f.genre}`;
+  $('live').textContent=`${f.pt}, ${f.year}. Fita ${i+1} de ${N}.`;
+  tl.setAttribute('aria-valuenow',f.year);tl.setAttribute('aria-valuetext',`${f.year}, ${f.pt}`);
+  if(first||reduce.matches)return;
+  capSpans.forEach((el,k)=>el.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:620,delay:k*60,easing:'cubic-bezier(0.2,0.8,0.2,1)',fill:'backwards'}));
+}
+
+/* ---------- laço único ---------- */
+function frame(now){
+  const dt=Math.min(0.05,last?(now-last)/1000:0.016);last=now;
+  if(reduce.matches){s=T}else{
+    const k_spring=isDragging?18:5.2;
+    s+=(T-s)*(1-Math.exp(-k_spring*dt));
+  }
+  if(s>12*4){s-=12;T-=12}
+  if(s<-12*4){s+=12;T+=12}
+  const e=1-Math.exp(-10*dt);
+  lift+=(liftT-lift)*e;tiltX+=(tiltXT-tiltX)*e;tiltY+=(tiltYT-tiltY)*e;
+  const moving=isDragging||Math.abs(T-s)>0.015;
+
+  for(const t of tapes){
+    const r=rel(t.v,s);
+    const u=F(r);
+    if(Math.abs(u)>U*1.95){if(t.shown){t.el.style.display='none';t.shown=false}continue}
+    if(!t.shown){t.el.style.display='block';t.shown=true}
+    const o=smoothstep(Math.max(0,1-Math.abs(r)));
+    const sc=scl(u);
+    const k=1/sc;
+    const z=P*(1-k)+o*H*0.1;
+    const x=xsc(u)*k;
+    const y=(H*0.5*(1-sc)*0.42+o*H*0.012-lift*H*0.05*o)*k;
+    const rotY=Math.sign(u)*Math.min(1,Math.abs(u)/U)*26*(1-o)-90*o+tiltY*o;
+    const rotX=tiltX*o;
+    t.el.style.transform=`translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    t.el.style.zIndex=Math.round(3000+z);
+    t.spineShade.style.opacity=Math.min(0.6,o*0.55+(1-sc)*0.32);
+    t.coverShade.style.opacity=(1-o)*0.82;
+    const isAct=Math.abs(r)<0.5;
+    const want=isAct&&!moving?'scale(1)':'scale(0)';
+    if(t.play.dataset.s!==want){t.play.dataset.s=want;t.play.style.transform=want}
+    t.active=isAct;
+  }
+  const ai=wrapN(Math.round(s));
+  if(ai!==active){const first=active<0;active=ai;setCaption(ai,first)}
+  // ponto da linha do tempo desliza entre os anos
+  const fl=Math.floor(s),fr=s-fl,a=FILMS[wrapN(fl)].year,b=FILMS[wrapN(fl+1)].year;
+  const yr=b>a?a+(b-a)*fr:(fr<0.5?a:b);
+  dot.style.transform=`translateX(${((yr-Y0)/(Y1-Y0))*tl.clientWidth}px)`;
+  inkTick(now);
+  cursorTick(dt);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- entrada: arrastar, clicar, roda, teclado ---------- */
+let down=null,wheelT=0;
+stage.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  const tape=e.target.closest('.tape');
+  down={x:e.clientX,y:e.clientY,T0:T,tape,moved:false,id:e.pointerId};
+  e.currentTarget.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove',e=>{
+  if(!down||e.pointerId!==down.id)return;
+  const dx=e.clientX-down.x;
+  if(!down.moved&&Math.hypot(dx,e.clientY-down.y)>5){down.moved=true;isDragging=true;liftT=0}
+  if(down.moved)T=down.T0-dx/(ws+gap);
+});
+function release(e){
+  if(!down||e.pointerId!==down.id)return;
+  const wasDrag=down.moved,tape=down.tape;down=null;isDragging=false;
+  if(wasDrag){T=Math.round(T);return}
+  if(e.type!=='pointerup'||!tape)return;
+  const t=tapes[+tape.dataset.v],r=rel(t.v,s);
+  if(Math.abs(r)<0.5)openSheet();
+  else T=Math.round(T+r);
+}
+stage.addEventListener('pointerup',release);
+stage.addEventListener('pointercancel',release);
+stage.addEventListener('wheel',e=>{
+  if(sheetOpen)return;e.preventDefault();
+  const delta=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?16:1);
+  T+=delta/(ws+gap)*0.5;
+  clearTimeout(wheelT);wheelT=setTimeout(()=>{T=Math.round(T)},160);
+},{passive:false});
+document.addEventListener('keydown',e=>{
+  if(sheetOpen){if(e.key==='Escape')closeSheet();return}
+  if(e.target.closest&&e.target.closest('a,button')&&e.key==='Enter')return;
+  if(e.key==='ArrowLeft'){e.preventDefault();T=Math.round(T)-1}
+  else if(e.key==='ArrowRight'){e.preventDefault();T=Math.round(T)+1}
+  else if(e.key==='Enter'){e.preventDefault();openSheet()}
+});
+$('prev').addEventListener('click',()=>{T=Math.round(T)-1});
+$('next').addEventListener('click',()=>{T=Math.round(T)+1});
+
+// leve inclinação da capa ativa sob o ponteiro
+stage.addEventListener('pointermove',e=>{
+  if(isDragging)return;
+  const tape=e.target.closest('.tape'),t=tape&&tapes[+tape.dataset.v];
+  if(t&&t.active){
+    const rc=t.cover.getBoundingClientRect();
+    tiltXT=-((e.clientY-rc.top)/rc.height-0.5)*8;
+    tiltYT=((e.clientX-rc.left)/rc.width-0.5)*10;
+    liftT=1;
+  }else{tiltXT=0;tiltYT=0;liftT=0}
+});
+stage.addEventListener('pointerleave',()=>{tiltXT=0;tiltYT=0;liftT=0});
+
+/* linha do tempo: clique e arraste */
+function yearToFilm(clientX){
+  const rc=tl.getBoundingClientRect();
+  const yr=Y0+Math.max(0,Math.min(1,(clientX-rc.left)/rc.width))*(Y1-Y0);
+  let best=0;FILMS.forEach((f,i)=>{if(Math.abs(f.year-yr)<Math.abs(FILMS[best].year-yr))best=i});
+  return best;
+}
+function goTo(i){const cur=Math.round(T);let delta=wrapN(i-wrapN(cur));if(delta>N/2)delta-=N;T=cur+delta}
+let tlDown=false;
+tl.addEventListener('pointerdown',e=>{tlDown=true;e.currentTarget.setPointerCapture(e.pointerId);goTo(yearToFilm(e.clientX))});
+tl.addEventListener('pointermove',e=>{if(tlDown)goTo(yearToFilm(e.clientX))});
+tl.addEventListener('pointerup',()=>{tlDown=false});
+tl.addEventListener('pointercancel',()=>{tlDown=false});
+tl.addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();T=Math.round(T)+(e.key==='ArrowUp'?1:-1)}
+});
+
+/* ---------- cursor ---------- */
+const cur=$('cur');let mx=-100,my=-100,cx=-100,cy=-100,cs=1,csT=1,curShown=false;
+addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse')return;
+  mx=e.clientX;my=e.clientY;if(!curShown){cx=mx;cy=my;curShown=true}
+  const tape=e.target.closest&&e.target.closest('.tape');
+  const t=tape&&tapes[+tape.dataset.v];
+  if(sheetOpen){csT=e.target.closest('button,a')?0.55:1;cur.classList.remove('open')}
+  else if(t&&t.active){csT=1.75;cur.classList.add('open')}
+  else if(t){csT=0.72;cur.classList.remove('open')}
+  else if(e.target.closest('button,a,.timeline')){csT=0.55;cur.classList.remove('open')}
+  else{csT=1;cur.classList.remove('open')}
+},{passive:true});
+function cursorTick(dt){
+  const k=reduce.matches?1:1-Math.exp(-22*dt);
+  cx+=(mx-cx)*k;cy+=(my-cy)*k;cs+=(csT-cs)*(reduce.matches?1:1-Math.exp(-14*dt));
+  cur.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(${cs.toFixed(3)})`;
+}
+
+/* ---------- ficha de detalhe com tinta ---------- */
+const sheet=$('sheet'),ink=$('inkGroup'),poster=$('detailPosterImg');
+const CIRCLES=[[150,330,0],[340,600,120],[250,120,220],[90,760,300],[400,250,360],[260,860,420],[230,470,180]];
+const circles=CIRCLES.map(([cx,cy])=>{
+  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',0);c.setAttribute('fill','#fff');ink.append(c);return c;
+});
+let inkStart=-1;
+function inkTick(now){
+  if(inkStart<0)return;
+  let done=true;
+  circles.forEach((c,i)=>{
+    const t=(now-inkStart-520-CIRCLES[i][2])/1250;
+    if(t<1)done=false;
+    c.setAttribute('r',(720*inkEase(Math.max(0,Math.min(1,t)))).toFixed(1));
+  });
+  if(done)inkStart=-1;
+}
+function activeTape(){let best=null,br=9;for(const t of tapes){const r=Math.abs(rel(t.v,s));if(r<br){br=r;best=t}}return best}
+function rectInset(rc){return `inset(${rc.top}px ${innerWidth-rc.right}px ${innerHeight-rc.bottom}px ${rc.left}px round 3px)`}
+let lastFocus=null;
+function fill(i){
+  const f=FILMS[i],[sh,x,y,w,h]=CROP[f.id].cover,S=SHEET[sh];
+  $('d-kicker').textContent=`Acervo Leon Vasari · Fita ${String(i+1).padStart(2,'0')} / ${N}`;
+  $('d-year').textContent=f.year;$('d-genre').textContent=f.genre;$('d-dur').textContent=f.dur+' min';
+  $('d-title').textContent=f.pt;
+  $('d-orig').innerHTML=`Título original: ${f.en} · ${f.ro} <span style="font-family:'Noto Sans JP',sans-serif">${f.kj}</span>`;
+  $('d-syn').textContent=f.syn;
+  $('d-cred').innerHTML=`<dt>Direção e roteiro</dt><dd>Leon Vasari</dd><dt>Fotografia</dt><dd>${f.foto}</dd><dt>Música</dt><dd>${f.musica}</dd><dt>Formato</dt><dd>VHS, cópia restaurada · ${f.dur} min</dd>`;
+  poster.setAttribute('href',S.url);
+  poster.setAttribute('x',(-x*474/w).toFixed(2));poster.setAttribute('y',(-y*900/h).toFixed(2));
+  poster.setAttribute('width',(S.w*474/w).toFixed(2));poster.setAttribute('height',(S.h*900/h).toFixed(2));
+  if(document.body.classList.contains('no-img'))poster.setAttribute('href','');
+}
+function revealText(){
+  const lines=sheet.querySelectorAll('.d-text .m>*');
+  lines.forEach((el,i)=>{
+    if(reduce.matches)return;
+    el.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:900,delay:620+i*75,easing:'cubic-bezier(0.2,0.8,0.2,1)',fill:'backwards'});
+  });
+}
+function openSheet(){
+  if(sheetOpen)return;
+  T=Math.round(T);
+  const i=wrapN(T);fill(i);
+  circles.forEach(c=>c.setAttribute('r',0));
+  const t=activeTape(),rc=t.cover.getBoundingClientRect();
+  sheetOpen=true;lastFocus=document.activeElement;
+  sheet.hidden=false;sheet.classList.add('on');sheet.scrollTop=0;
+  if(anim)anim.cancel();
+  if(reduce.matches){circles.forEach(c=>c.setAttribute('r',720))}
+  else{
+    anim=sheet.animate([{clipPath:rectInset(rc)},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:1050,easing:'cubic-bezier(0.76,0,0.18,1)'});
+    inkStart=performance.now();
+    revealText();
+  }
+  $('close').focus({preventScroll:true});
+}
+function closeSheet(){
+  if(!sheetOpen)return;
+  const done=()=>{sheet.classList.remove('on');sheet.hidden=true;sheetOpen=false;inkStart=-1;(lastFocus||stage).focus({preventScroll:true})};
+  if(reduce.matches){done();return}
+  const t=activeTape(),rc=t.cover.getBoundingClientRect();
+  if(anim)anim.cancel();
+  anim=sheet.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)'},{clipPath:rectInset(rc)}],{duration:850,easing:'cubic-bezier(0.76,0,0.18,1)',fill:'forwards'});
+  anim.onfinish=()=>{done();anim.cancel();anim=null};
+}
+$('close').addEventListener('click',closeSheet);
+$('d-next').addEventListener('click',()=>{
+  T=Math.round(T)+1;s=T;const i=wrapN(T);fill(i);
+  circles.forEach(c=>c.setAttribute('r',0));
+  if(reduce.matches)circles.forEach(c=>c.setAttribute('r',720));else{inkStart=performance.now()-420;revealText()}
+});
+$('d-trailer').addEventListener('click',()=>toast('Trailer: espaço reservado para o vídeo neste template.'));
+sheet.addEventListener('keydown',e=>{
+  if(e.key!=='Tab')return;
+  const f=[...sheet.querySelectorAll('button')];const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+
+/* ---------- avisos ---------- */
+let toastT=0;
+function toast(msg){
+  const el=$('toast-t');el.textContent=msg;
+  el.getAnimations().forEach(a=>a.cancel());
+  if(reduce.matches){el.style.transform='translateY(0)'}
+  else el.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:500,easing:'cubic-bezier(0.2,0.8,0.2,1)',fill:'forwards'});
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>{if(reduce.matches)el.style.transform='translateY(110%)';else el.animate([{transform:'translateY(0)'},{transform:'translateY(110%)'}],{duration:450,easing:'cubic-bezier(0.2,0.8,0.2,1)',fill:'forwards'})},2600);
+}
+document.querySelectorAll('.top nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast(a.dataset.msg)}));
+
+/* ---------- início ---------- */
+measure();
+addEventListener('resize',measure);
+requestAnimationFrame(frame);
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e2bb755caad547b2a0f72b08c58f923c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

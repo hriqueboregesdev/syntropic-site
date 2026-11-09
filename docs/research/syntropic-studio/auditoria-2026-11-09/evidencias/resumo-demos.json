@@ -1,0 +1,94 @@
+{
+  "capturedAt": "2026-11-09T11:53:50.523Z",
+  "routes": [
+    "/modelos-demo/caixa-quente/",
+    "/modelos-demo/acervo-vhs/",
+    "/modelos-demo/casa-vell/"
+  ],
+  "pages": [
+    {
+      "route": "/modelos-demo/caixa-quente/",
+      "width": 1440,
+      "status": 200,
+      "title": "Caixa Quente Smash — Template de hero",
+      "errors": 0,
+      "failed": 0,
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
+      "scrollWidth": 1440
+    },
+    {
+      "route": "/modelos-demo/acervo-vhs/",
+      "width": 1440,
+      "status": 200,
+      "title": "Acervo Leon Vasari · Template de acervo em VHS",
+      "errors": 0,
+      "failed": 0,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 11
+        }
+      ],
+      "scrollWidth": 1440
+    },
+    {
+      "route": "/modelos-demo/casa-vell/",
+      "width": 1440,
+      "status": 200,
+      "title": "Casa Vell · Template de moda",
+      "errors": 0,
+      "failed": 0,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 3
+        }
+      ],
+      "scrollWidth": 1440
+    },
+    {
+      "route": "/modelos-demo/caixa-quente/",
+      "width": 375,
+      "status": 200,
+      "title": "Caixa Quente Smash — Template de hero",
+      "errors": 0,
+      "failed": 0,
+      "violations": [],
+      "scrollWidth": 375
+    },
+    {
+      "route": "/modelos-demo/acervo-vhs/",
+      "width": 375,
+      "status": 200,
+      "title": "Acervo Leon Vasari · Template de acervo em VHS",
+      "errors": 0,
+      "failed": 0,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 6
+        }
+      ],
+      "scrollWidth": 375
+    },
+    {
+      "route": "/modelos-demo/casa-vell/",
+      "width": 375,
+      "status": 200,
+      "title": "Casa Vell · Template de moda",
+      "errors": 0,
+      "failed": 0,
+      "violations": [],
+      "scrollWidth": 375
+    }
+  ]
+}

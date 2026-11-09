@@ -1,0 +1,184 @@
+[
+  {
+    "file": "home.html",
+    "url": "https://syntropicstudio.com.br/",
+    "status": 200,
+    "bytes": 77823,
+    "sha256": "6d0ed0c9c3dd9b868cc311ccf9cc26d71ba034db67ff2600976190aa045c518b",
+    "capturedAt": "2026-11-09T12:06:07.438497+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "sobre.html",
+    "url": "https://syntropicstudio.com.br/sobre",
+    "status": 200,
+    "bytes": 55429,
+    "sha256": "69bfd541b094a0c36ecd8b7c7bdc662e5c7ca53ce0b7511ccf86a107c5f7823e",
+    "capturedAt": "2026-11-09T12:06:07.419643+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "servicos.html",
+    "url": "https://syntropicstudio.com.br/servicos",
+    "status": 200,
+    "bytes": 58504,
+    "sha256": "c991ccf1165a92b950a4dd43c98543a19616ecb42ef259fdcb5608efed2a78ca",
+    "capturedAt": "2026-11-09T12:06:07.417118+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "como-trabalhamos.html",
+    "url": "https://syntropicstudio.com.br/como-trabalhamos",
+    "status": 200,
+    "bytes": 52738,
+    "sha256": "19f219a1fe52418065b3872069997691f6e3182848ab056385029763812c7c55",
+    "capturedAt": "2026-11-09T12:06:07.418079+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "modelos.html",
+    "url": "https://syntropicstudio.com.br/modelos",
+    "status": 200,
+    "bytes": 63420,
+    "sha256": "1fde1dd300a03372fd02adc75e2aa82a9d2978f7e022f3678302f055b4aaa743",
+    "capturedAt": "2026-11-09T12:06:07.484165+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "contato.html",
+    "url": "https://syntropicstudio.com.br/contato",
+    "status": 200,
+    "bytes": 50272,
+    "sha256": "1e701c3541266aeecc452dfd538187aba6e5e06f5439cba63afa66aa602dd8f0",
+    "capturedAt": "2026-11-09T12:06:07.483936+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "privacidade.html",
+    "url": "https://syntropicstudio.com.br/privacidade",
+    "status": 200,
+    "bytes": 56432,
+    "sha256": "4a173ed51ba591bb522ebde4ddb85bbb4c5a2d79d529211b77f6303c41fc2378",
+    "capturedAt": "2026-11-09T12:06:07.481786+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "termos.html",
+    "url": "https://syntropicstudio.com.br/termos",
+    "status": 200,
+    "bytes": 54015,
+    "sha256": "513b39c9fd99c0e89db0e4e81a8c3fb6702e96041d400d77eae196ebd6f715b3",
+    "capturedAt": "2026-11-09T12:06:07.502094+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "demo-caixa-quente.html",
+    "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/",
+    "status": 200,
+    "bytes": 22734,
+    "sha256": "0fac94d309c099c3fbd360e3fd417a3a366e866e8fb72ec2fc3638f3edce966e",
+    "capturedAt": "2026-11-09T12:06:07.563619+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "demo-acervo-vhs.html",
+    "url": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/",
+    "status": 200,
+    "bytes": 37954,
+    "sha256": "d4041713a4c728d4ea4f95ad5c610edc89a42d8ddb9b6c249c18adb378e16391",
+    "capturedAt": "2026-11-09T12:06:07.572126+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "demo-casa-vell.html",
+    "url": "https://syntropicstudio.com.br/modelos-demo/casa-vell/",
+    "status": 200,
+    "bytes": 2090020,
+    "sha256": "3ebcbcbaac182fa391ca2b572ab1b4054f0c4e6a3fdd7665dc1dfd92a00e1e23",
+    "capturedAt": "2026-11-09T12:06:07.639629+00:00",
+    "headers": {
+      "Content-Type": "text/html",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "caixa-quente-app.js",
+    "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/app.js",
+    "status": 200,
+    "bytes": 3437,
+    "sha256": "7816988adb9045a0e0a79e21b2cd73fd29e293507b082a36f68b708d71e96bf6",
+    "capturedAt": "2026-11-09T12:06:07.580747+00:00",
+    "headers": {
+      "Content-Type": "text/javascript",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "robots.txt",
+    "url": "https://syntropicstudio.com.br/robots.txt",
+    "status": 200,
+    "bytes": 104,
+    "sha256": "f7ef82846fd4a6644e2f95db91379238fe07c621ded13e80e72828e1545f5cd0",
+    "capturedAt": "2026-11-09T12:06:07.625499+00:00",
+    "headers": {
+      "Content-Type": "text/plain",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  },
+  {
+    "file": "sitemap.xml",
+    "url": "https://syntropicstudio.com.br/sitemap.xml",
+    "status": 200,
+    "bytes": 1079,
+    "sha256": "16eb9302ac2e905327b2a6c7d7c65c4e23a0fdb1df596879f3d4c2828cbfc4ff",
+    "capturedAt": "2026-11-09T12:06:07.658659+00:00",
+    "headers": {
+      "Content-Type": "application/xml",
+      "Cache-Control": "public, max-age=0, must-revalidate",
+      "Last-Modified": null
+    }
+  }
+]

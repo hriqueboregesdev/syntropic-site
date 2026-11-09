@@ -1,0 +1,3908 @@
+{
+  "capturedAt": "2026-11-09T11:53:25.545Z",
+  "route": "/modelos-demo/acervo-vhs/",
+  "width": 1440,
+  "status": 200,
+  "url": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/",
+  "title": "Acervo Leon Vasari · Template de acervo em VHS",
+  "lang": "pt-BR",
+  "text": "映画\nの記憶\nLEON VASARI\nACERVO VHS\n1955 — 1990\nFILMES\nBIOGRAFIA\nCONTATO\nTEMPLATE\n· ACERVO FICTÍCIO\nTHE OBSERVER\nUM FILME DE LEON VASARI\nTHE OBSERVER\nTHE FALLEN BIRDS\nUM FILME DE LEON VASARI\nTHE FALLEN BIRDS\nLIGHT IN THE STORM\nUM FILME DE LEON VASARI\nLIGHT IN THE STORM\nTHE LONG TIDE\nUM FILME DE LEON VASARI\nTHE LONG TIDE\nA QUIET WAR\nUM FILME DE LEON VASARI\nA QUIET WAR\nRED DOOR\nUM FILME DE LEON VASARI\nRED DOOR\nTHE SILENT VALLEY\nUM FILME DE LEON VASARI\nTHE SILENT VALLEY\nTHE BLUE HOUR\nUM FILME DE LEON VASARI\nTHE BLUE HOUR\nRIVER OF SALT\nUM FILME DE LEON VASARI\nRIVER OF SALT\nTHE LAST SUMMER\nUM FILME DE LEON VASARI\nTHE LAST SUMMER\nTHE GREEN ROAD\nUM FILME DE LEON VASARI\nTHE GREEN ROAD\nNOON IN ASHES\nUM FILME DE LEON VASARI\nNOON IN ASHES\nTHE OBSERVER\nUM FILME DE LEON VASARI\nTHE OBSERVER\nTHE FALLEN BIRDS\nUM FILME DE LEON VASARI\nTHE FALLEN BIRDS\nLIGHT IN THE STORM\nUM FILME DE LEON VASARI\nLIGHT IN THE STORM\nTHE LONG TIDE\nUM FILME DE LEON VASARI\nTHE LONG TIDE\nA QUIET WAR\nUM FILME DE LEON VASARI\nA QUIET WAR\nRED DOOR\nUM FILME DE LEON VASARI\nRED DOOR\nTHE SILENT VALLEY\nUM FILME DE LEON VASARI\nTHE SILENT VALLEY\nTHE BLUE HOUR\nUM FILME DE LEON VASARI\nTHE BLUE HOUR\nRIVER OF SALT\nUM FILME DE LEON VASARI\nRIVER OF SALT\nTHE LAST SUMMER\nUM FILME DE LEON VASARI\nTHE LAST SUMMER\nTHE GREEN ROAD\nUM FILME DE LEON VASARI\nTHE GREEN ROAD\nMeio-Dia em Cinzas\n\nNoon in Ashes · Hai no Shōgo灰の正午\n\n1973 — FAROESTE\n\n1955\n1960\n1965\n1970\n1975\n1980\n1985\n1990\n\nMeio-Dia em Cinzas, 1973. Fita 6 de 12.\n\nABRIR\n開く",
+  "viewport": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "height": 900,
+    "scrollHeight": 900
+  },
+  "meta": [
+    {
+      "charset": "utf-8"
+    },
+    {
+      "name": "viewport",
+      "content": "width=device-width,initial-scale=1"
+    },
+    {
+      "name": "description",
+      "content": "Template de acervo de filmes: fitas VHS numa prateleira curva em 3D, ficha de detalhe com revelação em tinta e linha do tempo de 1955 a 1990. Diretor e filmes fictícios."
+    }
+  ],
+  "structuredData": [],
+  "headings": [
+    {
+      "tag": "H1",
+      "text": "Meio-Dia em Cinzas",
+      "rect": {
+        "x": 440,
+        "y": 609.296875,
+        "width": 560,
+        "height": 63.765625
+      },
+      "style": {
+        "font": "\"Inter Tight\", \"Noto Sans JP\", system-ui, sans-serif",
+        "size": "59.04px",
+        "weight": "600",
+        "lineHeight": "59.04px",
+        "color": "rgb(31, 63, 176)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(31, 63, 176) none 3px"
+      }
+    },
+    {
+      "tag": "H2",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "\"Inter Tight\", \"Noto Sans JP\", system-ui, sans-serif",
+        "size": "66.24px",
+        "weight": "600",
+        "lineHeight": "64.9152px",
+        "color": "rgb(31, 63, 176)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(31, 63, 176) none 3px"
+      }
+    }
+  ],
+  "links": [
+    {
+      "text": "FILMES",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 971.8125,
+        "y": 23.25,
+        "width": 44.171875,
+        "height": 18.5
+      },
+      "style": {
+        "font": "\"Inter Tight\", \"Noto Sans JP\", system-ui, sans-serif",
+        "size": "10.5px",
+        "weight": "600",
+        "lineHeight": "10.5px",
+        "color": "rgb(20, 20, 20)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(20, 20, 20) none 3px"
+      }
+    },
+    {
+      "text": "BIOGRAFIA",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 1037.984375,
+        "y": 23.25,
+        "width": 66.609375,
+        "height": 18.5
+      },
+      "style": {
+        "font": "\"Inter Tight\", \"Noto Sans JP\", system-ui, sans-serif",
+        "size": "10.5px",
+        "weight": "600",
+        "lineHeight": "10.5px",
+        "color": "rgb(20, 20, 20)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(20, 20, 20) none 3px"
+      }
+    },
+    {
+      "text": "CONTATO",
+      "label": null,
+      "href": "#",
+      "rect": {
+        "x": 1126.59375,
+        "y": 23.25,
+        "width": 58.6875,
+        "height": 18.5
+      },
+      "style": {
+        "font": "\"Inter Tight\", \"Noto Sans JP\", system-ui, sans-serif",
+        "size": "10.5px",
+        "weight": "600",
+        "lineHeight": "10.5px",
+        "color": "rgb(20, 20, 20)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(20, 20, 20) none 3px"
+      }
+    }
+  ],
+  "buttons": [
+    {
+      "text": "",
+      "label": "Filme anterior",
+      "expanded": null,
+      "rect": {
+        "x": 352.8125,
+        "y": 613.296875,
+        "width": 44,
+        "height": 44
+      },
+      "style": {
+        "font": "\"Inter Tight\", \"Noto Sans JP\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(20, 20, 20)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(20, 20, 20) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Próximo filme",
+      "expanded": null,
+      "rect": {
+        "x": 1043.1875,
+        "y": 613.296875,
+        "width": 44,
+        "height": 44
+      },
+      "style": {
+        "font": "\"Inter Tight\", \"Noto Sans JP\", system-ui, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(20, 20, 20)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(20, 20, 20) none 3px"
+      }
+    },
+    {
+      "text": "Fechar ✕",
+      "label": null,
+      "expanded": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "\"Inter Tight\", \"Noto Sans JP\", system-ui, sans-serif",
+        "size": "10.5px",
+        "weight": "600",
+        "lineHeight": "10.5px",
+        "color": "rgb(20, 20, 20)",
+        "background": "rgb(243, 240, 234)",
+        "outline": "rgb(20, 20, 20) none 3px"
+      }
+    },
+    {
+      "text": "Ver trailer",
+      "label": null,
+      "expanded": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "\"Inter Tight\", \"Noto Sans JP\", system-ui, sans-serif",
+        "size": "10.5px",
+        "weight": "600",
+        "lineHeight": "10.5px",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(31, 63, 176)",
+        "outline": "rgb(255, 255, 255) none 3px"
+      }
+    },
+    {
+      "text": "Próxima fita →",
+      "label": null,
+      "expanded": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "\"Inter Tight\", \"Noto Sans JP\", system-ui, sans-serif",
+        "size": "10.5px",
+        "weight": "600",
+        "lineHeight": "10.5px",
+        "color": "rgb(20, 20, 20)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(20, 20, 20) none 3px"
+      }
+    }
+  ],
+  "ids": [
+    {
+      "id": "probe",
+      "rect": {
+        "x": -9999,
+        "y": 0,
+        "width": 1,
+        "height": 423
+      }
+    },
+    {
+      "id": "stage",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "id": "arc",
+      "rect": {
+        "x": 720,
+        "y": 369,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "prev",
+      "rect": {
+        "x": 352.8125,
+        "y": 613.296875,
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "id": "cap",
+      "rect": {
+        "x": 440,
+        "y": 609.296875,
+        "width": 560,
+        "height": 137.96875
+      }
+    },
+    {
+      "id": "c-title",
+      "rect": {
+        "x": 440,
+        "y": 609.296875,
+        "width": 560,
+        "height": 59.046875
+      }
+    },
+    {
+      "id": "c-orig",
+      "rect": {
+        "x": 440,
+        "y": 683.0625,
+        "width": 560,
+        "height": 26
+      }
+    },
+    {
+      "id": "c-meta",
+      "rect": {
+        "x": 440,
+        "y": 735.5,
+        "width": 560,
+        "height": 10.5
+      }
+    },
+    {
+      "id": "next",
+      "rect": {
+        "x": 1043.1875,
+        "y": 613.296875,
+        "width": 44,
+        "height": 44
+      }
+    },
+    {
+      "id": "timeline",
+      "rect": {
+        "x": 170,
+        "y": 820,
+        "width": 1100,
+        "height": 44
+      }
+    },
+    {
+      "id": "dot",
+      "rect": {
+        "x": 730.2142944335938,
+        "y": 828.5,
+        "width": 11,
+        "height": 11
+      }
+    },
+    {
+      "id": "live",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "id": "sheet",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "close",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "inkFilter",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "detailMask",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "inkGroup",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "posterClip",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "detailPosterImg",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "d-kicker",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "d-year",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "d-genre",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "d-dur",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "d-title",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "d-orig",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "d-syn",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "d-cred",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "d-trailer",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "d-next",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "cur",
+      "rect": {
+        "x": -114,
+        "y": -114,
+        "width": 28,
+        "height": 28
+      }
+    },
+    {
+      "id": "toast",
+      "rect": {
+        "x": 706,
+        "y": 788,
+        "width": 28,
+        "height": 20
+      }
+    },
+    {
+      "id": "toast-t",
+      "rect": {
+        "x": 706,
+        "y": 810,
+        "width": 28,
+        "height": 20
+      }
+    }
+  ],
+  "images": [],
+  "fonts": [
+    {
+      "family": "Inter Tight",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "500",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "600",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "600",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "600",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "600",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "600",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "600",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter Tight",
+      "weight": "600",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Newsreader",
+      "weight": "400",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Newsreader",
+      "weight": "400",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Newsreader",
+      "weight": "400",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Newsreader",
+      "weight": "400",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Newsreader",
+      "weight": "400",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Newsreader",
+      "weight": "400",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "500",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "800",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Noto Sans JP",
+      "weight": "900",
+      "status": "unloaded",
+      "display": "swap"
+    }
+  ],
+  "resources": [
+    {
+      "name": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500;800;900&display=swap",
+      "entryType": "resource",
+      "startTime": 115.30000000004657,
+      "duration": 303.5,
+      "navigationId": 2615,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h2",
+      "renderBlockingStatus": "blocking",
+      "contentType": "",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 115.30000000004657,
+      "domainLookupStart": 119.60000000009313,
+      "domainLookupEnd": 122.19999999995343,
+      "connectStart": 122.19999999995343,
+      "secureConnectionStart": 129.69999999995343,
+      "connectEnd": 207.5,
+      "requestStart": 209.19999999995343,
+      "responseStart": 292,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 292,
+      "responseEnd": 418.80000000004657,
+      "transferSize": 92017,
+      "encodedBodySize": 91717,
+      "decodedBodySize": 349786,
+      "responseStatus": 0,
+      "serverTiming": []
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/img/capas.webp",
+      "entryType": "resource",
+      "startTime": 120.30000000004657,
+      "duration": 378.30000000004657,
+      "navigationId": 2615,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/webp",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 120.30000000004657,
+      "domainLookupStart": 120.30000000004657,
+      "domainLookupEnd": 120.30000000004657,
+      "connectStart": 120.30000000004657,
+      "secureConnectionStart": 120.30000000004657,
+      "connectEnd": 120.30000000004657,
+      "requestStart": 121.69999999995343,
+      "responseStart": 187.19999999995343,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 187.19999999995343,
+      "responseEnd": 498.60000000009313,
+      "transferSize": 1119320,
+      "encodedBodySize": 1119020,
+      "decodedBodySize": 1119020,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/img/lombadas.webp",
+      "entryType": "resource",
+      "startTime": 123,
+      "duration": 434.5,
+      "navigationId": 2615,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/webp",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 123,
+      "domainLookupStart": 123,
+      "domainLookupEnd": 123,
+      "connectStart": 123,
+      "secureConnectionStart": 123,
+      "connectEnd": 123,
+      "requestStart": 182.9000000001397,
+      "responseStart": 267.19999999995343,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 267.19999999995343,
+      "responseEnd": 557.5,
+      "transferSize": 877404,
+      "encodedBodySize": 877104,
+      "decodedBodySize": 877104,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "entryType": "resource",
+      "startTime": 123.19999999995343,
+      "duration": 159.5,
+      "navigationId": 2615,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "gzip",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 123.19999999995343,
+      "domainLookupStart": 0,
+      "domainLookupEnd": 0,
+      "connectStart": 0,
+      "secureConnectionStart": 0,
+      "connectEnd": 0,
+      "requestStart": 0,
+      "responseStart": 0,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 0,
+      "responseEnd": 282.69999999995343,
+      "transferSize": 0,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 200,
+      "serverTiming": []
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/img/fix.webp",
+      "entryType": "resource",
+      "startTime": 599.3000000000466,
+      "duration": 316.5,
+      "navigationId": 2615,
+      "initiatorType": "css",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/webp",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 599.3000000000466,
+      "domainLookupStart": 599.3000000000466,
+      "domainLookupEnd": 599.3000000000466,
+      "connectStart": 599.3000000000466,
+      "secureConnectionStart": 599.3000000000466,
+      "connectEnd": 599.3000000000466,
+      "requestStart": 600,
+      "responseStart": 679,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 679,
+      "responseEnd": 915.8000000000466,
+      "transferSize": 897792,
+      "encodedBodySize": 897492,
+      "decodedBodySize": 897492,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/img/fix2.webp",
+      "entryType": "resource",
+      "startTime": 603.1999999999534,
+      "duration": 251.9000000001397,
+      "navigationId": 2615,
+      "initiatorType": "css",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/webp",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 603.1999999999534,
+      "domainLookupStart": 603.1999999999534,
+      "domainLookupEnd": 603.1999999999534,
+      "connectStart": 603.1999999999534,
+      "secureConnectionStart": 603.1999999999534,
+      "connectEnd": 603.1999999999534,
+      "requestStart": 604.1000000000931,
+      "responseStart": 635.9000000001397,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 635.9000000001397,
+      "responseEnd": 855.1000000000931,
+      "transferSize": 611754,
+      "encodedBodySize": 611454,
+      "decodedBodySize": 611454,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/cdn-cgi/rum?",
+      "entryType": "resource",
+      "startTime": 3385.4000000001397,
+      "duration": 18,
+      "navigationId": 2615,
+      "initiatorType": "xmlhttprequest",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/plain",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 3385.4000000001397,
+      "domainLookupStart": 3385.4000000001397,
+      "domainLookupEnd": 3385.4000000001397,
+      "connectStart": 3385.4000000001397,
+      "secureConnectionStart": 3385.4000000001397,
+      "connectEnd": 3385.4000000001397,
+      "requestStart": 3387.100000000093,
+      "responseStart": 3399.1999999999534,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 3399.1999999999534,
+      "responseEnd": 3403.4000000001397,
+      "transferSize": 300,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 204,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/favicon.ico",
+      "entryType": "resource",
+      "startTime": 3394.3000000000466,
+      "duration": 65.10000000009313,
+      "navigationId": 2615,
+      "initiatorType": "other",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/vnd.microsoft.icon",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 3394.3000000000466,
+      "domainLookupStart": 3394.3000000000466,
+      "domainLookupEnd": 3394.3000000000466,
+      "connectStart": 3394.3000000000466,
+      "secureConnectionStart": 3394.3000000000466,
+      "connectEnd": 3394.3000000000466,
+      "requestStart": 3413.8000000000466,
+      "responseStart": 3450.5,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 3450.5,
+      "responseEnd": 3459.4000000001397,
+      "transferSize": 8587,
+      "encodedBodySize": 8287,
+      "decodedBodySize": 8278,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 1836.8000000000466,
+      "navigationId": 2615,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 0.6999999999534339,
+      "domainLookupStart": 4.5,
+      "domainLookupEnd": 4.5,
+      "connectStart": 4.5,
+      "secureConnectionStart": 4.5,
+      "connectEnd": 19.699999999953434,
+      "requestStart": 19.9000000001397,
+      "responseStart": 58.699999999953434,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 58.699999999953434,
+      "responseEnd": 67.80000000004657,
+      "transferSize": 14917,
+      "encodedBodySize": 14617,
+      "decodedBodySize": 37954,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfCacheStatus",
+          "duration": 0,
+          "description": "HIT"
+        },
+        {
+          "name": "cfEdge",
+          "duration": 16,
+          "description": ""
+        },
+        {
+          "name": "cfOrigin",
+          "duration": 0,
+          "description": ""
+        },
+        {
+          "name": "cfWorker",
+          "duration": 8,
+          "description": ""
+        },
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 1797.6000000000931,
+      "domContentLoadedEventStart": 1836.1999999999534,
+      "domContentLoadedEventEnd": 1836.3000000000466,
+      "domComplete": 1836.5,
+      "loadEventStart": 1836.6000000000931,
+      "loadEventEnd": 1836.8000000000466,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null,
+      "confidence": {
+        "randomizedTriggerRate": 0.4994798,
+        "value": "high"
+      }
+    }
+  ],
+  "observations": {
+    "lcp": [
+      {
+        "name": "",
+        "entryType": "largest-contentful-paint",
+        "startTime": 3736,
+        "duration": 0,
+        "navigationId": 2615,
+        "paintTime": 1429.6999999999534,
+        "presentationTime": 3736,
+        "size": 105627,
+        "renderTime": 3736,
+        "loadTime": 1106.1000000000931,
+        "id": "",
+        "url": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/img/capas.webp",
+        "element": "<div class=\"art\" style=\"background-image: url(&quot;img/capas.webp&quot;); background-size: 502.594% 354.476%; background-position: 5.29707% 4.29338%; background-repeat: no-repeat;\"></div>"
+      }
+    ],
+    "shifts": [
+      {
+        "name": "",
+        "entryType": "layout-shift",
+        "startTime": 1737.6999999999534,
+        "duration": 0,
+        "navigationId": 2615,
+        "value": 0.009319205729166667,
+        "hadRecentInput": false,
+        "lastInputTime": 0,
+        "sources": [
+          {
+            "previousRect": {
+              "x": 1219.453125,
+              "y": 81,
+              "width": 199,
+              "height": 523.265625,
+              "top": 81,
+              "right": 1418.453125,
+              "bottom": 604.265625,
+              "left": 1219.453125
+            },
+            "currentRect": {
+              "x": 1195.453125,
+              "y": 81,
+              "width": 244.546875,
+              "height": 523.265625,
+              "top": 81,
+              "right": 1440,
+              "bottom": 604.265625,
+              "left": 1195.453125
+            }
+          },
+          {
+            "previousRect": {
+              "x": 22.953125,
+              "y": 117,
+              "width": 199,
+              "height": 348.84375,
+              "top": 117,
+              "right": 221.953125,
+              "bottom": 465.84375,
+              "left": 22.953125
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 117,
+              "width": 245.953125,
+              "height": 349,
+              "top": 117,
+              "right": 245.953125,
+              "bottom": 466,
+              "left": 0
+            }
+          },
+          {
+            "previousRect": {
+              "x": 440,
+              "y": 609.296875,
+              "width": 560,
+              "height": 63.765625,
+              "top": 609.296875,
+              "right": 1000,
+              "bottom": 673.0625,
+              "left": 440
+            },
+            "currentRect": {
+              "x": 440,
+              "y": 609.296875,
+              "width": 560,
+              "height": 63.765625,
+              "top": 609.296875,
+              "right": 1000,
+              "bottom": 673.0625,
+              "left": 440
+            }
+          },
+          {
+            "previousRect": {
+              "x": 0,
+              "y": 26.25,
+              "width": 1440,
+              "height": 13,
+              "top": 26.25,
+              "right": 1440,
+              "bottom": 39.25,
+              "left": 0
+            },
+            "currentRect": {
+              "x": 0,
+              "y": 25.25,
+              "width": 1440,
+              "height": 13,
+              "top": 25.25,
+              "right": 1440,
+              "bottom": 38.25,
+              "left": 0
+            }
+          },
+          {
+            "previousRect": {
+              "x": 440,
+              "y": 685.0625,
+              "width": 560,
+              "height": 25.4375,
+              "top": 685.0625,
+              "right": 1000,
+              "bottom": 710.5,
+              "left": 440
+            },
+            "currentRect": {
+              "x": 440,
+              "y": 683.0625,
+              "width": 560,
+              "height": 26,
+              "top": 683.0625,
+              "right": 1000,
+              "bottom": 709.0625,
+              "left": 440
+            }
+          }
+        ]
+      }
+    ],
+    "events": []
+  },
+  "overflow": [
+    {
+      "tag": "DIV",
+      "class": "cur",
+      "rect": {
+        "x": -114,
+        "y": -114,
+        "width": 28,
+        "height": 28
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "responses": [
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/",
+      "status": 200,
+      "type": "document",
+      "headers": {
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "cf-cache-status": "HIT",
+        "cf-ray": "a57c9db05c26f24b-GRU",
+        "content-encoding": "zstd",
+        "content-type": "text/html",
+        "date": "Mon, 09 Nov 2026 11:53:15 GMT",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "priority": "u=0,i",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=kS16vIC0%2Ffu1zYvW%2B%2ByaulI8xlOyZQ1Cj7nhvkGvEItddJMe7ygd%2BtaomJM1BaE%2BXt2liKCy7vrw%2FyQ%2BJvVYCMjDGqSfPEQkP7LAgoQTO%2B7irCaD%2BZhUY3jj4xPmqgE%2BKaoPS8OpuW4V\"}]}",
+        "server": "cloudflare",
+        "server-timing": "cfCacheStatus;desc=\"HIT\"\ncfEdge;dur=16,cfOrigin;dur=0,cfWorker;dur=8\ncfExtPri",
+        "strict-transport-security": "max-age=31536000",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/img/capas.webp",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"d2d996839d31e95f27d71255d3bf014f\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7FydBc%2BES3emra5p0eu7VU%2BFggVhSU%2B%2FbKIPwK%2Bz1SKb%2FBuAMBdngOYqB7BH8V0wtrl9sAAWpZts81HpE71HtPXKSrLhcMunIK%2Bb9DZ1u0WuPoyghZgD3Rn2olV0K2MLdroGQuXpwRRj\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:53:15 GMT",
+        "content-type": "image/webp",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9db0fc66f24b-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "1119020",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/img/lombadas.webp",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"b00f19ba69dae08aa7a229274a23133a\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=zsmODkc2NSo2Ur3NWID2Hijag2%2BsEdn0idT3ErI1bJjDrnggtYMbfH9fMrAPrZEtlmv2BoElAEVBakNq9BQaAz3VvSDaO2sy61qW7xN9lXYKU7FJkBqUb%2BJ5qb%2BV4cxY5TIrMMbE2D2T\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:53:15 GMT",
+        "content-type": "image/webp",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9db16ca0f24b-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "877104",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-encoding": "gzip",
+        "etag": "W/\"2026.10.1\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "cf-ray": "a57c9db1ccd3f264-GRU",
+        "access-control-allow-origin": "*",
+        "date": "Mon, 09 Nov 2026 11:53:15 GMT",
+        "content-type": "text/javascript;charset=UTF-8",
+        "last-modified": "Thu, 15 Oct 2026 18:26:54 GMT",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500;800;900&display=swap",
+      "status": 200,
+      "type": "stylesheet",
+      "headers": {
+        "content-encoding": "gzip",
+        "x-content-type-options": "nosniff",
+        "expires": "Mon, 09 Nov 2026 11:53:15 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Mon, 09 Nov 2026 11:53:15 GMT",
+        "content-type": "text/css; charset=utf-8",
+        "vary": "Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site",
+        "last-modified": "Mon, 09 Nov 2026 11:53:15 GMT",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "link": "<https://fonts.gstatic.com>; rel=preconnect; crossorigin",
+        "cache-control": "private, max-age=86400, stale-while-revalidate=604800",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin-allow-popups",
+        "cross-origin-resource-policy": "cross-origin",
+        "access-control-allow-origin": "*",
+        "x-xss-protection": "0",
+        "server": "ESF"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/img/fix2.webp",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"b188c663c173a8b316f96dbe44429f00\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=1Ac%2BpEOM%2BqAD4ZzdHBw03ezZhyJt%2BUc59%2FjBiPPoozDGhTgtOGIOJYsvts%2B266swAgx4mhalfAwDM5nQR5Yd4z%2BG1g6I0lkRouNq67N7OtViswrITQ3mdza2w9cuNWrl9UlB78zlUmVl\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:53:16 GMT",
+        "content-type": "image/webp",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9db3fdcff24b-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "611454",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/acervo-vhs/img/fix.webp",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"a922b513ec4b6215257ad130b6c410ac\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=56zuCuOhbkE3TCJZZKCZ2R%2BZVfco0TSQTHDo%2FL%2BO3RGqFsDZbL3VnxE6FjHKhAyJZ5OESNxfj%2FSrr0DTIqpdo7coMIMCQyBozWKGVdP179eegxNycCUX3g0SYrKJw96zgNmQu2TJlGax\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:53:16 GMT",
+        "content-type": "image/webp",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9db3fdcef24b-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "897492",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFow2oe2EcP5pp0erwTqsSWs9Jezazjcb4.110.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "age": "139549",
+        "report-to": "{\"group\":\"apps-themes\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/apps-themes\"}]}",
+        "x-content-type-options": "nosniff",
+        "expires": "Sun, 07 Nov 2027 21:07:27 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Sat, 07 Nov 2026 21:07:27 GMT",
+        "last-modified": "Wed, 30 Sep 2026 16:58:03 GMT",
+        "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin; report-to=\"apps-themes\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "content-security-policy-report-only": "require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/apps-themes",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "17796",
+        "x-xss-protection": "0",
+        "server": "sffe"
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFow2oe2EcP5pp0erwTqsSWs9Jezazjcb4.117.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "age": "139166",
+        "report-to": "{\"group\":\"apps-themes\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/apps-themes\"}]}",
+        "x-content-type-options": "nosniff",
+        "expires": "Sun, 07 Nov 2027 21:13:50 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Sat, 07 Nov 2026 21:13:50 GMT",
+        "last-modified": "Wed, 30 Sep 2026 16:58:01 GMT",
+        "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin; report-to=\"apps-themes\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "content-security-policy-report-only": "require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/apps-themes",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "13084",
+        "x-xss-protection": "0",
+        "server": "sffe"
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFow2oe2EcP5pp0erwTqsSWs9Jezazjcb4.95.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "age": "139702",
+        "report-to": "{\"group\":\"apps-themes\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/apps-themes\"}]}",
+        "x-content-type-options": "nosniff",
+        "expires": "Sun, 07 Nov 2027 21:04:54 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Sat, 07 Nov 2026 21:04:54 GMT",
+        "last-modified": "Wed, 30 Sep 2026 16:58:03 GMT",
+        "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin; report-to=\"apps-themes\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "content-security-policy-report-only": "require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/apps-themes",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "20296",
+        "x-xss-protection": "0",
+        "server": "sffe"
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFow2oe2EcP5pp0erwTqsSWs9Jezazjcb4.80.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "age": "139384",
+        "report-to": "{\"group\":\"apps-themes\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/apps-themes\"}]}",
+        "x-content-type-options": "nosniff",
+        "expires": "Sun, 07 Nov 2027 21:10:12 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Sat, 07 Nov 2026 21:10:12 GMT",
+        "last-modified": "Wed, 30 Sep 2026 16:58:19 GMT",
+        "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin; report-to=\"apps-themes\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "content-security-policy-report-only": "require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/apps-themes",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "20428",
+        "x-xss-protection": "0",
+        "server": "sffe"
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFow2oe2EcP5pp0erwTqsSWs9Jezazjcb4.96.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "age": "138676",
+        "report-to": "{\"group\":\"apps-themes\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/apps-themes\"}]}",
+        "x-content-type-options": "nosniff",
+        "expires": "Sun, 07 Nov 2027 21:22:00 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Sat, 07 Nov 2026 21:22:00 GMT",
+        "last-modified": "Wed, 30 Sep 2026 16:58:13 GMT",
+        "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin; report-to=\"apps-themes\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "content-security-policy-report-only": "require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/apps-themes",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "22124",
+        "x-xss-protection": "0",
+        "server": "sffe"
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFow2oe2EcP5pp0erwTqsSWs9Jezazjcb4.116.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "age": "138993",
+        "report-to": "{\"group\":\"apps-themes\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/apps-themes\"}]}",
+        "x-content-type-options": "nosniff",
+        "expires": "Sun, 07 Nov 2027 21:16:43 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Sat, 07 Nov 2026 21:16:43 GMT",
+        "last-modified": "Wed, 30 Sep 2026 16:58:00 GMT",
+        "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin; report-to=\"apps-themes\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "content-security-policy-report-only": "require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/apps-themes",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "17320",
+        "x-xss-protection": "0",
+        "server": "sffe"
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLafXjalZCsZBsgBgbDJYQraA.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "age": "131113",
+        "report-to": "{\"group\":\"apps-themes\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/apps-themes\"}]}",
+        "x-content-type-options": "nosniff",
+        "expires": "Sun, 07 Nov 2027 23:28:03 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Sat, 07 Nov 2026 23:28:03 GMT",
+        "last-modified": "Mon, 08 Sep 2025 18:01:34 GMT",
+        "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin; report-to=\"apps-themes\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "content-security-policy-report-only": "require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/apps-themes",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "35188",
+        "x-xss-protection": "0",
+        "server": "sffe"
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLafXjalZCsZBsgBgbNJYQ.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "age": "138555",
+        "report-to": "{\"group\":\"apps-themes\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/apps-themes\"}]}",
+        "x-content-type-options": "nosniff",
+        "expires": "Sun, 07 Nov 2027 21:24:01 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Sat, 07 Nov 2026 21:24:01 GMT",
+        "last-modified": "Mon, 08 Sep 2025 18:01:19 GMT",
+        "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin; report-to=\"apps-themes\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "content-security-policy-report-only": "require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/apps-themes",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "57268",
+        "x-xss-protection": "0",
+        "server": "sffe"
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ag.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "age": "139080",
+        "report-to": "{\"group\":\"apps-themes\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/apps-themes\"}]}",
+        "x-content-type-options": "nosniff",
+        "expires": "Sun, 07 Nov 2027 21:15:16 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Sat, 07 Nov 2026 21:15:16 GMT",
+        "last-modified": "Mon, 15 Sep 2025 16:28:02 GMT",
+        "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin; report-to=\"apps-themes\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "content-security-policy-report-only": "require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/apps-themes",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "44872",
+        "x-xss-protection": "0",
+        "server": "sffe"
+      }
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosansjp/v57/-F62fjtqLzI2JPCgQBnw7HFow2oe2EcP5pp0erwTqsSWs9Jezazjcb4.119.woff2",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "age": "139847",
+        "report-to": "{\"group\":\"apps-themes\",\"max_age\":2592000,\"endpoints\":[{\"url\":\"https://csp.withgoogle.com/csp/report-to/apps-themes\"}]}",
+        "x-content-type-options": "nosniff",
+        "expires": "Sun, 07 Nov 2027 21:02:29 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Sat, 07 Nov 2026 21:02:29 GMT",
+        "last-modified": "Wed, 30 Sep 2026 16:58:17 GMT",
+        "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin; report-to=\"apps-themes\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "content-security-policy-report-only": "require-trusted-types-for 'script'; report-uri https://csp.withgoogle.com/csp/apps-themes",
+        "accept-ranges": "bytes",
+        "access-control-allow-origin": "*",
+        "content-length": "79064",
+        "x-xss-protection": "0",
+        "server": "sffe"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/cdn-cgi/rum?",
+      "status": 204,
+      "type": "xhr",
+      "headers": {
+        "access-control-max-age": "86400",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Z13T4gHEQmMBbhWm7TQaIbvK5DV71zKEc6Aj0aSE9QQLgW7U9TttLpRht%2BGyaVmblhCUO4TI11oXevm%2FmOLm0inB3tGyTj2aL48vTNx8Ox14dU05nlPHlWHaWg1CzetdAyjgFOPxd41c\"}]}",
+        "access-control-allow-credentials": "true",
+        "access-control-allow-methods": "POST,OPTIONS",
+        "cf-ray": "a57c9dc56dd5f24b-GRU",
+        "access-control-allow-origin": "https://syntropicstudio.com.br",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:53:18 GMT",
+        "content-type": "text/plain",
+        "vary": "Origin",
+        "server": "cloudflare",
+        "priority": "u=1,i"
+      }
+    },
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500;800;900&display=swap",
+      "status": 200,
+      "type": "xhr",
+      "headers": {
+        "content-encoding": "gzip",
+        "x-content-type-options": "nosniff",
+        "expires": "Mon, 09 Nov 2026 11:53:23 GMT",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "date": "Mon, 09 Nov 2026 11:53:23 GMT",
+        "content-type": "text/css; charset=utf-8",
+        "vary": "Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site",
+        "last-modified": "Mon, 09 Nov 2026 11:53:15 GMT",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "link": "<https://fonts.gstatic.com>; rel=preconnect; crossorigin",
+        "cache-control": "private, max-age=86400, stale-while-revalidate=604800",
+        "timing-allow-origin": "*",
+        "cross-origin-opener-policy": "same-origin-allow-popups",
+        "cross-origin-resource-policy": "cross-origin",
+        "access-control-allow-origin": "*",
+        "x-xss-protection": "0",
+        "server": "ESF"
+      }
+    }
+  ]
+}

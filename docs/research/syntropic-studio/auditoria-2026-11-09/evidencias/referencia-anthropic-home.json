@@ -1,0 +1,117 @@
+{
+  "url": "https://www.anthropic.com/",
+  "title": "Home \\ Anthropic",
+  "headings": [
+    {
+      "text": "Cookie Settings",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "16.6863px"
+    },
+    {
+      "text": "AI research and products that put safety at the frontier. AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securing its benefits and mitigating its risks.",
+      "font": "anthropicSerif, \"anthropicSerif Fallback\", serif",
+      "size": "40.7843px"
+    },
+    {
+      "text": "2026 Public Benefit Report",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "51.902px"
+    },
+    {
+      "text": "Introducing Claude Haiku 5.5",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "21.3725px"
+    },
+    {
+      "text": "Introducing Claude Sonnet 5.5",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "21.3725px"
+    },
+    {
+      "text": "Introducing Claude Opus 5.5",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "21.3725px"
+    },
+    {
+      "text": "Learn more\nLearn more",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "13px"
+    },
+    {
+      "text": "The Anthropic Institute",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "21.3725px"
+    },
+    {
+      "text": "Claude's Constitution",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "21.3725px"
+    },
+    {
+      "text": "Responsible scaling policy",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "21.3725px"
+    },
+    {
+      "text": "Core views on AI safety",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "21.3725px"
+    },
+    {
+      "text": "Research",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "16.6863px"
+    },
+    {
+      "text": "Policy",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "16.6863px"
+    },
+    {
+      "text": "Commitments",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "16.6863px"
+    },
+    {
+      "text": "Company",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "16.6863px"
+    },
+    {
+      "text": "Products",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "16.6863px"
+    },
+    {
+      "text": "Models",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "16.6863px"
+    },
+    {
+      "text": "Solutions",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "16.6863px"
+    },
+    {
+      "text": "Help and security",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "16.6863px"
+    },
+    {
+      "text": "Terms and policies",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "16.6863px"
+    },
+    {
+      "text": "Our mission",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "13px"
+    },
+    {
+      "text": "Log in",
+      "font": "anthropicSans, \"anthropicSans Fallback\", sans-serif",
+      "size": "13px"
+    }
+  ],
+  "background": "rgb(250, 249, 245)"
+}

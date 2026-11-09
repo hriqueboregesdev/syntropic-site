@@ -1,0 +1,52 @@
+[
+  {
+    "time": 1968.7999999998137,
+    "cover": true,
+    "top": "<span>S</span>"
+  },
+  {
+    "time": 2487,
+    "cover": true,
+    "top": "<div class=\"mk\"><span>S</span><span>YNTROP</span><span class=\"mk-i\">I</span><span>C STUDIO</span></div>"
+  },
+  {
+    "time": 2992.5999999998603,
+    "cover": true,
+    "top": "<span class=\"mk-i\">I</span>"
+  },
+  {
+    "time": 3497.6999999999534,
+    "cover": true,
+    "top": "<span class=\"mk-i\">I</span>"
+  },
+  {
+    "time": 4003,
+    "cover": true,
+    "top": "<span class=\"mk-i\">I</span>"
+  },
+  {
+    "time": 4509.899999999907,
+    "cover": true,
+    "top": "<span class=\"mk-i\">I</span>"
+  },
+  {
+    "time": 5013.799999999814,
+    "cover": false,
+    "top": "<div class=\"relative grid h-full min-h-[calc(100svh-84px-64px)] w-full place-items-center py-16 md:min-h-0 md:py-12\"><div class=\"a-pbr-copy s-palco-texto flex flex-col items-center text-center\"><h2 id=\"sintropia-title\" class=\"a-h2-display w-full\">Sintropia</h2><p class=\"mt-4 max-w-[520px] text-[var("
+  },
+  {
+    "time": 5521.59999999986,
+    "cover": false,
+    "top": "<div class=\"relative grid h-full min-h-[calc(100svh-84px-64px)] w-full place-items-center py-16 md:min-h-0 md:py-12\"><div class=\"a-pbr-copy s-palco-texto flex flex-col items-center text-center\"><h2 id=\"sintropia-title\" class=\"a-h2-display w-full\">Sintropia</h2><p class=\"mt-4 max-w-[520px] text-[var("
+  },
+  {
+    "time": 6026.5,
+    "cover": false,
+    "top": "<div class=\"relative grid h-full min-h-[calc(100svh-84px-64px)] w-full place-items-center py-16 md:min-h-0 md:py-12\"><div class=\"a-pbr-copy s-palco-texto flex flex-col items-center text-center\"><h2 id=\"sintropia-title\" class=\"a-h2-display w-full\">Sintropia</h2><p class=\"mt-4 max-w-[520px] text-[var("
+  },
+  {
+    "time": 6533.899999999907,
+    "cover": false,
+    "top": "<div class=\"relative grid h-full min-h-[calc(100svh-84px-64px)] w-full place-items-center py-16 md:min-h-0 md:py-12\"><div class=\"a-pbr-copy s-palco-texto flex flex-col items-center text-center\"><h2 id=\"sintropia-title\" class=\"a-h2-display w-full\">Sintropia</h2><p class=\"mt-4 max-w-[520px] text-[var("
+  }
+]

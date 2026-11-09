@@ -1,0 +1,408 @@
+[
+  {
+    "width": 1440,
+    "first": {
+      "active": "<a href=\"#main-content\" class=\"sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2\">Pular para o conteúdo</a>",
+      "style": "rgb(21, 76, 146) solid 2px"
+    },
+    "opened": {
+      "active": "<button type=\"button\" aria-label=\"Fechar menu\" class=\"grid size-7 place-items-center rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-950)] text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-800)] focus-visible:outline-[var(--color-sky-interactive,#90c3f6)]\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5.5 5.5l9 9M14.5 5.5l-9 9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\"></path></svg></button>",
+      "dialogs": [
+        {
+          "modal": "true",
+          "label": null
+        }
+      ],
+      "scrollHeight": 2944
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "text": "Início",
+        "label": null,
+        "rect": {
+          "x": 775.75,
+          "y": 148,
+          "width": 76.265625,
+          "height": 40,
+          "top": 148,
+          "right": 852.015625,
+          "bottom": 188,
+          "left": 775.75
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Sobre",
+        "label": null,
+        "rect": {
+          "x": 775.75,
+          "y": 204,
+          "width": 84.09375,
+          "height": 40,
+          "top": 204,
+          "right": 859.84375,
+          "bottom": 244,
+          "left": 775.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Serviços",
+        "label": null,
+        "rect": {
+          "x": 775.75,
+          "y": 260,
+          "width": 157.109375,
+          "height": 40,
+          "top": 260,
+          "right": 932.859375,
+          "bottom": 300,
+          "left": 775.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Como trabalhamos",
+        "label": null,
+        "rect": {
+          "x": 775.75,
+          "y": 316,
+          "width": 307.25,
+          "height": 40,
+          "top": 316,
+          "right": 1083,
+          "bottom": 356,
+          "left": 775.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Contato",
+        "label": null,
+        "rect": {
+          "x": 775.75,
+          "y": 372,
+          "width": 151.53125,
+          "height": 40,
+          "top": 372,
+          "right": 927.28125,
+          "bottom": 412,
+          "left": 775.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Serviços",
+        "label": null,
+        "rect": {
+          "x": 775.75,
+          "y": 525,
+          "width": 569.25,
+          "height": 58,
+          "top": 525,
+          "right": 1345,
+          "bottom": 583,
+          "left": 775.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Como trabalhamos",
+        "label": null,
+        "rect": {
+          "x": 775.75,
+          "y": 584,
+          "width": 569.25,
+          "height": 58,
+          "top": 584,
+          "right": 1345,
+          "bottom": 642,
+          "left": 775.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Estúdio",
+        "label": null,
+        "rect": {
+          "x": 775.75,
+          "y": 643,
+          "width": 569.25,
+          "height": 58,
+          "top": 643,
+          "right": 1345,
+          "bottom": 701,
+          "left": 775.75
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Termos e políticas",
+        "label": null,
+        "rect": {
+          "x": 775.75,
+          "y": 702,
+          "width": 569.25,
+          "height": 58,
+          "top": 702,
+          "right": 1345,
+          "bottom": 760,
+          "left": 775.75
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Me chama no WhatsApp",
+        "label": null,
+        "rect": {
+          "x": 775.75,
+          "y": 809,
+          "width": 206.1875,
+          "height": 28,
+          "top": 809,
+          "right": 981.9375,
+          "bottom": 837,
+          "left": 775.75
+        }
+      },
+      {
+        "tag": "A",
+        "text": "MétodoProduto inteiro",
+        "label": null,
+        "rect": {
+          "x": 80,
+          "y": 248,
+          "width": 308,
+          "height": 405.296875,
+          "top": 248,
+          "right": 388,
+          "bottom": 653.296875,
+          "left": 80
+        }
+      },
+      {
+        "tag": "A",
+        "text": "QualidadeFeito para durar",
+        "label": null,
+        "rect": {
+          "x": 80,
+          "y": 494.296875,
+          "width": 308,
+          "height": 405.296875,
+          "top": 494.296875,
+          "right": 388,
+          "bottom": 899.59375,
+          "left": 80
+        }
+      }
+    ],
+    "closed": {
+      "active": "<button type=\"button\" aria-label=\"Abrir menu\" aria-expanded=\"false\" aria-haspopup=\"dialog\" class=\"a-pill !size-10 !justify-center !p-0 sm:!size-7\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"currentColor\" aria-hidden=\"true\" class=\"size-5\"><path d=\"M9.375 13.875C9.65099 13.8752 9.875 14.099 9.875 14.375C9.87497 14.651 9.65098 14.8748 9.375 14.875H3.95801C3.68203 14.8748 3.45804 14.651 3.45801 14.375C3.45801 14.099 3.68202 13.8752 3.95801 13.875H9.375ZM16.041 9.5C16.3172 9.5 16.541 9.72386 16.541 10C16.541 10.2761 16.3171 10.5 16.041 10.5H3.95801C3.68203 10.4998 3.45804 10.276 3.45801 10C3.45801 9.72397 3.68202 9.50018 3.95801 9.5H16.041ZM16.041 5.125C16.3172 5.125 16.541 5.34886 16.541 5.625C16.541 5.90111 16.3171 6.125 16.041 6.125H3.95801C3.68204 6.12482 3.45804 5.901 3.45801 5.625C3.45801 5.34897 3.68202 5.12518 3.95801 5.125H16.041Z\"></path></svg></button>",
+      "menu": "false"
+    }
+  },
+  {
+    "width": 375,
+    "first": {
+      "active": "<a href=\"#main-content\" class=\"sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2\">Pular para o conteúdo</a>",
+      "style": "rgb(21, 76, 146) solid 2px"
+    },
+    "opened": {
+      "active": "<button type=\"button\" aria-label=\"Fechar menu\" class=\"grid size-7 place-items-center rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-950)] text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-800)] focus-visible:outline-[var(--color-sky-interactive,#90c3f6)]\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5.5 5.5l9 9M14.5 5.5l-9 9\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\"></path></svg></button>",
+      "dialogs": [
+        {
+          "modal": "true",
+          "label": null
+        }
+      ],
+      "scrollHeight": 4044
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "text": "Início",
+        "label": null,
+        "rect": {
+          "x": 32,
+          "y": 148,
+          "width": 71.1875,
+          "height": 38,
+          "top": 148,
+          "right": 103.1875,
+          "bottom": 186,
+          "left": 32
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Sobre",
+        "label": null,
+        "rect": {
+          "x": 32,
+          "y": 202,
+          "width": 78.484375,
+          "height": 38,
+          "top": 202,
+          "right": 110.484375,
+          "bottom": 240,
+          "left": 32
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Serviços",
+        "label": null,
+        "rect": {
+          "x": 32,
+          "y": 256,
+          "width": 149.03125,
+          "height": 38,
+          "top": 256,
+          "right": 181.03125,
+          "bottom": 294,
+          "left": 32
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Como trabalhamos",
+        "label": null,
+        "rect": {
+          "x": 32,
+          "y": 310,
+          "width": 289.171875,
+          "height": 38,
+          "top": 310,
+          "right": 321.171875,
+          "bottom": 348,
+          "left": 32
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Contato",
+        "label": null,
+        "rect": {
+          "x": 32,
+          "y": 364,
+          "width": 143.828125,
+          "height": 38,
+          "top": 364,
+          "right": 175.828125,
+          "bottom": 402,
+          "left": 32
+        }
+      },
+      {
+        "tag": "A",
+        "text": "MétodoProduto inteiro",
+        "label": null,
+        "rect": {
+          "x": 32,
+          "y": 421,
+          "width": 294,
+          "height": 391.296875,
+          "top": 421,
+          "right": 326,
+          "bottom": 812.296875,
+          "left": 32
+        }
+      },
+      {
+        "tag": "A",
+        "text": "QualidadeFeito para durar",
+        "label": null,
+        "rect": {
+          "x": 32,
+          "y": 421,
+          "width": 294,
+          "height": 391.296875,
+          "top": 421,
+          "right": 326,
+          "bottom": 812.296875,
+          "left": 32
+        }
+      },
+      {
+        "tag": "A",
+        "text": "ComunicaçãoClareza antes de tudo",
+        "label": null,
+        "rect": {
+          "x": 32,
+          "y": 421,
+          "width": 294,
+          "height": 391.296875,
+          "top": 421,
+          "right": 326,
+          "bottom": 812.296875,
+          "left": 32
+        }
+      },
+      {
+        "tag": "A",
+        "text": "AtendimentoPara todo o Brasil",
+        "label": null,
+        "rect": {
+          "x": 34,
+          "y": 421,
+          "width": 294,
+          "height": 391.296875,
+          "top": 421,
+          "right": 328,
+          "bottom": 812.296875,
+          "left": 34
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "label": "Anterior",
+        "rect": {
+          "x": 32,
+          "y": 428.296875,
+          "width": 40,
+          "height": 40,
+          "top": 428.296875,
+          "right": 72,
+          "bottom": 468.296875,
+          "left": 32
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Serviços",
+        "label": null,
+        "rect": {
+          "x": 32,
+          "y": 533.296875,
+          "width": 296,
+          "height": 58,
+          "top": 533.296875,
+          "right": 328,
+          "bottom": 591.296875,
+          "left": 32
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Como trabalhamos",
+        "label": null,
+        "rect": {
+          "x": 32,
+          "y": 592.296875,
+          "width": 296,
+          "height": 58,
+          "top": 592.296875,
+          "right": 328,
+          "bottom": 650.296875,
+          "left": 32
+        }
+      }
+    ],
+    "closed": {
+      "active": "<button type=\"button\" aria-label=\"Abrir menu\" aria-expanded=\"false\" aria-haspopup=\"dialog\" class=\"a-pill !size-10 !justify-center !p-0 sm:!size-7\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"currentColor\" aria-hidden=\"true\" class=\"size-5\"><path d=\"M9.375 13.875C9.65099 13.8752 9.875 14.099 9.875 14.375C9.87497 14.651 9.65098 14.8748 9.375 14.875H3.95801C3.68203 14.8748 3.45804 14.651 3.45801 14.375C3.45801 14.099 3.68202 13.8752 3.95801 13.875H9.375ZM16.041 9.5C16.3172 9.5 16.541 9.72386 16.541 10C16.541 10.2761 16.3171 10.5 16.041 10.5H3.95801C3.68203 10.4998 3.45804 10.276 3.45801 10C3.45801 9.72397 3.68202 9.50018 3.95801 9.5H16.041ZM16.041 5.125C16.3172 5.125 16.541 5.34886 16.541 5.625C16.541 5.90111 16.3171 6.125 16.041 6.125H3.95801C3.68204 6.12482 3.45804 5.901 3.45801 5.625C3.45801 5.34897 3.68202 5.12518 3.95801 5.125H16.041Z\"></path></svg></button>",
+      "menu": "false"
+    }
+  }
+]

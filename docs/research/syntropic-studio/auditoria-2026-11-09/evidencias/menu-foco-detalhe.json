@@ -1,0 +1,1302 @@
+{
+  "dialog": "<div role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"menu-title\" class=\"theme-slate a-menu-in fixed inset-0 z-[60] flex flex-col bg-[var(--color-gray-950)] text-[var(--color-gray-050)]\"><h2 id=\"menu-title\" class=\"sr-only\">Menu</h2><section class=\"absolute inset-y-0 left-[var(--grid-margin)] hidden w-[calc(50%-var(--grid-margin))] overflow-hidden md:block\" aria-label=\"Latest news\"><div class=\"will-change-transform\"><div class=\"flex flex-col\" style=\"gap: 64px; padding-bottom: 64px;\"><a tabindex=\"-1\" aria-hidden=\"true\" class=\"group block w-[294px] px-px pb-[17px] pt-3 md:w-[308px]\" href=\"/sobre#produto-inteiro\"><span class=\"a-meta flex gap-x-4 text-[var(--color-gray-500)]\"><span>Método</span></span><span class=\"relative mt-[13px] block aspect-square w-full overflow-hidden bg-[var(--color-gray-800)]\"><img alt=\"\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" src=\"/syntropic/editorial/produto-inteiro.jpg\" style=\"position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;\"></span><span class=\"mt-4 block text-[16.3725px] font-bold leading-[21.2843px] text-[var(--color-gray-050)]\">Produto inteiro</span></a><a tabindex=\"-1\" aria-hidden=\"true\" class=\"group block w-[294px] px-px pb-[17px] pt-3 md:w-[308px]\" href=\"/sobre#feito-para-durar\"><span class=\"a-meta flex gap-x-4 text-[var(--color-gray-500)]\"><span>Qualidade</span></span><span class=\"relative mt-[13px] block aspect-square w-full overflow-hidden bg-[var(--color-gray-800)]\"><img alt=\"\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" src=\"/syntropic/editorial/feito-para-durar.jpg\" style=\"position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;",
+  "focus": [
+    {
+      "text": "Início",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px] w-fit text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "theme-slate a-menu-in fixed inset-0 z-[60] flex flex-col bg-[var(--color-gray-950)] text-[var(--color-gray-050)]",
+          "opacity": "0.112845",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "HEADER",
+          "cls": "sticky top-0 z-40 h-[84px] bg-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Sobre",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px] w-fit text-[var(--color-gray-500)] transition-colors duration-150 hover:text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "theme-slate a-menu-in fixed inset-0 z-[60] flex flex-col bg-[var(--color-gray-950)] text-[var(--color-gray-050)]",
+          "opacity": "0.112845",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "HEADER",
+          "cls": "sticky top-0 z-40 h-[84px] bg-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Serviços",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px] gap-4 transition-colors duration-150 hover:text-[var(--color-gray-050)] text-[var(--color-gray-500)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "H3",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Como trabalhamos",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px] gap-4 transition-colors duration-150 hover:text-[var(--color-gray-050)] text-[var(--color-gray-500)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "H3",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Contato",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px] gap-4 transition-colors duration-150 hover:text-[var(--color-gray-050)] text-[var(--color-gray-500)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "H3",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "MétodoProduto inteiro",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "group block w-[294px] px-px pb-[17px] pt-3 md:w-[308px]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "LI",
+          "cls": "shrink-0 snap-start",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "UL",
+          "cls": "flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-16 md:hidden",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "QualidadeFeito para durar",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "group block w-[294px] px-px pb-[17px] pt-3 md:w-[308px]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "LI",
+          "cls": "shrink-0 snap-start",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "UL",
+          "cls": "flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-16 md:hidden",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "ComunicaçãoClareza antes de tudo",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "group block w-[294px] px-px pb-[17px] pt-3 md:w-[308px]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "LI",
+          "cls": "shrink-0 snap-start",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "UL",
+          "cls": "flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-16 md:hidden",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "AtendimentoPara todo o Brasil",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "group block w-[294px] px-px pb-[17px] pt-3 md:w-[308px]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "LI",
+          "cls": "shrink-0 snap-start",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "UL",
+          "cls": "flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-16 md:hidden",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "",
+      "label": "Próximo",
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "grid size-10 place-items-center rounded-[10px] border transition-colors duration-200 disabled:opacity-40 disabled:pointer-events-none border-[var(--color-gray-700)] bg-[var(--color-gray-850,#1f1e1d)] text-[var(--color-gray-050)] hover:bg-[var(--color-gray-800)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex h-10 items-center justify-between",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-16 md:hidden",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Serviços",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "a-meta flex h-[58px] w-full items-center justify-between text-left text-[var(--color-gray-400)] transition-colors duration-150 hover:text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "H3",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "LI",
+          "cls": "border-t border-[var(--color-gray-700)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "UL",
+          "cls": "border-b border-[var(--color-gray-700)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-16 md:mt-28",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Como trabalhamos",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "a-meta flex h-[58px] w-full items-center justify-between text-left text-[var(--color-gray-400)] transition-colors duration-150 hover:text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "H3",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "LI",
+          "cls": "border-t border-[var(--color-gray-700)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "UL",
+          "cls": "border-b border-[var(--color-gray-700)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-16 md:mt-28",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Estúdio",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "a-meta flex h-[58px] w-full items-center justify-between text-left text-[var(--color-gray-400)] transition-colors duration-150 hover:text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "H3",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "LI",
+          "cls": "border-t border-[var(--color-gray-700)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "UL",
+          "cls": "border-b border-[var(--color-gray-700)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-16 md:mt-28",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Termos e políticas",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "a-meta flex h-[58px] w-full items-center justify-between text-left text-[var(--color-gray-400)] transition-colors duration-150 hover:text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "H3",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "LI",
+          "cls": "border-t border-[var(--color-gray-700)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "UL",
+          "cls": "border-b border-[var(--color-gray-700)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-16 md:mt-28",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Me chama no WhatsApp",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-800)] px-4 text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-750)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-meta flex flex-wrap items-center gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-12 flex flex-wrap items-center justify-between gap-y-6",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "theme-slate a-menu-in fixed inset-0 z-[60] flex flex-col bg-[var(--color-gray-950)] text-[var(--color-gray-050)]",
+          "opacity": "0.992889",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "S/",
+      "label": "Syntropic Studio, início",
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "md:invisible",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container relative z-10 flex h-[84px] w-full shrink-0 items-center justify-between",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "theme-slate a-menu-in fixed inset-0 z-[60] flex flex-col bg-[var(--color-gray-950)] text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "HEADER",
+          "cls": "sticky top-0 z-40 h-[84px] bg-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "BODY",
+          "cls": "min-h-full",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "HTML",
+          "cls": "syntropicdisplay_438be8ad-module__v4plLG__variable h-full antialiased",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "",
+      "label": "Fechar menu",
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "grid size-7 place-items-center rounded-lg border border-[var(--color-gray-700)] bg-[var(--color-gray-950)] text-[var(--color-gray-050)] transition-colors duration-150 hover:bg-[var(--color-gray-800)] focus-visible:outline-[var(--color-sky-interactive,#90c3f6)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container relative z-10 flex h-[84px] w-full shrink-0 items-center justify-between",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "theme-slate a-menu-in fixed inset-0 z-[60] flex flex-col bg-[var(--color-gray-950)] text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "HEADER",
+          "cls": "sticky top-0 z-40 h-[84px] bg-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "BODY",
+          "cls": "min-h-full",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "HTML",
+          "cls": "syntropicdisplay_438be8ad-module__v4plLG__variable h-full antialiased",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Início",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px] w-fit text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "theme-slate a-menu-in fixed inset-0 z-[60] flex flex-col bg-[var(--color-gray-950)] text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "HEADER",
+          "cls": "sticky top-0 z-40 h-[84px] bg-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Sobre",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px] w-fit text-[var(--color-gray-500)] transition-colors duration-150 hover:text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "theme-slate a-menu-in fixed inset-0 z-[60] flex flex-col bg-[var(--color-gray-950)] text-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "HEADER",
+          "cls": "sticky top-0 z-40 h-[84px] bg-[var(--color-gray-050)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Serviços",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px] gap-4 transition-colors duration-150 hover:text-[var(--color-gray-050)] text-[var(--color-gray-500)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "H3",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Como trabalhamos",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px] gap-4 transition-colors duration-150 hover:text-[var(--color-gray-050)] text-[var(--color-gray-500)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "H3",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "Contato",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "BUTTON",
+          "cls": "flex h-[38px] items-center text-[28px] font-semibold leading-[38px] md:h-10 md:text-[30px] md:leading-[40px] gap-4 transition-colors duration-150 hover:text-[var(--color-gray-050)] text-[var(--color-gray-500)]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "H3",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-4",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    },
+    {
+      "text": "MétodoProduto inteiro",
+      "label": null,
+      "inDialog": true,
+      "style": "",
+      "ancestors": [
+        {
+          "tag": "A",
+          "cls": "group block w-[294px] px-px pb-[17px] pt-3 md:w-[308px]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "LI",
+          "cls": "shrink-0 snap-start",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "UL",
+          "cls": "flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "mt-16 md:hidden",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "NAV",
+          "cls": "pointer-events-auto flex w-full flex-col md:w-[45%]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "a-container pointer-events-none flex min-h-full w-full flex-col pb-16 pt-16 md:flex-row md:justify-end md:pt-16",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        },
+        {
+          "tag": "DIV",
+          "cls": "relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain md:pointer-events-none [scrollbar-width:thin]",
+          "opacity": "1",
+          "visibility": "visible",
+          "ariaHidden": null
+        }
+      ]
+    }
+  ]
+}

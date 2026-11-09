@@ -1,0 +1,10 @@
+locator.click: Error: strict mode violation: getByRole('link', { name: /SACOLA/i }) resolved to 2 elements:
+    1) <a href="#" aria-label="Sacola">…</a> aka getByRole('link', { name: 'Sacola', exact: true })
+    2) <a href="#">…</a> aka getByRole('link', { name: 'Sacola (1)' })
+
+Call log:
+[2m  - waiting for getByRole('link', { name: /SACOLA/i })[22m
+
+    at /home/henrique/Documents/Codex/2026-11-09/bom-dia-tudo-certo-por-aqui/outputs/auditoria-syntropic-2026-11-09/scripts/demos-e-ancoras.cjs:25:128 {
+  log: [ "  - waiting for getByRole('link', { name: /SACOLA/i })" ]
+}

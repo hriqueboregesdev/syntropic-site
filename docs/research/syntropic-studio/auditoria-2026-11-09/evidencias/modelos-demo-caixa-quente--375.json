@@ -1,0 +1,1597 @@
+{
+  "capturedAt": "2026-11-09T11:53:37.971Z",
+  "route": "/modelos-demo/caixa-quente/",
+  "width": 375,
+  "status": 200,
+  "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/",
+  "title": "Caixa Quente Smash — Template de hero",
+  "lang": "pt-BR",
+  "text": "Pular para o conteúdo\nCAIXA\nQUENTE\nSMASH\n\nChega quente\nna sua porta.\n\nPEDIR\nMEU\nSMASH",
+  "viewport": {
+    "width": 375,
+    "scrollWidth": 375,
+    "height": 812,
+    "scrollHeight": 812
+  },
+  "meta": [
+    {
+      "charset": "UTF-8"
+    },
+    {
+      "name": "viewport",
+      "content": "width=device-width, initial-scale=1"
+    },
+    {
+      "name": "theme-color",
+      "content": "#0738bd"
+    },
+    {
+      "name": "description",
+      "content": "Template de hero para hamburguerias: identidade visual Caixa Quente Smash, com apresentação para desktop e celular."
+    }
+  ],
+  "structuredData": [],
+  "headings": [
+    {
+      "tag": "H1",
+      "text": "",
+      "rect": {
+        "x": 101.25,
+        "y": 57.375,
+        "width": 172.5,
+        "height": 197.140625
+      },
+      "style": {
+        "font": "Anton, Impact, \"Arial Narrow\", sans-serif",
+        "size": "32px",
+        "weight": "400",
+        "lineHeight": "32px",
+        "color": "rgb(7, 57, 191)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(7, 57, 191) none 3px"
+      }
+    }
+  ],
+  "links": [
+    {
+      "text": "Pular para o conteúdo",
+      "label": null,
+      "href": "#conteudo",
+      "rect": {
+        "x": 12,
+        "y": -76,
+        "width": 208.6875,
+        "height": 44
+      },
+      "style": {
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(7, 57, 191)",
+        "background": "rgb(255, 252, 239)",
+        "outline": "rgb(7, 57, 191) none 3px"
+      }
+    },
+    {
+      "text": "CAIXA\nQUENTE\nSMASH",
+      "label": "Caixa Quente Smash — início",
+      "href": "#inicio",
+      "rect": {
+        "x": 24.75,
+        "y": 18,
+        "width": 50.6875,
+        "height": 62.671875
+      },
+      "style": {
+        "font": "Anton, Impact, \"Arial Narrow\", sans-serif",
+        "size": "22px",
+        "weight": "400",
+        "lineHeight": "20.9px",
+        "color": "rgb(7, 57, 191)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(7, 57, 191) none 3px"
+      }
+    },
+    {
+      "text": "INÍCIO",
+      "label": null,
+      "href": "#inicio",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "800",
+        "lineHeight": "20.8px",
+        "color": "rgb(7, 57, 191)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(7, 57, 191) none 3px"
+      }
+    }
+  ],
+  "buttons": [
+    {
+      "text": "",
+      "label": "Abrir menu",
+      "expanded": "false",
+      "rect": {
+        "x": 314.125,
+        "y": 18.75,
+        "width": 44,
+        "height": 44
+      },
+      "style": {
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(7, 57, 191)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(7, 57, 191) none 3px"
+      }
+    },
+    {
+      "text": "CARDÁPIO",
+      "label": null,
+      "expanded": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "800",
+        "lineHeight": "20.8px",
+        "color": "rgb(7, 57, 191)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(7, 57, 191) none 3px"
+      }
+    },
+    {
+      "text": "ENTREGA",
+      "label": null,
+      "expanded": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "800",
+        "lineHeight": "20.8px",
+        "color": "rgb(7, 57, 191)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(7, 57, 191) none 3px"
+      }
+    },
+    {
+      "text": "LOJAS",
+      "label": null,
+      "expanded": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "800",
+        "lineHeight": "20.8px",
+        "color": "rgb(7, 57, 191)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(7, 57, 191) none 3px"
+      }
+    },
+    {
+      "text": "PEDIR\nMEU\nSMASH",
+      "label": "Pedir meu smash: ver demonstração",
+      "expanded": null,
+      "rect": {
+        "x": 232.5,
+        "y": 598.25,
+        "width": 101.25,
+        "height": 101.25
+      },
+      "style": {
+        "font": "Anton, Impact, \"Arial Narrow\", sans-serif",
+        "size": "20.625px",
+        "weight": "400",
+        "lineHeight": "21.45px",
+        "color": "rgb(255, 252, 239)",
+        "background": "rgb(6, 52, 204)",
+        "outline": "rgb(255, 252, 239) none 3px"
+      }
+    },
+    {
+      "text": "",
+      "label": "Fechar janela",
+      "expanded": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "style": {
+        "font": "Inter, Arial, sans-serif",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "normal",
+        "color": "rgb(7, 57, 191)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(7, 57, 191) none 3px"
+      }
+    }
+  ],
+  "ids": [
+    {
+      "id": "inicio",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 812
+      }
+    },
+    {
+      "id": "primary-navigation",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "conteudo",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 812
+      }
+    },
+    {
+      "id": "mobile-smash-blue",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "mobile-chapa-blue",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "smash-base",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "smash-light",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "ink-smash",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "feito-base",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "feito-shade",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "ink-feito",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "chapa-base",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "chapa-light",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "ink-chapa",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "chega-base",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "quente-base",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "quente-light",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "ink-quente",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "na-sua-base",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "porta-base",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "ink-chega",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "ink-na-sua",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "ink-porta",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "blue-ink",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "hero-courier-crop",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    {
+      "id": "panel-content",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    }
+  ],
+  "images": [
+    {
+      "src": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/hero-burger-small.webp",
+      "alt": "Smash duplo com queijo derretido, picles e pão dourado na caixa azul Caixa Quente Smash, segurada por uma mão.",
+      "loading": "auto",
+      "fetchPriority": "high",
+      "width": 381,
+      "height": 572,
+      "naturalWidth": 405,
+      "naturalHeight": 607,
+      "srcset": "assets/hero-burger-small.webp 640w, assets/hero-burger.webp 1024w",
+      "sizes": "(max-width:600px) 108vw, (max-width:900px) and (min-height:551px) 648px, (max-width:1800px) 40vw, 720px",
+      "rect": {
+        "x": -3.0859375,
+        "y": 217.75,
+        "width": 381.171875,
+        "height": 571.75
+      }
+    },
+    {
+      "src": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/courier.png",
+      "alt": "",
+      "loading": "auto",
+      "fetchPriority": "auto",
+      "width": 106,
+      "height": 70,
+      "naturalWidth": 1536,
+      "naturalHeight": 1024,
+      "srcset": "",
+      "sizes": "",
+      "rect": {
+        "x": 64.0625,
+        "y": 703.359375,
+        "width": 105.59375,
+        "height": 70.390625
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Anton",
+      "weight": "400",
+      "status": "loaded",
+      "display": "swap"
+    },
+    {
+      "family": "Teko",
+      "weight": "700",
+      "status": "unloaded",
+      "display": "swap"
+    },
+    {
+      "family": "Inter",
+      "weight": "800",
+      "status": "loaded",
+      "display": "swap"
+    }
+  ],
+  "resources": [
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/anton.ttf",
+      "entryType": "resource",
+      "startTime": 72.30000000004657,
+      "duration": 51.5999999998603,
+      "navigationId": 9226,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 72.30000000004657,
+      "domainLookupStart": 72.30000000004657,
+      "domainLookupEnd": 72.30000000004657,
+      "connectStart": 72.30000000004657,
+      "secureConnectionStart": 72.30000000004657,
+      "connectEnd": 72.30000000004657,
+      "requestStart": 74.30000000004657,
+      "responseStart": 112.5,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 112.5,
+      "responseEnd": 123.89999999990687,
+      "transferSize": 64058,
+      "encodedBodySize": 63758,
+      "decodedBodySize": 130324,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/teko.ttf",
+      "entryType": "resource",
+      "startTime": 72.89999999990687,
+      "duration": 63.300000000046566,
+      "navigationId": 9226,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 72.89999999990687,
+      "domainLookupStart": 72.89999999990687,
+      "domainLookupEnd": 72.89999999990687,
+      "connectStart": 72.89999999990687,
+      "secureConnectionStart": 72.89999999990687,
+      "connectEnd": 72.89999999990687,
+      "requestStart": 74.69999999995343,
+      "responseStart": 120.19999999995343,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 120.19999999995343,
+      "responseEnd": 136.19999999995343,
+      "transferSize": 57262,
+      "encodedBodySize": 56962,
+      "decodedBodySize": 153944,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/inter-extrabold.ttf",
+      "entryType": "resource",
+      "startTime": 72.89999999990687,
+      "duration": 85.20000000018626,
+      "navigationId": 9226,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 72.89999999990687,
+      "domainLookupStart": 72.89999999990687,
+      "domainLookupEnd": 72.89999999990687,
+      "connectStart": 72.89999999990687,
+      "secureConnectionStart": 72.89999999990687,
+      "connectEnd": 72.89999999990687,
+      "requestStart": 74.80000000004657,
+      "responseStart": 108.80000000004657,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 108.80000000004657,
+      "responseEnd": 158.10000000009313,
+      "transferSize": 162288,
+      "encodedBodySize": 161988,
+      "decodedBodySize": 327324,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/sky.webp",
+      "entryType": "resource",
+      "startTime": 73.10000000009313,
+      "duration": 80.19999999995343,
+      "navigationId": 9226,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/webp",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 73.10000000009313,
+      "domainLookupStart": 73.10000000009313,
+      "domainLookupEnd": 73.10000000009313,
+      "connectStart": 73.10000000009313,
+      "secureConnectionStart": 73.10000000009313,
+      "connectEnd": 73.10000000009313,
+      "requestStart": 90.39999999990687,
+      "responseStart": 132.60000000009313,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 132.60000000009313,
+      "responseEnd": 153.30000000004657,
+      "transferSize": 44486,
+      "encodedBodySize": 44186,
+      "decodedBodySize": 44186,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/styles.css",
+      "entryType": "resource",
+      "startTime": 73.39999999990687,
+      "duration": 69.70000000018626,
+      "navigationId": 9226,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "blocking",
+      "contentType": "text/css",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 73.39999999990687,
+      "domainLookupStart": 73.39999999990687,
+      "domainLookupEnd": 73.39999999990687,
+      "connectStart": 73.39999999990687,
+      "secureConnectionStart": 73.39999999990687,
+      "connectEnd": 73.39999999990687,
+      "requestStart": 88.69999999995343,
+      "responseStart": 138.30000000004657,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 138.30000000004657,
+      "responseEnd": 143.10000000009313,
+      "transferSize": 3665,
+      "encodedBodySize": 3365,
+      "decodedBodySize": 9912,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/hero.css",
+      "entryType": "resource",
+      "startTime": 73.5,
+      "duration": 64.60000000009313,
+      "navigationId": 9226,
+      "initiatorType": "link",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "blocking",
+      "contentType": "text/css",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 73.5,
+      "domainLookupStart": 73.5,
+      "domainLookupEnd": 73.5,
+      "connectStart": 73.5,
+      "secureConnectionStart": 73.5,
+      "connectEnd": 73.5,
+      "requestStart": 89.80000000004657,
+      "responseStart": 136.5,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 136.5,
+      "responseEnd": 138.10000000009313,
+      "transferSize": 2981,
+      "encodedBodySize": 2681,
+      "decodedBodySize": 7556,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/hero-burger-small.webp",
+      "entryType": "resource",
+      "startTime": 73.60000000009313,
+      "duration": 90.5999999998603,
+      "navigationId": 9226,
+      "initiatorType": "img",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/webp",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 73.60000000009313,
+      "domainLookupStart": 73.60000000009313,
+      "domainLookupEnd": 73.60000000009313,
+      "connectStart": 73.60000000009313,
+      "secureConnectionStart": 73.60000000009313,
+      "connectEnd": 73.60000000009313,
+      "requestStart": 90.10000000009313,
+      "responseStart": 125.39999999990687,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 125.39999999990687,
+      "responseEnd": 164.19999999995343,
+      "transferSize": 173284,
+      "encodedBodySize": 172984,
+      "decodedBodySize": 172984,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/courier.png",
+      "entryType": "resource",
+      "startTime": 73.80000000004657,
+      "duration": 235.5,
+      "navigationId": 9226,
+      "initiatorType": "img",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/png",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 73.80000000004657,
+      "domainLookupStart": 73.80000000004657,
+      "domainLookupEnd": 73.80000000004657,
+      "connectStart": 73.80000000004657,
+      "secureConnectionStart": 73.80000000004657,
+      "connectEnd": 73.80000000004657,
+      "requestStart": 90.10000000009313,
+      "responseStart": 172.39999999990687,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 172.39999999990687,
+      "responseEnd": 309.30000000004657,
+      "transferSize": 1377762,
+      "encodedBodySize": 1377462,
+      "decodedBodySize": 1377462,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/app.js",
+      "entryType": "resource",
+      "startTime": 74.10000000009313,
+      "duration": 74.0999999998603,
+      "navigationId": 9226,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 74.10000000009313,
+      "domainLookupStart": 74.10000000009313,
+      "domainLookupEnd": 74.10000000009313,
+      "connectStart": 74.10000000009313,
+      "secureConnectionStart": 74.10000000009313,
+      "connectEnd": 74.10000000009313,
+      "requestStart": 90.80000000004657,
+      "responseStart": 143.39999999990687,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 143.39999999990687,
+      "responseEnd": 148.19999999995343,
+      "transferSize": 1692,
+      "encodedBodySize": 1392,
+      "decodedBodySize": 3437,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "entryType": "resource",
+      "startTime": 74.19999999995343,
+      "duration": 68.4000000001397,
+      "navigationId": 9226,
+      "initiatorType": "script",
+      "deliveryType": "",
+      "nextHopProtocol": "",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/javascript",
+      "contentEncoding": "gzip",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 74.19999999995343,
+      "domainLookupStart": 0,
+      "domainLookupEnd": 0,
+      "connectStart": 0,
+      "secureConnectionStart": 0,
+      "connectEnd": 0,
+      "requestStart": 0,
+      "responseStart": 0,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 0,
+      "responseEnd": 142.60000000009313,
+      "transferSize": 0,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 200,
+      "serverTiming": []
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/reference.png",
+      "entryType": "resource",
+      "startTime": 80.19999999995343,
+      "duration": 245.80000000004657,
+      "navigationId": 9226,
+      "initiatorType": "image",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/png",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 80.19999999995343,
+      "domainLookupStart": 80.19999999995343,
+      "domainLookupEnd": 80.19999999995343,
+      "connectStart": 80.19999999995343,
+      "secureConnectionStart": 80.19999999995343,
+      "connectEnd": 80.19999999995343,
+      "requestStart": 90.89999999990687,
+      "responseStart": 161.10000000009313,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 161.10000000009313,
+      "responseEnd": 326,
+      "transferSize": 1712302,
+      "encodedBodySize": 1712002,
+      "decodedBodySize": 1712002,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/sky-mobile.webp",
+      "entryType": "resource",
+      "startTime": 179.5,
+      "duration": 77.30000000004657,
+      "navigationId": 9226,
+      "initiatorType": "css",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/webp",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 179.5,
+      "domainLookupStart": 179.5,
+      "domainLookupEnd": 179.5,
+      "connectStart": 179.5,
+      "secureConnectionStart": 179.5,
+      "connectEnd": 179.5,
+      "requestStart": 183.69999999995343,
+      "responseStart": 248.60000000009313,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 248.60000000009313,
+      "responseEnd": 256.80000000004657,
+      "transferSize": 58316,
+      "encodedBodySize": 58016,
+      "decodedBodySize": 58016,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/cdn-cgi/rum?",
+      "entryType": "resource",
+      "startTime": 338.69999999995343,
+      "duration": 16.9000000001397,
+      "navigationId": 9226,
+      "initiatorType": "xmlhttprequest",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/plain",
+      "contentEncoding": "",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 338.69999999995343,
+      "domainLookupStart": 338.69999999995343,
+      "domainLookupEnd": 338.69999999995343,
+      "connectStart": 338.69999999995343,
+      "secureConnectionStart": 338.69999999995343,
+      "connectEnd": 338.69999999995343,
+      "requestStart": 340.89999999990687,
+      "responseStart": 353.60000000009313,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 353.60000000009313,
+      "responseEnd": 355.60000000009313,
+      "transferSize": 300,
+      "encodedBodySize": 0,
+      "decodedBodySize": 0,
+      "responseStatus": 204,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/favicon.svg",
+      "entryType": "resource",
+      "startTime": 339.60000000009313,
+      "duration": 27.899999999906868,
+      "navigationId": 9226,
+      "initiatorType": "other",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "image/svg+xml",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 339.60000000009313,
+      "domainLookupStart": 339.60000000009313,
+      "domainLookupEnd": 339.60000000009313,
+      "connectStart": 339.60000000009313,
+      "secureConnectionStart": 339.60000000009313,
+      "connectEnd": 339.60000000009313,
+      "requestStart": 341.60000000009313,
+      "responseStart": 363.30000000004657,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 363.30000000004657,
+      "responseEnd": 367.5,
+      "transferSize": 465,
+      "encodedBodySize": 165,
+      "decodedBodySize": 194,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    {
+      "name": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 334,
+      "navigationId": 9226,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "h3",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "zstd",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 0.6999999999534339,
+      "domainLookupStart": 1.8000000000465661,
+      "domainLookupEnd": 1.8000000000465661,
+      "connectStart": 1.8000000000465661,
+      "secureConnectionStart": 1.8000000000465661,
+      "connectEnd": 17.699999999953434,
+      "requestStart": 17.800000000046566,
+      "responseStart": 54.699999999953434,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 54.699999999953434,
+      "responseEnd": 56.300000000046566,
+      "transferSize": 8608,
+      "encodedBodySize": 8308,
+      "decodedBodySize": 22734,
+      "responseStatus": 200,
+      "serverTiming": [
+        {
+          "name": "cfCacheStatus",
+          "duration": 0,
+          "description": "HIT"
+        },
+        {
+          "name": "cfEdge",
+          "duration": 17,
+          "description": ""
+        },
+        {
+          "name": "cfOrigin",
+          "duration": 0,
+          "description": ""
+        },
+        {
+          "name": "cfWorker",
+          "duration": 6,
+          "description": ""
+        },
+        {
+          "name": "cfExtPri",
+          "duration": 0,
+          "description": ""
+        }
+      ],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 83.5,
+      "domContentLoadedEventStart": 174,
+      "domContentLoadedEventEnd": 174.5,
+      "domComplete": 333.80000000004657,
+      "loadEventStart": 333.80000000004657,
+      "loadEventEnd": 334,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null,
+      "confidence": {
+        "randomizedTriggerRate": 0.4994798,
+        "value": "high"
+      }
+    }
+  ],
+  "observations": {
+    "lcp": [
+      {
+        "name": "",
+        "entryType": "largest-contentful-paint",
+        "startTime": 304,
+        "duration": 0,
+        "navigationId": 9226,
+        "paintTime": 209.39999999990687,
+        "presentationTime": 304,
+        "size": 214500,
+        "renderTime": 304,
+        "loadTime": 200.69999999995343,
+        "id": "",
+        "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/hero-burger-small.webp",
+        "element": "<img class=\"burger\" src=\"assets/hero-burger.webp\" srcset=\"assets/hero-burger-small.webp 640w, assets/hero-burger.webp 1024w\" sizes=\"(max-width:600px) 108vw, (max-width:900px) and (min-height:551px) 648px, (max-width:1800px) 40vw, 720px\" width=\"1024\" height=\"1536\" fetchpriority=\"high\" alt=\"Smash duplo com queijo derretido, picles e pão dourado na caixa azul Caixa Quente Smash, segurada por uma mão.\">"
+      }
+    ],
+    "shifts": [],
+    "events": []
+  },
+  "overflow": [
+    {
+      "tag": "IMG",
+      "class": "burger",
+      "rect": {
+        "x": -3.0859375,
+        "y": 217.75,
+        "width": 381.171875,
+        "height": 571.75
+      }
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "responses": [
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/",
+      "status": 200,
+      "type": "document",
+      "headers": {
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "cf-cache-status": "HIT",
+        "cf-ray": "a57c9e1b5f339ad4-GRU",
+        "content-encoding": "zstd",
+        "content-type": "text/html",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "priority": "u=0,i",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=naofwi58Sszn8izXFqYVkUM0v43ks3O5ARALYSIFZWdYXFeoNnl%2F7OrQXD4zR427GDc6mTp5xE86V%2FozQxvD%2FefUsySSmUaDgf2O%2BJItQtwDHfJAKO6QrIriclcMhz5ja5xOgYSks7R7\"}]}",
+        "server": "cloudflare",
+        "server-timing": "cfCacheStatus;desc=\"HIT\"\ncfEdge;dur=17,cfOrigin;dur=0,cfWorker;dur=6\ncfExtPri",
+        "strict-transport-security": "max-age=31536000",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "SAMEORIGIN"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/anton.ttf",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"c25c0d0d6c6cfc949ef8fe8f8405d353\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cGC61SVpSnePRU8jShs%2FZG3WvNJVdwVDDMtY%2FncVHX4vGjO%2B05eMJJG9Z5lZNiKVDkfKGfvMV%2F8XIR1jS5QAxtlYUThF%2Fkksimw8Z6qoL09bgvClXPhRabpq8TbndF51R7xbjnLrfmoj\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "font/ttf",
+        "priority": "u=1,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1bbf809ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/hero-burger-small.webp",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"ce673146a443a1a0670f775606fa8f7b\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=QYPsdvQqZNntqN8Ml06uRhJdM7O27vHbH94hfCUhHvcILX3ENH3DQu%2ByZVaNg%2FsyuAtmgBBdxEWzZZ%2FIV%2FkGVsxcfodENDvzPJH05KPCzH%2F73jyDtNMe3Rv9E8MsxNXyhvAKPjHhBGZb\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "image/webp",
+        "priority": "u=1,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1bcf979ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "172984",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/sky.webp",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"2320617b43e3be2e2d5d7836ce65ad37\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=rh6iaHNArHfQgvg%2B3bz%2FCUaJNrWZ3fVnNmcKQ79TVf7i4sc6cEx80qL4uWo1bX2LNJOKtWjv43tFmCmp4OmBN7fC4o3GgWw8hKBuLEbTEoZd9kxyO5nCIZZWyI4jtOQ2ytrj3aKbHG6t\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "image/webp",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1bcf989ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "44186",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/hero.css",
+      "status": 200,
+      "type": "stylesheet",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"0b41ac1a07d1c9056c1053d1132d628d\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=xZDRxFGC1M7ePWKrzW7e4q0LoSl92EulIBYoBWTGy25l6R3QyhjdQvs3f30bc4BCZFqv%2B7guANBH7ov0cbHdrSA9ko58fvc3XCCyqatP23uL8M3Mvi1b8jdhCF%2Fgejb0uZqdwYdOXmr5\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "text/css",
+        "priority": "u=0,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1bcf959ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/styles.css",
+      "status": 200,
+      "type": "stylesheet",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"4aaf3bd4342670d67912936e69b804c3\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=rwVaJBjcZkrF8%2FoOUY1sV%2Fk4Wl%2FLaMlpV6iosb7ObgW1tERwt2VY72FKX3NgjnB57sgY9F%2FAp%2Bn1%2BwEMnjzRy5V4gcGwFK9DwXNe3YaT54ySP521Q9Bdu1JV7qS30C3%2BoSOJ4oPEizdL\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "text/css",
+        "priority": "u=0,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1bcf949ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/teko.ttf",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"14bb2fb73bd091a729c9ff4533183b47\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=OYgTWvWOmhzq6fP95iP%2Bkjnkux6GG2Lu%2FDXSobkbIrV5LCGwqEzAxdMOs8bpe%2B%2BYACy%2Br%2FDH5Aoj%2FGUqsIoJZKGI4YDQxLU1YRa4oZvhLBH8kSLdP%2F4cwM7mmeao9mpbBU8K09%2BcMfhJ\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "font/ttf",
+        "priority": "u=1,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1bbf839ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/app.js",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"66f34efc965e609cea1c933ed276ac92\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=mPb0pVgtzVgI%2B3c33rNxjOPpFhAc2A6VHB9sCYfXabPjoOm%2FckBYY2dxvJgMWyy86KFO64pDr92k6Xn3CvI6v4hfa6%2BMQ0HU1u8%2FL5%2FdkiNdTzAndkmfnAIlxg9EhAqx13QQcPAbgonL\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "text/javascript",
+        "priority": "u=3,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1bcf999ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+      "status": 200,
+      "type": "script",
+      "headers": {
+        "cache-control": "public, max-age=86400",
+        "content-encoding": "gzip",
+        "etag": "W/\"2026.10.1\"",
+        "cross-origin-resource-policy": "cross-origin",
+        "cf-ray": "a57c9e1bff3f1aee-GRU",
+        "access-control-allow-origin": "*",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "text/javascript;charset=UTF-8",
+        "last-modified": "Thu, 15 Oct 2026 18:26:54 GMT",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/reference.png",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"830d8e7eb2f4f5bc132fc55ceb7dfa38\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dHfBwoHblxSwVAGRMer1TLl3KYd%2BLxsF081qqiO5EYZ4kRNczKXl7NAHrPgl6n0YLLjaMaiiBWBCg6kOoQkI%2FfHVFlKxWriGzw9Aof5ogz2eHnPfGRfbMni0Ju8LDU9sldjPiGu5R%2F3s\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "image/png",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1bcf9a9ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "1712002",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/inter-extrabold.ttf",
+      "status": 200,
+      "type": "font",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"380585d93a4fa96b1d1c1de22fd870a2\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=I7Voq6u9%2B4vA9TArt6R7JJ6%2BZoSdxAAcnR9MZTIH%2BZnBdIaeHa3WvAhHQF6VZCT84BQ7R0WhDF%2BltaM6TzkXNZ8t8o8eLuASTf6uEp5%2FCTI66C7ez3xYNBKuvVLjUzYY80nTCV%2BrDedL\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "font/ttf",
+        "priority": "u=1,i=?0",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1bbf829ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/courier.png",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"b5e8ea2b6b3b1ee8f57664676ec389f0\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=oBs2ybDCbBkoH5mYrND7NaF2jLMnll38qZzU8soY27NTFp1BqSJve40HlSmDgbRt3Wa71E6lhhc1tgg3YT60o1%2BmIpwB2utEdLNZm05bLEQwL1Ez88Q59%2BBO%2FYA9JVVyxjhXBU7jtrCp\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "image/png",
+        "priority": "u=2,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1bcf969ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "1377462",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/sky-mobile.webp",
+      "status": 200,
+      "type": "image",
+      "headers": {
+        "cf-cache-status": "HIT",
+        "etag": "\"bbd73710ff011cc671b8d19a3965b35f\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2Bspi8PF4D4DVnX%2B1oKG83N4AM%2Bq1ME5ufOkzZFzMGedoNFCc2L3kELFzgLBI3FcZE3Nal%2Fp0FTXeKJTDhT9Fe19hOol5xKYqys85dzqQQrWMby1S6hg5tmuemfCzsba3XTJGXqh6NngV\"}]}",
+        "x-content-type-options": "nosniff",
+        "server-timing": "cfExtPri",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "date": "Mon, 09 Nov 2026 11:53:32 GMT",
+        "content-type": "image/webp",
+        "priority": "u=3,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1c68059ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "content-length": "58016",
+        "server": "cloudflare"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/cdn-cgi/rum?",
+      "status": 204,
+      "type": "xhr",
+      "headers": {
+        "access-control-max-age": "86400",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=DrVNkHFKQXMiv19PTTbxDbQBxbtX3uDgRBWDH3gVVJz6gv0FIVqt6Ge%2FRgvpAi7P%2BNSAqg1JzhQuv1jhRLKsu8ahBHThaAVu7RnDZYdasItl28XmnTXVjUXt8Fxu0Qx0TsadKW0BxZyC\"}]}",
+        "access-control-allow-credentials": "true",
+        "access-control-allow-methods": "POST,OPTIONS",
+        "cf-ray": "a57c9e1d587d9ad4-GRU",
+        "access-control-allow-origin": "https://syntropicstudio.com.br",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:53:33 GMT",
+        "content-type": "text/plain",
+        "vary": "Origin",
+        "server": "cloudflare",
+        "priority": "u=1,i"
+      }
+    },
+    {
+      "url": "https://syntropicstudio.com.br/modelos-demo/caixa-quente/assets/favicon.svg",
+      "status": 200,
+      "type": "other",
+      "headers": {
+        "content-encoding": "zstd",
+        "cf-cache-status": "HIT",
+        "etag": "W/\"5cd37e3d360f3cf6fcd232bcbe5549ab\"",
+        "report-to": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=vqQxVLdMKoFFiStl%2FIxr9QizT3V7LjAwvDvK31R5UHSzfY8GrxfXmwNTXvo6r7BjCVz69DuUjEpscf19SGm5boKcugv8OfmUUMuAAXaEQBExD%2B77%2BvVJxLCL7Td0fLFqagoIonG0uH%2F9\"}]}",
+        "x-content-type-options": "nosniff",
+        "alt-svc": "h3=\":443\"; ma=86400",
+        "server-timing": "cfExtPri",
+        "date": "Mon, 09 Nov 2026 11:53:33 GMT",
+        "content-type": "image/svg+xml",
+        "priority": "u=1,i",
+        "x-frame-options": "SAMEORIGIN",
+        "strict-transport-security": "max-age=31536000",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cf-ray": "a57c9e1d58839ad4-GRU",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "server": "cloudflare"
+      }
+    }
+  ]
+}

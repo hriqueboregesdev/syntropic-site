@@ -1,0 +1,10 @@
+{
+  "node": "v24.22.1",
+  "chromium": "151.0.7922.34",
+  "packages": {
+    "playwright": "1.65.0",
+    "axe-core": "4.14.0",
+    "lighthouse": "13.6.0",
+    "chrome-launcher": "1.2.3"
+  }
+}

@@ -1,0 +1,16 @@
+{"route":"/","width":1440,"status":200,"title":"Syntropic Studio · Design e tecnologia com propósito","errors":0,"failed":7,"violations":[{"id":"definition-list","impact":"serious","nodes":3}],"scrollWidth":1425}
+{"route":"/sobre","width":1440,"status":200,"title":"Sobre · Syntropic Studio","errors":0,"failed":7,"violations":[],"scrollWidth":1425}
+{"route":"/servicos","width":1440,"status":200,"title":"Serviços · Syntropic Studio","errors":0,"failed":7,"violations":[],"scrollWidth":1425}
+{"route":"/como-trabalhamos","width":1440,"status":200,"title":"Como trabalhamos · Syntropic Studio","errors":0,"failed":7,"violations":[],"scrollWidth":1425}
+{"route":"/modelos","width":1440,"status":200,"title":"Modelos · Syntropic Studio","errors":0,"failed":7,"violations":[],"scrollWidth":1425}
+{"route":"/contato","width":1440,"status":200,"title":"Contato · Syntropic Studio","errors":0,"failed":7,"violations":[],"scrollWidth":1425}
+{"route":"/privacidade","width":1440,"status":200,"title":"Política de privacidade · Syntropic Studio","errors":0,"failed":7,"violations":[],"scrollWidth":1425}
+{"route":"/termos","width":1440,"status":200,"title":"Termos de uso · Syntropic Studio","errors":0,"failed":7,"violations":[],"scrollWidth":1425}
+{"route":"/","width":375,"status":200,"title":"Syntropic Studio · Design e tecnologia com propósito","errors":0,"failed":4,"violations":[{"id":"definition-list","impact":"serious","nodes":3}],"scrollWidth":375}
+{"route":"/sobre","width":375,"status":200,"title":"Sobre · Syntropic Studio","errors":0,"failed":3,"violations":[],"scrollWidth":375}
+{"route":"/servicos","width":375,"status":200,"title":"Serviços · Syntropic Studio","errors":0,"failed":3,"violations":[],"scrollWidth":375}
+{"route":"/como-trabalhamos","width":375,"status":200,"title":"Como trabalhamos · Syntropic Studio","errors":0,"failed":3,"violations":[],"scrollWidth":375}
+{"route":"/modelos","width":375,"status":200,"title":"Modelos · Syntropic Studio","errors":0,"failed":3,"violations":[],"scrollWidth":375}
+{"route":"/contato","width":375,"status":200,"title":"Contato · Syntropic Studio","errors":0,"failed":3,"violations":[],"scrollWidth":375}
+{"route":"/privacidade","width":375,"status":200,"title":"Política de privacidade · Syntropic Studio","errors":0,"failed":3,"violations":[],"scrollWidth":375}
+{"route":"/termos","width":375,"status":200,"title":"Termos de uso · Syntropic Studio","errors":0,"failed":3,"violations":[],"scrollWidth":375}

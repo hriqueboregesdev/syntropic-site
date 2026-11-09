@@ -1,0 +1,18 @@
+{
+  "text": "Pular para o conteúdo\nCAIXA\nQUENTE\nSMASH\nINÍCIO\nCARDÁPIO\nENTREGA\nLOJAS\n\nChega quente\nna sua porta.\n\nPEDIR\nMEU\nSMASH",
+  "links": [
+    {
+      "text": "Pular para o conteúdo",
+      "href": "#conteudo"
+    },
+    {
+      "text": "CAIXA\nQUENTE\nSMASH",
+      "href": "#inicio"
+    },
+    {
+      "text": "INÍCIO",
+      "href": "#inicio"
+    }
+  ],
+  "active": "<button class=\"nav-toggle\" aria-expanded=\"true\" aria-controls=\"primary-navigation\" aria-label=\"Fechar menu\"><span></span><span></span><span></span></button>"
+}

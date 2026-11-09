@@ -1,0 +1,906 @@
+{
+  "width": 320,
+  "scrollWidth": 370,
+  "overflow": [
+    {
+      "tag": "ARTICLE",
+      "cls": "a-card flex flex-col rounded-2xl bg-[var(--color-gray-100)] p-8 xl:min-h-[445px]",
+      "text": "SitesSites que trazem clientesSite institucional, loja virtual ou página de campanha, rápido no celu",
+      "rect": {
+        "x": 32,
+        "y": 1336.046875,
+        "width": 338.453125,
+        "height": 391.3125,
+        "top": 1336.046875,
+        "right": 370.453125,
+        "bottom": 1727.359375,
+        "left": 32
+      }
+    },
+    {
+      "tag": "HEADER",
+      "cls": "a-meta flex min-h-5 flex-wrap items-center gap-x-4 gap-y-1 text-[var(--s-texto-2)]",
+      "text": "Sites",
+      "rect": {
+        "x": 64,
+        "y": 1368.046875,
+        "width": 274.453125,
+        "height": 20.015625,
+        "top": 1368.046875,
+        "right": 338.453125,
+        "bottom": 1388.0625,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "relative mt-4",
+      "text": "Sites que trazem clientesSite institucional, loja virtual ou página de campanha, rápido no celular e",
+      "rect": {
+        "x": 64,
+        "y": 1404.0625,
+        "width": 274.453125,
+        "height": 100.328125,
+        "top": 1404.0625,
+        "right": 338.453125,
+        "bottom": 1504.390625,
+        "left": 64
+      }
+    },
+    {
+      "tag": "H3",
+      "cls": "a-h3 a-card-title text-pretty",
+      "text": "Sites que trazem clientes",
+      "rect": {
+        "x": 64,
+        "y": 1404.0625,
+        "width": 274.453125,
+        "height": 25,
+        "top": 1404.0625,
+        "right": 338.453125,
+        "bottom": 1429.0625,
+        "left": 64
+      }
+    },
+    {
+      "tag": "P",
+      "cls": "a-card-desc mt-3 text-[0.88em] leading-[1.5] text-[var(--color-gray-750)]",
+      "text": "Site institucional, loja virtual ou página de campanha, rápido no celular e pronto para aparecer no ",
+      "rect": {
+        "x": 64,
+        "y": 1441.0625,
+        "width": 274.453125,
+        "height": 63.328125,
+        "top": 1441.0625,
+        "right": 338.453125,
+        "bottom": 1504.390625,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DL",
+      "cls": "mt-auto pt-14 text-[calc(14px+var(--rl))] leading-[calc((16px+var(--rl))*1.53)] xl:pt-8",
+      "text": "ParaNegócios locais e marcasOrçamentoSem compromissoVer o que inclui",
+      "rect": {
+        "x": 64,
+        "y": 1504.390625,
+        "width": 274.453125,
+        "height": 190.96875,
+        "top": 1504.390625,
+        "right": 338.453125,
+        "bottom": 1695.359375,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex items-center justify-between gap-4 border-t border-[var(--color-gray-250)] py-3",
+      "text": "ParaNegócios locais e marcas",
+      "rect": {
+        "x": 64,
+        "y": 1560.390625,
+        "width": 274.453125,
+        "height": 49.484375,
+        "top": 1560.390625,
+        "right": 338.453125,
+        "bottom": 1609.875,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DD",
+      "cls": "s-dado-inline text-right",
+      "text": "Negócios locais e marcas",
+      "rect": {
+        "x": 176.421875,
+        "y": 1573.390625,
+        "width": 162.03125,
+        "height": 24.484375,
+        "top": 1573.390625,
+        "right": 338.453125,
+        "bottom": 1597.875,
+        "left": 176.421875
+      }
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-[var(--color-gray-750)]",
+      "text": "Negócios locais e marcas",
+      "rect": {
+        "x": 176.421875,
+        "y": 1576.390625,
+        "width": 162.03125,
+        "height": 18,
+        "top": 1576.390625,
+        "right": 338.453125,
+        "bottom": 1594.390625,
+        "left": 176.421875
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex items-center justify-between gap-4 border-t border-[var(--color-gray-250)] py-3",
+      "text": "OrçamentoSem compromisso",
+      "rect": {
+        "x": 64,
+        "y": 1609.875,
+        "width": 274.453125,
+        "height": 49.484375,
+        "top": 1609.875,
+        "right": 338.453125,
+        "bottom": 1659.359375,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DD",
+      "cls": "s-dado-inline text-right",
+      "text": "Sem compromisso",
+      "rect": {
+        "x": 192.296875,
+        "y": 1622.875,
+        "width": 146.15625,
+        "height": 24.484375,
+        "top": 1622.875,
+        "right": 338.453125,
+        "bottom": 1647.359375,
+        "left": 192.296875
+      }
+    },
+    {
+      "tag": "A",
+      "cls": "a-row-link",
+      "text": "Sem compromisso",
+      "rect": {
+        "x": 192.296875,
+        "y": 1622.875,
+        "width": 146.15625,
+        "height": 24.484375,
+        "top": 1622.875,
+        "right": 338.453125,
+        "bottom": 1647.359375,
+        "left": 192.296875
+      }
+    },
+    {
+      "tag": "svg",
+      "cls": {},
+      "text": "",
+      "rect": {
+        "x": 322.453125,
+        "y": 1626.109375,
+        "width": 16,
+        "height": 16,
+        "top": 1626.109375,
+        "right": 338.453125,
+        "bottom": 1642.109375,
+        "left": 322.453125
+      }
+    },
+    {
+      "tag": "path",
+      "cls": {},
+      "text": "",
+      "rect": {
+        "x": 324.8531188964844,
+        "y": 1629.70947265625,
+        "width": 11.20001220703125,
+        "height": 8.7998046875,
+        "top": 1629.70947265625,
+        "right": 336.0531311035156,
+        "bottom": 1638.50927734375,
+        "left": 324.8531188964844
+      }
+    },
+    {
+      "tag": "A",
+      "cls": "flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--color-gray-200)] text-[var(--color-gray-750)] transition-colors duration-200 ease-in-out hover:bg-[var(--color-gray-250)] hover:text-[var(--color-gray-950)]",
+      "text": "Ver o que inclui",
+      "rect": {
+        "x": 64,
+        "y": 1659.359375,
+        "width": 274.453125,
+        "height": 36,
+        "top": 1659.359375,
+        "right": 338.453125,
+        "bottom": 1695.359375,
+        "left": 64
+      }
+    },
+    {
+      "tag": "ARTICLE",
+      "cls": "a-card flex flex-col rounded-2xl bg-[var(--color-gray-100)] p-8 xl:min-h-[445px]",
+      "text": "SistemasSistemas sob medidaAgendamento, portal do cliente, painel de gestão e relatórios, desenhados",
+      "rect": {
+        "x": 32,
+        "y": 1743.359375,
+        "width": 338.453125,
+        "height": 391.3125,
+        "top": 1743.359375,
+        "right": 370.453125,
+        "bottom": 2134.671875,
+        "left": 32
+      }
+    },
+    {
+      "tag": "HEADER",
+      "cls": "a-meta flex min-h-5 flex-wrap items-center gap-x-4 gap-y-1 text-[var(--s-texto-2)]",
+      "text": "Sistemas",
+      "rect": {
+        "x": 64,
+        "y": 1775.359375,
+        "width": 274.453125,
+        "height": 20.015625,
+        "top": 1775.359375,
+        "right": 338.453125,
+        "bottom": 1795.375,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "relative mt-4",
+      "text": "Sistemas sob medidaAgendamento, portal do cliente, painel de gestão e relatórios, desenhados para o ",
+      "rect": {
+        "x": 64,
+        "y": 1811.375,
+        "width": 274.453125,
+        "height": 100.328125,
+        "top": 1811.375,
+        "right": 338.453125,
+        "bottom": 1911.703125,
+        "left": 64
+      }
+    },
+    {
+      "tag": "H3",
+      "cls": "a-h3 a-card-title text-pretty",
+      "text": "Sistemas sob medida",
+      "rect": {
+        "x": 64,
+        "y": 1811.375,
+        "width": 274.453125,
+        "height": 25,
+        "top": 1811.375,
+        "right": 338.453125,
+        "bottom": 1836.375,
+        "left": 64
+      }
+    },
+    {
+      "tag": "P",
+      "cls": "a-card-desc mt-3 text-[0.88em] leading-[1.5] text-[var(--color-gray-750)]",
+      "text": "Agendamento, portal do cliente, painel de gestão e relatórios, desenhados para o jeito que a sua emp",
+      "rect": {
+        "x": 64,
+        "y": 1848.375,
+        "width": 274.453125,
+        "height": 63.328125,
+        "top": 1848.375,
+        "right": 338.453125,
+        "bottom": 1911.703125,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DL",
+      "cls": "mt-auto pt-14 text-[calc(14px+var(--rl))] leading-[calc((16px+var(--rl))*1.53)] xl:pt-8",
+      "text": "ParaRotinas que vivem em planilhaOrçamentoSem compromissoVer o que inclui",
+      "rect": {
+        "x": 64,
+        "y": 1911.703125,
+        "width": 274.453125,
+        "height": 190.96875,
+        "top": 1911.703125,
+        "right": 338.453125,
+        "bottom": 2102.671875,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex items-center justify-between gap-4 border-t border-[var(--color-gray-250)] py-3",
+      "text": "ParaRotinas que vivem em planilha",
+      "rect": {
+        "x": 64,
+        "y": 1967.703125,
+        "width": 274.453125,
+        "height": 49.484375,
+        "top": 1967.703125,
+        "right": 338.453125,
+        "bottom": 2017.1875,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DD",
+      "cls": "s-dado-inline text-right",
+      "text": "Rotinas que vivem em planilha",
+      "rect": {
+        "x": 142.828125,
+        "y": 1980.703125,
+        "width": 195.625,
+        "height": 24.484375,
+        "top": 1980.703125,
+        "right": 338.453125,
+        "bottom": 2005.1875,
+        "left": 142.828125
+      }
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-[var(--color-gray-750)]",
+      "text": "Rotinas que vivem em planilha",
+      "rect": {
+        "x": 142.828125,
+        "y": 1983.703125,
+        "width": 195.625,
+        "height": 18,
+        "top": 1983.703125,
+        "right": 338.453125,
+        "bottom": 2001.703125,
+        "left": 142.828125
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex items-center justify-between gap-4 border-t border-[var(--color-gray-250)] py-3",
+      "text": "OrçamentoSem compromisso",
+      "rect": {
+        "x": 64,
+        "y": 2017.1875,
+        "width": 274.453125,
+        "height": 49.484375,
+        "top": 2017.1875,
+        "right": 338.453125,
+        "bottom": 2066.671875,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DD",
+      "cls": "s-dado-inline text-right",
+      "text": "Sem compromisso",
+      "rect": {
+        "x": 192.296875,
+        "y": 2030.1875,
+        "width": 146.15625,
+        "height": 24.484375,
+        "top": 2030.1875,
+        "right": 338.453125,
+        "bottom": 2054.671875,
+        "left": 192.296875
+      }
+    },
+    {
+      "tag": "A",
+      "cls": "a-row-link",
+      "text": "Sem compromisso",
+      "rect": {
+        "x": 192.296875,
+        "y": 2030.1875,
+        "width": 146.15625,
+        "height": 24.484375,
+        "top": 2030.1875,
+        "right": 338.453125,
+        "bottom": 2054.671875,
+        "left": 192.296875
+      }
+    },
+    {
+      "tag": "svg",
+      "cls": {},
+      "text": "",
+      "rect": {
+        "x": 322.453125,
+        "y": 2033.421875,
+        "width": 16,
+        "height": 16,
+        "top": 2033.421875,
+        "right": 338.453125,
+        "bottom": 2049.421875,
+        "left": 322.453125
+      }
+    },
+    {
+      "tag": "path",
+      "cls": {},
+      "text": "",
+      "rect": {
+        "x": 324.8531188964844,
+        "y": 2037.02197265625,
+        "width": 11.20001220703125,
+        "height": 8.7998046875,
+        "top": 2037.02197265625,
+        "right": 336.0531311035156,
+        "bottom": 2045.82177734375,
+        "left": 324.8531188964844
+      }
+    },
+    {
+      "tag": "A",
+      "cls": "flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--color-gray-200)] text-[var(--color-gray-750)] transition-colors duration-200 ease-in-out hover:bg-[var(--color-gray-250)] hover:text-[var(--color-gray-950)]",
+      "text": "Ver o que inclui",
+      "rect": {
+        "x": 64,
+        "y": 2066.671875,
+        "width": 274.453125,
+        "height": 36,
+        "top": 2066.671875,
+        "right": 338.453125,
+        "bottom": 2102.671875,
+        "left": 64
+      }
+    },
+    {
+      "tag": "ARTICLE",
+      "cls": "a-card flex flex-col rounded-2xl bg-[var(--color-gray-100)] p-8 xl:min-h-[445px]",
+      "text": "SaaS e CRMProdutos e CRMProdutos por assinatura e CRMs com funil, automações e cobrança, da primeira",
+      "rect": {
+        "x": 32,
+        "y": 2150.671875,
+        "width": 338.453125,
+        "height": 391.3125,
+        "top": 2150.671875,
+        "right": 370.453125,
+        "bottom": 2541.984375,
+        "left": 32
+      }
+    },
+    {
+      "tag": "HEADER",
+      "cls": "a-meta flex min-h-5 flex-wrap items-center gap-x-4 gap-y-1 text-[var(--s-texto-2)]",
+      "text": "SaaS e CRM",
+      "rect": {
+        "x": 64,
+        "y": 2182.671875,
+        "width": 274.453125,
+        "height": 20.015625,
+        "top": 2182.671875,
+        "right": 338.453125,
+        "bottom": 2202.6875,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "relative mt-4",
+      "text": "Produtos e CRMProdutos por assinatura e CRMs com funil, automações e cobrança, da primeira versão ao",
+      "rect": {
+        "x": 64,
+        "y": 2218.6875,
+        "width": 274.453125,
+        "height": 100.328125,
+        "top": 2218.6875,
+        "right": 338.453125,
+        "bottom": 2319.015625,
+        "left": 64
+      }
+    },
+    {
+      "tag": "H3",
+      "cls": "a-h3 a-card-title text-pretty",
+      "text": "Produtos e CRM",
+      "rect": {
+        "x": 64,
+        "y": 2218.6875,
+        "width": 274.453125,
+        "height": 25,
+        "top": 2218.6875,
+        "right": 338.453125,
+        "bottom": 2243.6875,
+        "left": 64
+      }
+    },
+    {
+      "tag": "P",
+      "cls": "a-card-desc mt-3 text-[0.88em] leading-[1.5] text-[var(--color-gray-750)]",
+      "text": "Produtos por assinatura e CRMs com funil, automações e cobrança, da primeira versão ao crescimento.",
+      "rect": {
+        "x": 64,
+        "y": 2255.6875,
+        "width": 274.453125,
+        "height": 63.328125,
+        "top": 2255.6875,
+        "right": 338.453125,
+        "bottom": 2319.015625,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DL",
+      "cls": "mt-auto pt-14 text-[calc(14px+var(--rl))] leading-[calc((16px+var(--rl))*1.53)] xl:pt-8",
+      "text": "ParaQuem vende e acompanha clientesOrçamentoSem compromissoVer o que inclui",
+      "rect": {
+        "x": 64,
+        "y": 2319.015625,
+        "width": 274.453125,
+        "height": 190.96875,
+        "top": 2319.015625,
+        "right": 338.453125,
+        "bottom": 2509.984375,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex items-center justify-between gap-4 border-t border-[var(--color-gray-250)] py-3",
+      "text": "ParaQuem vende e acompanha clientes",
+      "rect": {
+        "x": 64,
+        "y": 2375.015625,
+        "width": 274.453125,
+        "height": 49.484375,
+        "top": 2375.015625,
+        "right": 338.453125,
+        "bottom": 2424.5,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DD",
+      "cls": "s-dado-inline text-right",
+      "text": "Quem vende e acompanha clientes",
+      "rect": {
+        "x": 110.765625,
+        "y": 2388.015625,
+        "width": 227.6875,
+        "height": 24.484375,
+        "top": 2388.015625,
+        "right": 338.453125,
+        "bottom": 2412.5,
+        "left": 110.765625
+      }
+    },
+    {
+      "tag": "SPAN",
+      "cls": "text-[var(--color-gray-750)]",
+      "text": "Quem vende e acompanha clientes",
+      "rect": {
+        "x": 110.765625,
+        "y": 2391.015625,
+        "width": 227.6875,
+        "height": 18,
+        "top": 2391.015625,
+        "right": 338.453125,
+        "bottom": 2409.015625,
+        "left": 110.765625
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "flex items-center justify-between gap-4 border-t border-[var(--color-gray-250)] py-3",
+      "text": "OrçamentoSem compromisso",
+      "rect": {
+        "x": 64,
+        "y": 2424.5,
+        "width": 274.453125,
+        "height": 49.484375,
+        "top": 2424.5,
+        "right": 338.453125,
+        "bottom": 2473.984375,
+        "left": 64
+      }
+    },
+    {
+      "tag": "DD",
+      "cls": "s-dado-inline text-right",
+      "text": "Sem compromisso",
+      "rect": {
+        "x": 192.296875,
+        "y": 2437.5,
+        "width": 146.15625,
+        "height": 24.484375,
+        "top": 2437.5,
+        "right": 338.453125,
+        "bottom": 2461.984375,
+        "left": 192.296875
+      }
+    },
+    {
+      "tag": "A",
+      "cls": "a-row-link",
+      "text": "Sem compromisso",
+      "rect": {
+        "x": 192.296875,
+        "y": 2437.5,
+        "width": 146.15625,
+        "height": 24.484375,
+        "top": 2437.5,
+        "right": 338.453125,
+        "bottom": 2461.984375,
+        "left": 192.296875
+      }
+    },
+    {
+      "tag": "svg",
+      "cls": {},
+      "text": "",
+      "rect": {
+        "x": 322.453125,
+        "y": 2440.734375,
+        "width": 16,
+        "height": 16,
+        "top": 2440.734375,
+        "right": 338.453125,
+        "bottom": 2456.734375,
+        "left": 322.453125
+      }
+    },
+    {
+      "tag": "path",
+      "cls": {},
+      "text": "",
+      "rect": {
+        "x": 324.8531188964844,
+        "y": 2444.33447265625,
+        "width": 11.20001220703125,
+        "height": 8.7998046875,
+        "top": 2444.33447265625,
+        "right": 336.0531311035156,
+        "bottom": 2453.13427734375,
+        "left": 324.8531188964844
+      }
+    },
+    {
+      "tag": "A",
+      "cls": "flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--color-gray-200)] text-[var(--color-gray-750)] transition-colors duration-200 ease-in-out hover:bg-[var(--color-gray-250)] hover:text-[var(--color-gray-950)]",
+      "text": "Ver o que inclui",
+      "rect": {
+        "x": 64,
+        "y": 2473.984375,
+        "width": 274.453125,
+        "height": 36,
+        "top": 2473.984375,
+        "right": 338.453125,
+        "bottom": 2509.984375,
+        "left": 64
+      }
+    },
+    {
+      "tag": "LI",
+      "cls": "a-card a-learn-slide relative shrink-0 pl-4",
+      "text": "QualidadeFeito para durarSites e sistemas que carregam rápido, crescem com o negócio e têm o acabame",
+      "rect": {
+        "x": 208.75,
+        "y": 2692,
+        "width": 192.75,
+        "height": 411,
+        "top": 2692,
+        "right": 401.5,
+        "bottom": 3103,
+        "left": 208.75
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "a-meta relative z-20 flex h-9 items-center justify-between gap-4 text-[var(--s-texto-2)]",
+      "text": "Qualidade",
+      "rect": {
+        "x": 224.75,
+        "y": 2692,
+        "width": 176.75,
+        "height": 36,
+        "top": 2692,
+        "right": 401.5,
+        "bottom": 2728,
+        "left": 224.75
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "relative aspect-[4/5] overflow-hidden bg-[var(--s-soft-gray)]",
+      "text": "",
+      "rect": {
+        "x": 224.75,
+        "y": 2728,
+        "width": 176.75,
+        "height": 220.9375,
+        "top": 2728,
+        "right": 401.5,
+        "bottom": 2948.9375,
+        "left": 224.75
+      }
+    },
+    {
+      "tag": "IMG",
+      "cls": "object-cover",
+      "text": "",
+      "rect": {
+        "x": 224.75,
+        "y": 2728,
+        "width": 176.75,
+        "height": 220.9375,
+        "top": 2728,
+        "right": 401.5,
+        "bottom": 2948.9375,
+        "left": 224.75
+      }
+    },
+    {
+      "tag": "H3",
+      "cls": "a-h3 a-card-title mt-4 text-[#2f2e2c]",
+      "text": "Feito para durar",
+      "rect": {
+        "x": 224.75,
+        "y": 2964.9375,
+        "width": 176.75,
+        "height": 25,
+        "top": 2964.9375,
+        "right": 401.5,
+        "bottom": 2989.9375,
+        "left": 224.75
+      }
+    },
+    {
+      "tag": "A",
+      "cls": "a-card-link",
+      "text": "Feito para durar",
+      "rect": {
+        "x": 224.75,
+        "y": 2964.9375,
+        "width": 140.71875,
+        "height": 24,
+        "top": 2964.9375,
+        "right": 365.46875,
+        "bottom": 2988.9375,
+        "left": 224.75
+      }
+    },
+    {
+      "tag": "P",
+      "cls": "a-meta a-card-desc mt-2 text-[var(--s-texto-2)]",
+      "text": "Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em prod",
+      "rect": {
+        "x": 224.75,
+        "y": 2997.9375,
+        "width": 176.75,
+        "height": 100.078125,
+        "top": 2997.9375,
+        "right": 401.5,
+        "bottom": 3098.015625,
+        "left": 224.75
+      }
+    },
+    {
+      "tag": "LI",
+      "cls": "a-card a-learn-slide relative shrink-0 pl-4",
+      "text": "ComunicaçãoClareza antes de tudoUm jeito simples e direto de explicar cada escolha, sem jargão, para",
+      "rect": {
+        "x": 401.5,
+        "y": 2692,
+        "width": 192.75,
+        "height": 411,
+        "top": 2692,
+        "right": 594.25,
+        "bottom": 3103,
+        "left": 401.5
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "a-meta relative z-20 flex h-9 items-center justify-between gap-4 text-[var(--s-texto-2)]",
+      "text": "Comunicação",
+      "rect": {
+        "x": 417.5,
+        "y": 2692,
+        "width": 176.75,
+        "height": 36,
+        "top": 2692,
+        "right": 594.25,
+        "bottom": 2728,
+        "left": 417.5
+      }
+    },
+    {
+      "tag": "SPAN",
+      "cls": "",
+      "text": "Comunicação",
+      "rect": {
+        "x": 417.5,
+        "y": 2699.984375,
+        "width": 84.40625,
+        "height": 20.015625,
+        "top": 2699.984375,
+        "right": 501.90625,
+        "bottom": 2720,
+        "left": 417.5
+      }
+    },
+    {
+      "tag": "DIV",
+      "cls": "relative aspect-[4/5] overflow-hidden bg-[var(--s-soft-gray)]",
+      "text": "",
+      "rect": {
+        "x": 417.5,
+        "y": 2728,
+        "width": 176.75,
+        "height": 220.9375,
+        "top": 2728,
+        "right": 594.25,
+        "bottom": 2948.9375,
+        "left": 417.5
+      }
+    },
+    {
+      "tag": "IMG",
+      "cls": "object-cover",
+      "text": "",
+      "rect": {
+        "x": 417.5,
+        "y": 2728,
+        "width": 176.75,
+        "height": 220.9375,
+        "top": 2728,
+        "right": 594.25,
+        "bottom": 2948.9375,
+        "left": 417.5
+      }
+    },
+    {
+      "tag": "H3",
+      "cls": "a-h3 a-card-title mt-4 text-[#2f2e2c]",
+      "text": "Clareza antes de tudo",
+      "rect": {
+        "x": 417.5,
+        "y": 2964.9375,
+        "width": 176.75,
+        "height": 50,
+        "top": 2964.9375,
+        "right": 594.25,
+        "bottom": 3014.9375,
+        "left": 417.5
+      }
+    },
+    {
+      "tag": "A",
+      "cls": "a-card-link",
+      "text": "Clareza antes de tudo",
+      "rect": {
+        "x": 417.5,
+        "y": 2964.9375,
+        "width": 146.671875,
+        "height": 49,
+        "top": 2964.9375,
+        "right": 564.171875,
+        "bottom": 3013.9375,
+        "left": 417.5
+      }
+    },
+    {
+      "tag": "P",
+      "cls": "a-meta a-card-desc mt-2 text-[var(--s-texto-2)]",
+      "text": "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança.",
+      "rect": {
+        "x": 417.5,
+        "y": 3022.9375,
+        "width": 176.75,
+        "height": 80.0625,
+        "top": 3022.9375,
+        "right": 594.25,
+        "bottom": 3103,
+        "left": 417.5
+      }
+    }
+  ]
+}
