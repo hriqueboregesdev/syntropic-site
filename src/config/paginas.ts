@@ -2,7 +2,7 @@
  * Conteúdo das páginas internas. Revisão de 09/11/2026: a empresa fala como empresa, sem nome de pessoa; as frentes são
  * nomeadas pelo efeito no negócio. Textos aguardando aprovação antes de publicar.
  */
-import { WHATSAPP } from "./links";
+import { WA, WHATSAPP } from "./links";
 
 export interface Item { id?: string; titulo: string; texto: string; href?: string; imagem?: string; legenda?: string; lista?: { rotulo: string; itens: string[] }[] }
 export interface Frente { id: string; nome: string; pergunta: string; texto: string; imagem: string; legenda: string; quando?: string[]; entrega: string[] }
@@ -82,7 +82,7 @@ export const contato = {
   cta: "Falar no WhatsApp",
   rotulo: "Canais",
   canais: [
-    { id: "whatsapp", titulo: "WhatsApp", texto: WHATSAPP, href: "https://wa.me/5535984038390" },
+    { id: "whatsapp", titulo: "WhatsApp", texto: WHATSAPP, href: WA },
     { id: "email", titulo: "E-mail", texto: "contato@syntropicstudio.com.br", href: "mailto:contato@syntropicstudio.com.br" },
     { id: "instagram", titulo: "Instagram", texto: "@syntropicstudio", href: "https://instagram.com/syntropicstudio" },
     { id: "tiktok", titulo: "TikTok", texto: "@syntropic.studio", href: "https://www.tiktok.com/@syntropic.studio" },

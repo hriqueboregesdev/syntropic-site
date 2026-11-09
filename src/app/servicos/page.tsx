@@ -5,7 +5,7 @@ import { Header } from "@/components/sites/syntropic/header";
 import { Footer } from "@/components/sites/syntropic/footer";
 import { Fechamento, Frentes, FrentesApoio } from "@/components/sites/syntropic/pagina";
 import { SiteLink } from "@/components/sites/syntropic/site-link";
-import { linkContato, linkWhatsApp } from "@/config/links";
+import { linkContato, linkWhatsAppCom } from "@/config/links";
 import { servicos } from "@/config/paginas";
 
 export const metadata: Metadata = { title: "Serviços · Syntropic Studio", description: servicos.apoio };
@@ -28,7 +28,7 @@ export default function Servicos() {
         <FrentesApoio rotulo={servicos.rotuloApoio} itens={servicos.apoios} />
         <IndiceLeitura itens={[...servicos.frentes, ...servicos.apoios].map((f) => ({ id: f.id, rotulo: f.nome }))} />
       </main>
-      <Fechamento titulo={servicos.fechamento.titulo} cta={servicos.fechamento.cta} ctaLink={linkWhatsApp} />
+      <Fechamento titulo={servicos.fechamento.titulo} cta={servicos.fechamento.cta} ctaLink={linkWhatsAppCom("Olá! Vi os serviços no site da Syntropic Studio e quero entender o que faz sentido para a minha empresa.")} />
       <Footer />
     </>
   );

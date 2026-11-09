@@ -62,7 +62,10 @@ export interface NavGroup {
 
 /* ───────── fatos reais (TEXTOS-RASCUNHO.md · DESIGN-SYSTEM.md) ───────── */
 export const WHATSAPP = "+55 35 98403-8390";
-const WA = "https://wa.me/5535984038390";
+const WA_NUMERO = "https://wa.me/5535984038390";
+/** Todo link de WhatsApp abre com uma mensagem pronta; a pessoa só completa e envia. */
+export const waComTexto = (texto: string) => `${WA_NUMERO}?text=${encodeURIComponent(texto)}`;
+export const WA = waComTexto("Olá! Vim pelo site da Syntropic Studio e quero conversar sobre a minha empresa.");
 /** WhatsApp real: abre o wa.me em nova aba no site publicado. */
 export const linkWhatsApp = link("pg-whatsapp", "WhatsApp", WA);
 
@@ -88,7 +91,7 @@ export const servicos = [
 ];
 export const linkDiagnostico = link("pg-diagnostico", "Diagnóstico grátis", "/diagnostico");
 export const linkFrente = (id: string, nome: string) => link(`fr-${id}`, nome, `/servicos#${id}`);
-export const linkWhatsAppCom = (texto: string) => link("pg-wa-texto", "WhatsApp", `${WA}?text=${encodeURIComponent(texto)}`);
+export const linkWhatsAppCom = (texto: string) => link("pg-wa-texto", "WhatsApp", waComTexto(texto));
 export const linkEmail = link("pg-email", "E-mail", "mailto:contato@syntropicstudio.com.br");
 export const linkInstagram = link("pg-instagram", "Instagram", "https://instagram.com/syntropicstudio");
 export const linkTiktok = link("pg-tiktok", "TikTok", "https://www.tiktok.com/@syntropic.studio");

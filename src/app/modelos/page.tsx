@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/sites/syntropic/header";
 import { Footer } from "@/components/sites/syntropic/footer";
 import { AberturaModelos, Fechamento, ModelosVitrine } from "@/components/sites/syntropic/pagina";
-import { linkContato, linkDemo, linkModelo, linkWhatsApp } from "@/config/links";
+import { linkContato, linkDemo, linkModelo, linkWhatsAppCom } from "@/config/links";
 import { modelos } from "@/config/paginas";
 
 export const metadata: Metadata = { title: "Modelos · Syntropic Studio", description: modelos.apoio };
@@ -17,7 +17,7 @@ export default function Modelos() {
         <AberturaModelos rotulo={modelos.titulo} frase={modelos.frase} apoio={modelos.apoio} itens={modelos.itens} />
         <ModelosVitrine itens={modelos.heros} etiqueta={modelos.etiqueta} links={links} breve={{ ...modelos.breve, link: linkContato }} />
       </main>
-      <Fechamento titulo={modelos.fechamento.titulo} apoio={modelos.fechamento.apoio} cta={modelos.fechamento.cta} ctaLink={linkWhatsApp} />
+      <Fechamento titulo={modelos.fechamento.titulo} apoio={modelos.fechamento.apoio} cta={modelos.fechamento.cta} ctaLink={linkWhatsAppCom("Olá! Vi os modelos no site da Syntropic Studio e quero algo nesse estilo para a minha empresa.")} />
       <Footer />
     </>
   );
