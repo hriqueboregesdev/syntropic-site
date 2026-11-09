@@ -250,7 +250,7 @@ button.a-pill.\!size-7:hover { background: var(--color-gray-200); border-color: 
 .a-header-dark .a-pill { background: var(--color-gray-800); border-color: var(--color-gray-700); color: var(--color-gray-050); }
 .a-header-dark .a-pill:hover, .a-header-dark .a-pill[aria-expanded="true"] { background: var(--color-gray-050); border-color: var(--color-gray-050); color: var(--color-gray-950); }
 /* nome Syntropic (substitui a animação do wordmark do original): letras entram cinza → escuras em cascata */
-.s-name { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 36; font-size: 23px; letter-spacing: -.012em; line-height: 1; white-space: nowrap; }
+.s-name { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: 23px; letter-spacing: -.012em; line-height: 1; white-space: nowrap; }
 /* tempos do vídeo 1 (12 fps): recolher = letras somem em ~120ms enquanto S e "/" se juntam em ~350ms;
    abrir = S e "/" se afastam primeiro (350ms) e as letras voltam depois (atraso 200ms), cinza → escuras */
 @media (prefers-reduced-motion: no-preference) {
@@ -260,15 +260,6 @@ button.a-pill.\!size-7:hover { background: var(--color-gray-200); border-color: 
   .s-name[data-ready].is-full .s-name-slash { transition: transform .35s cubic-bezier(.65, 0, .35, 1), opacity .15s ease-out .2s; }
 }
 /* footer: gatilhos 16→17px (fluido), cinza-500; hover/aberto branco; ao passar o mouse num item, os vizinhos vão a cinza-600 (.1s) */
-.a-foot-trigger { font-size: calc(16px + var(--rl)); line-height: 1.53; color: var(--color-gray-500); transition: color .1s ease-out; cursor: pointer; }
-.a-foot-trigger:hover, .a-foot-trigger[aria-expanded="true"] { color: var(--color-gray-050); }
-.a-foot-groups:has(.a-foot-trigger:hover) .a-foot-trigger:not(:hover) { color: var(--color-gray-600); }
-.a-foot-panel { box-sizing: border-box; }
-@media (prefers-reduced-motion: no-preference) { .a-foot-panel { transition: height .4s cubic-bezier(.4, 0, .2, 1), opacity .4s cubic-bezier(.4, 0, .2, 1); } }
-.a-foot-sub { transition: color .1s ease-out; }
-.a-foot-sublink { color: var(--color-gray-400); transition: color .1s ease-out; }
-.a-foot-sublink:hover { color: var(--color-gray-050); }
-.a-foot-groups ul:has(.a-foot-sublink:hover) .a-foot-sublink:not(:hover) { color: var(--color-gray-600); }
 
 /* ───────── Syntropic Studio · tipografia oficial v5-editorial (syntropic-studio @ 2da9e00, contexto/marca/v5-editorial)
    Newsreader 500 títulos grandes · Instrument Sans 400 texto · 500 subtítulos/dados · 680 wdth 96% títulos menores/botões/etiquetas.
@@ -324,10 +315,8 @@ body *, body *::before, body *::after { font-style: normal !important; } /* zero
 
 /* Palco: grade densa de material de arquivo (referência: grade de peças quadradas com o centro livre para o texto). */
 .s-mosaico { position: absolute; inset: 0; display: grid; gap: 8px; padding: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); }
-.s-peca { position: relative; overflow: hidden; background: var(--s-ivory); grid-column: var(--mc); grid-row: var(--mr); opacity: 0; animation: s-peca-in .7s cubic-bezier(.215,.61,.355,1) forwards; }
+.s-peca { position: relative; overflow: hidden; background: var(--s-ivory); grid-column: var(--mc); grid-row: var(--mr); }
 .s-peca-so-md { display: none; }
-@keyframes s-peca-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .s-peca { animation: none; opacity: 1; } }
 @media (min-width: 768px) {
   .s-mosaico { gap: 12px; padding: 12px; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
   .s-peca, .s-peca-so-md { display: block; grid-column: var(--c); grid-row: var(--r); }
@@ -348,9 +337,6 @@ body *, body *::before, body *::after { font-style: normal !important; } /* zero
 .s-pg-lista li { padding-block: 6px; border-bottom: 1px solid var(--s-soft-gray); }
 .s-botao-claro { display: inline-flex; align-items: center; height: 44px; padding-inline: 22px; border-radius: 999px; background: var(--s-ivory); color: var(--s-dark); font-weight: 680; font-stretch: 96%; font-size: 15px; transition: background-color .15s ease-out; white-space: nowrap; }
 .s-botao-claro:hover { background: var(--s-soft-gray); }
-.s-peca-troca { animation: s-troca .7s cubic-bezier(.65,0,.35,1) both; }
-@keyframes s-troca { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .s-peca-troca { animation: none; } }
 /* /modelos: composição das telas reais (computador + celular sobreposto) */
 .s-telas { position: relative; padding-right: 14%; padding-bottom: 8%; }
 .s-tela-pc { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; border: 1px solid var(--color-gray-250); background: var(--s-ivory); box-shadow: 0 4px 24px rgba(20,20,19,.06); }
@@ -361,7 +347,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 a, button { -webkit-tap-highlight-color: transparent; }
 
 /* ───────── revisão de 09/11/2026 ───────── */
-.s-peca-troca { animation-duration: 1.8s; animation-timing-function: ease-in-out; }
 
 /* hero: cada letra ganha o laranja conforme a rolagem */
 .s-hero-scroll { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: clamp(34px, 1.3rem + 3.7vw, 80px); line-height: 1.16; letter-spacing: -.012em; text-wrap: pretty; }
@@ -392,9 +377,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .s-sintropia h2, .s-sintropia p { color: inherit; }
 
 /* rodapé */
-.s-rod-frase { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: clamp(40px, 1.6rem + 4vw, 88px); line-height: 1.04; letter-spacing: -.015em; color: var(--s-ivory); text-wrap: balance; }
-.s-rod-botao { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding-inline: 24px; border-radius: 999px; background: var(--s-clay); color: var(--s-dark); font-weight: 680; font-stretch: 96%; font-size: 16px; transition: background-color .15s ease; }
-.s-rod-botao:hover { background: #E08A6E; }
 .s-rod-link { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 15px; color: var(--color-gray-400); transition: color .15s ease; }
 .s-rod-link:hover { color: var(--s-ivory); }
 
@@ -443,3 +425,24 @@ header { view-transition-name: topo; }
 .s-diag-opcao:active { transform: scale(.99); }
 .s-diag-troca { animation: s-vt-entra .4s cubic-bezier(.2,.8,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .s-diag-troca { animation: none; } }
+
+/* o nome da empresa em texto corrido usa a mesma fonte do título da home */
+.s-marca { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; letter-spacing: -.012em; }
+
+/* palco Sintropia: posição certa desde o primeiro quadro, sem salto ao carregar */
+.s-palco-moldura { left: 30px; right: 30px; }
+@media (min-width: 768px) { .s-palco-moldura { left: 32px; right: 32px; } }
+@media (min-width: 1280px) { .s-palco-moldura { left: 52px; right: 52px; } }
+
+/* ao chegar na seção, as imagens se abrem do centro para as bordas e o texto entra depois. Segue a rolagem, sem JavaScript. */
+.s-peca { --dx: var(--dxm); --dy: var(--dym); --d: var(--dm); }
+@media (min-width: 768px) { .s-peca { --dx: var(--dxd); --dy: var(--dyd); --d: var(--dd); } }
+@keyframes s-peca-abre { from { opacity: 0; transform: translate(calc(var(--dx) * 34px), calc(var(--dy) * 34px)) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes s-palco-texto-entra { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .s-palco { view-timeline: --palco block; }
+    .s-peca { animation: s-peca-abre linear both; animation-timeline: --palco; animation-range: entry calc(8% + var(--d) * 5%) cover calc(30% + var(--d) * 4%); }
+    .s-palco-texto { animation: s-palco-texto-entra linear both; animation-timeline: --palco; animation-range: cover 26% cover 42%; }
+  }
+}

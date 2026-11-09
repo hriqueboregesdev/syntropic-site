@@ -74,16 +74,17 @@ export const linkModelo = (id: string, nome: string) => link(`modelo-${id}`, nom
 /** Modelo já construído e servido pelo próprio site (página estática em public/modelos-demo). */
 export const linkDemo = (id: string, nome: string, caminho: string): SiteLinkDef => ({ id: `demo-${id}`, label: nome, original: caminho, kind: "interno", local: caminho, status: "implementada" });
 
-const GR = "/syntropic/editorial/grande";
+const TP = "/syntropic/editorial/topo";
+const AC = "/syntropic/editorial/acervo";
 const ctx = (l: SiteLinkDef, desc: string, img?: string): SiteLinkDef => ({ ...l, desc, img });
 
 /* Frentes do estúdio, nomeadas pelo que mudam no negócio (revisão de 09/11/2026). */
 export const servicos = [
-  ctx(link("sv-presenca", "Presença", "/servicos#presenca"), "Como a sua empresa é vista e escolhida.", `${GR}/lente-farol.jpg`),
-  ctx(link("sv-operacao", "Operação", "/servicos#operacao"), "Como o trabalho acontece por dentro.", `${GR}/memoria-nucleo.jpg`),
-  ctx(link("sv-crescimento", "Crescimento", "/servicos#crescimento"), "Como cada cliente volta e indica.", `${GR}/delta-lena.jpg`),
-  ctx(link("sv-conexoes", "Conexões", "/servicos#conexoes"), "Como as suas ferramentas conversam.", `${GR}/carta-minard.jpg`),
-  ctx(link("sv-experiencia", "Experiência", "/servicos#experiencia"), "O que faz alguém lembrar de você.", `${GR}/galope.jpg`),
+  ctx(link("sv-presenca", "Presença", "/servicos#presenca"), "Como a sua empresa é vista e escolhida.", `${TP}/palco-2.webp`),
+  ctx(link("sv-operacao", "Operação", "/servicos#operacao"), "Como o trabalho acontece por dentro.", `${TP}/palco-3.webp`),
+  ctx(link("sv-crescimento", "Crescimento", "/servicos#crescimento"), "Como cada cliente volta e indica.", `${TP}/palco-4.webp`),
+  ctx(link("sv-conexoes", "Conexões", "/servicos#conexoes"), "Como as suas ferramentas conversam.", `${TP}/palco-17.webp`),
+  ctx(link("sv-experiencia", "Experiência", "/servicos#experiencia"), "O que faz alguém lembrar de você.", `${TP}/palco-21.webp`),
 ];
 export const linkDiagnostico = link("pg-diagnostico", "Diagnóstico grátis", "/diagnostico");
 export const linkFrente = (id: string, nome: string) => link(`fr-${id}`, nome, `/servicos#${id}`);
@@ -95,21 +96,21 @@ export const linkTiktok = link("pg-tiktok", "TikTok", "https://www.tiktok.com/@s
 const navGroupsRaw: NavGroup[] = [
   {
     id: "servicos", label: "Serviços", align: "left", side: "left",
-    intro: "Construímos a forma como empresas aparecem, operam e crescem.", imagem: `${GR}/memoria-nucleo.jpg`,
-    items: [...servicos, ctx(link("sv-modelos", "Modelos", "/modelos"), "Aberturas criadas pelo estúdio.", `${GR}/floresta.jpg`), ctx(link("sv-todos", "Ver todas as frentes", "/servicos"), "O que cada uma entrega.", `${GR}/imprensa.jpg`)],
+    intro: "Construímos a forma como empresas aparecem, operam e crescem.", imagem: `${TP}/palco-25.webp`,
+    items: [...servicos, ctx(link("sv-modelos", "Modelos", "/modelos"), "Aberturas criadas pelo estúdio."), ctx(link("sv-todos", "Ver todas as frentes", "/servicos"), "O que cada uma entrega.")],
   },
   {
     id: "como-trabalhamos", label: "Como trabalhamos", align: "left", side: "left",
-    intro: "Do primeiro diagnóstico ao produto em uso, sem etapa escondida.", imagem: `${GR}/carta-minard.jpg`,
+    intro: "Do primeiro diagnóstico ao produto em uso, sem etapa escondida.", imagem: `${TP}/palco-26.webp`,
     items: [
-      ctx(link("ct-processo", "O processo", "/como-trabalhamos"), "Três etapas, cada uma com aprovação.", `${GR}/imprensa.jpg`),
-      ctx(link("ct-diagnostico", "Diagnóstico grátis", "/diagnostico"), "Cinco perguntas para saber por onde começar.", `${GR}/carta-minard.jpg`),
-      ctx(link("ct-perguntas", "Perguntas frequentes", "/como-trabalhamos#perguntas"), "Prazo, valor e atendimento.", `${GR}/basic-isotype.jpg`),
+      ctx(link("ct-processo", "O processo", "/como-trabalhamos"), "Três etapas, cada uma com aprovação."),
+      ctx(link("ct-diagnostico", "Diagnóstico grátis", "/diagnostico"), "Cinco perguntas para saber por onde começar.", `${TP}/palco-27.webp`),
+      ctx(link("ct-perguntas", "Perguntas frequentes", "/como-trabalhamos#perguntas"), "Prazo, valor e atendimento.", `${TP}/palco-30.webp`),
     ],
   },
   {
     id: "contato", label: "Contato", align: "right", side: "right",
-    intro: "Uma conversa direta, com quem vai cuidar do projeto.", imagem: `${GR}/floresta.jpg`,
+    intro: "Uma conversa direta, com quem vai cuidar do projeto.", imagem: `${TP}/orquidea-2.webp`,
     items: [
       ctx(link("co-whatsapp", "WhatsApp", WA), WHATSAPP),
       ctx(link("co-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), "contato@syntropicstudio.com.br"),
@@ -145,13 +146,13 @@ export const destaquesFrase = "Construímos a forma como empresas aparecem, oper
 /* Três frentes nomeadas pelo efeito no negócio, nunca pelo tipo de entrega (pedido de 09/11/2026). */
 export const destaques: Destaque[] = [
   { eyebrow: "Presença", titulo: "Como a sua empresa é vista?", texto: "Uma marca que se reconhece de longe e uma presença digital que explica, convence e abre a conversa.",
-    link: link("dq-presenca", "Presença", "/servicos#presenca"), cta: "Conhecer a frente", imagem: `${GR}/lente-farol.jpg`,
+    link: link("dq-presenca", "Presença", "/servicos#presenca"), cta: "Conhecer a frente", imagem: `${AC}/01-horizonte.webp`,
     entregas: ["Posicionamento e narrativa", "Identidade visual", "Experiência digital de marca"] },
   { eyebrow: "Operação", titulo: "Como o trabalho acontece por dentro?", texto: "O que hoje depende de planilha, memória e mensagem ganha uma ferramenta desenhada para o jeito da sua equipe.",
-    link: link("dq-operacao", "Operação", "/servicos#operacao"), cta: "Conhecer a frente", imagem: `${GR}/memoria-nucleo.jpg`,
+    link: link("dq-operacao", "Operação", "/servicos#operacao"), cta: "Conhecer a frente", imagem: `${AC}/02-arenito.webp`,
     entregas: ["Agendas e fluxos de atendimento", "Portais para clientes", "Painéis e relatórios"] },
   { eyebrow: "Crescimento", titulo: "Como cada cliente volta?", texto: "Da primeira conversa à renovação: a jornada comercial fica visível, medida e pronta para ganhar escala.",
-    link: link("dq-crescimento", "Crescimento", "/servicos#crescimento"), cta: "Conhecer a frente", imagem: `${GR}/delta-lena.jpg`,
+    link: link("dq-crescimento", "Crescimento", "/servicos#crescimento"), cta: "Conhecer a frente", imagem: `${AC}/04-agua.webp`,
     entregas: ["Jornada comercial", "Receita recorrente", "Indicadores do negócio"] },
 ];
 
@@ -173,13 +174,12 @@ const ED = "/syntropic/editorial";
  */
 const PA = `${ED}/palco`;
 /* Revisão de 09/11/2026: imagens que falam de sistema, ordem, luz e rede; a patente colorizada saiu a pedido. */
-export const palco = [`${PA}/delta-lena.jpg`, `${PA}/neuronios.jpg`, `${PA}/klint-altar.jpg`, `${ED}/palco-6.jpg`, `${PA}/memoria-nucleo.jpg`, `${PA}/carta-minard.jpg`, `${ED}/palco-30.jpg`, `${PA}/orquidea-1.jpg`, `${PA}/kandinsky-8.jpg`, `${PA}/cartoes-jacquard.jpg`, `${PA}/lente-farol.jpg`, `${ED}/palco-24.jpg`, `${PA}/rio-mackenzie.jpg`, `${PA}/imprensa.jpg`, `${PA}/klint-retabulo.jpg`, `${ED}/palco-3.jpg`, `${PA}/galope.jpg`];
-export const palcoReserva = [`${PA}/mondrian.jpg`, `${PA}/harmonografo.jpg`, `${PA}/luzes-terra.jpg`, `${PA}/basic-isotype.jpg`, `${PA}/ponte-salario.jpg`, `${PA}/floresta.jpg`, `${PA}/cortex-cajal.jpg`, `${PA}/orquidea-2.jpg`, `${ED}/palco-26.jpg`, `${ED}/palco-25.jpg`, `${ED}/palco-2.jpg`, `${ED}/palco-17.jpg`, `${ED}/palco-21.jpg`, `${ED}/palco-27.jpg`, `${ED}/palco-4.jpg`];
+export const palco = [`${PA}/neuronios.jpg`, `${AC}/05-empty-quarter.webp`, `${PA}/klint-altar.jpg`, `${ED}/palco-6.jpg`, `${AC}/08-azurite-and-malachite.webp`, `${PA}/cartoes-jacquard.jpg`, `${AC}/07-icelandic-tiger.webp`, `${PA}/orquidea-1.jpg`, `${PA}/kandinsky-8.jpg`, `${AC}/10-marey.webp`, `${PA}/harmonografo.jpg`, `${ED}/palco-24.jpg`, `${PA}/rio-mackenzie.jpg`, `${PA}/mondrian.jpg`, `${PA}/klint-retabulo.jpg`, `${AC}/06-namib-desert.webp`, `${PA}/cortex-cajal.jpg`];
 export const learnMore: LearnCard[] = [
-  { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, como uma oficina em que cada etapa conhece a seguinte.", image: `${GR}/imprensa.jpg`, alt: "Prancha de oficina de impressão, com a bancada, as caixas de tipos e a página composta" },
-  { category: link("lm-durar-cat", "Qualidade", "/sobre#feito-para-durar"), link: link("lm-durar", "Feito para durar", "/sobre#feito-para-durar"), title: "Feito para durar", body: "Estrutura antes de enfeite: o que construímos carrega rápido, aguenta o crescimento e envelhece bem.", image: `${GR}/ponte-salario.jpg`, alt: "Gravura de uma antiga ponte de pedra em arco, em Roma" },
-  { category: link("lm-clareza-cat", "Comunicação", "/sobre#clareza"), link: link("lm-clareza", "Clareza antes de tudo", "/sobre#clareza"), title: "Clareza antes de tudo", body: "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança.", image: `${GR}/basic-isotype.jpg`, alt: "Livro aberto com pictogramas que explicam regras de trânsito sem depender de palavras" },
-  { category: link("lm-brasil-cat", "Atendimento", "/sobre#todo-o-brasil"), link: link("lm-brasil", "Para todo o Brasil", "/sobre#todo-o-brasil"), title: "Para todo o Brasil", body: "Atendimento a distância, para negócios de qualquer lugar do país.", image: `${ED}/todo-o-brasil.jpg`, alt: "Mapa antigo do Brasil" },
+  { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, como uma oficina em que cada etapa conhece a seguinte.", image: `${AC}/09-klee.webp`, alt: "Pintura de Paul Klee: jardins e templos construídos em planos geométricos de cor" },
+  { category: link("lm-durar-cat", "Qualidade", "/sobre#feito-para-durar"), link: link("lm-durar", "Feito para durar", "/sobre#feito-para-durar"), title: "Feito para durar", body: "Estrutura antes de enfeite: o que construímos carrega rápido, aguenta o crescimento e envelhece bem.", image: `${AC}/03-madeira-micro.webp`, alt: "Corte de madeira visto ao microscópio, com fibras alinhadas em magenta" },
+  { category: link("lm-clareza-cat", "Comunicação", "/sobre#clareza"), link: link("lm-clareza", "Clareza antes de tudo", "/sobre#clareza"), title: "Clareza antes de tudo", body: "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança.", image: `${AC}/12-mar.webp`, alt: "Aquarela de um horizonte calmo sobre o mar ao entardecer" },
+  { category: link("lm-brasil-cat", "Atendimento", "/sobre#todo-o-brasil"), link: link("lm-brasil", "Para todo o Brasil", "/sobre#todo-o-brasil"), title: "Para todo o Brasil", body: "Atendimento a distância, para negócios de qualquer lugar do país.", image: `${AC}/11-onda.webp`, alt: "Fotografia antiga de uma onda quebrando sob um céu carregado" },
 ];
 
 /* ───────── footer e menu ───────── */

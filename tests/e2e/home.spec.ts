@@ -187,20 +187,6 @@ test.describe("home — header e menu", () => {
 });
 
 test.describe("home — seções", () => {
-  test("acordeões do footer abrem e fecham; subitens na linha do gatilho (≥768)", async ({ page }) => {
-    await open(page);
-    const btn = page.locator("footer button[aria-controls=footer-estudio]");
-    await btn.scrollIntoViewIfNeeded();
-    await btn.click();
-    await expect(btn).toHaveAttribute("aria-expanded", "true");
-    const region = page.locator("#footer-estudio");
-    await expect(region.getByRole("link", { name: "Fundador" })).toBeVisible();
-    const [b, first] = [await btn.boundingBox(), await region.locator("li").first().boundingBox()];
-    expect(Math.round(first!.y)).toBe(Math.round(b!.y));
-    await btn.click({ position: { x: 20, y: 26 } });
-    await expect(btn).toHaveAttribute("aria-expanded", "false");
-  });
-
   test("sem banner de cookies (o site não usa cookies); header escurece sobre o footer", async ({ page }) => {
     await page.goto("/");
     await page.waitForTimeout(800);
@@ -293,30 +279,6 @@ test.describe("páginas internas (molde Company da referência)", () => {
   test("âncoras dos cards de Como pensamos existem em /sobre", async ({ page }) => {
     await open(page, "/sobre");
     for (const id of ["produto-inteiro", "feito-para-durar", "clareza", "todo-o-brasil", "fundador", "sintropia"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
-  });
-});
-
-test.describe("palco vivo", () => {
-  test("ao entrar na tela, algumas peças trocam em fade e param em menos de 5 s; sem botão de pausa", async ({ page }) => {
-    await open(page);
-    const sec = page.locator('section[aria-labelledby="sintropia-title"]');
-    await sec.scrollIntoViewIfNeeded();
-    const srcs = () => sec.locator(".s-peca img").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).getAttribute("src")).join("|"));
-    const antes = await srcs();
-    await expect.poll(srcs, { timeout: 4000 }).not.toBe(antes);
-    await page.waitForTimeout(5200);
-    const parado = await srcs();
-    await page.waitForTimeout(3000);
-    expect(await srcs()).toBe(parado);
-    await expect(sec.locator("button")).toHaveCount(0);
-  });
-  test("movimento reduzido: sem trocas", async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
-    const page = await ctx.newPage();
-    await page.addInitScript((k) => localStorage.setItem(k, "t"), COOKIE_KEY);
-    await page.goto("/");
-    await expect(page.locator('section[aria-labelledby="sintropia-title"] button')).toHaveCount(0);
-    await ctx.close();
   });
 });
 

@@ -530,6 +530,126 @@
         "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
       },
       "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "01-horizonte",
+      "arquivo": "acervo/01-horizonte.webp",
+      "titulo": "Horizonte e luz",
+      "autor": "W.carter",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sunset_over_St%C3%A5ngehuvud_2.jpg",
+      "uso": "home",
+      "tipo": "Fotografia"
+    },
+    {
+      "id": "02-arenito",
+      "arquivo": "acervo/02-arenito.webp",
+      "titulo": "Camadas de arenito",
+      "autor": "Brigitte Werner (werner22brigitte)",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sandstone_Layers_in_Antelope_Slot_Canyon_Arizona_USA.jpg",
+      "uso": "home",
+      "tipo": "Fotografia"
+    },
+    {
+      "id": "03-madeira-micro",
+      "arquivo": "acervo/03-madeira-micro.webp",
+      "titulo": "Madeira ao microscópio",
+      "autor": "Berkshire Community College Bioscience Image Library",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Gymnosperm_Stem_Tracheids_and_Rays_in_Pinus_Soft_Wood_(36087422180).jpg",
+      "uso": "home",
+      "tipo": "Fotomicrografia"
+    },
+    {
+      "id": "04-agua",
+      "arquivo": "acervo/04-agua.webp",
+      "titulo": "Ondas e reflexos",
+      "autor": "Clem Onojeghuo clemono2",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Ripples_(Unsplash).jpg",
+      "uso": "home",
+      "tipo": "Fotografia"
+    },
+    {
+      "id": "05-empty-quarter",
+      "arquivo": "acervo/05-empty-quarter.webp",
+      "titulo": "Deserto em linhas",
+      "autor": "USGS / EROS · Landsat 7",
+      "licenca": "Public Domain (declarado na página do item)",
+      "fonte": "https://www.usgs.gov/media/images/empty-quarter",
+      "uso": "home",
+      "tipo": "Imagem Landsat / cores de sensoriamento remoto"
+    },
+    {
+      "id": "06-namib-desert",
+      "arquivo": "acervo/06-namib-desert.webp",
+      "titulo": "Dunas do Namibe",
+      "autor": "USGS / EROS · Landsat 7",
+      "licenca": "Public Domain (declarado na página do item)",
+      "fonte": "https://www.usgs.gov/media/images/namib-desert",
+      "uso": "home",
+      "tipo": "Imagem Landsat / cores de sensoriamento remoto"
+    },
+    {
+      "id": "07-icelandic-tiger",
+      "arquivo": "acervo/07-icelandic-tiger.webp",
+      "titulo": "Relevo e contraste",
+      "autor": "USGS / EROS · Landsat 7",
+      "licenca": "Public Domain (declarado na página do item)",
+      "fonte": "https://www.usgs.gov/media/images/icelandic-tiger",
+      "uso": "home",
+      "tipo": "Imagem Landsat / cores de sensoriamento remoto"
+    },
+    {
+      "id": "08-azurite-and-malachite",
+      "arquivo": "acervo/08-azurite-and-malachite.webp",
+      "titulo": "Azurita e malaquita",
+      "autor": "Carlin J. Green / USGS",
+      "licenca": "Public Domain (declarado na página do item)",
+      "fonte": "https://www.usgs.gov/media/images/azurite-and-malachite",
+      "uso": "home",
+      "tipo": "Fotografia de mineral"
+    },
+    {
+      "id": "09-klee",
+      "arquivo": "acervo/09-klee.webp",
+      "titulo": "Jardins e geometria",
+      "autor": "Paul Klee",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Temple_Gardens,_1920_-_Paul_Klee,_MET_DT1372.jpg",
+      "uso": "home",
+      "tipo": "Obra de arquivo"
+    },
+    {
+      "id": "10-marey",
+      "arquivo": "acervo/10-marey.webp",
+      "titulo": "Ritmo em sequência",
+      "autor": "Étienne Jules Marey",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:%C3%89tienne_Jules_Marey,_Chronophotograph_of_a_Man_on_a_Bicycle,_c._1885-1890,_NGA_125658.jpg",
+      "uso": "home",
+      "tipo": "Fotografia de arquivo"
+    },
+    {
+      "id": "11-onda",
+      "arquivo": "acervo/11-onda.webp",
+      "titulo": "Onda e luz",
+      "autor": "Gustave Le Gray",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:-The_Great_Wave,_S%C3%A8te-_MET_DT1167.jpg",
+      "uso": "home",
+      "tipo": "Fotografia de arquivo"
+    },
+    {
+      "id": "12-mar",
+      "arquivo": "acervo/12-mar.webp",
+      "titulo": "Luz pintada sobre o mar",
+      "autor": "John Singer Sargent",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sunset_at_Sea_MET_DT235919.jpg",
+      "uso": "home",
+      "tipo": "Obra de arquivo"
     }
   ],
   "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 baixadas depois, numa nova tentativa, após limite temporário do Wikimedia)",

@@ -36,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="pt-BR"
       className="h-full antialiased"
     >
-      <head><link rel="preload" href="/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
+      <head><link rel="preload" href="/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/syntropic/v5-editorial/instrument-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
       <body className="min-h-full">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados) }} />
         <div className="s-progresso" aria-hidden />

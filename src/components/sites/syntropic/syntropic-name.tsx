@@ -59,7 +59,7 @@ export function SyntropicName({ mode, className = "", dark, esquerda = false }: 
     <span
       ref={boxRef} aria-hidden data-mode={mode} data-ready={ready || undefined}
       className={`s-name relative inline-flex whitespace-pre ${full ? "is-full" : "is-mark"} ${className}`}
-      style={{ visibility: geo ? undefined : "hidden", color: ink }}
+      style={{ visibility: geo || full ? undefined : "hidden", color: ink }}
     >
       <span ref={sRef} className="s-name-move inline-block" style={{ transform: `translateX(${full ? 0 : geo?.sShift ?? 0}px)` }}>{NAME[0]}</span>
       {chars.map((ch, i) => (
