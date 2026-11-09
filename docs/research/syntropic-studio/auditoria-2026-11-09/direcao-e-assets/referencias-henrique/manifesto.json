@@ -1,0 +1,79 @@
+[
+  {
+    "arquivo": "01-referencia.jpeg",
+    "nomeOriginal": "download (6).jpeg",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "2e840f335b6716a3a3691c5b00f6e039ebf98d4ac52ab6f3f1d9c90b7fb260f6"
+  },
+  {
+    "arquivo": "02-referencia.jpeg",
+    "nomeOriginal": "download (5).jpeg",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "9c4c7fc5b2a33c233dc2f33059df740991f7cd0ee6695be7e094606bd4f42da1"
+  },
+  {
+    "arquivo": "03-referencia.jpeg",
+    "nomeOriginal": "download (4).jpeg",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "fe0ec04028f0e5f6f4cc9428b7ea3520ae851c0a0a5ba9adf90acb81a2b29fa6"
+  },
+  {
+    "arquivo": "04-referencia.jpeg",
+    "nomeOriginal": "download (3).jpeg",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "81cc310e73f981c7d81377ae9a219a526dcc280eddb804a516df3539f5e3d990"
+  },
+  {
+    "arquivo": "05-referencia.jpeg",
+    "nomeOriginal": "download (2).jpeg",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "ea7e32d0d9bbec7ddd7571df22ca3d331d2c4b27a696d3821dfa0771ad39303a"
+  },
+  {
+    "arquivo": "06-referencia.jpeg",
+    "nomeOriginal": "download (1).jpeg",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "d78639e611355ee6e7758211dc83b8c1c218a2e412685640367ed8e4af9d00c5"
+  },
+  {
+    "arquivo": "07-referencia.jpeg",
+    "nomeOriginal": "download.jpeg",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "6d03019c23a751bfb1433fed70cf6b709615a0183555b73c7d6bd993be655b0c"
+  },
+  {
+    "arquivo": "08-referencia.webp",
+    "nomeOriginal": "anthropic-just-gave-claude-their-equivalent-of-gpts-v0-FTylOh5f-brlf9p9QE49TPQn7_IUk1MwGWdkqwgPWwo.webp",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "dc744ede034f209109e6acab5c08850cfdab868eff8f5fbe39dbb998c618686d"
+  },
+  {
+    "arquivo": "09-referencia.jpg",
+    "nomeOriginal": "capas_anthropic-claude-4-1060x596.jpg",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "19275a03e29ea79fba9b081a8015f203e5a6a4b0114fdf1d7111448d6198fbaa"
+  },
+  {
+    "arquivo": "10-referencia.jpg",
+    "nomeOriginal": "69a0a5d420f1bfed4ea7efbd_what-is-claude-ai-3616144407135393.jpg",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "13477096bc02073637f478567d5ed22ef67ebc9af507c5822a8d51d18eb4575a"
+  },
+  {
+    "arquivo": "11-referencia.webp",
+    "nomeOriginal": "6840915_4060_2.webp",
+    "origem": "Anexo enviado por Henrique em 09/11/2026",
+    "uso": "Somente referência visual interna; não integrar à aplicação",
+    "sha256": "7fbd31324a9d48a5e29d21c7150a2eef8b119c361adc0c39324ac763e60276f4"
+  }
+]

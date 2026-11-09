@@ -7,7 +7,7 @@ Leia nesta ordem:
 1. [PLANO-PARA-HOJE.md](PLANO-PARA-HOJE.md): decisões, prioridades, estimativa de trabalho e definição de pronto.
 2. [DIRECAO-VISUAL-E-MOTION.md](DIRECAO-VISUAL-E-MOTION.md): aplicação da referência, movimentos e limites.
 3. [CURADORIA.md](CURADORIA.md): 12 imagens, combinações e usos; [prancha de seleção](CURADORIA.jpg).
-4. [ILUSTRACOES.md](ILUSTRACOES.md): acesso à v6, linguagem do futuro pack e estado do teste.
+4. [TRACO-EDITORIAL-REFERENCIAS-DO-HENRIQUE.md](TRACO-EDITORIAL-REFERENCIAS-DO-HENRIQUE.md): direção de traço atualizada com os 11 anexos; tem prioridade para os desenhos. [ILUSTRACOES.md](ILUSTRACOES.md) preserva o contexto da v6 e do primeiro teste.
 5. [skills/LEIA-ME.md](skills/LEIA-ME.md): quatro skills completas para o Claude, com seus arquivos de apoio.
 
 ## O que está entregue
@@ -18,7 +18,7 @@ Leia nesta ordem:
 - Plano de conclusão, especificação de movimento e um briefing de continuidade pronto para o Claude.
 - Quatro skills locais copiadas integralmente, com procedência. Não é necessário instalar uma biblioteca de animação para usar suas orientações.
 
-**Uma única ilustração foi gerada como teste privado e mostrada no chat. Ela não está neste pacote nem foi publicada no site.** O pack completo de desenhos ainda não foi produzido: o pedido foi testar uma imagem antes.
+**Foram mostradas duas amostras privadas no chat, uma por rodada:** a primeira de mãos trocando uma folha e a revisão com uma mão organizando papéis, após os anexos. Nenhuma delas está neste pacote ou foi publicada no site. O pack completo ainda não foi produzido.
 
 ## Instrução curta para o Claude
 

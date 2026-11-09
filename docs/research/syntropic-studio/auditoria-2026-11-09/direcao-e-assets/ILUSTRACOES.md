@@ -1,5 +1,7 @@
 # Ilustração de traço: v6 e próximo pack
 
+**Atualização:** para o traço, consulte primeiro [as referências novas do Henrique](TRACO-EDITORIAL-REFERENCIAS-DO-HENRIQUE.md). Este documento registra o contexto inicial.
+
 ## O que foi localizado
 
 Existe acesso local aos arquivos `contexto/marca/ilustracao-v3/v6/pessoa-pensando-v6.png` e `.svg`, no repositório corporativo `syntropic-studio`, além das notas de traço e storyboard. As notas deixam claro que a v6 reproduz uma referência para estudo. Sua utilidade nesta tarefa é a qualidade de linha, não reutilizar a mesma figura na marca.

@@ -31,7 +31,7 @@ O canvas, os fundos e as URLs de textura foram registrados para identificar o me
 
 ## Ilustração privada
 
-Uma imagem de teste foi gerada pelo recurso integrado de imagem e exibida no chat. Não está no pacote. Não há pack final de desenhos ou animações aprovado nesta entrega. O documento de ilustração descreve a continuação proposta.
+Foram geradas duas amostras privadas em rodadas distintas: a primeira de mãos trocando uma folha; a segunda de uma mão organizando papéis, depois das 11 referências anexadas. Ambas foram exibidas no chat e estão fora do pacote. Não há pack final de desenhos ou animações aprovado nesta entrega. O documento de ilustração descreve a continuação proposta.
 
 ## Skills
 
