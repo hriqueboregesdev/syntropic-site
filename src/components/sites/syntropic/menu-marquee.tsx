@@ -54,7 +54,7 @@ export function MenuMarquee() {
   }, []);
 
   return (
-    <section className="absolute inset-y-0 left-[var(--grid-margin)] hidden w-[calc(50%-var(--grid-margin))] overflow-hidden md:block" aria-label="Latest news">
+    <section className="absolute inset-y-0 left-[var(--grid-margin)] hidden w-[calc(50%-var(--grid-margin))] overflow-hidden md:block" aria-label="Destaques do estúdio">
       <div ref={trackRef} className="will-change-transform">
         {[0, 1, 2].map((copyIndex) => (
           <div key={copyIndex} ref={copyIndex === 0 ? copyRef : undefined} className="flex flex-col" style={{ gap: GAP, paddingBottom: GAP }}>

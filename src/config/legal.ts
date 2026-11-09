@@ -11,7 +11,7 @@ const CONTATO = "contato@syntropicstudio.com.br";
 export const privacidade: DocumentoLegal = {
   titulo: "Política de privacidade",
   apoio: "Quais dados tratamos quando você visita o site ou fala com a gente, por quê, por quanto tempo e quais são os seus direitos.",
-  atualizado: "8 de novembro de 2026",
+  atualizado: "9 de novembro de 2026",
   secoes: [
     { titulo: "Quem somos", paragrafos: [
       "Syntropic Studio, estúdio de design e tecnologia com sede em Passos, Minas Gerais, Brasil. Somos os controladores dos dados tratados neste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).",
@@ -24,7 +24,7 @@ export const privacidade: DocumentoLegal = {
       "Não vendemos dados pessoais, não usamos rastreadores de publicidade e não tomamos decisões automatizadas sobre você.",
     ] },
     { titulo: "Cookies", paragrafos: [
-      "Este site não usa cookies. O único registro guardado no seu navegador é uma marcação temporária para a abertura animada não se repetir durante a mesma visita; ela some quando você fecha a aba.",
+      "Este site não usa cookies e não guarda registros no seu navegador.",
     ] },
     { titulo: "Com quem compartilhamos", paragrafos: [
       "Somente com fornecedores necessários para operar: Cloudflare (hospedagem, segurança e medição agregada de visitas), WhatsApp/Meta (quando você escolhe conversar por lá) e o provedor de e-mail do domínio. Alguns ficam fora do Brasil; nesses casos a transferência segue as garantias do art. 33 da LGPD.",
