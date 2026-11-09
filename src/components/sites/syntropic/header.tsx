@@ -3,39 +3,38 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SiteLink } from "./site-link";
+import { ChevronDown, External, Menu } from "./icons";
 import { MenuOverlay } from "./menu-overlay";
 import { SyntropicName, type SyntropicNameMode } from "./syntropic-name";
 import { home, navGroups, newsLink, type NavGroup } from "@/config/links";
 
-/** Item do topo com folha que desce em toda a largura. `instantaneo`: trocando de um item aberto para outro, sem repetir a entrada. */
-function NavMenu({ group, open, instantaneo, onToggle, onClose, onHover, decorative }: { group: NavGroup; open: boolean; instantaneo: boolean; onToggle: () => void; onClose: () => void; onHover: (dentro: boolean) => void; decorative?: boolean }) {
+function NavMenu({ group, open, onToggle, onClose, onHover, decorative }: { group: NavGroup; open: boolean; onToggle: () => void; onClose: () => void; onHover: (dentro: boolean) => void; decorative?: boolean }) {
   const panelId = `nav-panel-${group.id}`;
-  const inicial = group.imagem ? [group.imagem] : [];
-  const [vistas, setVistas] = useState(inicial);
   const [foco, setFoco] = useState<string | undefined>();
-  const atual = foco ?? group.imagem;
-  const verImagem = (img?: string) => { setFoco(img); if (img) setVistas((v) => (v.includes(img) ? v : [...v, img])); };
+  const imagem = foco ?? group.imagem;
+  const duasColunas = group.items.length > 4;
   return (
-    <div className="flex h-[84px] items-center" onPointerEnter={(e) => { if (e.pointerType === "mouse") onHover(true); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") onHover(false); }}>
-      <button type="button" className="s-nav" tabIndex={decorative ? -1 : undefined} aria-expanded={open} aria-controls={decorative ? undefined : panelId} onClick={onToggle}>{group.label}</button>
+    <div className="relative" onPointerEnter={(e) => { if (e.pointerType === "mouse") onHover(true); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") onHover(false); }}>
+      <button type="button" className="a-pill" tabIndex={decorative ? -1 : undefined} aria-expanded={open} aria-controls={decorative ? undefined : panelId} onClick={onToggle}>
+        {group.label}
+        <ChevronDown className={`-ml-1 -mr-[3px] size-5 transition-transform duration-150 ${open ? "rotate-180" : ""}`} />
+      </button>
       {open && !decorative && (
-        <div id={panelId} data-instantaneo={instantaneo || undefined} className="s-folha absolute inset-x-0 top-[84px] z-50">
-          <div className="a-container grid grid-cols-12 gap-x-6">
-            {group.intro && <p className="s-folha-frase col-span-4 py-12">{group.intro}</p>}
-            <ul className={`col-span-5 grid content-start gap-x-6 py-10 ${group.items.length > 4 ? "grid-cols-2" : ""}`}>
+        <div id={panelId} className={`s-painel absolute top-[36px] z-50 grid grid-cols-[minmax(0,1fr)_220px] gap-2 rounded-2xl border border-[var(--color-gray-250)] bg-[var(--s-ivory)] p-2 shadow-[0_12px_40px_rgba(20,20,19,0.10)] ${duasColunas ? "w-[760px]" : "w-[600px]"} ${group.align === "right" ? "right-[-8px] origin-top-right" : "left-[-8px]"}`} onPointerLeave={() => setFoco(undefined)}>
+          <div className="p-2">
+            {group.intro && <p className="max-w-[34em] px-3 pb-3 pt-2 text-[20px] font-medium leading-[1.25] [font-family:var(--s-fonte-titulo)] text-[var(--s-dark)]">{group.intro}</p>}
+            <ul className={`grid gap-0.5 ${duasColunas ? "grid-cols-2" : ""}`}>
               {group.items.map((item) => (
                 <li key={item.id}>
-                  <SiteLink to={item} onClick={onClose} className="s-folha-link" onPointerEnter={() => verImagem(item.img)} onFocus={() => verImagem(item.img)}>
-                    <span className="s-folha-nome">{item.label}</span>
-                    {item.desc && <span className="s-folha-desc">{item.desc}</span>}
+                  <SiteLink to={item} onClick={onClose} className="s-painel-link" onPointerEnter={() => setFoco(item.img)} onFocus={() => setFoco(item.img)}>
+                    <span className="flex items-center gap-1.5 text-[15px] font-semibold leading-5 text-[var(--s-dark)]">{item.label}{item.kind === "externo" && <External />}</span>
+                    {item.desc && <span className="mt-0.5 block text-[13px] leading-[18px] text-[var(--s-texto-2)]">{item.desc}</span>}
                   </SiteLink>
                 </li>
               ))}
             </ul>
-            <div aria-hidden className="relative col-span-3 min-h-[320px] bg-[var(--s-soft-gray)]">
-              {vistas.map((img) => <Image key={img} src={img} alt="" fill sizes="25vw" className="s-mapa-placa object-cover" style={{ opacity: img === atual ? 1 : 0 }} />)}
-            </div>
           </div>
+          {imagem && <div className="relative min-h-[240px] overflow-hidden rounded-xl bg-[var(--s-soft-gray)]"><Image key={imagem} src={imagem} alt="" fill sizes="220px" className="s-peca-troca object-cover" /></div>}
         </div>
       )}
     </div>
@@ -52,12 +51,9 @@ const subscribeMq = (cb: () => void) => {
 };
 const readBucket = (): Bucket => (window.matchMedia(mqNav).matches ? "nav" : window.matchMedia(mqLg).matches ? "lg" : "sm");
 
-/** recolher: o nome vira "S\\" ao rolar em todas as páginas, como na home. */
+/** recolher: o nome vira "S/" ao rolar em todas as páginas, como na home. */
 export function Header({ recolher = true }: { recolher?: boolean } = {}) {
-  const [aberto, setAberto] = useState<{ id: string | null; instantaneo: boolean }>({ id: null, instantaneo: false });
-  const openId = aberto.id;
-  const setOpenId = (id: string | null) => setAberto({ id, instantaneo: false });
-  const abrir = (id: string) => setAberto((cur) => ({ id, instantaneo: cur.id !== null && cur.id !== id }));
+  const [openId, setOpenId] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [faixa, setFaixa] = useState<[number, number] | null>(null);
@@ -99,15 +95,15 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
   const hover = (id: string, dentro: boolean) => {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
-      if (dentro) { porHover.current = true; abrir(id); }
-      else if (porHover.current) setAberto((cur) => (cur.id === id ? { id: null, instantaneo: false } : cur));
+      if (dentro) { setOpenId((cur) => { if (cur !== id) porHover.current = true; return id; }); }
+      else if (porHover.current) setOpenId((cur) => (cur === id ? null : cur));
     }, dentro ? 70 : 180);
   };
   const toggle = (id: string) => {
     window.clearTimeout(timer.current);
     if (openId === id && porHover.current) { porHover.current = false; return; }
     porHover.current = false;
-    if (openId === id) setOpenId(null); else abrir(id);
+    setOpenId((cur) => (cur === id ? null : id));
   };
   const left = navGroups.filter((g) => g.side === "left");
   const right = navGroups.filter((g) => g.side === "right");
@@ -115,20 +111,20 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
   const logoMode: SyntropicNameMode = recolher && bucket === "nav" && scrolled ? "mark" : "full";
 
   const bar = (dark: boolean) => (
-    <nav className="a-container flex h-full items-center justify-between" aria-label={dark ? undefined : "Principal"}>
-      <div className="hidden items-center gap-8 nav:flex">
-        <SiteLink to={newsLink} tabIndex={dark ? -1 : undefined} className="s-nav">{newsLink.label}</SiteLink>
-        {left.map((g) => (<NavMenu key={g.id} group={g} decorative={dark} instantaneo={aberto.instantaneo} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} onHover={(d) => { if (!dark) hover(g.id, d); }} />))}
+    <nav className="a-container relative flex h-full items-center justify-between" aria-label={dark ? undefined : "Principal"}>
+      <div className="hidden items-center gap-2 nav:flex">
+        <SiteLink to={newsLink} tabIndex={dark ? -1 : undefined} className="a-pill">{newsLink.label}</SiteLink>
+        {left.map((g) => (<NavMenu key={g.id} group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} onHover={(d) => { if (!dark) hover(g.id, d); }} />))}
       </div>
       <SiteLink to={home} tabIndex={dark ? -1 : undefined} aria-label="Syntropic Studio, início" data-logo="syntropic" className="max-lg:-my-2 max-lg:py-2 nav:absolute nav:left-1/2 nav:top-1/2 nav:-translate-x-1/2 nav:-translate-y-1/2">
         {/* as duas variantes saem no HTML e o CSS escolhe: antes da hidratação o nome completo não estoura 360 px */}
-        {/* celular/tablet: nome inteiro à esquerda que recolhe em "S\\" ao rolar, como no computador */}
+        {/* celular/tablet: nome inteiro à esquerda que recolhe em "S/" ao rolar, como no computador */}
         <span className="flex h-10 items-center lg:hidden"><SyntropicName mode={recolher && scrolled ? "mark" : "full"} esquerda dark={dark} /></span>
         <span className="hidden h-6 items-center lg:flex"><SyntropicName mode={logoMode} dark={dark} /></span>
       </SiteLink>
-      <div className="flex items-center gap-8">
-        {right.map((g) => (<div key={g.id} className="hidden nav:block"><NavMenu group={g} decorative={dark} instantaneo={aberto.instantaneo} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} onHover={(d) => { if (!dark) hover(g.id, d); }} /></div>))}
-        <button ref={dark ? undefined : menuBtnRef} type="button" tabIndex={dark ? -1 : undefined} aria-label="Abrir menu" aria-expanded={menuOpen} aria-haspopup="dialog" className="s-nav" onClick={() => { setOpenId(null); setMenuOpen(true); }}>Menu</button>
+      <div className="flex items-center gap-2">
+        {right.map((g) => (<div key={g.id} className="hidden nav:block"><NavMenu group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} onHover={(d) => { if (!dark) hover(g.id, d); }} /></div>))}
+        <button ref={dark ? undefined : menuBtnRef} type="button" tabIndex={dark ? -1 : undefined} aria-label="Abrir menu" aria-expanded={menuOpen} aria-haspopup="dialog" className="a-pill !size-10 !justify-center !p-0 sm:!size-7" onClick={() => { setOpenId(null); setMenuOpen(true); }}><Menu className="size-5" /></button>
       </div>
     </nav>
   );

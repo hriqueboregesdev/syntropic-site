@@ -309,55 +309,69 @@ export function Compromissos({ rotulo, titulo, itens }: { rotulo: string; titulo
   );
 }
 
-function Colunas({ quando, entrega }: { quando?: string[]; entrega: string[] }) {
-  return (
-    <dl className={`mt-8 grid gap-6 ${quando ? "sm:grid-cols-2" : ""}`}>
-      {quando && <div><dt className="s-pg-rotulo">Quando faz sentido</dt><dd className="mt-2"><ul className="s-pg-lista">{quando.map((x) => <li key={x}>{x}</li>)}</ul></dd></div>}
-      <div><dt className="s-pg-rotulo">O que entregamos</dt><dd className="mt-2"><ul className="s-pg-lista">{entrega.map((x) => <li key={x}>{x}</li>)}</ul></dd></div>
-    </dl>
-  );
-}
-
 /** Frentes do estúdio em linhas alternadas, abertas pela pergunta que cada uma responde. */
-export function Frentes({ rotulo, itens }: { rotulo: string; itens: Frente[] }) {
+/** Prancha grande de Serviços: abre aos poucos conforme a rolagem chega nela. */
+function Prancha({ src, legenda }: { src: string; legenda: string }) {
   return (
-    <section className="pb-16 md:pb-24">
-      <div className="a-container">
-        <p className="s-pg-rotulo border-t border-[var(--color-gray-250)] pt-6">{rotulo}</p>
-        <div className="mt-10 grid gap-20 md:gap-32">
-          {itens.map((f, i) => (
-            <article key={f.id} id={f.id} data-acento={["#D97757", "#6A9BCC", "#788C5D"][i % 3]} className="grid scroll-mt-28 gap-8 md:grid-cols-12 md:items-start md:gap-4">
-              <div className={`md:sticky md:top-28 md:col-span-6 ${i % 2 ? "md:col-start-7 md:row-start-1" : ""}`}><ImagemEd src={f.imagem} legenda={f.legenda} /></div>
-              <div className={`md:col-span-5 ${i % 2 ? "md:col-start-1 md:row-start-1" : "md:col-start-8"}`}>
-                <p className="s-etiqueta-card">{f.nome}</p>
-                <h2 className="s-pergunta mt-3">{f.pergunta}</h2>
-                <p className="s-pg-texto mt-4 !text-[17px]">{f.texto}</p>
-                <Colunas quando={f.quando} entrega={f.entrega} />
-              </div>
-            </article>
-          ))}
-        </div>
+    <figure>
+      <div className="s-prancha relative aspect-[16/10] bg-[var(--s-soft-gray)]">
+        <Image src={src} alt="" fill sizes="(min-width: 768px) 58vw, 92vw" className="object-cover" />
       </div>
-    </section>
+      <figcaption className="s-legenda-ed">{legenda}</figcaption>
+    </figure>
   );
 }
 
-export function FrentesApoio({ rotulo, itens }: { rotulo: string; itens: Frente[] }) {
+function ListaServico({ titulo, itens, serifa }: { titulo: string; itens: string[]; serifa?: boolean }) {
   return (
-    <section className="pb-16 md:pb-24">
-      <div className="a-container">
-        <p className="s-pg-rotulo border-t border-[var(--color-gray-250)] pt-6">{rotulo}</p>
-        <div className="mt-8 grid gap-x-4 gap-y-14 md:grid-cols-2">
-          {itens.map((f) => (
-            <article key={f.id} id={f.id} className="scroll-mt-28">
-              <ImagemEd src={f.imagem} legenda={f.legenda} aspecto="aspect-[16/10]" />
-              <p className="s-etiqueta-card mt-6 block">{f.nome}</p>
-              <h2 className="s-pg-fecho mt-2">{f.pergunta}</h2>
+    <div>
+      <h3 className="s-servico-titulo">{titulo}</h3>
+      <ul className={`mt-3 ${serifa ? "s-servico-casos" : "s-servico-entregas"}`}>{itens.map((x) => <li key={x}>{x}</li>)}</ul>
+    </div>
+  );
+}
+
+/** As três perguntas de Serviços. A página é organizada por elas: pergunta, resposta, prancha, situações e entregas. */
+export function Frentes({ itens }: { itens: Frente[] }) {
+  return (
+    <div className="a-container">
+      {itens.map((f) => (
+        <article key={f.id} id={f.id} className="s-servico scroll-mt-28">
+          <p className="s-servico-titulo">{f.nome}</p>
+          <h2 className="s-servico-pergunta mt-3">{f.pergunta}</h2>
+          <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:gap-x-6">
+            <p className="s-pg-apoio self-start md:sticky md:top-28 md:col-span-4">{f.texto}</p>
+            <div className="md:col-span-7 md:col-start-6">
+              <Prancha src={f.imagem} legenda={f.legenda} />
+              <div className="mt-10 grid gap-10 sm:grid-cols-7 sm:gap-x-6 md:mt-14">
+                {f.quando && <div className="sm:col-span-4"><ListaServico titulo="Quando faz sentido" itens={f.quando} serifa /></div>}
+                <div className="sm:col-span-3"><ListaServico titulo="O que entregamos" itens={f.entrega} /></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/** O que sustenta as três frentes: linhas mais discretas, para não competir com as perguntas. */
+export function FrentesApoio({ titulo, itens }: { titulo: string; itens: Frente[] }) {
+  return (
+    <section className="a-container pb-16 pt-16 md:pb-24 md:pt-24">
+      <h2 className="s-pg-frase max-w-[16em] border-t border-[var(--color-gray-250)] pt-10 md:pt-14">{titulo}</h2>
+      <div className="mt-10 md:mt-16">
+        {itens.map((f) => (
+          <article key={f.id} id={f.id} className="grid scroll-mt-28 gap-6 border-t border-[var(--color-gray-250)] py-8 md:grid-cols-12 md:gap-x-6 md:py-10">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-[var(--s-soft-gray)] md:col-span-3"><Image src={f.imagem} alt="" fill sizes="(min-width: 768px) 24vw, 92vw" className="object-cover" /></div>
+            <div className="md:col-span-5">
+              <p className="s-servico-titulo">{f.nome}</p>
+              <h3 className="s-pg-fecho mt-2">{f.pergunta}</h3>
               <p className="s-pg-texto mt-3 max-w-[48ch] !text-[17px]">{f.texto}</p>
-              <Colunas entrega={f.entrega} />
-            </article>
-          ))}
-        </div>
+            </div>
+            <div className="md:col-span-3 md:col-start-10"><ListaServico titulo="O que entregamos" itens={f.entrega} /></div>
+          </article>
+        ))}
       </div>
     </section>
   );

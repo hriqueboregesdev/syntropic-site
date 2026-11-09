@@ -56,7 +56,6 @@ export const servicos = {
   titulo: "Construímos a forma como empresas aparecem, operam e crescem.",
   apoio: "Em vez de vender peças soltas, começamos pela pergunta que o seu negócio precisa responder e desenhamos a solução inteira a partir dela.",
   cta: "Falar com o estúdio",
-  rotulo: "Três frentes principais",
   frentes: [
     { id: "presenca", nome: "Presença", pergunta: "Como a sua empresa é vista?", texto: "Antes de qualquer conversa, alguém já formou uma opinião sobre você. Trabalhamos para que essa primeira impressão diga a verdade sobre o seu negócio e faça a pessoa querer continuar.", imagem: `${G}/lente-farol.jpg`, legenda: "Corte de uma lente de farol, feita para ser vista de muito longe.",
       quando: ["A empresa cresceu e a imagem ficou para trás", "Quem chega não entende o que vocês fazem", "O cliente compara só pelo preço"],
