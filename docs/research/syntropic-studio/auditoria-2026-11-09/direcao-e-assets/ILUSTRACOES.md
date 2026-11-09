@@ -1,5 +1,7 @@
 # Ilustração de traço: v6 e próximo pack
 
+> **REPROVADO / HISTÓRICO.** Henrique rejeitou as amostras de mão e papel em 09/11/2026. Não usar, vetorizar, animar ou continuar o pack com base neste documento. Leia [STATUS-ILUSTRACOES.md](STATUS-ILUSTRACOES.md).
+
 **Atualização:** para o traço, consulte primeiro [as referências novas do Henrique](TRACO-EDITORIAL-REFERENCIAS-DO-HENRIQUE.md). Este documento registra o contexto inicial.
 
 ## O que foi localizado

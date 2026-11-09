@@ -15,6 +15,8 @@ Pacote de pesquisa da versão publicada em **syntropicstudio.com.br**, preparado
 
 ## Complemento de direção e imagens
 
+**Atualização: as ilustrações geradas foram reprovadas pelo Henrique. Não usar nem continuar o pack dessas tentativas.** [Status para o Claude](direcao-e-assets/STATUS-ILUSTRACOES.md). Nenhuma imagem gerada foi adicionada ao repositório.
+
 Henrique indicou a hero de Claude Opus 5.5 como referência específica. O [novo briefing](direcao-e-assets/LEIA-PRIMEIRO.md) tem prioridade para a direção visual: plano para hoje, 12 imagens/24 WebPs, motion e quatro skills para o Claude. As amostras de traço permaneceram privadas no chat. A direção de ilustração foi refinada com as 11 referências enviadas pelo Henrique; veja o novo briefing no complemento.
 
 ## Estado das versões

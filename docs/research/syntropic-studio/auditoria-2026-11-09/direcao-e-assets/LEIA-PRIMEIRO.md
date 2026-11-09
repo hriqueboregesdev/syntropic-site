@@ -2,12 +2,14 @@
 
 Henrique pediu uma direção mais precisa, novas imagens editoriais e movimento suave. **A referência visual prioritária agora é a hero de [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)**, indicada por ele durante esta pesquisa. Este complemento orienta a implementação a partir da auditoria, sem substituir a revisão das alterações locais já em andamento.
 
+**Ilustrações geradas reprovadas pelo Henrique.** Não usar as amostras, não reconstruí-las e não continuar o pack a partir dos briefings anteriores. Leia primeiro [STATUS-ILUSTRACOES.md](STATUS-ILUSTRACOES.md). As imagens de acervo são uma entrega separada.
+
 Leia nesta ordem:
 
 1. [PLANO-PARA-HOJE.md](PLANO-PARA-HOJE.md): decisões, prioridades, estimativa de trabalho e definição de pronto.
 2. [DIRECAO-VISUAL-E-MOTION.md](DIRECAO-VISUAL-E-MOTION.md): aplicação da referência, movimentos e limites.
 3. [CURADORIA.md](CURADORIA.md): 12 imagens, combinações e usos; [prancha de seleção](CURADORIA.jpg).
-4. [TRACO-EDITORIAL-REFERENCIAS-DO-HENRIQUE.md](TRACO-EDITORIAL-REFERENCIAS-DO-HENRIQUE.md): direção de traço atualizada com os 11 anexos; tem prioridade para os desenhos. [ILUSTRACOES.md](ILUSTRACOES.md) preserva o contexto da v6 e do primeiro teste.
+4. [TRACO-EDITORIAL-REFERENCIAS-DO-HENRIQUE.md](TRACO-EDITORIAL-REFERENCIAS-DO-HENRIQUE.md): histórico de direção de traço com os 11 anexos, agora subordinado ao status de reprovação. [ILUSTRACOES.md](ILUSTRACOES.md) preserva o contexto da v6 e do primeiro teste.
 5. [skills/LEIA-ME.md](skills/LEIA-ME.md): quatro skills completas para o Claude, com seus arquivos de apoio.
 
 ## O que está entregue

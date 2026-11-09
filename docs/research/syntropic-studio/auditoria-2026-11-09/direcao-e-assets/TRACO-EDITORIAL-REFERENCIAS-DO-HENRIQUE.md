@@ -1,5 +1,7 @@
 # Traço editorial — ajuste com as referências do Henrique
 
+> **REPROVADO / HISTÓRICO.** Henrique rejeitou as amostras de mão e papel em 09/11/2026. Não usar, vetorizar, animar ou continuar o pack com base neste documento. Leia [STATUS-ILUSTRACOES.md](STATUS-ILUSTRACOES.md).
+
 **Atualização de 09/11/2026.** Este documento refina a direção de ilustração a partir das 11 imagens anexadas pelo Henrique e do pedido para aproveitar somente o que faz sentido no prompt sugerido pelo Google. Para desenhos, tem prioridade sobre formulações genéricas do briefing anterior. A referência de fotografia/hero continua sendo Opus 5.5.
 
 ## O que as referências mostram
