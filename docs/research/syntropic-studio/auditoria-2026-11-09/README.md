@@ -13,6 +13,10 @@ Pacote de pesquisa da versão publicada em **syntropicstudio.com.br**, preparado
 
 **Comece pelo relatório e pelo handoff.** As recomendações não foram implementadas nem publicadas. O pacote de auditoria deve permanecer separado das mudanças de aplicação já em andamento.
 
+## Complemento de direção e imagens
+
+Henrique indicou a hero de Claude Opus 5.5 como referência específica. O [novo briefing](direcao-e-assets/LEIA-PRIMEIRO.md) tem prioridade para a direção visual: plano para hoje, 12 imagens/24 WebPs, motion e quatro skills para o Claude. A única imagem de traço gerada nesta rodada permaneceu privada no chat.
+
 ## Estado das versões
 
 - Repositório do site identificado pelo README/contexto corporativo: `hriqueboregesdev/anthropic-com-reconstrucao-interface-local`.

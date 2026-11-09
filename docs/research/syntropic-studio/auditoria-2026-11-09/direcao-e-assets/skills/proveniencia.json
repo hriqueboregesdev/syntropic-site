@@ -1,0 +1,38 @@
+[
+  {
+    "skill": "animate",
+    "file": "SKILL.md",
+    "source": "/home/henrique/.agents/skills/animate/SKILL.md",
+    "sha256": "39138996033e0dbe53e73217514116eaeca774bae84a0687c80d445a4e0cc3a6"
+  },
+  {
+    "skill": "animate",
+    "file": "RECIPES.md",
+    "source": "/home/henrique/.agents/skills/animate/RECIPES.md",
+    "sha256": "21ff63d84391db8d96ecdf9170095f55a42c836ccc36fd3269c4772bab031ba2"
+  },
+  {
+    "skill": "emil-design-eng",
+    "file": "SKILL.md",
+    "source": "/home/henrique/.agents/skills/emil-design-eng/SKILL.md",
+    "sha256": "965cc3108047a1f68e504977ae7816c66115b202a32e7509c0b8305314839c54"
+  },
+  {
+    "skill": "animation-performance",
+    "file": "SKILL.md",
+    "source": "/home/henrique/.agents/skills/animation-performance/SKILL.md",
+    "sha256": "6c60f45ab416ff3f7d7765a5427beead77fab0d82487fe610d2a298397558d0a"
+  },
+  {
+    "skill": "review-animations",
+    "file": "SKILL.md",
+    "source": "/home/henrique/.agents/skills/review-animations/SKILL.md",
+    "sha256": "5f9fb98b69cace7107af8b393a4196fd42fa42d98bce0e5afc1f866ff3b8a41c"
+  },
+  {
+    "skill": "review-animations",
+    "file": "STANDARDS.md",
+    "source": "/home/henrique/.agents/skills/review-animations/STANDARDS.md",
+    "sha256": "8f5fe3f5a04537556dd4e6a37f7a8d6f616d840eb80f2f68b5b594febb170657"
+  }
+]

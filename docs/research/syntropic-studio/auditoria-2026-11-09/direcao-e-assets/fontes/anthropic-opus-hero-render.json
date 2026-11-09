@@ -1,0 +1,58 @@
+{
+  "logs": [],
+  "canvas": [
+    "<canvas id=\"lh-gl\" aria-hidden=\"true\" width=\"1425\" height=\"1000\" style=\"width: 1425px; height: 1000px;\"></canvas>"
+  ],
+  "backgrounds": [
+    {
+      "tag": "DIV",
+      "cls": "sl-shade",
+      "bg": "radial-gradient(60% 38% at 50% 34%, rgba(14, 12, 10, 0.3), rgba(14, 12, 10, 0) 70%), radial-gradient(38% 30% at 22% 62%, rgba(14, 12, 10, 0.22), rgba(14, 12, 10, 0) 72%), radial-gradient(42% 32% at 78% 58%, rgba(14, 12, 10, 0.2), rgba(14, 12, 10, 0) 72%), linear-gradient(rgba(14, 12, 10, 0) 0%, rgba(14, 12, 10, 0.14) 30%, rgba(14, 12, 10, 0.3) 100%)"
+    },
+    {
+      "tag": "DIV",
+      "cls": "_1oJwFW_veil _1oJwFW_veil-left",
+      "bg": "linear-gradient(to right, rgb(250, 249, 245), rgba(0, 0, 0, 0))"
+    },
+    {
+      "tag": "DIV",
+      "cls": "_1oJwFW_veil _1oJwFW_veil-right",
+      "bg": "linear-gradient(to left, rgb(250, 249, 245), rgba(0, 0, 0, 0))"
+    },
+    {
+      "tag": "DIV",
+      "cls": "_1oJwFW_veil _1oJwFW_veil-left",
+      "bg": "linear-gradient(to right, rgb(250, 249, 245), rgba(0, 0, 0, 0))"
+    },
+    {
+      "tag": "DIV",
+      "cls": "_1oJwFW_veil _1oJwFW_veil-right",
+      "bg": "linear-gradient(to left, rgb(250, 249, 245), rgba(0, 0, 0, 0))"
+    },
+    {
+      "tag": "DIV",
+      "cls": "_1oJwFW_veil _1oJwFW_veil-left",
+      "bg": "linear-gradient(to right, rgb(250, 249, 245), rgba(0, 0, 0, 0))"
+    },
+    {
+      "tag": "DIV",
+      "cls": "_1oJwFW_veil _1oJwFW_veil-right",
+      "bg": "linear-gradient(to left, rgb(250, 249, 245), rgba(0, 0, 0, 0))"
+    },
+    {
+      "tag": "SECTION",
+      "cls": "_6VYHIa_tusk-prefooter Gc0WKa_prefooter",
+      "bg": "linear-gradient(rgba(0, 0, 0, 0) 96px, rgb(250, 249, 245) 96px)"
+    }
+  ],
+  "resources": [
+    {
+      "name": "https://assets.claude.com/96203a1b150ab472be3efce9248b84bd53c8216d.jpg?w=1920&fm=webp&q=80",
+      "type": "img"
+    },
+    {
+      "name": "https://assets.claude.com/b8cdb5ac122992f7c4111e44af8c72acc78e5617.jpg?w=1920&fm=webp&q=80",
+      "type": "img"
+    }
+  ]
+}
