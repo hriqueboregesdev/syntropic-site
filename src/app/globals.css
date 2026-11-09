@@ -250,7 +250,7 @@ button.a-pill.\!size-7:hover { background: var(--color-gray-200); border-color: 
 .a-header-dark .a-pill { background: var(--color-gray-800); border-color: var(--color-gray-700); color: var(--color-gray-050); }
 .a-header-dark .a-pill:hover, .a-header-dark .a-pill[aria-expanded="true"] { background: var(--color-gray-050); border-color: var(--color-gray-050); color: var(--color-gray-950); }
 /* nome Syntropic (substitui a animação do wordmark do original): letras entram cinza → escuras em cascata */
-.s-name { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: 23px; letter-spacing: -.012em; line-height: 1; white-space: nowrap; }
+.s-name { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: 28px; letter-spacing: -.012em; line-height: 1; white-space: nowrap; }
 /* tempos do vídeo 1 (12 fps): recolher = letras somem em ~120ms enquanto S e "/" se juntam em ~350ms;
    abrir = S e "/" se afastam primeiro (350ms) e as letras voltam depois (atraso 200ms), cinza → escuras */
 @media (prefers-reduced-motion: no-preference) {
@@ -446,3 +446,9 @@ header { view-transition-name: topo; }
     .s-palco-texto { animation: s-palco-texto-entra linear both; animation-timeline: --palco; animation-range: cover 26% cover 42%; }
   }
 }
+
+/* ações do topo da home: mesma altura, sem competir com o título */
+.s-botao-contorno { display: inline-flex; align-items: center; padding-inline: 20px; border: 1px solid var(--color-gray-400); border-radius: 999px; color: var(--s-dark); font-weight: 680; font-stretch: 96%; font-size: 15px; transition: background-color .15s ease, border-color .15s ease; }
+.s-botao-contorno:hover { background: var(--s-soft-gray); border-color: var(--s-dark); }
+.s-botao-contorno:focus-visible { outline: 2px solid var(--s-dark); outline-offset: 3px; }
+.s-hero-acao { height: 44px; }
