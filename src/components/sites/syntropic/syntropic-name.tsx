@@ -51,7 +51,7 @@ export function SyntropicName({ mode, className = "", dark, esquerda = false }: 
   const ink = dark ? "var(--color-gray-050)" : "var(--color-gray-950)";
   const ghost = dark ? "var(--color-gray-600)" : "var(--color-gray-400)";
   if (mode === "mark-left") {
-    return <span aria-hidden className={`s-name ${className}`} style={{ color: ink }}>S<span className="s-name-barra inline-block" style={{ marginLeft: SLASH_GAP }}>/</span></span>;
+    return <span aria-hidden className={`s-name ${className}`} style={{ color: ink }}>S<span style={{ marginLeft: SLASH_GAP }}>/</span></span>;
   }
   const full = mode === "full";
   const chars = NAME.slice(1).split("");
@@ -72,7 +72,7 @@ export function SyntropicName({ mode, className = "", dark, esquerda = false }: 
       <span
         ref={slashRef} className="s-name-move s-name-slash absolute left-0 top-0 inline-block"
         style={{ transform: `translateX(${geo ? (full ? geo.slashFull : geo.slashMark) : 0}px)`, opacity: full ? 0 : 1 }}
-      ><span className="s-name-barra inline-block">/</span></span>
+      >/</span>
     </span>
   );
 }

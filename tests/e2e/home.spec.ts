@@ -3,7 +3,6 @@ import { expect, test, type Page } from "@playwright/test";
 const COOKIE_KEY = "syntropic-cookie-choice";
 
 // a abertura de marca (S\ → SYNTROPIC STUDIO) cobre a tela por ~4 s; os testes pulam, exceto o dela
-test.beforeEach(async ({ page }) => { await page.addInitScript(() => Object.assign(window, { __semAbertura: true })); });
 
 async function open(page: Page, url = "/") {
   await page.addInitScript((k) => localStorage.setItem(k, "test"), COOKIE_KEY);
@@ -377,34 +376,8 @@ test.describe("templates", () => {
   });
 });
 
-test.describe("abertura de marca", () => {
-  test("ao entrar, S\\ vira SYNTROPIC STUDIO e entrega a página", async ({ browser }) => {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    const page = await ctx.newPage();
-    await page.goto("/modelos");
-    const abre = page.locator(".s-abre");
-    await expect(abre).toBeVisible();
-    await expect(abre).toHaveText("SYNTROPIC STUDIO");
-    await expect(abre).toHaveCount(0, { timeout: 9000 });
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await ctx.close();
-  });
-
-  test("uma vez por visita: recarregar não repete a abertura", async ({ browser }) => {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    const page = await ctx.newPage();
-    await page.goto("/contato");
-    await expect(page.locator(".s-abre")).toBeVisible();
-    await page.reload();
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator(".s-abre")).toHaveCount(0);
-    await ctx.close();
-  });
-});
-
 test.describe("celular @mobile", () => {
   test("topo com nome inteiro que recolhe ao rolar, botões de toque confortáveis e cards com tela de celular", async ({ page }) => {
-    await page.addInitScript(() => Object.assign(window, { __semAbertura: true }));
     await page.goto("/modelos");
     await expect(page.locator('header [data-logo="syntropic"] .is-full:visible')).toBeVisible();
     const menu = await page.getByRole("button", { name: "Abrir menu" }).boundingBox();

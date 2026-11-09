@@ -400,7 +400,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 
 /* símbolo vivo: a barra do S/ responde à página (variáveis definidas no Header) */
-.s-name-barra { rotate: var(--s-inclina, 0deg); color: var(--s-acento, currentColor); transition: color .6s ease; transform-origin: 50% 55%; }
 
 /* ───────── recursos nativos do navegador ───────── */
 .s-hero-palco { view-timeline: --hero block; }

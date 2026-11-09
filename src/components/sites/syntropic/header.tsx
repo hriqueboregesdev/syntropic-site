@@ -80,34 +80,6 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
-  /* símbolo vivo: a barra respira, inclina com a rolagem, olha para o cursor e assume a cor da seção em que está */
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const raiz = document.documentElement.style;
-    let raf = 0, ultimoY = window.scrollY, vel = 0, cursor = 0, atual = 0, acento = "";
-    const onMove = (e: PointerEvent) => {
-      const logo = document.querySelector("header [data-logo]")?.getBoundingClientRect();
-      if (!logo) return;
-      const dx = e.clientX - (logo.left + logo.width / 2), dy = e.clientY - (logo.top + logo.height / 2);
-      cursor = Math.exp(-(dx * dx + dy * dy) / 90000) * Math.max(-1, Math.min(1, dx / 120)) * 12;
-    };
-    const quadro = (t: number) => {
-      raf = requestAnimationFrame(quadro);
-      if (document.hidden) return;
-      const y = window.scrollY;
-      vel += ((y - ultimoY) - vel) * 0.12; ultimoY = y;
-      const alvo = Math.sin(t / 1400) * 3 + Math.max(-14, Math.min(14, vel * 0.5)) + cursor;
-      atual += (alvo - atual) * 0.1;
-      raiz.setProperty("--s-inclina", `${atual.toFixed(2)}deg`);
-      let novo = "";
-      document.querySelectorAll<HTMLElement>("[data-acento]").forEach((el) => { const r = el.getBoundingClientRect(); if (r.top <= 120 && r.bottom > 120) novo = el.dataset.acento ?? ""; });
-      if (novo !== acento) { acento = novo; if (novo) raiz.setProperty("--s-acento", novo); else raiz.removeProperty("--s-acento"); }
-    };
-    raf = requestAnimationFrame(quadro);
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("pointermove", onMove); };
-  }, []);
-
   useEffect(() => {
     if (!openId) return;
     const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpenId(null); };

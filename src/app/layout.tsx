@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ViewTransition } from "react";
-import { AberturaMarca } from "@/components/sites/syntropic/abertura-marca";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://syntropicstudio.com.br"),
@@ -40,7 +39,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head><link rel="preload" href="/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
       <body className="min-h-full">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados) }} />
-        <AberturaMarca />
         <div className="s-progresso" aria-hidden />
         <ViewTransition default="s-pagina"><div>{children}</div></ViewTransition>
       </body>
