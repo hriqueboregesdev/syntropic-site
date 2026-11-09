@@ -3,18 +3,21 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
 /**
- * Nome no cabeçalho: "SYNTROP\C STUDIO" ↔ "S\". A barra invertida ocupa o lugar do I e fica sempre visível.
+ * Nome no cabeçalho: "SYNTROPIC" ↔ "S\" (Sora Extra Bold, sem serifa).
+ * O I do nome é a própria barra: ao recolher ele se inclina e desliza até o S; ao abrir, volta a ser o I.
  *  - Começa inteiro, sem animação ao carregar.
- *  - Recolher (rolar para baixo): as letras ficam cinza e somem (120ms) enquanto o S e a barra deslizam até formar "S\" (350ms).
- *  - Abrir (rolar para cima): S e barra se afastam primeiro; depois as letras reaparecem, cinza e então escuras.
+ *  - Recolher: as letras ficam cinza e somem (120ms) enquanto o S e o I formam "S\" (350ms).
+ *  - Abrir: S e barra se afastam e o I se endireita; depois as letras reaparecem, cinza e então escuras.
  *  - "mark-left": só "S\" à esquerda.
  * Sem movimento com prefers-reduced-motion.
  */
 export type SyntropicNameMode = "full" | "mark" | "mark-left";
 
 const ANTES = "YNTROP";
-const DEPOIS = "C STUDIO";
-const FOLGA = 1; // px entre o S e a barra no "S\"
+const DEPOIS = "C";
+const INCLINA = "skewX(24deg)";
+const RETO = "skewX(0deg)";
+const FOLGA = 3; // px entre o S e a barra inclinada
 
 type Geo = { sShift: number; barraShift: number };
 
@@ -44,7 +47,7 @@ export function SyntropicName({ mode, className = "", dark, esquerda = false }: 
   const ink = dark ? "var(--color-gray-050)" : "var(--color-gray-950)";
   const ghost = dark ? "var(--color-gray-600)" : "var(--color-gray-400)";
   if (mode === "mark-left") {
-    return <span aria-hidden className={`s-name ${className}`} style={{ color: ink }}>S<span style={{ marginLeft: FOLGA }}>\</span></span>;
+    return <span aria-hidden className={`s-name ${className}`} style={{ color: ink }}>S<span className="inline-block" style={{ marginLeft: FOLGA, transform: INCLINA }}>I</span></span>;
   }
   const full = mode === "full";
   const letras = (texto: string) => [...texto].map((ch, i) => (
@@ -58,7 +61,7 @@ export function SyntropicName({ mode, className = "", dark, esquerda = false }: 
     >
       <span ref={sRef} className="s-name-move inline-block" style={{ transform: `translateX(${full ? 0 : geo?.sShift ?? 0}px)` }}>S</span>
       {letras(ANTES)}
-      <span ref={barraRef} className="s-name-move inline-block" style={{ transform: `translateX(${full ? 0 : geo?.barraShift ?? 0}px)` }}>\</span>
+      <span ref={barraRef} className="s-name-move inline-block" style={{ transform: `translateX(${full ? 0 : geo?.barraShift ?? 0}px) ${full ? RETO : INCLINA}` }}>I</span>
       {letras(DEPOIS)}
     </span>
   );

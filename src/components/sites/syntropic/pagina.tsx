@@ -1,4 +1,3 @@
-import { ComMarca } from "./com-marca";
 import Image from "next/image";
 import { SiteLink } from "./site-link";
 import type { SiteLinkDef } from "@/config/links";
@@ -14,7 +13,7 @@ export function Abertura({ titulo, apoio, cta, ctaLink }: { titulo: string; apoi
       <div className="a-container grid gap-6 md:grid-cols-2 md:gap-4">
         <h1 className="s-pg-h1">{titulo}</h1>
         <div>
-          <p className="s-pg-apoio"><ComMarca texto={apoio} /></p>
+          <p className="s-pg-apoio">{apoio}</p>
           {cta && ctaLink && <SiteLink to={ctaLink} className="s-botao-escuro mt-6">{cta}</SiteLink>}
         </div>
       </div>
@@ -59,7 +58,7 @@ export function Texto({ id, titulo, texto }: { id?: string; titulo: string; text
     <section id={id} className="scroll-mt-28 pb-16 md:pb-24">
       <div className="a-container grid gap-4 md:grid-cols-2">
         <h2 className="s-pg-h2">{titulo}</h2>
-        <p className="s-pg-apoio"><ComMarca texto={texto} /></p>
+        <p className="s-pg-apoio">{texto}</p>
       </div>
     </section>
   );
@@ -226,7 +225,7 @@ export function Documento({ atualizado, secoes }: { atualizado: string; secoes: 
           {secoes.map((s, i) => (
             <article key={s.titulo} id={`secao-${i + 1}`} className="scroll-mt-28 border-t border-[var(--color-gray-250)] pb-8 pt-4">
               <h2 className="s-pg-h3">{i + 1}. {s.titulo}</h2>
-              {s.paragrafos.map((p) => <p key={p.slice(0, 40)} className="s-pg-texto mt-3"><ComMarca texto={p} /></p>)}
+              {s.paragrafos.map((p) => <p key={p.slice(0, 40)} className="s-pg-texto mt-3">{p}</p>)}
             </article>
           ))}
         </div>
@@ -255,7 +254,7 @@ export function AberturaEd({ titulo, apoio, cta, ctaLink, imagem, legenda }: { t
         <h1 className="s-pg-h1 max-w-[17em] !text-[clamp(44px,2rem+4.4vw,104px)]">{titulo}</h1>
         <div className="mt-10 grid gap-8 md:mt-16 md:grid-cols-12 md:gap-4">
           <div className="md:col-span-4">
-            <p className="s-pg-apoio"><ComMarca texto={apoio} /></p>
+            <p className="s-pg-apoio">{apoio}</p>
             {cta && ctaLink && <SiteLink to={ctaLink} className="s-botao-escuro mt-6">{cta}</SiteLink>}
           </div>
           <div className="md:col-span-7 md:col-start-6"><ImagemEd src={imagem} legenda={legenda} aspecto="aspect-[16/10]" sizes="(min-width: 768px) 58vw, 92vw" priority /></div>

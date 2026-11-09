@@ -13,7 +13,7 @@ const ED = join("out", "syntropic", "editorial");
 if (existsSync(ED)) {
   let antes = 0, depois = 0;
   for (const f of readdirSync(ED).filter((x) => x.endsWith(".jpg"))) {
-    const p = join(ED, f), lado = f.startsWith("palco-") ? 900 : 1600;
+    const p = join(ED, f), lado = f.startsWith("palco-") ? 640 : 1600;
     antes += statSync(p).size;
     const buf = await sharp(p).resize({ width: lado, height: lado, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 78, mozjpeg: true, progressive: true }).toBuffer();
     writeFileSync(p, buf); depois += buf.length;

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "pt_BR", siteName: "Syntropic Studio", url: "./" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "./" },
-  title: "Syntropic Studio · Design e tecnologia com propósito",
+  title: "Syntropic Studio",
   keywords: ["estúdio de design e tecnologia", "criação de sites", "criação de site profissional", "loja virtual", "desenvolvimento de sistemas sob medida", "software sob medida", "desenvolvimento de SaaS", "CRM personalizado", "identidade visual", "branding", "integração com WhatsApp", "agência digital Brasil"],
   description:
     "Estúdio brasileiro de design e tecnologia que constrói o produto inteiro: estratégia, marca, interface e código.",
@@ -19,6 +19,8 @@ const dadosEstruturados = {
   "@type": "ProfessionalService",
   name: "Syntropic Studio",
   url: "https://syntropicstudio.com.br",
+  logo: "https://syntropicstudio.com.br/logo-syntropic.png",
+  image: "https://syntropicstudio.com.br/logo-syntropic.png",
   description: "Estúdio brasileiro de design e tecnologia que constrói o produto inteiro: estratégia, marca, interface e código.",
   areaServed: "BR",
   telephone: "+55-35-98403-8390",
@@ -36,10 +38,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="pt-BR"
       className="h-full antialiased"
     >
-      <head><link rel="preload" href="/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/syntropic/v5-editorial/instrument-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
+      <head><link rel="preload" href="/fonts/syntropic/sora-syntropic-800.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/syntropic/v5-editorial/instrument-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
       <body className="min-h-full">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados) }} />
-        <div className="s-progresso" aria-hidden />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([dadosEstruturados, { "@context": "https://schema.org", "@type": "WebSite", name: "Syntropic Studio", url: "https://syntropicstudio.com.br" }]) }} />
         <ViewTransition default="s-pagina"><div>{children}</div></ViewTransition>
       </body>
     </html>

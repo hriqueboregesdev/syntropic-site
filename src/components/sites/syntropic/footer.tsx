@@ -1,5 +1,4 @@
 import { SiteLink } from "./site-link";
-import { ComMarca } from "./com-marca";
 import { External, Instagram, TikTok, WhatsApp } from "./icons";
 import { SyntropicName } from "./syntropic-name";
 import { footerGroups, footerMission, home, linkInstagram, linkTiktok, linkWhatsApp } from "@/config/links";
@@ -17,7 +16,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-4">
             <SiteLink to={home} aria-label="Syntropic Studio, início" data-logo="syntropic" className="inline-block"><SyntropicName mode="full" dark /></SiteLink>
-            <p className="mt-5 max-w-[36ch] text-pretty text-[14px] leading-[1.55]"><ComMarca texto={footerMission} /></p>
+            <p className="mt-5 max-w-[36ch] text-pretty text-[14px] leading-[1.55]">{footerMission}</p>
           </div>
           <nav aria-label="Mapa do site" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-8">
             {footerGroups.map((g) => (
@@ -33,7 +32,7 @@ export function Footer() {
           </nav>
         </div>
         <div className="mt-14 flex flex-col gap-4 border-t border-[var(--color-gray-700)] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[13px]">© 2026 <ComMarca texto="Syntropic Studio" /></p>
+          <p className="text-[13px]">© 2026 Syntropic Studio</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a href="mailto:contato@syntropicstudio.com.br" className="s-rod-link !text-[13px]">contato@syntropicstudio.com.br</a>
             <ul className="flex items-center gap-1">

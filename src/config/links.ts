@@ -43,8 +43,6 @@ export function resolveHref(def: Pick<SiteLinkDef, "local" | "original">): strin
   return `/destino-pendente?ref=${encodeURIComponent(def.original)}`;
 }
 
-export interface NavColumn { heading: string; items: SiteLinkDef[] }
-export interface NavContact { icon: "press" | "support" | "download"; label: string; detail: string; link: SiteLinkDef }
 export interface NavGroup {
   id: string;
   label: string;
@@ -52,9 +50,6 @@ export interface NavGroup {
   /** onde o grupo aparece no header: à esquerda do nome ou à direita */
   side: "left" | "right";
   items: SiteLinkDef[];
-  columns?: NavColumn[];
-  contacts?: NavContact[];
-  split?: number;
   /** frase e imagem do painel do menu */
   intro?: string;
   imagem?: string;
@@ -96,7 +91,7 @@ export const linkEmail = link("pg-email", "E-mail", "mailto:contato@syntropicstu
 export const linkInstagram = link("pg-instagram", "Instagram", "https://instagram.com/syntropicstudio");
 export const linkTiktok = link("pg-tiktok", "TikTok", "https://www.tiktok.com/@syntropic.studio");
 
-const navGroupsRaw: NavGroup[] = [
+export const navGroups: NavGroup[] = [
   {
     id: "servicos", label: "Serviços", align: "left", side: "left",
     intro: "Construímos a forma como empresas aparecem, operam e crescem.", imagem: `${TP}/palco-25.webp`,
@@ -123,8 +118,6 @@ const navGroupsRaw: NavGroup[] = [
   },
 ];
 
-export const navGroups: NavGroup[] = navGroupsRaw.map((g) => (g.columns ? { ...g, items: g.columns.flatMap((c) => c.items) } : g));
-
 /* Idiomas: PT é o principal; EN e ES ficam preparados (traduções a validar com o fundador). */
 export const idiomas = [
   { code: "pt", label: "Português", link: link("lang-pt", "Português", "/") },
@@ -149,13 +142,13 @@ export const destaquesFrase = "Construímos a forma como empresas aparecem, oper
 /* Três frentes nomeadas pelo efeito no negócio, nunca pelo tipo de entrega (pedido de 09/11/2026). */
 export const destaques: Destaque[] = [
   { eyebrow: "Presença", titulo: "Como a sua empresa é vista?", texto: "Uma marca que se reconhece de longe e uma presença digital que explica, convence e abre a conversa.",
-    link: link("dq-presenca", "Presença", "/servicos#presenca"), cta: "Conhecer a frente", imagem: `${AC}/01-horizonte.webp`,
+    link: link("dq-presenca", "Presença", "/servicos#presenca"), cta: "Conhecer a frente", imagem: `${AC}/farol-green-cape.webp`,
     entregas: ["Posicionamento e narrativa", "Identidade visual", "Experiência digital de marca"] },
   { eyebrow: "Operação", titulo: "Como o trabalho acontece por dentro?", texto: "O que hoje depende de planilha, memória e mensagem ganha uma ferramenta desenhada para o jeito da sua equipe.",
-    link: link("dq-operacao", "Operação", "/servicos#operacao"), cta: "Conhecer a frente", imagem: `${AC}/02-arenito.webp`,
+    link: link("dq-operacao", "Operação", "/servicos#operacao"), cta: "Conhecer a frente", imagem: `${AC}/oficina-encyclopedie.webp`,
     entregas: ["Agendas e fluxos de atendimento", "Portais para clientes", "Painéis e relatórios"] },
   { eyebrow: "Crescimento", titulo: "Como cada cliente volta?", texto: "Da primeira conversa à renovação: a jornada comercial fica visível, medida e pronta para ganhar escala.",
-    link: link("dq-crescimento", "Crescimento", "/servicos#crescimento"), cta: "Conhecer a frente", imagem: `${AC}/04-agua.webp`,
+    link: link("dq-crescimento", "Crescimento", "/servicos#crescimento"), cta: "Conhecer a frente", imagem: `${AC}/girassol-hortus.webp`,
     entregas: ["Jornada comercial", "Receita recorrente", "Indicadores do negócio"] },
 ];
 
@@ -196,9 +189,6 @@ export const footerGroups: FooterGroup[] = [
   { id: "termos", label: "Termos e políticas", items: [link("f-privacidade2", "Política de privacidade", "/privacidade"), link("f-termos2", "Termos de uso", "/termos"), link("f-acess", "Acessibilidade", "/acessibilidade"), link("f-seg", "Segurança", "/seguranca")] },
 ];
 
-export interface MenuGroup { id: string; label: string; columns: SiteLinkDef[][]; privacy?: boolean }
-const half = (items: SiteLinkDef[]) => [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
-export const menuGroups: MenuGroup[] = footerGroups.map((g) => ({ id: g.id, label: g.label, privacy: g.privacy, columns: g.items.length > 3 ? half(g.items) : [g.items] }));
 
 export const footerFrase = "Damos ordem ao que é complexo.";
 export const footerApoio = "Conte o que a sua empresa precisa resolver. A primeira conversa é sem compromisso.";
@@ -211,16 +201,14 @@ export const footerLogin = [link("ft-wa", "WhatsApp", WA), link("ft-email", "E-m
 export const socials: SiteLinkDef[] = [];
 export const cookiePolicy = link("cookie-policy", "aqui", "/privacidade");
 
-/** Cards da coluna lateral do menu em tela cheia: as mesmas páginas de "Conheça" (não há notícias inventadas). */
-export interface MenuNewsItem { date: string; title: string; category?: SiteLinkDef; link: SiteLinkDef; image?: string }
+/** Índice do menu em tela cheia: cada linha é uma página, com suas seções à vista. */
+export interface LinhaMenu { link: SiteLinkDef; filhos: SiteLinkDef[]; imagem: string }
 const MN = "/syntropic/editorial/menu";
-export const menuNews: MenuNewsItem[] = [
-  { date: "Estúdio", title: "Por que nos chamamos Syntropic", link: link("mn-sintropia", "Por que nos chamamos Syntropic", "/sobre#sintropia"), image: `${MN}/sat-gelo.jpg` },
-  { date: "Presença", title: "O que o cliente vê antes da primeira conversa", link: link("mn-presenca", "O que o cliente vê antes da primeira conversa", "/servicos#presenca"), image: `${MN}/klint-triangulo.jpg` },
-  { date: "Operação", title: "Quando a planilha deixa de dar conta", link: link("mn-operacao", "Quando a planilha deixa de dar conta", "/servicos#operacao"), image: `${MN}/oficio-estrutura.jpg` },
-  { date: "Crescimento", title: "O caminho entre a primeira venda e a renovação", link: link("mn-crescimento", "O caminho entre a primeira venda e a renovação", "/servicos#crescimento"), image: `${MN}/delta-infra.jpg` },
-  { date: "Processo", title: "Como funciona o diagnóstico grátis", link: link("mn-diagnostico", "Como funciona o diagnóstico grátis", "/diagnostico"), image: `${MN}/paris-minard.jpg` },
-  { date: "Compromissos", title: "O combinado entre o estúdio e o cliente", link: link("mn-combinado", "O combinado entre o estúdio e o cliente", "/sobre#combinado"), image: `${MN}/conchas.jpg` },
-  { date: "Modelos", title: "Aberturas criadas pelo estúdio", link: link("mn-modelos", "Aberturas criadas pelo estúdio", "/modelos"), image: `${MN}/kandinsky-preto.jpg` },
+export const menuIndice: LinhaMenu[] = [
+  { link: newsLink, imagem: `${MN}/sat-gelo.jpg`, filhos: [link("mi-sintropia", "O que é sintropia", "/sobre#sintropia"), link("mi-combinado", "O combinado", "/sobre#combinado"), link("mi-produto", "Produto inteiro", "/sobre#produto-inteiro")] },
+  { link: link("mi-servicos", "Serviços", "/servicos"), imagem: `${MN}/klint-triangulo.jpg`, filhos: servicos },
+  { link: link("mi-trabalho", "Como trabalhamos", "/como-trabalhamos"), imagem: `${MN}/oficio-estrutura.jpg`, filhos: [link("mi-diagnostico", "Diagnóstico grátis", "/diagnostico"), link("mi-projeto", "Projeto", "/como-trabalhamos#projeto"), link("mi-perguntas", "Perguntas frequentes", "/como-trabalhamos#perguntas")] },
+  { link: link("mi-modelos", "Modelos", "/modelos"), imagem: `${MN}/kandinsky-preto.jpg`, filhos: [] },
+  { link: link("mi-contato", "Contato", "/contato"), imagem: `${MN}/conchas.jpg`, filhos: [link("mi-whatsapp", "WhatsApp", WA), link("mi-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), linkInstagram, linkTiktok] },
 ];
-export const menuActions = [link("menu-whatsapp", "Falar no WhatsApp", WA), link("menu-diagnostico", "Diagnóstico grátis", "/diagnostico"), link("menu-contato", "Contato", "/contato")];
+export const menuLegal = [link("ml-privacidade", "Privacidade", "/privacidade"), link("ml-termos", "Termos", "/termos"), link("ml-acessibilidade", "Acessibilidade", "/acessibilidade")];

@@ -532,26 +532,6 @@
       "uso": "/ (palco Sintropia, mosaico)"
     },
     {
-      "id": "01-horizonte",
-      "arquivo": "acervo/01-horizonte.webp",
-      "titulo": "Horizonte e luz",
-      "autor": "W.carter",
-      "licenca": "CC0",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Sunset_over_St%C3%A5ngehuvud_2.jpg",
-      "uso": "home",
-      "tipo": "Fotografia"
-    },
-    {
-      "id": "02-arenito",
-      "arquivo": "acervo/02-arenito.webp",
-      "titulo": "Camadas de arenito",
-      "autor": "Brigitte Werner (werner22brigitte)",
-      "licenca": "CC0",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Sandstone_Layers_in_Antelope_Slot_Canyon_Arizona_USA.jpg",
-      "uso": "home",
-      "tipo": "Fotografia"
-    },
-    {
       "id": "03-madeira-micro",
       "arquivo": "acervo/03-madeira-micro.webp",
       "titulo": "Madeira ao microscópio",
@@ -560,16 +540,6 @@
       "fonte": "https://commons.wikimedia.org/wiki/File:Gymnosperm_Stem_Tracheids_and_Rays_in_Pinus_Soft_Wood_(36087422180).jpg",
       "uso": "home",
       "tipo": "Fotomicrografia"
-    },
-    {
-      "id": "04-agua",
-      "arquivo": "acervo/04-agua.webp",
-      "titulo": "Ondas e reflexos",
-      "autor": "Clem Onojeghuo clemono2",
-      "licenca": "CC0",
-      "fonte": "https://commons.wikimedia.org/wiki/File:Ripples_(Unsplash).jpg",
-      "uso": "home",
-      "tipo": "Fotografia"
     },
     {
       "id": "05-empty-quarter",
@@ -650,6 +620,33 @@
       "fonte": "https://commons.wikimedia.org/wiki/File:Sunset_at_Sea_MET_DT235919.jpg",
       "uso": "home",
       "tipo": "Obra de arquivo"
+    },
+    {
+      "id": "farol-green-cape",
+      "arquivo": "acervo/farol-green-cape.webp",
+      "titulo": "Green Cape Lighthouse, particulars of light and lantern, 1883.jpg",
+      "autor": "Unknown authorUnknown author",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Green_Cape_Lighthouse,_particulars_of_light_and_lantern,_1883.jpg",
+      "uso": "home"
+    },
+    {
+      "id": "oficina-encyclopedie",
+      "arquivo": "acervo/oficina-encyclopedie.webp",
+      "titulo": "Planche de l’Encyclopédie de Diderot et d’Alembert. Pl. 1. Imprimerie en Lettres, L’Opération de la casse, G.33153.jpg",
+      "autor": "Goussier, dessinateur",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Planche_de_l%E2%80%99Encyclop%C3%A9die_de_Diderot_et_d%E2%80%99Alembert._Pl._1._Imprimerie_en_Lettres,_L%E2%80%99Op%C3%A9ration_de_la_casse,_G.33153.jpg",
+      "uso": "home"
+    },
+    {
+      "id": "girassol-hortus",
+      "arquivo": "acervo/girassol-hortus.webp",
+      "titulo": "Unidentified artist - Large Sunflower (Flos Solis Maior), plate 1 from part 5, B. Besler, \"Hortus Eystettensis\", 1713 edit... - Google Art Project.jpg",
+      "autor": "Basilius Besler",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Unidentified_artist_-_Large_Sunflower_(Flos_Solis_Maior),_plate_1_from_part_5,_B._Besler,_%22Hortus_Eystettensis%22,_1713_edit..._-_Google_Art_Project.jpg",
+      "uso": "home"
     }
   ],
   "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 baixadas depois, numa nova tentativa, após limite temporário do Wikimedia)",
