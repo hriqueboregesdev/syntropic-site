@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/sites/anthropic-com/header";
-import { Footer } from "@/components/sites/anthropic-com/footer";
+import { IndiceLeitura } from "@/components/sites/syntropic/indice-leitura";
+import { Header } from "@/components/sites/syntropic/header";
+import { Footer } from "@/components/sites/syntropic/footer";
 import { Abertura, Documento } from "@/components/sites/syntropic/pagina";
 import { privacidade } from "@/config/legal";
 
@@ -13,6 +14,7 @@ export default function Pagina() {
       <main id="main-content">
         <Abertura titulo={privacidade.titulo} apoio={privacidade.apoio} />
         <Documento atualizado={privacidade.atualizado} secoes={privacidade.secoes} />
+        <IndiceLeitura itens={privacidade.secoes.map((s, i) => ({ id: `secao-${i + 1}`, rotulo: s.titulo }))} />
       </main>
       <Footer />
     </>

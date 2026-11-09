@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
   images: { unoptimized: true },
-  // sem o selo do Next.js no canto da tela durante o desenvolvimento (pedido do Henrique)
+  // sem o selo do Next.js no canto da tela durante o desenvolvimento
   devIndicators: false,
 };
 

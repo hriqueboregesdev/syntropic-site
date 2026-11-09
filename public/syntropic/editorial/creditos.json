@@ -562,5 +562,251 @@
     }
   ],
   "tratamento": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs",
-  "escolha_3": "Henrique, 07/11/2026: 'todas do anexo 1 estão melhores… diversifique as imagens, não tudo de um sentido'. Entraram S1, S2, S3, S5, S6, S8, S9, S10, S11 e S12; S4 e S7 aguardam download (limite do Wikimedia)."
+  "escolha_3": "Henrique, 07/11/2026: 'todas do anexo 1 estão melhores… diversifique as imagens, não tudo de um sentido'. Entraram S1, S2, S3, S5, S6, S8, S9, S10, S11 e S12; S4 e S7 aguardam download (limite do Wikimedia).",
+  "revisao_2026_11_09": {
+    "pesquisa": "Wikimedia Commons, licenças conferidas pela API em 09/11/2026",
+    "tratamento": "redimensionada; saturação 86%",
+    "itens": [
+      {
+        "slug": "delta-lena",
+        "big": true,
+        "titulo": "Lena River Delta - Landsat 2000.jpg",
+        "autor": "none (Landsat)",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg",
+        "sha256": "1525fca6b60298076aefb80e8bc3fd69b6d4a0ce03543a0f4531d60dc2607b9f"
+      },
+      {
+        "slug": "rio-mackenzie",
+        "big": true,
+        "titulo": "Mackenzie River Outflow.jpg",
+        "autor": "Operational Land Imager on the Landsat 8 satellite",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Mackenzie_River_Outflow.jpg",
+        "sha256": "36efdceb425203e69966c7099f2fafa9855c3050ce04394b6b149973945e94f3"
+      },
+      {
+        "slug": "memoria-nucleo",
+        "big": true,
+        "titulo": "16Kb Rope Core Memory Board from Wagner WAC-40.jpg",
+        "autor": "Richstraka",
+        "licenca": "CC0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:16Kb_Rope_Core_Memory_Board_from_Wagner_WAC-40.jpg",
+        "sha256": "7d11139eb077683278f5c86e4f1d41ce957dd9c6e0142b8487fe85442b768e44"
+      },
+      {
+        "slug": "klint-altar",
+        "big": true,
+        "titulo": "Hilma af Klint - Altarpiece No. 1 Group X (13919).jpg",
+        "autor": "Rhododendrites",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Altarpiece_No._1_Group_X_(13919).jpg",
+        "sha256": "9dd3e9472cd6335d090fed8105d1e905a2d94721bca82f6711e00f10968ade65"
+      },
+      {
+        "slug": "klint-retabulo",
+        "big": false,
+        "titulo": "Retable 6.jpg",
+        "autor": "Hilma af Klint",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Retable_6.jpg",
+        "sha256": "f213f9747bb7e1967703a493151c09844384b1236b58ad9aec05c7c56eb7ad09"
+      },
+      {
+        "slug": "kandinsky-8",
+        "big": false,
+        "titulo": "Kandinsky - Composition 8, 1923.jpg",
+        "autor": "Wassily Kandinsky",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8,_1923.jpg",
+        "sha256": "88cca6b0b7630fe82be681cf31753d02c519558b9299ff704d23b27c28908aa0"
+      },
+      {
+        "slug": "lente-farol",
+        "big": true,
+        "titulo": "(no plate) Section of first order lens from Block Island Light - Block Island Southeast Light, Spring Street and Mohegan Trail at Mohegan Bluffs, New Shoreham, Washington County, HAER RI,5-NESH,1-42.tif",
+        "autor": "",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:(no_plate)_Section_of_first_order_lens_from_Block_Island_Light_-_Block_Island_Southeast_Light,_Spring_Street_and_Mohegan_Trail_at_Mohegan_Bluffs,_New_Shoreham,_Washington_County,_HAER_RI,5-NESH,1-42.tif",
+        "sha256": "29afbe1d55562260222db5d2c66400c6cd6bf76dffbf69401cdb21b9f43057ad"
+      },
+      {
+        "slug": "orquidea-1",
+        "big": false,
+        "titulo": "Alfred Cogniaux - Flora Brasiliensis vol. 3 pt. 5 - Orchidaceae - plate 008 (1898-1902).jpg",
+        "autor": "Eichler, August Wilhelm; Endlicher, István László; Fenzl, Eduard; Martius, Karl ",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Alfred_Cogniaux_-_Flora_Brasiliensis_vol._3_pt._5_-_Orchidaceae_-_plate_008_(1898-1902).jpg",
+        "sha256": "0273e0e7c498d28a929be66152ff44ba7e797672083ae34b2451dc3da86bae9e"
+      },
+      {
+        "slug": "orquidea-2",
+        "big": false,
+        "titulo": "Alfred Cogniaux - Flora Brasiliensis vol. 3 pt. 6 - Orchidaceae - plate 076 (1904-1906).jpg",
+        "autor": "Eichler, August Wilhelm; Endlicher, István László; Fenzl, Eduard; Martius, Karl ",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Alfred_Cogniaux_-_Flora_Brasiliensis_vol._3_pt._6_-_Orchidaceae_-_plate_076_(1904-1906).jpg",
+        "sha256": "6adc399d3b6be22d515569e0f8ee9d634fa9a3075a029d16f109bae0215ed296"
+      },
+      {
+        "slug": "luzes-terra",
+        "big": true,
+        "titulo": "City Lights of Asia and Middle East 2016.png",
+        "autor": "NASA Earth Observatory",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:City_Lights_of_Asia_and_Middle_East_2016.png",
+        "sha256": "b4051f62bc9efed24d69ea6bfbfc913586f414464ead356061aa86c90c0d272a"
+      },
+      {
+        "slug": "imprensa",
+        "big": true,
+        "titulo": "Planche de l’Encyclopédie de Diderot et d’Alembert. Pl. 1. Imprimerie en Lettres, L’Opération de la casse, G.33153.jpg",
+        "autor": "Goussier, dessinateur",
+        "licenca": "CC0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Planche_de_l%E2%80%99Encyclop%C3%A9die_de_Diderot_et_d%E2%80%99Alembert._Pl._1._Imprimerie_en_Lettres,_L%E2%80%99Op%C3%A9ration_de_la_casse,_G.33153.jpg",
+        "sha256": "0d9e5b125713197f02b9b6525c8d9779885814d84ee034256e7ac96b1b2f0812"
+      },
+      {
+        "slug": "ponte-salario",
+        "big": true,
+        "titulo": "Giovanni Battista Piranesi, Veduta del Ponte Salario, 1756-1757, NGA 30162.jpg",
+        "autor": "\nGiovanni Battista Piranesi",
+        "licenca": "CC0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Piranesi,_Veduta_del_Ponte_Salario,_1756-1757,_NGA_30162.jpg",
+        "sha256": "8e484a34b70013a92ed7511587804f15c00a5de49e76c42a4d4ed039ea439808"
+      },
+      {
+        "slug": "harmonografo",
+        "big": false,
+        "titulo": "Harmonograph 9998.png",
+        "autor": "Simpsons contributor (talk)",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Harmonograph_9998.png",
+        "sha256": "ba52901d6f7e0d94f912278667bd2ac2f88f598f0128a382cc29e7d324a4c0e0"
+      },
+      {
+        "slug": "galope",
+        "big": true,
+        "titulo": "The Horse in Motion high res.jpg",
+        "autor": "Eadweard Muybridge",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg",
+        "sha256": "4389d6b8b0dc4fd4ddb8525cc47cc9beff952af2a44d6fa9918e527ffdfdc399"
+      },
+      {
+        "slug": "floresta",
+        "big": true,
+        "titulo": "Forèt Vierge Près Manqueritipa.jpg",
+        "autor": "Johann Moritz Rugendas",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:For%C3%A8t_Vierge_Pr%C3%A8s_Manqueritipa.jpg",
+        "sha256": "d0c2a4a47c6f87ab8da5e69f7587dbb089810845a405d60739aa24004b9ff01c"
+      },
+      {
+        "slug": "mondrian",
+        "big": false,
+        "titulo": "Tableau I, by Piet Mondriaan.jpg",
+        "autor": "Piet Mondrian",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Tableau_I,_by_Piet_Mondriaan.jpg",
+        "sha256": "89677798fb7198894bc81620cd7cd9ca1a657aa5d541365f1b9369c214d0c89f"
+      },
+      {
+        "slug": "basic-isotype",
+        "big": true,
+        "titulo": "Basic by Isotype.jpg",
+        "autor": "Otto Neurath",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Basic_by_Isotype.jpg",
+        "sha256": "114876854914d8d9c3d3c722693a5303b7a5e13e308febe4f6ebd63c6bfa17fd"
+      },
+      {
+        "slug": "carta-minard",
+        "big": true,
+        "titulo": "Charles Minard - 1858 - Carte figurative et approximative des quantités de viandes de boucherie envoyées sur pied par les départements et consommateurs à Paris.jpg",
+        "autor": "Charles Joseph Minard",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Charles_Minard_-_1858_-_Carte_figurative_et_approximative_des_quantit%C3%A9s_de_viandes_de_boucherie_envoy%C3%A9es_sur_pied_par_les_d%C3%A9partements_et_consommateurs_%C3%A0_Paris.jpg",
+        "sha256": "c674f24996f5d6103b4fc0e086a6e8a67a85caaeba4c14f5c6aa8e5b36d9aa8d"
+      },
+      {
+        "slug": "neuronios",
+        "big": false,
+        "titulo": "PurkinjeCell.jpg",
+        "autor": "",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg",
+        "sha256": "f40ae40002c36d64769eb3950a145feb287b90bf1a0da7fee2f6ccd5aea00c99"
+      },
+      {
+        "slug": "cartoes-jacquard",
+        "big": true,
+        "titulo": "Jacquard loom cards.jpg",
+        "autor": "Robert-brook",
+        "licenca": "CC0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Jacquard_loom_cards.jpg",
+        "sha256": "5ed4f395486bbc38ebbdab11a98d6117bb45708cb9915d416e68ff0b0cdd69d6"
+      },
+      {
+        "slug": "cortex-cajal",
+        "big": false,
+        "titulo": "Cajal cortex drawings.png",
+        "autor": "User:Looie496 created file, Santiago Ramon y Cajal created artwork",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Cajal_cortex_drawings.png",
+        "sha256": "ab324d066348e1f18b108b4db8461916be0f4fe1f3d6e0e2429c792c3c375c4e"
+      }
+    ]
+  },
+  "menu_2026_11_09": [
+    {
+      "slug": "sat-gelo",
+      "titulo": "File:A Delta Oasis in Southeastern Kazakhstan.jpg",
+      "autor": "NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:A_Delta_Oasis_in_Southeastern_Kazakhstan.jpg"
+    },
+    {
+      "slug": "klint-triangulo",
+      "titulo": "File:Hilma af Klint - Altarpiece No. 2 (13916).jpg",
+      "autor": "Rhododendrites",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Altarpiece_No._2_(13916).jpg"
+    },
+    {
+      "slug": "oficio-estrutura",
+      "titulo": "File:Recueil de planches, sur les sciences, les arts libéraux, et les arts méchaniques - avec leur explication (1765) (14761524246).jpg",
+      "autor": "Diderot, Denis, 1713-1784;\nAlembert, Jean Le Rond d', 1717-1783;\nBénard, Robert,",
+      "licenca": "No restrictions",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Recueil_de_planches,_sur_les_sciences,_les_arts_lib%C3%A9raux,_et_les_arts_m%C3%A9chaniques_-_avec_leur_explication_(1765)_(14761524246).jpg"
+    },
+    {
+      "slug": "delta-infra",
+      "titulo": "File:Landsat View, Pearl River Delta, China - Flickr - NASA Goddard Photo and Video.jpg",
+      "autor": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Landsat_View,_Pearl_River_Delta,_China_-_Flickr_-_NASA_Goddard_Photo_and_Video.jpg"
+    },
+    {
+      "slug": "paris-minard",
+      "titulo": "File:Carte figurative relative aux choix de l'emplacement d'un nouvel Hôtel des Postes de Paris.jpg",
+      "autor": "Charles Joseph Minard",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Carte_figurative_relative_aux_choix_de_l%27emplacement_d%27un_nouvel_H%C3%B4tel_des_Postes_de_Paris.jpg"
+    },
+    {
+      "slug": "kandinsky-preto",
+      "titulo": "File:Kandinsky - Weißer Punkt (Komposition 248), 1923.jpg",
+      "autor": "Wassily Kandinsky",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Wei%C3%9Fer_Punkt_(Komposition_248),_1923.jpg"
+    },
+    {
+      "slug": "conchas",
+      "titulo": "File:Tab. XVI. Geve. Pinxit. (IA dr tab-xvi-geve-pinxit-14324021).jpg",
+      "autor": "\nGeve, Nicolaus Georg\nSchultze, Johann Dominik 1751-",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Tab._XVI._Geve._Pinxit._(IA_dr_tab-xvi-geve-pinxit-14324021).jpg"
+    }
+  ]
 }

@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { SiteLink } from "../anthropic-com/site-link";
+import { SiteLink } from "./site-link";
 import type { SiteLinkDef } from "@/config/links";
-import type { Item } from "@/config/paginas";
+import type { Frente, Item, Passo } from "@/config/paginas";
 
 /**
- * Blocos das páginas internas, no molde da página "Company" de anthropic.com (conferida em 07/11/2026):
+ * Blocos das páginas internas, no molde da página "Company" de referência (conferida em 07/11/2026):
  * abertura em 2 colunas, rótulo em caixa alta + grade 2×2 com fio no topo, bloco cinza, lista, faixa escura final.
  */
 export function Abertura({ titulo, apoio, cta, ctaLink }: { titulo: string; apoio: string; cta?: string; ctaLink?: SiteLinkDef }) {
@@ -53,30 +53,6 @@ export function Grade({ rotulo, itens }: { rotulo: string; itens: Item[] }) {
   );
 }
 
-export function BlocoCinza({ id, titulo, texto, nome, bio, imagem, posicao }: { id?: string; titulo: string; texto: string; nome: string; bio: string; imagem?: string; posicao?: string }) {
-  return (
-    <section id={id} className="scroll-mt-28 pb-16 md:pb-24">
-      <div className="a-container">
-        <div className="grid gap-8 rounded-2xl bg-[var(--color-gray-100)] p-6 md:grid-cols-[1fr_1.2fr_1fr] md:p-10">
-          <div>
-            <h2 className="s-pg-h2">{titulo}</h2>
-            <p className="s-pg-texto mt-3">{texto}</p>
-          </div>
-          {imagem ? (
-            <div className="relative aspect-[4/5] overflow-hidden bg-[var(--s-ivory)]">
-              <Image src={imagem} alt="" fill sizes="(min-width: 768px) 30vw, 90vw" className="object-cover" style={{ objectPosition: posicao }} />
-            </div>
-          ) : <div aria-hidden className="hidden md:block" />}
-          <div>
-            <h3 className="s-pg-h2">{nome}</h3>
-            <p className="s-pg-texto mt-3">{bio}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function Texto({ id, titulo, texto }: { id?: string; titulo: string; texto: string }) {
   return (
     <section id={id} className="scroll-mt-28 pb-16 md:pb-24">
@@ -90,7 +66,7 @@ export function Texto({ id, titulo, texto }: { id?: string; titulo: string; text
 
 export function Listas({ titulo, texto, grupos }: { titulo: string; texto: string; grupos: { rotulo: string; itens: string[] }[] }) {
   return (
-    <section className="pb-16 md:pb-24">
+    <section id="estudio" className="scroll-mt-28 pb-16 md:pb-24">
       <div className="a-container">
       <div className="grid gap-8 border-t border-[var(--color-gray-250)] pt-8 md:grid-cols-2">
         <div>
@@ -112,7 +88,7 @@ export function Listas({ titulo, texto, grupos }: { titulo: string; texto: strin
 }
 
 export function Fechamento({ titulo, cta, ctaLink, apoio }: { titulo: string; cta: string; ctaLink: SiteLinkDef; apoio?: string }) {
-  /* fechamento claro (molde: fim das páginas de anthropic.com, conferido em 08/11/2026): sem faixa escura antes do
+  /* fechamento claro (molde: fim das páginas de referência, conferido em 08/11/2026): sem faixa escura antes do
      rodapé; fio fino no topo, frase grande à esquerda, apoio e botão à direita, alinhados pela base. */
   return (
     <section className="pb-20 md:pb-28">
@@ -170,7 +146,7 @@ export function Perguntas({ titulo, itens }: { titulo: string; itens: Item[] }) 
   );
 }
 
-/** Abertura da /modelos (molde: anthropic.com/research, conferido em 08/11/2026): rótulo, frase grande em largura
+/** Abertura da /modelos (molde: referência/research, conferido em 08/11/2026): rótulo, frase grande em largura
  *  generosa e uma fileira de itens com fio fino no topo. */
 export function AberturaModelos({ rotulo, frase, apoio, itens }: { rotulo: string; frase: string; apoio?: string; itens: { titulo: string; texto: string }[] }) {
   return (
@@ -247,12 +223,220 @@ export function Documento({ atualizado, secoes }: { atualizado: string; secoes: 
         <p className="s-pg-rotulo">Atualizado em {atualizado}</p>
         <div className="mt-6 max-w-[68ch]">
           {secoes.map((s, i) => (
-            <article key={s.titulo} className="border-t border-[var(--color-gray-250)] pb-8 pt-4">
+            <article key={s.titulo} id={`secao-${i + 1}`} className="scroll-mt-28 border-t border-[var(--color-gray-250)] pb-8 pt-4">
               <h2 className="s-pg-h3">{i + 1}. {s.titulo}</h2>
               {s.paragrafos.map((p) => <p key={p.slice(0, 40)} className="s-pg-texto mt-3">{p}</p>)}
             </article>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── blocos da revisão de 09/11/2026 ───────── */
+function ImagemEd({ src, legenda, aspecto = "aspect-[4/3]", sizes = "(min-width: 768px) 46vw, 92vw", priority }: { src: string; legenda?: string; aspecto?: string; sizes?: string; priority?: boolean }) {
+  return (
+    <figure className="s-revela">
+      <div className={`s-img-zoom relative overflow-hidden rounded-xl bg-[var(--s-soft-gray)] ${aspecto}`}>
+        <Image src={src} alt="" fill sizes={sizes} priority={priority} className="object-cover" />
+      </div>
+      {legenda && <figcaption className="s-legenda-ed">{legenda}</figcaption>}
+    </figure>
+  );
+}
+
+/** Abertura grande: frase, apoio e imagem com legenda. */
+export function AberturaEd({ titulo, apoio, cta, ctaLink, imagem, legenda }: { titulo: string; apoio: string; cta?: string; ctaLink?: SiteLinkDef; imagem: string; legenda: string }) {
+  return (
+    <section className="pb-16 pt-10 md:pb-24 md:pt-16">
+      <div className="a-container">
+        <h1 className="s-pg-h1 max-w-[17em] !text-[clamp(44px,2rem+4.4vw,104px)]">{titulo}</h1>
+        <div className="mt-10 grid gap-8 md:mt-16 md:grid-cols-12 md:gap-4">
+          <div className="md:col-span-4">
+            <p className="s-pg-apoio">{apoio}</p>
+            {cta && ctaLink && <SiteLink to={ctaLink} className="s-botao-escuro mt-6">{cta}</SiteLink>}
+          </div>
+          <div className="md:col-span-7 md:col-start-6"><ImagemEd src={imagem} legenda={legenda} aspecto="aspect-[16/10]" sizes="(min-width: 768px) 58vw, 92vw" priority /></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Convicções do estúdio, cada uma com a imagem que a explica. */
+export function Principios({ rotulo, frase, itens }: { rotulo: string; frase: string; itens: Item[] }) {
+  return (
+    <section id="como-pensamos" className="scroll-mt-20 pb-16 pt-16 md:pb-24 md:pt-28">
+      <div className="a-container">
+        <div className="grid gap-4 border-t border-[var(--color-gray-250)] pt-6 md:grid-cols-12">
+          <p className="s-pg-rotulo md:col-span-3">{rotulo}</p>
+          <h2 className="s-pergunta md:col-span-9">{frase}</h2>
+        </div>
+        <div className="mt-12 grid gap-x-4 gap-y-14 md:mt-20 md:grid-cols-2">
+          {itens.map((it, i) => (
+            <article key={it.titulo} id={it.id} className={`scroll-mt-28 ${i % 2 ? "md:mt-20" : ""}`}>
+              {it.imagem && <ImagemEd src={it.imagem} legenda={it.legenda} aspecto="aspect-[5/4]" />}
+              <h3 className="s-pg-h2 mt-6">{it.titulo}</h3>
+              <p className="s-pg-texto mt-3 max-w-[50ch] !text-[17px]">{it.texto}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Lista numerada em faixa cinza: compromissos concretos. */
+export function Compromissos({ rotulo, titulo, itens }: { rotulo: string; titulo: string; itens: Item[] }) {
+  return (
+    <section id="combinado" className="scroll-mt-28 pb-16 md:pb-24">
+      <div className="a-container">
+        <div className="rounded-2xl bg-[var(--color-gray-100)] p-6 md:p-12">
+          <p className="s-pg-rotulo">{rotulo}</p>
+          <h2 className="s-pg-fecho mt-3 max-w-[20em]">{titulo}</h2>
+          <ol className="mt-10 grid gap-x-8 md:grid-cols-2">
+            {itens.map((it, i) => (
+              <li key={it.titulo} className="grid grid-cols-[40px_1fr] border-t border-[var(--color-gray-250)] py-5">
+                <span className="s-dado" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+                <div><h3 className="s-pg-h3">{it.titulo}</h3><p className="s-pg-texto mt-1">{it.texto}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Colunas({ quando, entrega }: { quando?: string[]; entrega: string[] }) {
+  return (
+    <dl className={`mt-8 grid gap-6 ${quando ? "sm:grid-cols-2" : ""}`}>
+      {quando && <div><dt className="s-pg-rotulo">Quando faz sentido</dt><dd className="mt-2"><ul className="s-pg-lista">{quando.map((x) => <li key={x}>{x}</li>)}</ul></dd></div>}
+      <div><dt className="s-pg-rotulo">O que entregamos</dt><dd className="mt-2"><ul className="s-pg-lista">{entrega.map((x) => <li key={x}>{x}</li>)}</ul></dd></div>
+    </dl>
+  );
+}
+
+/** Frentes do estúdio em linhas alternadas, abertas pela pergunta que cada uma responde. */
+export function Frentes({ rotulo, itens }: { rotulo: string; itens: Frente[] }) {
+  return (
+    <section className="pb-16 md:pb-24">
+      <div className="a-container">
+        <p className="s-pg-rotulo border-t border-[var(--color-gray-250)] pt-6">{rotulo}</p>
+        <div className="mt-10 grid gap-20 md:gap-32">
+          {itens.map((f, i) => (
+            <article key={f.id} id={f.id} data-acento={["#D97757", "#6A9BCC", "#788C5D"][i % 3]} className="grid scroll-mt-28 gap-8 md:grid-cols-12 md:items-start md:gap-4">
+              <div className={`md:sticky md:top-28 md:col-span-6 ${i % 2 ? "md:col-start-7 md:row-start-1" : ""}`}><ImagemEd src={f.imagem} legenda={f.legenda} /></div>
+              <div className={`md:col-span-5 ${i % 2 ? "md:col-start-1 md:row-start-1" : "md:col-start-8"}`}>
+                <p className="s-etiqueta-card">{f.nome}</p>
+                <h2 className="s-pergunta mt-3">{f.pergunta}</h2>
+                <p className="s-pg-texto mt-4 !text-[17px]">{f.texto}</p>
+                <Colunas quando={f.quando} entrega={f.entrega} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FrentesApoio({ rotulo, itens }: { rotulo: string; itens: Frente[] }) {
+  return (
+    <section className="pb-16 md:pb-24">
+      <div className="a-container">
+        <p className="s-pg-rotulo border-t border-[var(--color-gray-250)] pt-6">{rotulo}</p>
+        <div className="mt-8 grid gap-x-4 gap-y-14 md:grid-cols-2">
+          {itens.map((f) => (
+            <article key={f.id} id={f.id} className="scroll-mt-28">
+              <ImagemEd src={f.imagem} legenda={f.legenda} aspecto="aspect-[16/10]" />
+              <p className="s-etiqueta-card mt-6 block">{f.nome}</p>
+              <h2 className="s-pg-fecho mt-2">{f.pergunta}</h2>
+              <p className="s-pg-texto mt-3 max-w-[48ch] !text-[17px]">{f.texto}</p>
+              <Colunas entrega={f.entrega} />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Processo em etapas grandes, com o que o cliente recebe em cada uma. */
+export function PassosEd({ rotulo, itens }: { rotulo: string; itens: Passo[] }) {
+  return (
+    <section className="pb-16 md:pb-24">
+      <div className="a-container">
+        <p className="s-pg-rotulo border-t border-[var(--color-gray-250)] pt-6">{rotulo}</p>
+        <ol className="mt-10 grid gap-16 md:gap-28">
+          {itens.map((p, i) => (
+            <li key={p.id} id={p.id} className="grid scroll-mt-28 gap-6 md:grid-cols-12 md:gap-4">
+              <span className="s-num md:col-span-2" aria-hidden>{i + 1}</span>
+              <div className="md:col-span-4">
+                <h2 className="s-pergunta">{p.titulo}</h2>
+                <p className="s-pg-texto mt-4 !text-[17px]">{p.texto}</p>
+                <p className="s-pg-rotulo mt-8">O que você recebe</p>
+                <ul className="s-pg-lista mt-2">{p.recebe.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+              <div className="md:col-span-5 md:col-start-8"><ImagemEd src={p.imagem} legenda={p.legenda} sizes="(min-width: 768px) 40vw, 92vw" /></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/** Perguntas em acordeão nativo. */
+export function PerguntasAbrir({ id, titulo, itens }: { id?: string; titulo: string; itens: Item[] }) {
+  return (
+    <section id={id} className="scroll-mt-28 pb-16 md:pb-24">
+      <div className="a-container grid gap-8 md:grid-cols-12 md:gap-4">
+        <h2 className="s-pg-fecho md:col-span-5">{titulo}</h2>
+        <div className="border-b border-[var(--color-gray-250)] md:col-span-6 md:col-start-7">
+          {itens.map((it) => (
+            <details key={it.titulo} className="s-faq">
+              <summary className="s-pg-h3">{it.titulo}</summary>
+              <p className="s-pg-texto max-w-[52ch] pb-5">{it.texto}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Página de contato: canais em tipo grande, preparo da conversa e imagem. */
+export function ContatoEd({ titulo, apoio, cta, ctaLink, canais, preparo, fatos, imagem, legenda }: { titulo: string; apoio: string; cta: string; ctaLink: SiteLinkDef; canais: Item[]; preparo: { titulo: string; itens: string[] }; fatos: Item[]; imagem: string; legenda: string }) {
+  return (
+    <section className="pb-20 pt-10 md:pb-28 md:pt-16">
+      <div className="a-container grid gap-12 md:grid-cols-12 md:gap-4">
+        <div className="md:col-span-6">
+          <h1 className="s-pg-h1">{titulo}</h1>
+          <p className="s-pg-apoio mt-6">{apoio}</p>
+          <SiteLink to={ctaLink} className="s-botao-escuro mt-6">{cta}</SiteLink>
+          <div className="mt-14 max-w-[420px]">
+            <h2 className="s-pg-rotulo">{preparo.titulo}</h2>
+            <ul className="s-pg-lista mt-2">{preparo.itens.map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
+        </div>
+        <div className="md:col-span-5 md:col-start-8">
+          <ul className="border-b border-[var(--color-gray-250)]">
+            {canais.map((c) => (
+              <li key={c.id} id={c.id} className="scroll-mt-28">
+                <a href={c.href} className="s-canal flex-col !gap-1" target={c.href?.startsWith("http") ? "_blank" : undefined} rel={c.href?.startsWith("http") ? "noopener noreferrer" : undefined}>
+                  <span className="text-[13px] font-medium text-[var(--s-texto-2)]">{c.titulo}</span>
+                  <span className="s-canal-valor">{c.texto}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="md:col-span-12 md:mt-12"><ImagemEd src={imagem} legenda={legenda} aspecto="aspect-[16/9] md:aspect-[21/8]" sizes="92vw" /></div>
+        <dl className="grid gap-6 sm:grid-cols-3 md:col-span-12">
+          {fatos.map((f) => (<div key={f.id} id={f.id} className="scroll-mt-28 border-t border-[var(--color-gray-250)] pt-4"><dt className="s-pg-h3">{f.titulo}</dt><dd className="s-pg-texto mt-1">{f.texto}</dd></div>))}
+        </dl>
       </div>
     </section>
   );

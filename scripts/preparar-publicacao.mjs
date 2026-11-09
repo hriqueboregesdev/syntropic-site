@@ -1,4 +1,4 @@
-// Limpa out/ antes de publicar no Cloudflare: tira sobras da reconstrução (fontes/imagens da Anthropic em public/sites),
+// Limpa out/ antes de publicar no Cloudflare: tira sobras da reconstrução (fontes/imagens da referência em public/sites),
 // a rota de estudo e arquivos vazios. Uso: npm run build && node scripts/preparar-publicacao.mjs
 import { rmSync, existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import sharp from "sharp";

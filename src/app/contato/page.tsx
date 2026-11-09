@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/sites/anthropic-com/header";
-import { Footer } from "@/components/sites/anthropic-com/footer";
-import { Abertura, Grade } from "@/components/sites/syntropic/pagina";
+import { Header } from "@/components/sites/syntropic/header";
+import { Footer } from "@/components/sites/syntropic/footer";
+import { ContatoEd } from "@/components/sites/syntropic/pagina";
 import { linkWhatsApp } from "@/config/links";
 import { contato } from "@/config/paginas";
 
@@ -12,8 +12,7 @@ export default function Contato() {
     <>
       <Header />
       <main id="main-content">
-        <Abertura titulo={contato.titulo} apoio={contato.apoio} cta={contato.cta} ctaLink={linkWhatsApp} />
-        <Grade rotulo={contato.rotulo} itens={contato.canais} />
+        <ContatoEd titulo={contato.titulo} apoio={contato.apoio} cta={contato.cta} ctaLink={linkWhatsApp} canais={contato.canais} preparo={contato.preparo} fatos={contato.fatos} imagem={contato.imagem} legenda={contato.legenda} />
       </main>
       <Footer />
     </>

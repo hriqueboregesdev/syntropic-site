@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 /**
  * "Syntropic Studio" ↔ "S/" no lugar de "ANTHROP\C" ↔ "A\" (mecânica do vídeo 1, analisado a 12 fps em 2026-11-07).
- * Tipografia da página no ar da Syntropic (.marca-nome): Sora 800, 20px, letter-spacing −0,03em.
+ * Tipografia da página no ar da Syntropic (.marca-nome): Newsreader 500, fonte oficial.
  *  - Começa inteiro (sem animação ao carregar).
  *  - Recolher (rolar para baixo): as letras somem rápido (120ms) enquanto o "S" e a "/" deslizam
  *    um em direção ao outro até formar "S/" centralizado (350ms).
@@ -51,7 +51,7 @@ export function SyntropicName({ mode, className = "", dark, esquerda = false }: 
   const ink = dark ? "var(--color-gray-050)" : "var(--color-gray-950)";
   const ghost = dark ? "var(--color-gray-600)" : "var(--color-gray-400)";
   if (mode === "mark-left") {
-    return <span aria-hidden className={`s-name ${className}`} style={{ color: ink }}>S<span style={{ marginLeft: SLASH_GAP }}>/</span></span>;
+    return <span aria-hidden className={`s-name ${className}`} style={{ color: ink }}>S<span className="s-name-barra inline-block" style={{ marginLeft: SLASH_GAP }}>/</span></span>;
   }
   const full = mode === "full";
   const chars = NAME.slice(1).split("");
@@ -72,7 +72,7 @@ export function SyntropicName({ mode, className = "", dark, esquerda = false }: 
       <span
         ref={slashRef} className="s-name-move s-name-slash absolute left-0 top-0 inline-block"
         style={{ transform: `translateX(${geo ? (full ? geo.slashFull : geo.slashMark) : 0}px)`, opacity: full ? 0 : 1 }}
-      >/</span>
+      ><span className="s-name-barra inline-block">/</span></span>
     </span>
   );
 }

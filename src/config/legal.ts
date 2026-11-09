@@ -14,7 +14,7 @@ export const privacidade: DocumentoLegal = {
   atualizado: "8 de novembro de 2026",
   secoes: [
     { titulo: "Quem somos", paragrafos: [
-      "Syntropic Studio, estúdio de design e tecnologia representado por Henrique Borges, Passos, Minas Gerais, Brasil. Somos os controladores dos dados tratados neste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).",
+      "Syntropic Studio, estúdio de design e tecnologia com sede em Passos, Minas Gerais, Brasil. Somos os controladores dos dados tratados neste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).",
       `Contato para assuntos de privacidade: ${CONTATO}.`,
     ] },
     { titulo: "O que coletamos e por quê", paragrafos: [
@@ -50,10 +50,10 @@ export const termos: DocumentoLegal = {
   atualizado: "8 de novembro de 2026",
   secoes: [
     { titulo: "Quem somos", paragrafos: [
-      `Syntropic Studio, representada por Henrique Borges, Passos, Minas Gerais, Brasil. Contato: ${CONTATO} e WhatsApp +55 35 98403-8390.`,
+      `Syntropic Studio, Passos, Minas Gerais, Brasil. Contato: ${CONTATO} e WhatsApp +55 35 98403-8390.`,
     ] },
     { titulo: "O que o site oferece", paragrafos: [
-      "Informações sobre o estúdio, os serviços e as formas de contratar, além de modelos de sites criados para demonstração.",
+      "Informações sobre o estúdio, os serviços e as formas de contratar, além de modelos criados para demonstração.",
     ] },
     { titulo: "Modelos e demonstrações", paragrafos: [
       "Os modelos usam marcas, pessoas e dados fictícios. Qualquer semelhança com empresas reais é coincidência. Eles ilustram o nosso trabalho e não são proposta, orçamento nem promessa de resultado. Escopo, prazo e valor só existem depois de proposta aceita e contrato assinado.",
@@ -74,5 +74,28 @@ export const termos: DocumentoLegal = {
     { titulo: "Lei e foro", paragrafos: [
       "Valem as leis do Brasil. Fica eleito o foro da Comarca de Passos/MG, ressalvado o direito do consumidor de propor ação no foro do seu domicílio.",
     ] },
+  ],
+};
+
+export const acessibilidade: DocumentoLegal = {
+  titulo: "Acessibilidade",
+  apoio: "Um site só cumpre o seu papel se todas as pessoas conseguirem usar. É assim que tratamos o assunto aqui e nos projetos do estúdio.",
+  atualizado: "9 de novembro de 2026",
+  secoes: [
+    { titulo: "Nosso compromisso", paragrafos: ["Trabalhamos para seguir as diretrizes WCAG 2.2 no nível AA. É uma meta contínua: revisamos o site a cada mudança e corrigimos o que encontramos."] },
+    { titulo: "O que já fazemos neste site", paragrafos: ["Navegação por teclado, com foco visível e atalho para pular ao conteúdo.", "Contraste adequado nos textos, títulos reais para leitores de tela e layout que se adapta do celular ao computador.", "Quem ativa a opção de reduzir movimento no sistema vê a página sem as animações de rolagem e sem a abertura animada."] },
+    { titulo: "Limitações conhecidas", paragrafos: ["O mosaico de imagens da página inicial troca de figuras sozinho, de forma lenta e decorativa. Essas imagens não trazem informação necessária para usar o site e não são lidas por leitores de tela.", "Os modelos de demonstração são peças criativas e podem não ter o mesmo nível de acessibilidade do restante do site."] },
+    { titulo: "Encontrou uma barreira?", paragrafos: [`Escreva para ${CONTATO} ou chame no WhatsApp +55 35 98403-8390, contando a página e o que aconteceu. Toda mensagem é lida e tratada como prioridade.`] },
+  ],
+};
+
+export const seguranca: DocumentoLegal = {
+  titulo: "Segurança",
+  apoio: "O que protegemos neste site, como trabalhamos com informações de clientes e como avisar se encontrar um problema.",
+  atualizado: "9 de novembro de 2026",
+  secoes: [
+    { titulo: "Neste site", paragrafos: ["Toda a navegação usa conexão criptografada (HTTPS), com proteção contra a abertura do site dentro de páginas de terceiros.", "O site não usa cookies, não tem área de login e não possui formulário que guarde os seus dados. O diagnóstico funciona no seu navegador: as respostas não são enviadas a ninguém."] },
+    { titulo: "Nos projetos", paragrafos: ["Cada projeto recebe acesso restrito a quem precisa dele, separação entre ambiente de teste e de uso real e cópias de segurança definidas em proposta.", "Tratamos dados pessoais de acordo com a LGPD. Os detalhes sobre dados estão na nossa Política de privacidade."] },
+    { titulo: "Encontrou uma falha?", paragrafos: [`Escreva para ${CONTATO} com o título "Segurança", descrevendo o problema e como reproduzi-lo. Pedimos que não divulgue a falha nem acesse dados de terceiros enquanto ela é analisada. Responderemos assim que possível e avisaremos quando estiver resolvida.`] },
   ],
 };

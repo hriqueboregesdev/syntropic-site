@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/sites/anthropic-com/header";
-import { Footer } from "@/components/sites/anthropic-com/footer";
-import { Abertura, BlocoCinza, Fechamento, Grade, Listas, Texto } from "@/components/sites/syntropic/pagina";
+import { IndiceLeitura } from "@/components/sites/syntropic/indice-leitura";
+import { Header } from "@/components/sites/syntropic/header";
+import { Footer } from "@/components/sites/syntropic/footer";
+import { AberturaEd, Compromissos, Fechamento, Listas, Principios } from "@/components/sites/syntropic/pagina";
+import { SintropiaScroll } from "@/components/sites/syntropic/sintropia-scroll";
 import { linkContato, linkWhatsApp } from "@/config/links";
 import { sobre } from "@/config/paginas";
 
 export const metadata: Metadata = { title: "Sobre · Syntropic Studio", description: sobre.apoio };
 
-/** Molde: página "Company" de anthropic.com. */
 export default function Sobre() {
   return (
     <>
       <Header />
       <main id="main-content">
-        <Abertura titulo={sobre.titulo} apoio={sobre.apoio} cta={sobre.cta} ctaLink={linkContato} />
-        <Grade rotulo={sobre.rotuloPrincipios} itens={sobre.principios} />
-        <BlocoCinza id="fundador" titulo={sobre.quem.titulo} texto={sobre.quem.texto} nome={sobre.quem.nome} bio={sobre.quem.bio} imagem={sobre.quem.imagem} posicao={sobre.quem.posicao} />
-        <Texto id="sintropia" titulo={sobre.sintropia.titulo} texto={sobre.sintropia.texto} />
+        <AberturaEd titulo={sobre.titulo} apoio={sobre.apoio} cta={sobre.cta} ctaLink={linkContato} imagem={sobre.imagem} legenda={sobre.legenda} />
+        <SintropiaScroll id="sintropia" {...sobre.sintropia} />
+        <Principios rotulo={sobre.rotuloPrincipios} frase={sobre.fraseprincipios} itens={sobre.principios} />
+        <Compromissos {...sobre.compromissos} />
         <Listas titulo={sobre.fatos.titulo} texto={sobre.fatos.texto} grupos={sobre.fatos.grupos} />
+        <IndiceLeitura itens={[{ id: "sintropia", rotulo: "Sintropia" }, { id: "como-pensamos", rotulo: "Como pensamos" }, { id: "combinado", rotulo: "O combinado" }, { id: "estudio", rotulo: "O estúdio" }]} />
       </main>
       <Fechamento titulo={sobre.fechamento.titulo} cta={sobre.fechamento.cta} ctaLink={linkWhatsApp} />
       <Footer />

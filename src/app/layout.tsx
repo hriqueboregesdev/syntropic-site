@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
+import { ViewTransition } from "react";
 import { AberturaMarca } from "@/components/sites/syntropic/abertura-marca";
-
-const syntropicDisplay = localFont({
-  src: "../../public/fonts/syntropic/sora-syntropic-800.woff2",
-  weight: "800",
-  display: "swap",
-  variable: "--syntropic-display",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://syntropicstudio.com.br"),
@@ -16,6 +9,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "./" },
   title: "Syntropic Studio · Design e tecnologia com propósito",
+  keywords: ["estúdio de design e tecnologia", "criação de sites", "criação de site profissional", "loja virtual", "desenvolvimento de sistemas sob medida", "software sob medida", "desenvolvimento de SaaS", "CRM personalizado", "identidade visual", "branding", "integração com WhatsApp", "agência digital Brasil"],
   description:
     "Estúdio brasileiro de design e tecnologia que constrói o produto inteiro: estratégia, marca, interface e código.",
 };
@@ -27,24 +21,28 @@ const dadosEstruturados = {
   name: "Syntropic Studio",
   url: "https://syntropicstudio.com.br",
   description: "Estúdio brasileiro de design e tecnologia que constrói o produto inteiro: estratégia, marca, interface e código.",
-  founder: { "@type": "Person", name: "Henrique Borges" },
   areaServed: "BR",
   telephone: "+55-35-98403-8390",
   email: "contato@syntropicstudio.com.br",
   sameAs: ["https://instagram.com/syntropicstudio", "https://www.tiktok.com/@syntropic.studio"],
   knowsLanguage: ["pt-BR", "en", "es"],
+  slogan: "Damos ordem ao que é complexo.",
+  knowsAbout: ["Criação de sites", "Lojas virtuais", "Sistemas sob medida", "Desenvolvimento de SaaS", "CRM personalizado", "Identidade visual", "Design de produto", "Integração com WhatsApp e pagamentos", "Otimização para buscadores"],
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Serviços", itemListElement: ["Criação de sites e lojas virtuais", "Sistemas e portais sob medida", "SaaS e CRM", "Identidade visual e posicionamento", "Integrações"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "BR" } })) },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="pt-BR"
-      className={`${syntropicDisplay.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
+      <head><link rel="preload" href="/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
       <body className="min-h-full">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados) }} />
         <AberturaMarca />
-        {children}
+        <div className="s-progresso" aria-hidden />
+        <ViewTransition default="s-pagina"><div>{children}</div></ViewTransition>
       </body>
     </html>
   );

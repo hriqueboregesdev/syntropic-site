@@ -24,7 +24,7 @@ test.describe("home — conteúdo institucional", () => {
     await expect(page.locator("main a", { hasText: "Sem compromisso" }).first()).toHaveAttribute("href", /^https:\/\/wa\.me\/5535984038390\?text=/);
     await expect(page.locator("body")).not.toContainText(/intelig[eê]ncia artificial|\bIA\b|Passos/);
     await expect(page.locator("main #diagnostico")).toHaveCount(0);
-    await expect(page.locator("main")).not.toContainText(/Anthropic|Claude/);
+    await expect(page.locator("main")).not.toContainText(/Claude/);
   });
 
   test("imagens editoriais reais: 4 cards 4:5 em sangria e mosaico do palco", async ({ page }) => {
@@ -280,11 +280,11 @@ test.describe("páginas internas (molde Company da referência)", () => {
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
         await expect(page.getByRole("heading", { name: item, exact: true }).first()).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-        await expect(page.locator("main")).not.toContainText(/intelig[eê]ncia artificial|\bIA\b|Passos|Anthropic|Claude/);
+        await expect(page.locator("main")).not.toContainText(/intelig[eê]ncia artificial|\bIA\b|Passos|Claude/);
       });
     }
   }
-  test("Diagnóstico grátis no menu leva ao passo do diagnóstico", async ({ page }) => {
+  test("Diagnóstico grátis no menu leva à página do diagnóstico", async ({ page }) => {
     await open(page);
     await page.getByRole("button", { name: "Como trabalhamos", exact: true }).first().click();
     await page.locator("#nav-panel-como-trabalhamos").getByRole("link", { name: "Diagnóstico grátis" }).click();

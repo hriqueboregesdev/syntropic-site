@@ -1,12 +1,12 @@
-# Roteiro da home: anthropic.com → Syntropic Studio
+# Roteiro da home: referência → Syntropic Studio
 
 Versão 1 · 07/11/2026 · Claude 02. **Para aprovação do Henrique antes de construir.**
 
-Regra deste roteiro: cada seção da Syntropic cumpre **a mesma função** da seção correspondente da Anthropic. O texto vem do repositório (aprovado ou marcado "a aprovar"). Imagens são pedidas ao Codex na issue #59. Nada é inventado: sem notícias, datas, clientes ou números que não existam.
+Regra deste roteiro: cada seção da Syntropic cumpre **a mesma função** da seção correspondente da referência. O texto vem do repositório (aprovado ou marcado "a aprovar"). Imagens são pedidas ao Codex na issue #59. Nada é inventado: sem notícias, datas, clientes ou números que não existam.
 
-## Como a home da Anthropic conta a história
+## Como a home da referência conta a história
 
-Medido em 02 e 07/11/2026 (docs/research/anthropic-com/01 a 12).
+Medido em 02 e 07/11/2026 (referência a 12).
 
 1. **Quem somos, em uma frase.** O h1 junta a tese da empresa ("AI research and products that put safety at the frontier.") e o que ela é ("a public benefit corporation dedicated to…"). Não fala de produto.
 2. **O documento institucional mais importante.** O palco do "Public Benefit Report" mostra uma colagem animada de imagens da marca e um único botão. É prestação de contas, não venda.
@@ -14,11 +14,11 @@ Medido em 02 e 07/11/2026 (docs/research/anthropic-com/01 a 12).
 4. **Como pensamos.** "Learn more" traz quatro páginas permanentes sobre valores e compromissos: Institute, Constitution, Responsible Scaling Policy e Core views. Cada uma tem imagem 4:5, categoria, título e uma frase.
 5. **Todo o resto fica na navegação e no rodapé.** Produtos, modelos, soluções e preços nunca aparecem no corpo da home. O produto aparece só como "Try Claude ▾" no header e no menu.
 
-O que a home da Anthropic **não** tem: cartão de fundador ou de pessoa, lista de serviços, preço, depoimento ou CTA de venda no corpo da página.
+O que a home da referência **não** tem: cartão de fundador ou de pessoa, lista de serviços, preço, depoimento ou CTA de venda no corpo da página.
 
 ## Seção a seção
 
-| # | Anthropic (função) | Syntropic (mesma função) | Texto | Imagem |
+| # | referência (função) | Syntropic (mesma função) | Texto | Imagem |
 |---|---|---|---|---|
 | 0 | **Header.** News · Research▾ · Policy▾ · Commitments▾ · logo · Company▾ · Try Claude▾ · busca · menu | Novidades · Estudos▾ · Compromissos▾ · nome animado · Empresa▾ · Fale com a gente▾ · Português▾ · menu. Sem busca enquanto houver poucas páginas. | Rótulos a aprovar | ícones funcionais (pedido 3, já feito) |
 | 1 | **h1:** tese + o que a empresa é | "**Design e tecnologia com propósito.** A Syntropic Studio é um estúdio de Passos, MG, que constrói o produto inteiro: estratégia, marca, interface e código." | 1ª frase aprovada; a continuação junta "Sobre o estúdio" (v3) e os Fatos: **a aprovar** | não |
@@ -95,12 +95,12 @@ Também, para a futura página de serviços, no lugar de "Estrutura para crescer
 - O Henrique não quis os desenhos de traço na tela inicial. Saíram da home as 4 cenas de "Como pensamos" (PR #60) e a Pessoa pensando do palco. A linha de traço continua no catálogo da syntropic-studio para outros usos.
 - **Como pensamos:** volta ao formato da referência, com imagem 4:5 em sangria (`object-cover`). Até as imagens chegarem, cada card mostra um espaço reservado Soft gray com a nota "imagem editorial em produção".
 - **Palco Sintropia:** texto centralizado sobre a faixa, como o palco da referência. A colagem animada entra quando o Codex entregar as peças.
-- **Linha editorial da referência** (conferida nas imagens de "Learn more" e no mosaico do palco, capturados de anthropic.com em 07/11):
+- **Linha editorial da referência** (conferida nas imagens de "Learn more" e no mosaico do palco, capturados de referência em 07/11):
   - colagem de material de arquivo: pranchas técnicas, papel quadriculado, gravuras científicas, fotos de objetos recortados e radiografia;
   - blocos de cor chapada dividindo o quadro e pontos de cor sobrepostos;
   - textura de papel e meio-tom.
-- **Pedido ao Codex:** issue #59, comentário 6706775051, com 4 imagens 4:5 e de 10 a 12 peças para o palco. As cores, os temas e as restrições (sem IA, sem cidade, só domínio público ou CC0, nada copiado da Anthropic) estão no pedido.
-- **Regra nova (Henrique):** antes de mexer em qualquer seção, consultar https://www.anthropic.com/ no navegador dele (Claude in Chrome).
+- **Pedido ao Codex:** issue #59, comentário 6706775051, com 4 imagens 4:5 e de 10 a 12 peças para o palco. As cores, os temas e as restrições (sem IA, sem cidade, só domínio público ou CC0, nada copiado da referência) estão no pedido.
+- **Regra nova (Henrique):** antes de mexer em qualquer seção, consultar referência no navegador dele (Claude in Chrome).
 
 ---
 
@@ -124,7 +124,7 @@ Também, para a futura página de serviços, no lugar de "Estrutura para crescer
 
 ## Versão 6 (07/11/2026): palco em grade densa
 
-- Conferido na anthropic.com: o palco é uma grade densa de peças quadradas (mais de 20), com o centro livre para o texto. O nosso palco virou uma grade de 8×4 a partir de 768 px e de 4×6 abaixo disso.
+- Conferido na referência: o palco é uma grade densa de peças quadradas (mais de 20), com o centro livre para o texto. O nosso palco virou uma grade de 8×4 a partir de 768 px e de 4×6 abaixo disso.
 - O Henrique escolheu "As 12 sugeridas":
   - Entraram 10: Bentley (2 flocos de neve), Byrne (Euclides em cores), Trouvelot (Júpiter, Saturno, eclipse), estojo de desenho (MET, CC0), prumos (CC0), Haeckel (Cyrtoidea) e Blossfeldt (Rijksmuseum, CC0).
   - **Faltam 2**, o favo de mel (P22) e as amostras de tecido (P23): o Wikimedia recusou o download por limite de requisições (erro 429). Não houve tentativa de contornar o limite. Dá para baixar mais tarde ou pelo navegador do Henrique.
@@ -136,7 +136,7 @@ Também, para a futura página de serviços, no lugar de "Estrutura para crescer
 
 ## Versão 7 (07/11/2026): páginas internas com o conteúdo que já existe
 
-Molde: página "Company" de anthropic.com (conferida no navegador do app): abertura em 2 colunas, rótulo e grade 2×2, bloco cinza, listas e faixa escura com a chamada final.
+Molde: página "Company" de referência (conferida no navegador do app): abertura em 2 colunas, rótulo e grade 2×2, bloco cinza, listas e faixa escura com a chamada final.
 
 - **/sobre:** abertura, Como pensamos (com âncoras para os 4 cards da home), Quem conduz (Henrique), Sintropia, O estúdio (atendimento, idiomas, agenda) e a chamada final para o WhatsApp.
   - A bio aprovada foi **adaptada**: saiu "inteligência artificial", pela regra de não citar IA. O Henrique precisa confirmar.
@@ -146,7 +146,7 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 - **Links:** Sobre, Serviços, Contato e as âncoras agora vão direto para essas páginas. O WhatsApp e os demais links externos continuam em /destino-pendente até autorização.
 - **Ainda sem conteúdo:** /como-trabalhamos, /privacidade, /termos, /en, /es, /modelos, Novidades e o handle do Instagram.
 - **Regra nova:** nenhuma imagem se repete entre as páginas.
-- **/como-trabalhamos** (molde: seções "How we hire" e FAQ da página Careers de anthropic.com, conferida no navegador do app):
+- **/como-trabalhamos** (molde: seções "How we hire" e FAQ da página Careers de referência, conferida no navegador do app):
   - Estrutura: abertura com "Fazer o diagnóstico grátis", "O processo" em 3 passos numerados (Diagnóstico com a âncora `#diagnostico`, Projeto, No ar), perguntas frequentes e uma chamada final retirada de VOZ-DA-MARCA.
   - **Os textos dos 3 passos e a abertura são rascunho do Claude 02 e precisam da aprovação do Henrique.** As respostas das perguntas usam só fatos do repositório e não mostram preço.
 
@@ -160,7 +160,7 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
   - script: `scripts/tratar-editorial.mjs`.
 - **Procedência (04 §3):** `public/syntropic/editorial/ASSETS.md` no formato da biblioteca (arquivo, fonte, autor, licença, tipo, alterações, uso). Os SHA-256 continuam em `creditos.json`.
 - **Ainda dependem do Henrique:** os tokens de movimento do doc 06 §5, o limite de 3 imagens por página (o palco em mosaico conta como uma imagem?), a abertura de Nível 2 e o bloco de Nível 3 em /sobre.
-- **Palco diversificado e vivo** (pedido do Henrique: "diversifique, não tudo de um sentido; deixe vivo e estético como no site da Anthropic"):
+- **Palco diversificado e vivo** (pedido do Henrique: "diversifique, não tudo de um sentido; deixe vivo e estético como no site da referência"):
   - **Entraram 10:** patente colorida, turbina (HAER), Blossfeldt, régua de cálculo, prancha de pesca (séc. XVIII), Haeckel Phaeodaria, samambaias e palmeiras de Haeckel, e duas pranchas de minerais de Kurr.
   - **Ficaram 7:** Byrne, Blossfeldt Cucurbita, floco de Bentley, estojo de desenho, tecidos, Lapis Polaris e prumos.
   - **Saíram 5:** duas pranchas de Haeckel em preto e branco, o segundo floco, uma planta de Blossfeldt e o favo.
@@ -176,7 +176,7 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 
 ## /modelos (07/11/2026)
 
-- **Molde:** claude.com/customers (conferido no navegador do app): título, um modelo em destaque, grade "Mais modelos" e chamada final.
+- **Molde:** referência (conferido no navegador do app): título, um modelo em destaque, grade "Mais modelos" e chamada final.
 - **Modelos:** os templates do Henrique em "Acervo Syntropic Studio/Templates", ambos de negócios fictícios.
   - Caixa Quente Smash: em destaque, com a tela do computador e a do celular.
   - Climatização: na grade. Usei a seção de serviços, porque a abertura do modelo mostra o rosto de uma pessoa, e rosto só entra com autorização escrita.
@@ -198,7 +198,7 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 ## /modelos só com heros (08/11/2026, pedido do Henrique)
 
 - Nome "Syntropic Studio" fica sempre inteiro no topo das páginas internas; só a home recolhe em "S/" ao rolar.
-- Abertura refeita no molde de anthropic.com/research: rótulo, frase grande e fileira de 4 itens com fio fino.
+- Abertura refeita no molde de referência/research: rótulo, frase grande e fileira de 4 itens com fio fino.
 - Saíram o destaque, a Climatização e a Lume (não eram só hero). Ficaram Caixa Quente (hero do pacote novo), Acervo Leon Vasari e Casa Vell, lado a lado, com uma vaga "Mais templates a caminho" para não deixar buraco.
 - Casa Vell: a coluna lateral mostra só as 2 peças do look da modelo da frente; card com a primeira tela inteira.
 - Fechamento das páginas internas sem faixa escura: frase grande em fundo claro, fio fino no topo, botão à direita (como no fim das páginas da referência). Rodapé com o nome completo a partir de 768 px.
@@ -206,7 +206,7 @@ Molde: página "Company" de anthropic.com (conferida no navegador do app): abert
 ## Publicado em syntropicstudio.com.br (08/11/2026, pedido do Henrique)
 
 - Site exportado como estático (`output: "export"`) e servido pelo Worker `syntropic-studio` do Cloudflare (mesmo Worker que mostrava a página "Em breve").
-- Publicar: `npm run build && node scripts/preparar-publicacao.mjs && npx wrangler deploy`. O preparo tira de `out/` as fontes e imagens da Anthropic que sobraram da reconstrução (`public/sites`), a rota de estudo e pastas vazias.
+- Publicar: `npm run build && node scripts/preparar-publicacao.mjs && npx wrangler deploy`. O preparo tira de `out/` as fontes e imagens da referência que sobraram da reconstrução (`public/sites`), a rota de estudo e pastas vazias.
 - Voltar para a página "Em breve": `npx wrangler rollback f0c23f25-55e6-4408-8356-c856e2376800`.
 - Abertura obrigatória "S\ → SYNTROPIC STUDIO" ao entrar (portada do site "Em breve"); nome do topo animado em todas as páginas.
 - WhatsApp liberado como link externo (abre em nova aba). As demais rotas previstas caem numa página "Em breve" própria.

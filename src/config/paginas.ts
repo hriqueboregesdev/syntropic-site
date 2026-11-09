@@ -1,119 +1,146 @@
 /**
- * Conteúdo das páginas internas, no molde da página "Company" de anthropic.com (conferida em 07/11/2026):
- * abertura em duas colunas → rótulo + grade de itens → bloco cinza → lista → faixa escura com chamada final.
- * Textos tirados de syntropic-studio (TEXTOS-RASCUNHO.md, VOZ-DA-MARCA.md), sem IA e sem cidade (decisões do Henrique).
- * Onde o texto foi adaptado, há nota `adaptado`.
+ * Conteúdo das páginas internas. Revisão de 09/11/2026: a empresa fala como empresa, sem nome de pessoa; as frentes são
+ * nomeadas pelo efeito no negócio. Textos aguardando aprovação antes de publicar.
  */
 import { WHATSAPP } from "./links";
 
-export interface Item { id?: string; titulo: string; texto: string; href?: string; lista?: { rotulo: string; itens: string[] }[] }
+export interface Item { id?: string; titulo: string; texto: string; href?: string; imagem?: string; legenda?: string; lista?: { rotulo: string; itens: string[] }[] }
+export interface Frente { id: string; nome: string; pergunta: string; texto: string; imagem: string; legenda: string; quando?: string[]; entrega: string[] }
+export interface Passo { id: string; titulo: string; texto: string; recebe: string[]; imagem: string; legenda: string }
+
+const G = "/syntropic/editorial/grande";
+const ED = "/syntropic/editorial";
 
 export const sobre = {
-  titulo: "Design e tecnologia com propósito.",
-  apoio: "A Syntropic Studio é um estúdio brasileiro que constrói o produto inteiro: estratégia, marca, interface e código.",
-  cta: "Fale com a gente",
-  rotuloPrincipios: "Como pensamos",
-  principios: [
-    { id: "produto-inteiro", titulo: "Produto inteiro", texto: "Estratégia, marca, interface e código pensados juntos, no mesmo estúdio." },
-    { id: "feito-para-durar", titulo: "Feito para durar", texto: "Sites e sistemas que carregam rápido, crescem com o negócio e têm o acabamento de quem pensa em produto." },
-    { id: "clareza", titulo: "Clareza antes de tudo", texto: "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança." },
-    { id: "todo-o-brasil", titulo: "Para todo o Brasil", texto: "Atendimento a distância, para negócios de qualquer lugar do país." },
-  ] as Item[],
-  quem: {
-    titulo: "Quem conduz",
-    texto: "Cada projeto é conduzido de ponta a ponta pela mesma pessoa, do primeiro contato à entrega.",
-    nome: "Henrique Borges",
-    /* adaptado da bio aprovada em 30/10/2026: retirada a menção a inteligência artificial (decisão de 07/11/2026) */
-    bio: "Henrique Borges criou a Syntropic Studio para trabalhar onde código e marca se encontram. Cursa Ciência da Computação no Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas Gerais e conduz cada projeto de ponta a ponta.",
-    /* carta náutica de Guillaume Brouscon, 1543 (domínio público; escolha do Henrique, Q5): conduzir = navegar de um ponto a outro */
-    imagem: "/syntropic/editorial/quem-conduz.jpg" as string | undefined,
-    posicao: "20% 50%",
-  },
+  titulo: "Damos ordem ao que é complexo.",
+  apoio: "A Syntropic Studio é um estúdio brasileiro de design e tecnologia. Entramos onde o negócio cresceu mais rápido do que a forma de apresentá-lo e de operá-lo.",
+  cta: "Falar com o estúdio",
+  imagem: `${G}/delta-lena.jpg`,
+  legenda: "Delta do rio Lena visto do espaço. Milhares de canais, um único sistema.",
   sintropia: {
-    titulo: "Sintropia",
-    texto: "Sintropia é a tendência de um sistema a se organizar. É o nosso critério: menos ruído, mais sentido, com tecnologia a serviço das pessoas.",
+    rotulo: "Por que esse nome",
+    titulo: "Sintropia é a tendência de um sistema a se organizar.",
+    texto: "Deixadas sozinhas, as coisas caminham para a desordem. Sintropia é o movimento contrário: intenção e energia colocadas para que um sistema ganhe forma. É o nosso critério em cada decisão: menos ruído, mais sentido, com tecnologia a serviço das pessoas.",
+    inicio: "Ruído", fim: "Sentido",
+  },
+  rotuloPrincipios: "Como pensamos",
+  fraseprincipios: "Quatro convicções que aparecem em cada projeto.",
+  principios: [
+    { id: "produto-inteiro", titulo: "Produto inteiro", texto: "Estratégia, marca, interface e código nascem na mesma mesa. Quem desenha sabe como vai ser construído, e quem constrói sabe por que foi desenhado assim.", imagem: `${G}/imprensa.jpg`, legenda: "Oficina de impressão na Encyclopédie, séc. XVIII. Do tipo à página, tudo no mesmo lugar." },
+    { id: "feito-para-durar", titulo: "Feito para durar", texto: "Estrutura antes de enfeite. O que entregamos carrega rápido, aguenta o crescimento e continua fazendo sentido quando a moda passar.", imagem: `${G}/ponte-salario.jpg`, legenda: "Ponte Salario, Roma, por Piranesi, 1757. Pedra sobre pedra, séculos depois." },
+    { id: "clareza", titulo: "Clareza antes de tudo", texto: "Cada escolha é explicada em linguagem simples, sem jargão. Você decide sabendo o que está decidindo, e o resultado também fala claro com quem usa.", imagem: `${G}/basic-isotype.jpg`, legenda: "Basic by Isotype, 1937. Regras explicadas com desenho, para qualquer pessoa entender." },
+    { id: "todo-o-brasil", titulo: "Para todo o Brasil", texto: "Atendemos a distância, com o mesmo cuidado de quem está na sala ao lado. A distância até o estúdio nunca é um problema do projeto.", imagem: `${ED}/todo-o-brasil.jpg`, legenda: "Mapa do Brasil de S. A. Mitchell, 1850." },
+  ] as Item[],
+  compromissos: {
+    rotulo: "O combinado",
+    titulo: "O que você pode esperar do estúdio.",
+    itens: [
+      { titulo: "Valor e prazo antes de começar", texto: "A proposta diz o que está incluído, quanto custa e quando fica pronto." },
+      { titulo: "Aprovação em cada etapa", texto: "Nada avança sem você ver e concordar." },
+      { titulo: "Um responsável pelo projeto", texto: "Do primeiro contato à entrega, você sabe com quem falar." },
+      { titulo: "Conversa também depois", texto: "A entrega não encerra a relação. Se algo precisar de ajuste, o caminho é conhecido." },
+    ] as Item[],
   },
   fatos: {
     titulo: "O estúdio",
-    texto: "Um estúdio pequeno, com atendimento direto e um único responsável por projeto.",
+    texto: "Atendimento direto, sem intermediários entre quem pede e quem faz.",
     grupos: [
-      { rotulo: "Atendimento", itens: ["Todo o Brasil, a distância", "Português, English, Español"] },
+      { rotulo: "Atendimento", itens: ["Todo o Brasil, a distância", "Português, inglês e espanhol"] },
       { rotulo: "Agenda", itens: ["Recebendo novos projetos"] },
     ],
   },
-  fechamento: { titulo: "Quer ver o que dá para melhorar no seu projeto?", cta: "Me chama no WhatsApp" },
+  fechamento: { titulo: "Quer ver o que dá para melhorar na sua empresa?", cta: "Falar no WhatsApp" },
 };
 
-/* Proposta v5 (aprovada em 30/10/2026), sem a frente "IA & automação" e sem ferramentas de IA (decisão de 07/11/2026). */
 export const servicos = {
-  titulo: "Serviços",
-  apoio: "Sites, sistemas, SaaS e CRMs: da arquitetura ao deploy, em um único estúdio.",
-  cta: "Fale com a gente",
-  rotulo: "O que fazemos",
+  titulo: "Construímos a forma como empresas aparecem, operam e crescem.",
+  apoio: "Em vez de vender peças soltas, começamos pela pergunta que o seu negócio precisa responder e desenhamos a solução inteira a partir dela.",
+  cta: "Falar com o estúdio",
+  rotulo: "Três frentes principais",
   frentes: [
-    { id: "sites", titulo: "Sites e experiências web", texto: "Sites institucionais, e-commerce, landing pages de alta conversão e experiências de marca com motion e 3D.",
-      lista: [{ rotulo: "Capacidades", itens: ["Next.js e SEO técnico", "Design systems", "Performance medida (Core Web Vitals)", "Acessibilidade"] }, { rotulo: "Ferramentas", itens: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Three.js", "Vercel"] }] },
-    { id: "sistemas", titulo: "Sistemas e plataformas", texto: "ERPs leves, portais de cliente, painéis administrativos, sistemas de gestão e agendamento.",
-      lista: [{ rotulo: "Capacidades", itens: ["Arquitetura multiusuário", "Perfis e permissões", "Dashboards e relatórios", "Fluxos de aprovação"] }, { rotulo: "Ferramentas", itens: ["Next.js", "Node.js", "PostgreSQL", "Prisma", "Supabase", "Docker"] }] },
-    { id: "saas-crm", titulo: "SaaS e CRM", texto: "Produtos por assinatura e CRMs com funil, automações e cobrança.",
-      lista: [{ rotulo: "Capacidades", itens: ["Planos e cobrança recorrente", "Multi-tenant", "Funis e pipelines de vendas", "Métricas de produto"] }, { rotulo: "Ferramentas", itens: ["Stripe", "Mercado Pago", "Pix", "PostgreSQL", "Redis", "PostHog"] }] },
-    { id: "integracoes", titulo: "Integrações e dados", texto: "APIs, webhooks, autenticação e conexão com WhatsApp, pagamentos, ERPs e serviços de terceiros.",
-      lista: [{ rotulo: "Capacidades", itens: ["APIs REST e GraphQL", "OAuth e SSO", "Filas e webhooks", "Observabilidade"] }, { rotulo: "Ferramentas", itens: ["Node.js", "tRPC", "WhatsApp Business API", "Auth.js", "Sentry"] }] },
-    { id: "motion", titulo: "Motion, WebGL e 3D", texto: "Scroll storytelling, shaders e cenas em tempo real com orçamento de desempenho.",
-      lista: [{ rotulo: "Ferramentas", itens: ["GSAP", "ScrollTrigger", "Three.js", "React Three Fiber", "GLSL", "Blender"] }] },
-  ] as Item[],
-  fechamento: { titulo: "Quer ver o que dá para melhorar no seu projeto?", cta: "Me chama no WhatsApp" },
+    { id: "presenca", nome: "Presença", pergunta: "Como a sua empresa é vista?", texto: "Antes de qualquer conversa, alguém já formou uma opinião sobre você. Trabalhamos para que essa primeira impressão diga a verdade sobre o seu negócio e faça a pessoa querer continuar.", imagem: `${G}/lente-farol.jpg`, legenda: "Corte de uma lente de farol, feita para ser vista de muito longe.",
+      quando: ["A empresa cresceu e a imagem ficou para trás", "Quem chega não entende o que vocês fazem", "O cliente compara só pelo preço"],
+      entrega: ["Posicionamento e narrativa", "Identidade visual completa", "Experiência digital de marca", "Vendas online e campanhas", "Presença forte nas buscas"] },
+    { id: "operacao", nome: "Operação", pergunta: "Como o trabalho acontece por dentro?", texto: "Toda empresa tem um jeito próprio de funcionar, e quase sempre ele está espalhado em planilhas e conversas. Transformamos esse jeito em uma ferramenta que a equipe gosta de usar.", imagem: `${G}/memoria-nucleo.jpg`, legenda: "Memória de núcleo trançada à mão. Cada fio no lugar certo.",
+      quando: ["A rotina depende de planilhas e mensagens", "A informação mora na cabeça de poucas pessoas", "Cada novo cliente aumenta o retrabalho"],
+      entrega: ["Agendas e fluxos de atendimento", "Portais para clientes", "Perfis, permissões e aprovações", "Painéis e relatórios"] },
+    { id: "crescimento", nome: "Crescimento", pergunta: "Como cada cliente volta?", texto: "Crescer não é só atrair gente nova. Desenhamos o caminho entre a primeira conversa, a compra e a renovação, para que nada se perca e cada decisão tenha um número por trás.", imagem: `${G}/delta-lena.jpg`, legenda: "Delta do rio Lena. O crescimento também tem desenho.",
+      quando: ["Oportunidades se perdem entre uma conversa e outra", "Você quer transformar um serviço em assinatura", "As decisões são tomadas sem números confiáveis"],
+      entrega: ["Jornada comercial de ponta a ponta", "Cobrança recorrente com cartão e Pix", "Acompanhamento automático", "Indicadores do negócio"] },
+  ] as Frente[],
+  rotuloApoio: "E o que sustenta as três",
+  apoios: [
+    { id: "conexoes", nome: "Conexões", pergunta: "Como as suas ferramentas conversam?", texto: "WhatsApp, pagamentos, gestão e serviços de terceiros trocando informação, sem ninguém copiando e colando.", imagem: `${G}/carta-minard.jpg`, legenda: "Carta de Charles Minard, 1858. Fluxos que se entendem em um olhar.", entrega: ["Integrações sob medida", "Acesso seguro", "Monitoramento contínuo"] },
+    { id: "experiencia", nome: "Experiência", pergunta: "O que faz alguém lembrar de você?", texto: "Movimento, 3D e narrativa em rolagem, usados quando ajudam a contar a história e sempre leves em qualquer tela.", imagem: `${G}/galope.jpg`, legenda: "The Horse in Motion, Muybridge, 1878. O movimento visto em detalhe.", entrega: ["Narrativas em rolagem", "Cenas em 3D", "Microinterações"] },
+  ] as Frente[],
+  fechamento: { titulo: "Qual dessas perguntas é a mais urgente para você?", cta: "Falar no WhatsApp" },
 };
 
 export const contato = {
-  titulo: "Contato",
-  apoio: "Uma conversa direta pelo WhatsApp. Conte o que você precisa e a gente responde com clareza.",
-  cta: "Me chama no WhatsApp",
-  rotulo: "Fale com a gente",
+  titulo: "Vamos conversar sobre a sua empresa.",
+  apoio: "O caminho mais rápido é o WhatsApp. Conte o que você precisa e respondemos com clareza, sem formulário e sem compromisso.",
+  cta: "Falar no WhatsApp",
+  rotulo: "Canais",
   canais: [
     { id: "whatsapp", titulo: "WhatsApp", texto: WHATSAPP, href: "https://wa.me/5535984038390" },
     { id: "email", titulo: "E-mail", texto: "contato@syntropicstudio.com.br", href: "mailto:contato@syntropicstudio.com.br" },
     { id: "instagram", titulo: "Instagram", texto: "@syntropicstudio", href: "https://instagram.com/syntropicstudio" },
+    { id: "tiktok", titulo: "TikTok", texto: "@syntropic.studio", href: "https://www.tiktok.com/@syntropic.studio" },
+  ] as Item[],
+  preparo: {
+    titulo: "Para a conversa render",
+    itens: ["O que a sua empresa faz e para quem", "O que está travando hoje", "Onde você gostaria de chegar"],
+  },
+  fatos: [
     { id: "atendimento", titulo: "Atendimento", texto: "Todo o Brasil, a distância." },
-    { id: "idiomas", titulo: "Idiomas", texto: "Português, English, Español." },
+    { id: "idiomas", titulo: "Idiomas", texto: "Português, inglês e espanhol." },
     { id: "agenda", titulo: "Agenda", texto: "Recebendo novos projetos." },
   ] as Item[],
+  imagem: `${G}/floresta.jpg`,
+  legenda: "Floresta virgem perto de Mangaratiba, por Rugendas, c. 1835.",
 };
 
-/**
- * /como-trabalhamos — molde: seções "How we hire" e "Frequently asked questions" da página Careers de anthropic.com.
- * RASCUNHO PARA APROVAÇÃO DO HENRIQUE: os 3 passos foram escritos por Claude 02 na voz da marca (VOZ-DA-MARCA.md);
- * as respostas usam só fatos do repositório (diagnóstico grátis e sem compromisso, todo o Brasil, PT/EN/ES, condução de ponta a ponta)
- * e não mostram preço (BRIEF-PAGINA-EMPRESA.md: sem preços até aprovação).
- */
+export const diagnostico = {
+  titulo: "Por onde a sua empresa deveria começar?",
+  apoio: "Cinco perguntas para descobrir qual frente faz mais diferença agora.",
+  aviso: "Leva menos de um minuto. As respostas ficam só no seu navegador.",
+  perguntas: [
+    { pergunta: "Onde a sua empresa mais perde hoje?", opcoes: [{ texto: "Quem chega não entende o que fazemos", frente: "presenca" }, { texto: "A equipe se perde na rotina", frente: "operacao" }, { texto: "Clientes compram uma vez e somem", frente: "crescimento" }] },
+    { pergunta: "O que mais toma o seu tempo?", opcoes: [{ texto: "Explicar de novo o que a empresa faz", frente: "presenca" }, { texto: "Passar informação entre planilhas e mensagens", frente: "operacao" }, { texto: "Correr atrás de quem não respondeu", frente: "crescimento" }] },
+    { pergunta: "Quando alguém procura a sua empresa na internet…", opcoes: [{ texto: "Encontra pouco, ou uma imagem antiga", frente: "presenca" }, { texto: "Encontra, mas o contato se perde depois", frente: "operacao" }, { texto: "Encontra, mas raramente vira cliente", frente: "crescimento" }] },
+    { pergunta: "Como você sabe se o mês foi bom?", opcoes: [{ texto: "É difícil dizer, ainda estamos nos posicionando", frente: "presenca" }, { texto: "Só no fim, depois de fechar as planilhas", frente: "operacao" }, { texto: "Pelo caixa, sem saber de onde veio", frente: "crescimento" }] },
+    { pergunta: "Se pudesse resolver uma coisa em 90 dias?", opcoes: [{ texto: "Ser reconhecida como referência", frente: "presenca" }, { texto: "Ter a operação rodando sem depender de uma pessoa", frente: "operacao" }, { texto: "Vender mais para quem já é cliente", frente: "crescimento" }] },
+  ],
+};
+
 export const comoTrabalhamos = {
-  titulo: "Como trabalhamos",
-  apoio: "Do conceito ao produto no ar. Uma pessoa acompanha o seu projeto do primeiro contato à entrega.",
+  titulo: "Do primeiro diagnóstico ao produto em uso.",
+  apoio: "Um processo curto, com cada etapa à vista. Você acompanha, aprova e sabe sempre o que vem depois.",
   cta: "Fazer o diagnóstico grátis",
   rotulo: "O processo",
   passos: [
-    { id: "diagnostico", titulo: "Diagnóstico", texto: "Você conta como o negócio funciona hoje. A gente mostra o que já funciona e o que vale fazer primeiro. É grátis e sem compromisso." },
-    { id: "projeto", titulo: "Projeto", texto: "Estratégia, marca, interface e código pensados juntos. Você acompanha cada etapa e aprova antes de seguir." },
-    { id: "no-ar", titulo: "No ar", texto: "O site ou sistema vai ao ar rápido, abre bem no celular e cresce com o negócio. Depois da entrega, você sabe com quem falar." },
-  ] as Item[],
+    { id: "diagnostico", titulo: "Diagnóstico", texto: "Você conta como o negócio funciona hoje. Mostramos o que já funciona, o que atrapalha e o que vale fazer primeiro. É grátis e sem compromisso.", recebe: ["Leitura do momento da empresa", "Prioridades em ordem", "Proposta com valor e prazo"], imagem: `${G}/carta-minard.jpg`, legenda: "Antes de agir, um mapa claro do terreno." },
+    { id: "projeto", titulo: "Projeto", texto: "Estratégia, marca, interface e código avançam juntos. Você vê o trabalho tomando forma e aprova cada etapa antes de seguir.", recebe: ["Direção clara desde o início", "Protótipos para ver e testar", "Aprovação em cada etapa"], imagem: `${G}/imprensa.jpg`, legenda: "Cada parte feita já pensando na seguinte." },
+    { id: "no-ar", titulo: "Em uso", texto: "O projeto chega rápido, funciona bem no celular e cresce com o negócio. Depois da entrega, você continua sabendo com quem falar.", recebe: ["Publicação acompanhada", "Orientação para a sua equipe", "Canal direto para ajustes"], imagem: `${G}/luzes-terra.jpg`, legenda: "Luzes da Terra à noite, NASA. O que foi construído, em uso." },
+  ] as Passo[],
   perguntas: {
     titulo: "Perguntas frequentes",
     itens: [
       { titulo: "O diagnóstico é pago?", texto: "Não. É grátis e sem compromisso." },
       { titulo: "Vocês atendem a minha cidade?", texto: "Sim. Atendemos todo o Brasil, a distância." },
-      { titulo: "Quem cuida do meu projeto?", texto: "Henrique Borges conduz cada projeto de ponta a ponta." },
+      { titulo: "Quem cuida do meu projeto?", texto: "Um responsável do estúdio acompanha o seu projeto de ponta a ponta, do primeiro contato à entrega." },
       { titulo: "Em que idiomas posso ser atendido?", texto: "Português, inglês e espanhol." },
       { titulo: "Quanto custa?", texto: "Depende do projeto. O valor vem na proposta, antes de começar, junto com o que está incluído e o prazo." },
     ] as Item[],
   },
-  fechamento: { titulo: "Me fala o nome do seu negócio que eu te mostro o que dá para melhorar.", cta: "Me chama no WhatsApp" },
+  fechamento: { titulo: "Conte o nome da sua empresa. A gente mostra o que dá para melhorar.", cta: "Falar no WhatsApp" },
 };
 
 /**
  * /modelos — molde: claude.com/customers (conferido em 07/11/2026): título → um destaque grande → grade "mais" → chamada final.
- * Modelos = templates do Henrique em "Acervo Syntropic Studio/Templates" (negócios fictícios). Capturas reais, sem tratamento
+ * Modelos = templates em "Acervo Syntropic Studio/Templates" (negócios fictícios). Capturas reais, sem tratamento
  * de cor (REGRAS-FOTO 5: print verdadeiro do trabalho feito). BRIEF-PAGINA-EMPRESA: modelo identificado como fictício.
- * Textos tirados dos READMEs dos modelos; aguardam a aprovação do Henrique.
+ * Textos tirados dos READMEs dos modelos; aguardam a aprovação.
  */
 export interface Modelo { id: string; nome: string; tipo: string; texto: string; computador: string; celular: string; linhas: { label: string; valor: string }[]; /** página do modelo já construída e servida pelo site */ demo?: string }
 const MOD = "/syntropic/modelos";
@@ -130,21 +157,21 @@ export const modelos = {
   etiqueta: "Template · negócio fictício",
   heros: [
     {
-      /* pacote "caixa-quente-hero-para-claude.zip" do Henrique: só a hero, assets do próprio pacote */
+      /* pacote "caixa-quente-hero-para-claude.zip": só a hero, assets do próprio pacote */
       id: "caixa-quente", nome: "Caixa Quente Smash", tipo: "Hamburgueria e delivery",
       texto: "Céu aberto, tipografia condensada em azul e o smash no centro, com pedido em destaque e versão própria para o celular.",
       computador: `${MOD}/caixa-quente-capa.jpg`, celular: `${MOD}/caixa-quente-celular.jpg`,
       linhas: [], demo: "/modelos-demo/caixa-quente/index.html",
     },
     {
-      /* construído pela Syntropic a partir do prompt "Curved VHS Archive" do Henrique; diretor e filmes fictícios */
+      /* construído pela Syntropic a partir do prompt "Curved VHS Archive"; diretor e filmes fictícios */
       id: "acervo-leon-vasari", nome: "Acervo Leon Vasari", tipo: "Acervo de cinema",
       texto: "Fitas VHS numa prateleira curva em 3D. A capa abre uma ficha do filme que surge como tinta, com linha do tempo de 1955 a 1990.",
       computador: `${MOD}/acervo-vhs-capa.jpg`, celular: `${MOD}/acervo-vhs-celular.jpg`,
       linhas: [], demo: "/modelos-demo/acervo-vhs/index.html",
     },
     {
-      /* pacote "Maison Vell" do Henrique, traduzido e rebatizado; marca, peças e preços fictícios; modelos geradas por imagem */
+      /* pacote "Maison Vell", traduzido e rebatizado; marca, peças e preços fictícios; modelos geradas por imagem */
       id: "casa-vell", nome: "Casa Vell", tipo: "Moda e lookbook",
       texto: "Passarela em profundidade: seis looks em fila e, a cada arraste, o próximo vem para a frente com as duas peças do look ao lado.",
       computador: `${MOD}/casa-vell-capa.jpg`, celular: `${MOD}/casa-vell-celular.jpg`,
@@ -153,8 +180,8 @@ export const modelos = {
   ] as Modelo[],
   breve: { titulo: "Mais templates a caminho.", texto: "Estamos preparando novas aberturas. Quer ver uma pensada para o seu ramo?", cta: "Pedir um template" },
   fechamento: {
-    titulo: "Me fala o nome do seu negócio que eu te mostro o que dá para melhorar.",
-    apoio: "Uma conversa curta, sem compromisso. Você sai com ideias claras para a primeira tela do seu site.",
-    cta: "Me chama no WhatsApp",
+    titulo: "Conte o que a sua empresa faz. A gente mostra o que dá para melhorar.",
+    apoio: "Uma conversa curta, sem compromisso. Você sai com ideias claras para a primeira impressão da sua empresa.",
+    cta: "Falar no WhatsApp",
   },
 };

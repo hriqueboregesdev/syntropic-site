@@ -1,9 +1,9 @@
-import { Header } from "@/components/sites/anthropic-com/header";
-import { HeroHeading } from "@/components/sites/anthropic-com/hero-heading";
-import { PublicBenefit } from "@/components/sites/anthropic-com/public-benefit";
-import { Announcements } from "@/components/sites/anthropic-com/announcements";
-import { LearnMore } from "@/components/sites/anthropic-com/learn-more";
-import { Footer } from "@/components/sites/anthropic-com/footer";
+import { Header } from "@/components/sites/syntropic/header";
+import { HeroHeading } from "@/components/sites/syntropic/hero-heading";
+import { PublicBenefit } from "@/components/sites/syntropic/public-benefit";
+import { Announcements } from "@/components/sites/syntropic/announcements";
+import { LearnMore } from "@/components/sites/syntropic/learn-more";
+import { Footer } from "@/components/sites/syntropic/footer";
 
 export default function Home() {
   return (

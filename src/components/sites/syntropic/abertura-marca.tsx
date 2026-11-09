@@ -1,5 +1,5 @@
 /**
- * Abertura obrigatória ao entrar no site (pedido do Henrique, 08/11/2026): "S\" no centro se abre em "SYNTROPIC STUDIO"
+ * Abertura obrigatória ao entrar no site: "S\" no centro se abre em "SYNTROPIC STUDIO"
  * (a barra se endireita e vira o I), segura o nome e entrega a página. Portada do site "Em breve"
  * (Repositório/site-em-breve/index.html, função abertura()).
  * Roda num script inline no começo do <body>, antes da página pintar: cobre a tela em Ivory já no primeiro quadro.
@@ -7,9 +7,9 @@
  */
 const css = `
 .s-abre{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;cursor:pointer;background:#FAF9F5;color:#141413}
-.s-abre .mk{font-family:var(--syntropic-display),"Sora",system-ui,sans-serif;font-weight:800;letter-spacing:.01em;line-height:1;white-space:pre;font-size:clamp(24px,7vw,88px);display:flex;opacity:0}
+.s-abre .mk{font-family:"Newsreader",Georgia,serif;font-weight:500;font-variation-settings:"opsz" 60;letter-spacing:.012em;line-height:1;white-space:pre;font-size:clamp(24px,7vw,88px);display:flex;opacity:0}
 .s-abre .mk span{display:inline-block;will-change:transform,opacity}
-.s-abre .mk .mk-i{transform-origin:50% 47.5%}
+.s-abre .mk .mk-i{transform-origin:50% 50%}
 @media (prefers-reduced-motion:reduce){.s-abre{display:none}}
 `;
 
@@ -18,7 +18,7 @@ const js = `(function(){
   if (window.__semAbertura || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
   /* uma vez por visita: recarregar ou abrir outra aba na mesma sessão não repete a abertura */
   try { if (sessionStorage.getItem('s-abertura')) return; sessionStorage.setItem('s-abertura', '1'); } catch (e) {}
-  var abre = document.createElement('div');
+  var abre = document.createElement('syntropic-abertura');
   abre.className = 's-abre'; abre.setAttribute('aria-hidden', 'true');
   var mk = document.createElement('div'); mk.className = 'mk';
   var partes = ['S', 'YNTROP', 'I', 'C STUDIO'].map(function(t){
@@ -47,8 +47,8 @@ const js = `(function(){
     barra.className = 'mk-i';
     var rS = S.getBoundingClientRect(), rB = barra.getBoundingClientRect();
     var em = parseFloat(getComputedStyle(mk).fontSize);
-    /* a barra é o próprio I da Sora inclinado: mesma espessura, medidas tiradas da fonte */
-    var INCL = 'skewX(14.55deg) scaleY(1.15)', larguraBarra = .428 * em;
+    /* a barra é o próprio I da Newsreader inclinado: a largura ocupada vem da medida real da letra */
+    var INCL = 'skewX(14.55deg) scaleY(1.15)', larguraBarra = rB.width + .2 * em;
     /* "S\\" juntos e centralizados; depois cada um desliza para o seu lugar no nome */
     var esq = innerWidth / 2 - (rS.width + larguraBarra) / 2;
     var dS = esq - rS.left, dB = esq + rS.width + (larguraBarra - rB.width) / 2 - rB.left;

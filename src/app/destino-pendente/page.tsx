@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/sites/anthropic-com/header";
-import { Footer } from "@/components/sites/anthropic-com/footer";
-import { SiteLink } from "@/components/sites/anthropic-com/site-link";
+import { Header } from "@/components/sites/syntropic/header";
+import { Footer } from "@/components/sites/syntropic/footer";
+import { SiteLink } from "@/components/sites/syntropic/site-link";
 import { home, linkContato } from "@/config/links";
 
 export const metadata: Metadata = { title: "Em breve · Syntropic Studio", robots: { index: false, follow: false } };

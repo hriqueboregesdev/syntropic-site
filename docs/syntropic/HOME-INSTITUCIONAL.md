@@ -1,10 +1,10 @@
 # Home institucional da Syntropic Studio (07/11/2026)
 
-Pedido do Henrique: a página principal fala da empresa primeiro, como a home de anthropic.com, sem abrir com os serviços. Os serviços vão para uma página própria. Imagens novas ou ideias de imagem são pedidas ao Codex (issue #59) ou ao Henrique; nada foi criado aqui.
+Pedido do Henrique: a página principal fala da empresa primeiro, como a home de referência, sem abrir com os serviços. Os serviços vão para uma página própria. Imagens novas ou ideias de imagem são pedidas ao Codex (issue #59) ou ao Henrique; nada foi criado aqui.
 
 ## Estrutura (mesma ordem e escala da referência)
 
-| Referência anthropic.com | Syntropic |
+| Referência referência | Syntropic |
 |---|---|
 | Frase de abertura (h1) | "Design e tecnologia com propósito." (aprovado) + linha do "Sobre o estúdio" (v3) |
 | Palco "Public Benefit Report" com colagem | Palco "Sintropia" (texto de TEXTOS-RASCUNHO), com a referência aprovada Pessoa pensando em painel Ivory; a faixa cresce até a largura total ao rolar |
@@ -23,13 +23,13 @@ Pedido do Henrique: a página principal fala da empresa primeiro, como a home de
 
 ## O que saiu
 
-- Logo, wordmark e ícones sociais da Anthropic.
-- A variante `?logo=anthropic`.
+- Logo, wordmark e ícones sociais da referência.
+- A variante `?logo=syntropic`.
 - A colagem animada e as imagens da referência.
 - O popover "Related articles".
 - Os textos em inglês.
 
-A referência continua nas tags `referencia-anthropic-home*`. `scripts/compare.mjs` compara com o original e ficou obsoleto para esta versão.
+A referência continua nas tags `referencia-syntropic-home*`. `scripts/compare.mjs` compara com o original e ficou obsoleto para esta versão.
 
 ## Tipografia e cores
 

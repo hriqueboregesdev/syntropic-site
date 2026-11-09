@@ -36,3 +36,44 @@ Todas as imagens são de **arquivo** (domínio público ou CC0, conforme a pági
 - P13, P15, P8: Troca pedida pelo Henrique em 07/11/2026 (Byrne, estojo de desenho e prumos).
 
 SHA-256 dos originais e dos derivados: `creditos.json`. Os originais ficam fora do repositório.
+
+## Revisão de 09/11/2026 (arquivos em palco/ e grande/)
+Licença lida na página de cada arquivo pela API do Commons. Alteração: redimensionada, saturação 86%.
+
+| Arquivo | Fonte | Autor | Licença |
+|---|---|---|---|
+| delta-lena.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg) · Lena River Delta - Landsat 2000.jpg | none (Landsat) | Public domain |
+| rio-mackenzie.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Mackenzie_River_Outflow.jpg) · Mackenzie River Outflow.jpg | Operational Land Imager on the Landsat 8 satellite | Public domain |
+| memoria-nucleo.jpg | [Commons](https://commons.wikimedia.org/wiki/File:16Kb_Rope_Core_Memory_Board_from_Wagner_WAC-40.jpg) · 16Kb Rope Core Memory Board from Wagner WAC-40.jpg | Richstraka | CC0 |
+| klint-altar.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Altarpiece_No._1_Group_X_(13919).jpg) · Hilma af Klint - Altarpiece No. 1 Group X (13919).jpg | Rhododendrites | Public domain |
+| klint-retabulo.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Retable_6.jpg) · Retable 6.jpg | Hilma af Klint | Public domain |
+| kandinsky-8.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8,_1923.jpg) · Kandinsky - Composition 8, 1923.jpg | Wassily Kandinsky | Public domain |
+| lente-farol.jpg | [Commons](https://commons.wikimedia.org/wiki/File:(no_plate)_Section_of_first_order_lens_from_Block_Island_Light_-_Block_Island_Southeast_Light,_Spring_Street_and_Mohegan_Trail_at_Mohegan_Bluffs,_New_Shoreham,_Washington_County,_HAER_RI,5-NESH,1-42.tif) · (no plate) Section of first order lens from Block Island Light - Block Island Southeast Light, Spring Street and Mohegan Trail at Mohegan Bluffs, New Shoreham, Washington County, HAER RI,5-NESH,1-42.tif | não informado | Public domain |
+| orquidea-1.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Alfred_Cogniaux_-_Flora_Brasiliensis_vol._3_pt._5_-_Orchidaceae_-_plate_008_(1898-1902).jpg) · Alfred Cogniaux - Flora Brasiliensis vol. 3 pt. 5 - Orchidaceae - plate 008 (1898-1902).jpg | Eichler, August Wilhelm; Endlicher, István László; Fenzl, Eduard; Martius, Karl  | Public domain |
+| orquidea-2.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Alfred_Cogniaux_-_Flora_Brasiliensis_vol._3_pt._6_-_Orchidaceae_-_plate_076_(1904-1906).jpg) · Alfred Cogniaux - Flora Brasiliensis vol. 3 pt. 6 - Orchidaceae - plate 076 (1904-1906).jpg | Eichler, August Wilhelm; Endlicher, István László; Fenzl, Eduard; Martius, Karl  | Public domain |
+| luzes-terra.jpg | [Commons](https://commons.wikimedia.org/wiki/File:City_Lights_of_Asia_and_Middle_East_2016.png) · City Lights of Asia and Middle East 2016.png | NASA Earth Observatory | Public domain |
+| imprensa.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Planche_de_l%E2%80%99Encyclop%C3%A9die_de_Diderot_et_d%E2%80%99Alembert._Pl._1._Imprimerie_en_Lettres,_L%E2%80%99Op%C3%A9ration_de_la_casse,_G.33153.jpg) · Planche de l’Encyclopédie de Diderot et d’Alembert. Pl. 1. Imprimerie en Lettres, L’Opération de la casse, G.33153.jpg | Goussier, dessinateur | CC0 |
+| ponte-salario.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Piranesi,_Veduta_del_Ponte_Salario,_1756-1757,_NGA_30162.jpg) · Giovanni Battista Piranesi, Veduta del Ponte Salario, 1756-1757, NGA 30162.jpg |  Giovanni Battista Piranesi | CC0 |
+| harmonografo.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Harmonograph_9998.png) · Harmonograph 9998.png | Simpsons contributor (talk) | Public domain |
+| galope.jpg | [Commons](https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg) · The Horse in Motion high res.jpg | Eadweard Muybridge | Public domain |
+| floresta.jpg | [Commons](https://commons.wikimedia.org/wiki/File:For%C3%A8t_Vierge_Pr%C3%A8s_Manqueritipa.jpg) · Forèt Vierge Près Manqueritipa.jpg | Johann Moritz Rugendas | Public domain |
+| mondrian.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Tableau_I,_by_Piet_Mondriaan.jpg) · Tableau I, by Piet Mondriaan.jpg | Piet Mondrian | Public domain |
+| basic-isotype.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Basic_by_Isotype.jpg) · Basic by Isotype.jpg | Otto Neurath | Public domain |
+| carta-minard.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Charles_Minard_-_1858_-_Carte_figurative_et_approximative_des_quantit%C3%A9s_de_viandes_de_boucherie_envoy%C3%A9es_sur_pied_par_les_d%C3%A9partements_et_consommateurs_%C3%A0_Paris.jpg) · Charles Minard - 1858 - Carte figurative et approximative des quantités de viandes de boucherie envoyées sur pied par les départements et consommateurs à Paris.jpg | Charles Joseph Minard | Public domain |
+| neuronios.jpg | [Commons](https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg) · PurkinjeCell.jpg | não informado | Public domain |
+| cartoes-jacquard.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Jacquard_loom_cards.jpg) · Jacquard loom cards.jpg | Robert-brook | CC0 |
+| cortex-cajal.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Cajal_cortex_drawings.png) · Cajal cortex drawings.png | User:Looie496 created file, Santiago Ramon y Cajal created artwork | Public domain |
+
+Removidas em 09/11/2026: palco-18 (patente colorizada), 5, 19, 20, 22, 23, 28, 29, quem-conduz, produto-inteiro, feito-para-durar, clareza.
+
+## Menu em tela cheia (09/11/2026, arquivos em menu/)
+
+| Arquivo | Fonte | Autor | Licença |
+|---|---|---|---|
+| sat-gelo.jpg | [Commons](https://commons.wikimedia.org/wiki/File:A_Delta_Oasis_in_Southeastern_Kazakhstan.jpg) · A Delta Oasis in Southeastern Kazakhstan.jpg | NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S | Public domain |
+| klint-triangulo.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Altarpiece_No._2_(13916).jpg) · Hilma af Klint - Altarpiece No. 2 (13916).jpg | Rhododendrites | Public domain |
+| oficio-estrutura.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Recueil_de_planches,_sur_les_sciences,_les_arts_lib%C3%A9raux,_et_les_arts_m%C3%A9chaniques_-_avec_leur_explication_(1765)_(14761524246).jpg) · Recueil de planches, sur les sciences, les arts libéraux, et les arts méchaniques - avec leur explication (1765) (14761524246).jpg | Diderot, Denis, 1713-1784; Alembert, Jean Le Rond d', 1717-1783; Bénard, Robert, | No restrictions |
+| delta-infra.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Landsat_View,_Pearl_River_Delta,_China_-_Flickr_-_NASA_Goddard_Photo_and_Video.jpg) · Landsat View, Pearl River Delta, China - Flickr - NASA Goddard Photo and Video.jpg | NASA Goddard Space Flight Center from Greenbelt, MD, USA | Public domain |
+| paris-minard.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Carte_figurative_relative_aux_choix_de_l%27emplacement_d%27un_nouvel_H%C3%B4tel_des_Postes_de_Paris.jpg) · Carte figurative relative aux choix de l'emplacement d'un nouvel Hôtel des Postes de Paris.jpg | Charles Joseph Minard | Public domain |
+| kandinsky-preto.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Kandinsky_-_Wei%C3%9Fer_Punkt_(Komposition_248),_1923.jpg) · Kandinsky - Weißer Punkt (Komposition 248), 1923.jpg | Wassily Kandinsky | Public domain |
+| conchas.jpg | [Commons](https://commons.wikimedia.org/wiki/File:Tab._XVI._Geve._Pinxit._(IA_dr_tab-xvi-geve-pinxit-14324021).jpg) · Tab. XVI. Geve. Pinxit. (IA dr tab-xvi-geve-pinxit-14324021).jpg |  Geve, Nicolaus Georg Schultze, Johann Dominik 1751- | Public domain |
