@@ -23,11 +23,12 @@ export default defineConfig({
     launchOptions: { executablePath: cachedChromium() },
     viewport: { width: 1440, height: 900 },
   },
+  // Os testes rodam no site exportado, servido pelo Worker como em produção (os demos em /modelos-demo/x/ e a página 404 só existem assim).
   webServer: {
-    command: "npm run dev -- -p 3101",
+    command: "npm run build && node scripts/servir-out.mjs 3101",
     url: "http://localhost:3101",
     reuseExistingServer: true,
-    timeout: 120_000,
+    timeout: 240_000,
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } }, grepInvert: /@mobile/ },

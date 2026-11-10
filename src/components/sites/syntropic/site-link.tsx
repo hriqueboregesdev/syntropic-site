@@ -8,7 +8,7 @@ type Props = Omit<ComponentProps<typeof Link>, "href"> & { to: SiteLinkDef };
 export function SiteLink({ to, ...props }: Props) {
   const href = resolveHref(to);
   if (/^https?:/.test(href)) return <a {...(props as ComponentProps<"a">)} href={href} target="_blank" rel="noopener noreferrer" />;
-  // templates são HTML estático fora do Next: link comum, sem pré-carregamento de rota
-  if (href.startsWith("/modelos-demo/")) return <a {...(props as ComponentProps<"a">)} href={href} />;
+  // templates são HTML estático fora do Next: link comum, sem pré-carregamento de rota, em nova aba (o demo não tem volta para o site)
+  if (href.startsWith("/modelos-demo/")) return <a {...(props as ComponentProps<"a">)} href={href} target="_blank" rel="noopener noreferrer" />;
   return <Link {...props} href={href} />;
 }

@@ -293,9 +293,9 @@ test.describe("/modelos", () => {
     const imgs = await page.locator("main img:visible").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth));
     expect(imgs.length).toBe(3);
     expect(imgs.every((w) => w > 0)).toBe(true);
-    await expect(page.getByRole("link", { name: "Caixa Quente Smash" })).toHaveAttribute("href", "/modelos-demo/caixa-quente/index.html");
-    await expect(page.getByRole("link", { name: "Acervo Leon Vasari" })).toHaveAttribute("href", "/modelos-demo/acervo-vhs/index.html");
-    await expect(page.getByRole("link", { name: "Casa Vell" })).toHaveAttribute("href", "/modelos-demo/casa-vell/index.html");
+    await expect(page.getByRole("link", { name: "Caixa Quente Smash" })).toHaveAttribute("href", "/modelos-demo/caixa-quente/");
+    await expect(page.getByRole("link", { name: "Acervo Leon Vasari" })).toHaveAttribute("href", "/modelos-demo/acervo-vhs/");
+    await expect(page.getByRole("link", { name: "Casa Vell" })).toHaveAttribute("href", "/modelos-demo/casa-vell/");
     await expect(page.getByText("Mais templates a caminho.")).toBeVisible();
     await expect(page.locator("body")).not.toContainText(/Lume|Climatização/);
     await page.goto("/");
@@ -306,7 +306,7 @@ test.describe("/modelos", () => {
 
 test.describe("templates", () => {
   test("Acervo Leon Vasari: setas trocam o filme e a ficha abre e fecha", async ({ page }) => {
-    await page.goto("/modelos-demo/acervo-vhs/index.html");
+    await page.goto("/modelos-demo/acervo-vhs/");
     await expect(page.locator("#c-title")).toHaveText("Meio-Dia em Cinzas");
     await expect(page.locator(".play:visible")).toHaveCount(0); // sem botão de play sobre as fitas
     await page.getByRole("button", { name: "Próximo filme" }).click();
@@ -320,7 +320,7 @@ test.describe("templates", () => {
     await expect(page.locator("body")).toContainText("Template · acervo fictício");
   });
   test("Casa Vell: tudo em português, preços em R$ e sacola soma", async ({ page }) => {
-    await page.goto("/modelos-demo/casa-vell/index.html");
+    await page.goto("/modelos-demo/casa-vell/");
     await expect(page.locator(".wait")).toHaveClass(/gone/);
     await expect(page.locator("body")).not.toContainText(/Maison|Shop the look|Cart|\$\d/);
     await page.getByRole("button", { name: "Adicionar Jaqueta de Plumas à sacola" }).click();
@@ -330,7 +330,7 @@ test.describe("templates", () => {
     expect(visiveis).toBe(2);
   });
   test("Caixa Quente: hero com marca, título e pedido", async ({ page }) => {
-    await page.goto("/modelos-demo/caixa-quente/index.html");
+    await page.goto("/modelos-demo/caixa-quente/");
     await expect(page.locator(".brand")).toBeVisible();
     await expect(page.locator("body")).toContainText("PEDIR");
     const quebradas = await page.locator("img").evaluateAll((els) => els.filter((e) => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth === 0).length);
@@ -349,5 +349,88 @@ test.describe("celular @mobile", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     await page.mouse.wheel(0, 900);
     await expect(page.locator('header [data-logo="syntropic"] .is-mark:visible')).toBeVisible();
+  });
+});
+
+test.describe("correções da auditoria (10/11/2026)", () => {
+  test("cards de /modelos abrem o demo em nova aba, na URL final", async ({ page }) => {
+    await open(page, "/modelos");
+    for (const nome of ["Caixa Quente Smash", "Acervo Leon Vasari", "Casa Vell"]) {
+      const a = page.getByRole("link", { name: nome });
+      await expect(a).toHaveAttribute("target", "_blank");
+      await expect(a).toHaveAttribute("rel", "noopener noreferrer");
+      await expect(a).toHaveAttribute("href", /^\/modelos-demo\/[a-z-]+\/$/);
+    }
+  });
+
+  test("demos: noindex, título com '·' e h1 com texto", async ({ page }) => {
+    for (const d of ["caixa-quente", "acervo-vhs", "casa-vell"]) {
+      await page.goto(`/modelos-demo/${d}/`);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+      expect(await page.title()).toMatch(/ · /);
+      expect(await page.title()).not.toMatch(/—/);
+      expect((await page.locator("h1").first().textContent())!.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  test("diagnóstico: h1 em todos os passos, foco no título de cada pergunta e no resultado, resultado anunciado", async ({ page }) => {
+    await open(page, "/diagnostico");
+    const vivo = page.locator('main [role="status"]');
+    for (let passo = 1; passo <= 5; passo++) {
+      await expect(page.locator("main h1")).toHaveCount(1);
+      await expect(page.getByText(`Pergunta ${passo} de 5`, { exact: true }).first()).toBeVisible();
+      await page.locator(".s-diag-opcao").first().click();
+      if (passo < 5) {
+        await expect(page.locator("main h2.s-pergunta")).toBeFocused();
+        await expect(vivo).toHaveText(`Pergunta ${passo + 1} de 5`);
+      }
+    }
+    await expect(page.locator("main h1")).toHaveCount(1);
+    await expect(page.locator("main h1")).toBeFocused();
+    await expect(vivo).toContainText("Resultado do diagnóstico. Por onde começar:");
+    await page.getByRole("button", { name: "Refazer" }).click();
+    await expect(page.locator("main h2.s-pergunta")).toBeFocused();
+    await expect(page.locator("main h1")).toHaveText("Por onde a sua empresa deveria começar?");
+  });
+
+  test("/contato: títulos sem pular nível (h1 → h2)", async ({ page }) => {
+    await open(page, "/contato");
+    await expect(page.locator("main h2", { hasText: "Para a conversa render" })).toHaveCount(1);
+    const niveis = await page.locator("main :is(h1,h2,h3,h4)").evaluateAll((els) => els.map((e) => Number(e.tagName[1])));
+    niveis.forEach((n, i) => expect(n - (niveis[i - 1] ?? 0)).toBeLessThanOrEqual(1));
+  });
+
+  test("ícone da guia oficial (SVG + ICO), manifest e título da home com descritor", async ({ page, request }) => {
+    await open(page);
+    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", "/favicon.svg");
+    await expect(page.locator('link[rel="icon"][type="image/x-icon"]')).toHaveAttribute("href", "/favicon.ico");
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/site.webmanifest");
+    await expect(page).toHaveTitle("Syntropic Studio · Estúdio de design e tecnologia");
+    const m = await (await request.get("/site.webmanifest")).json();
+    for (const i of m.icons) expect((await request.get(i.src)).ok()).toBe(true);
+  });
+
+  test("página 404 própria: português, cabeçalho, rodapé, um título e noindex", async ({ page }) => {
+    const res = await page.goto("/endereco-que-nao-existe");
+    expect(res!.status()).toBe(404);
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Esta página não existe.");
+    await expect(page.locator("title")).toHaveCount(1);
+    await expect(page).toHaveTitle("Página não encontrada · Syntropic Studio");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator("header a[data-logo]").first()).toBeVisible();
+    await expect(page.locator("footer")).toBeVisible();
+    for (const [nome, href] of [["Início", "/"], ["Serviços", "/servicos"], ["Contato", "/contato"]]) await expect(page.locator("main").getByRole("link", { name: nome, exact: true })).toHaveAttribute("href", href);
+    await expect(page.locator("body")).not.toContainText("This page could not be found");
+  });
+});
+
+test.describe("sem JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("home: mosaico, Onde atuamos e Como pensamos visíveis sem rolar", async ({ page }) => {
+    await page.goto("/");
+    const op = await page.locator(".s-peca, main article.a-card, .a-learn-slide, .s-palco-texto, main .s-pergunta").evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
+    expect(op.length).toBeGreaterThan(20);
+    expect(new Set(op)).toEqual(new Set(["1"]));
   });
 });
