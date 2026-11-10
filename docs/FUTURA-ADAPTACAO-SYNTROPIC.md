@@ -17,8 +17,8 @@
 
 ## 2. O que precisa ser substituído
 - **Marca:** wordmark e mark (SVGs em `icons.tsx`: `Wordmark`, `MarkA`), favicon e título.
-- **Fontes:** Anthropic Sans/Serif/Mono (proprietárias): trocar por famílias licenciadas e recalibrar tamanhos e entrelinhas.
-- **Imagens:** `tiles.webp`, `heroes.webp`, 4 do Learn more e 5 do menu são de terceiros (ver `research/anthropic-com/06`). Não acompanham nenhuma versão comercial.
+- **Fontes:** referência Sans/Serif/Mono (proprietárias): trocar por famílias licenciadas e recalibrar tamanhos e entrelinhas.
+- **Imagens:** `tiles.webp`, `heroes.webp`, 4 do Learn more e 5 do menu são de terceiros (ver `research/syntropic/06`). Não acompanham nenhuma versão comercial.
 - **Textos:** toda a copy em `config/links.ts`, `collage/data.ts`, `hero-heading.tsx` e `public-benefit.tsx`.
 - **Ícones sociais/contato:** reavaliar a origem; usar biblioteca de ícones licenciada.
 - **Paleta:** tokens `--color-gray-*` e acentos em `globals.css`.

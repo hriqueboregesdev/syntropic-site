@@ -53,9 +53,5 @@ test-results/
 playwright-report/
 
 # Recursos de terceiros (estudo local privado): baixar com scripts/fetch-reference-assets.sh
-public/sites/anthropic-com/
 
 # Capturas do site original (terceiros): só locais
-docs/design-references/anthropic-com/compare/orig-*
-docs/design-references/anthropic-com/*original*.png
-docs/design-references/anthropic-com/collage-intro-*.png

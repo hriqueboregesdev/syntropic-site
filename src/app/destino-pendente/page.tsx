@@ -1,22 +1,28 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { Header } from "@/components/sites/syntropic/header";
+import { Footer } from "@/components/sites/syntropic/footer";
+import { SiteLink } from "@/components/sites/syntropic/site-link";
+import { home, linkContato } from "@/config/links";
 
-export const metadata = { title: "Destino pendente" };
+export const metadata: Metadata = { title: "Em breve · Syntropic Studio", robots: { index: false, follow: false } };
 
-export default async function DestinoPendente({
-  searchParams,
-}: {
-  searchParams: Promise<{ ref?: string }>;
-}) {
-  const { ref } = await searchParams;
+/** Páginas previstas e ainda não publicadas caem aqui (o ?ref= fica só no endereço). Estática: funciona no site exportado. */
+export default function DestinoPendente() {
   return (
-    <main id="main-content" className="mx-auto max-w-[720px] px-8 py-32">
-      <p className="text-[13px] text-[var(--color-gray-600)]">Reconstrução local · destino pendente</p>
-      <h1 className="mt-4 font-serif text-4xl">Esta página ainda não foi reconstruída.</h1>
-      <p className="mt-6 text-[var(--color-gray-700)]">
-        O link original é apenas uma referência documental e não é acionado:
-      </p>
-      <p className="mt-2 break-all rounded-lg bg-[var(--color-gray-100)] p-4 font-mono text-sm">{ref ?? "(sem referência)"}</p>
-      <Link className="mt-8 inline-block underline" href="/">Voltar para a home</Link>
-    </main>
+    <>
+      <Header />
+      <main id="main-content" className="pb-24 pt-16 md:pb-32 md:pt-24">
+        <div className="a-container">
+          <p className="s-ref-rotulo">Em breve</p>
+          <h1 className="s-pg-frase mt-4 max-w-[20ch]">Esta página está sendo preparada.</h1>
+          <p className="s-pg-texto mt-6 max-w-[48ch] text-[17px]">Enquanto isso, conheça o estúdio pela página inicial ou fale com a gente.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <SiteLink to={home} className="s-botao-escuro">Voltar ao início</SiteLink>
+            <SiteLink to={linkContato} className="inline-flex h-10 items-center rounded-full border border-[var(--color-gray-250)] px-5 text-[15px] font-medium text-[var(--s-dark)] transition-colors hover:bg-[var(--color-gray-100)]">Contato</SiteLink>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
   );
 }

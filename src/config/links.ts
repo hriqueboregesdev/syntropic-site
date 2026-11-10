@@ -1,8 +1,12 @@
 /**
- * Configuração centralizada de navegação da home de anthropic.com (reconstrução local privada).
- * `original` é só referência documental: NUNCA vira href real. Destinos não implementados
- * apontam para /destino-pendente. Para ativar uma rota local, preencha `local` e `status`.
- * Capturado em 2026-11-02 de https://www.anthropic.com/
+ * Navegação e conteúdo do site oficial da Syntropic Studio. A estrutura segue a home de referência,
+ * que serve de referência editorial (preservada nas tags `referencia-syntropic-home*`).
+ * Textos tirados de syntropic-studio: TEXTOS-RASCUNHO.md (hero, bio e proposta v5 aprovados; "Sobre o estúdio" v3)
+ * e VOZ-DA-MARCA.md (CTAs). Nada inventado: sem clientes, números ou notícias.
+ *
+ * Rotas internas PREPARADAS (ainda não implementadas, aguardam aprovação):
+ * /sobre · /servicos · /como-trabalhamos · /contato · /privacidade · /termos.
+ * `original` guarda o destino previsto; enquanto `local` estiver vazio, o link abre /destino-pendente.
  */
 export type LinkStatus = "implementada" | "pendente";
 export type LinkKind = "interno" | "externo";
@@ -14,15 +18,24 @@ export interface SiteLinkDef {
   original: string;
   local?: string;
   status: LinkStatus;
+  /** linha de apoio no painel do menu */
+  desc?: string;
+  /** imagem mostrada no painel do menu quando o link está em foco */
+  img?: string;
 }
 
+/** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
+export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos", "/privacidade", "/termos", "/diagnostico", "/acessibilidade", "/seguranca", "/negocios-locais"];
+const implementada = (original: string) => ROTAS_IMPLEMENTADAS.includes(original.split("#")[0]);
+/** Links externos liberados: canais públicos do estúdio. */
+const externoLiberado = (original: string) => /^(https:\/\/(wa\.me|instagram\.com|www\.tiktok\.com)\/|mailto:contato@syntropicstudio\.com\.br)/.test(original);
 const link = (id: string, label: string, original: string): SiteLinkDef => ({
   id,
   label,
   original,
   kind: /^(https?:|mailto:)/.test(original) ? "externo" : "interno",
-  local: original === "/" ? "/" : undefined,
-  status: original === "/" ? "implementada" : "pendente",
+  local: implementada(original) || externoLiberado(original) ? original : undefined,
+  status: implementada(original) || externoLiberado(original) ? "implementada" : "pendente",
 });
 
 export function resolveHref(def: Pick<SiteLinkDef, "local" | "original">): string {
@@ -36,190 +49,180 @@ export interface NavGroup {
   id: string;
   label: string;
   align: "left" | "right";
+  /** onde o grupo aparece no header: à esquerda do nome ou à direita */
+  side: "left" | "right";
   items: SiteLinkDef[];
-  /** colunas com título (Company, desde 2026-11-07) */
   columns?: NavColumn[];
-  /** cartões de contato exibidos só no menu em tela cheia */
   contacts?: NavContact[];
-  /** itens na 1ª coluna (dropdown e menu); medido: Research 5+4, Commitments 4+2 */
   split?: number;
+  /** frase e imagem do painel do menu */
+  intro?: string;
+  imagem?: string;
 }
 
-export const home = link("home", "Anthropic", "/");
-export const newsLink = link("news", "News", "/news");
-export const searchLink = link("search", "Search", "/search");
+/* ───────── fatos reais (TEXTOS-RASCUNHO.md · DESIGN-SYSTEM.md) ───────── */
+export const WHATSAPP = "+55 35 98403-8390";
+const WA_NUMERO = "https://wa.me/5535984038390";
+/** Todo link de WhatsApp abre com uma mensagem pronta; a pessoa só completa e envia. */
+export const waComTexto = (texto: string) => `${WA_NUMERO}?text=${encodeURIComponent(texto)}`;
+export const WA = waComTexto("Olá! Vim pelo site da Syntropic Studio e quero conversar sobre a minha empresa.");
+/** WhatsApp real: abre o wa.me em nova aba no site publicado. */
+export const linkWhatsApp = link("pg-whatsapp", "WhatsApp", WA);
+
+export const home = link("home", "Syntropic Studio", "/");
+export const newsLink = link("sobre", "Sobre", "/sobre");
+export const linkContato = link("pg-contato", "Contato", "/contato");
+export const linkServicos = link("pg-servicos", "Serviços", "/servicos");
+/** Cada modelo aberto em página própria: rota preparada (/modelos/<id>), não implementada até o fundador aprovar publicar o modelo. */
+export const linkModelo = (id: string, nome: string) => link(`modelo-${id}`, nome, `/modelos/${id}`);
+/** Modelo já construído e servido pelo próprio site (página estática em public/modelos-demo). */
+export const linkDemo = (id: string, nome: string, caminho: string): SiteLinkDef => ({ id: `demo-${id}`, label: nome, original: caminho, kind: "interno", local: caminho, status: "implementada" });
+
+const TP = "/syntropic/editorial/topo";
+const AC = "/syntropic/editorial/acervo";
+const ctx = (l: SiteLinkDef, desc: string, img?: string): SiteLinkDef => ({ ...l, desc, img });
+
+/* Frentes do estúdio, nomeadas pelo que mudam no negócio (revisão de 09/11/2026). */
+export const servicos = [
+  ctx(link("sv-presenca", "Presença", "/servicos#presenca"), "Como a sua empresa é vista e escolhida.", `${TP}/palco-2.webp`),
+  ctx(link("sv-operacao", "Operação", "/servicos#operacao"), "Como o trabalho acontece por dentro.", `${TP}/palco-3.webp`),
+  ctx(link("sv-crescimento", "Crescimento", "/servicos#crescimento"), "Como cada cliente volta e indica.", `${TP}/palco-4.webp`),
+  ctx(link("sv-conexoes", "Conexões", "/servicos#conexoes"), "Como as suas ferramentas conversam.", `${TP}/palco-17.webp`),
+  ctx(link("sv-experiencia", "Experiência", "/servicos#experiencia"), "O que faz alguém lembrar de você.", `${TP}/palco-21.webp`),
+];
+export const linkDiagnostico = link("pg-diagnostico", "Diagnóstico grátis", "/diagnostico");
+export const linkFrente = (id: string, nome: string) => link(`fr-${id}`, nome, `/servicos#${id}`);
+export const linkWhatsAppCom = (texto: string) => link("pg-wa-texto", "WhatsApp", waComTexto(texto));
+export const linkEmail = link("pg-email", "E-mail", "mailto:contato@syntropicstudio.com.br");
+export const linkInstagram = link("pg-instagram", "Instagram", "https://instagram.com/syntropicstudio");
+export const linkTiktok = link("pg-tiktok", "TikTok", "https://www.tiktok.com/@syntropic.studio");
 
 const navGroupsRaw: NavGroup[] = [
   {
-    id: "research", label: "Research", align: "left", split: 5,
+    id: "servicos", label: "Serviços", align: "left", side: "left",
+    intro: "Construímos a forma como empresas aparecem, operam e crescem.", imagem: `${TP}/palco-25.webp`,
+    items: [...servicos, ctx(link("sv-modelos", "Modelos", "/modelos"), "Aberturas criadas pelo estúdio."), ctx(link("sv-todos", "Ver todas as frentes", "/servicos"), "O que cada uma entrega.")],
+  },
+  {
+    id: "como-trabalhamos", label: "Como trabalhamos", align: "left", side: "left",
+    intro: "Do primeiro diagnóstico ao produto em uso, sem etapa escondida.", imagem: `${TP}/palco-26.webp`,
     items: [
-      link("research-overview", "Overview", "/research"),
-      link("research-alignment", "Alignment", "/research/team/alignment"),
-      link("research-interpretability", "Interpretability", "/research/team/interpretability"),
-      link("research-engineering", "Engineering", "/engineering"),
-      link("research-science", "Science", "/science"),
-      link("research-institute", "The Anthropic Institute", "/institute"),
-      link("research-economics", "Economics", "/research/team/economics"),
-      link("research-frt", "Frontier Red Team", "/research/team/frontier-red-team"),
-      link("research-societal", "Societal Impacts", "/research/team/societal-impacts"),
+      ctx(link("ct-processo", "O processo", "/como-trabalhamos"), "Três etapas, cada uma com aprovação."),
+      ctx(link("ct-diagnostico", "Diagnóstico grátis", "/diagnostico"), "Cinco perguntas para saber por onde começar.", `${TP}/palco-27.webp`),
+      ctx(link("ct-perguntas", "Perguntas frequentes", "/como-trabalhamos#perguntas"), "Prazo, valor e atendimento.", `${TP}/palco-30.webp`),
     ],
   },
   {
-    id: "policy", label: "Policy", align: "left",
+    id: "contato", label: "Contato", align: "right", side: "right",
+    intro: "Uma conversa direta, com quem vai cuidar do projeto.", imagem: `${TP}/orquidea-2.webp`,
     items: [
-      link("policy-overview", "Overview", "/policy"),
-      link("policy-exponential", "Policy on the AI Exponential", "/policy-on-the-ai-exponential"),
-    ],
-  },
-  {
-    id: "commitments", label: "Commitments", align: "left", split: 4,
-    items: [
-      link("c-constitution", "Claude’s Constitution", "/constitution"),
-      link("c-deployments", "Beneficial Deployments", "/beneficial-deployments"),
-      link("c-rsp", "Responsible Scaling Policy", "/responsible-scaling-policy"),
-      link("c-roadmap", "Frontier Safety Roadmap", "/responsible-scaling-policy/roadmap"),
-      link("c-transparency", "Transparency", "/transparency"),
-      link("c-threat", "Threat Intelligence", "/threat-intelligence"),
-    ],
-  },
-  {
-    id: "company", label: "Company", align: "right",
-    items: [],
-    columns: [
-      { heading: "Who we are", items: [
-        link("co-about", "About us", "/company"),
-        link("co-leadership", "Leadership", "/company/leadership"),
-        link("co-pbr", "Public benefit report", "/public-benefit-report"),
-        link("co-customers", "Customers", "https://claude.com/customers"),
-      ] },
-      { heading: "Join us", items: [link("co-careers", "Careers", "/careers"), link("co-events", "Events", "/events")] },
-      { heading: "Programs", items: [link("co-corps", "Claude Corps", "/claude-corps"), link("co-economic", "Economic Futures", "/economic-futures")] },
-    ],
-    contacts: [
-      { icon: "press", label: "Press", detail: "press@anthropic.com", link: link("co-press", "Press", "mailto:press@anthropic.com") },
-      { icon: "support", label: "Support", detail: "support.claude.com", link: link("co-support", "Support", "https://support.claude.com/en/articles/9015913-how-to-get-support") },
-      { icon: "download", label: "Media assets", detail: "Download press kit", link: link("co-press-kit", "Media assets", "/press-kit") },
-    ],
-  },
-  {
-    id: "try-claude", label: "Try Claude", align: "left",
-    items: [
-      link("try-claude-ai", "Claude AI", "https://claude.ai/"),
-      link("try-console", "Console", "https://platform.claude.com/login?returnTo=%2F%3F"),
+      ctx(link("co-whatsapp", "WhatsApp", WA), WHATSAPP),
+      ctx(link("co-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), "contato@syntropicstudio.com.br"),
+      ctx(link("co-instagram", "Instagram", "https://instagram.com/syntropicstudio"), "@syntropicstudio"),
+      ctx(link("co-contato", "Todos os canais", "/contato"), "Atendimento em todo o Brasil."),
     ],
   },
 ];
 
-/** `items` sempre traz a lista plana (útil para testes e para o mapa de rotas). */
 export const navGroups: NavGroup[] = navGroupsRaw.map((g) => (g.columns ? { ...g, items: g.columns.flatMap((c) => c.items) } : g));
 
-export const heroCta = link("pbr-cta", "Learn more", "/public-benefit-charter");
-
-export interface Announcement {
-  date: string;
-  title: string;
-  body: string;
-  model: string;
-  post: SiteLinkDef;
-  category: SiteLinkDef;
-  modelPage: SiteLinkDef;
-  systemCard: SiteLinkDef;
-}
-const ann = (date: string, name: string, slug: string, body: string): Announcement => ({
-  date,
-  title: `Introducing Claude ${name} 5.5`,
-  body,
-  model: name,
-  post: link(`ann-${slug}`, `Introducing Claude ${name} 5.5`, `/claude-${slug}-5-5`),
-  category: link("ann-category", "Announcements", "/news/announcements"),
-  modelPage: link(`model-${slug}`, name, `/claude/${slug}`),
-  systemCard: link(`card-${slug}`, "View", `/document/claude-${slug}-5-5-system-card`),
-});
-export const announcements: Announcement[] = [
-  ann("Oct 7, 2026", "Haiku", "haiku", "Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume work like summarization, subagents, and browser use."),
-  ann("Sep 28, 2026", "Sonnet", "sonnet", "Claude Sonnet 5.5 is a clear upgrade over Claude Sonnet 5, runs 30%+ faster, and costs up to 30% less for most work."),
-  ann("Sep 22, 2026", "Opus", "opus", "Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads."),
+/* Idiomas: PT é o principal; EN e ES ficam preparados (traduções a validar com o fundador). */
+export const idiomas = [
+  { code: "pt", label: "Português", link: link("lang-pt", "Português", "/") },
+  { code: "en", label: "English", link: link("lang-en", "English", "/en") },
+  { code: "es", label: "Español", link: link("lang-es", "Español", "/es") },
 ];
 
-export interface LearnCard {
-  category: SiteLinkDef;
-  link: SiteLinkDef;
-  title: string;
-  body: string;
-  image: string;
-  imageW: number;
-  imageH: number;
-}
-export const learnMore: LearnCard[] = [
-  { category: link("lm-institute-cat", "Institute", "/search?topic=institute"), link: link("lm-institute", "The Anthropic Institute", "/institute"), title: "The Anthropic Institute", body: "Our effort to confront the most significant challenges that powerful AI will pose to our societies.", image: "learn-institute.jpg", imageW: 1712, imageH: 2139 },
-  { category: link("lm-alignment-cat", "Alignment", "/research/team/alignment"), link: link("lm-constitution", "Claude's Constitution", "/constitution"), title: "Claude’s Constitution", body: "A detailed description of our vision for Claude’s values and behavior.", image: "learn-alignment.png", imageW: 642, imageH: 803 },
-  { category: link("lm-rsp-cat", "Responsible Scaling Policy", "/search?topic=responsible-scaling-policy"), link: link("lm-rsp", "Responsible scaling policy", "/responsible-scaling-policy"), title: "Responsible scaling policy", body: "Our voluntary framework for managing catastrophic risks from advanced AI systems.", image: "learn-rsp.jpg", imageW: 1712, imageH: 2139 },
-  { category: link("lm-policy-cat", "Policy", "/news/policy"), link: link("lm-core-views", "Core views on AI safety", "/news/core-views-on-ai-safety"), title: "Core views on AI safety", body: "Why we believe AI safety research is critical, and how we approach it at Anthropic.", image: "learn-policy.jpg", imageW: 1712, imageH: 2139 },
-];
+/* ───────── home ───────── */
+export const hero = {
+  titulo: "Design e tecnologia com propósito.",
+  apoio: "A Syntropic Studio é um estúdio brasileiro que constrói o produto inteiro: estratégia, marca, interface e código.",
+};
 
-/** `privacy` = botão "Privacy choices" (reabre as preferências de cookies; não é link) */
-export interface FooterGroup { id: string; label: string; items: SiteLinkDef[]; privacy?: boolean }
-const L = (p: string, label: string, o: string) => link(`f-${p}-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, label, o);
-const CL = "https://claude.com";
-export const footerGroups: FooterGroup[] = [
-  { id: "research", label: "Research", items: [L("r", "Research", "/research"), L("r", "Alignment", "/research/team/alignment"), L("r", "Interpretability", "/research/team/interpretability"), L("r", "Engineering", "/engineering"), L("r", "Science", "/science"), L("r", "The Anthropic Institute", "/institute"), L("r", "Economics", "/research/team/economics"), L("r", "Frontier Red Team", "/research/team/frontier-red-team"), L("r", "Societal Impacts", "/research/team/societal-impacts")] },
-  { id: "policy", label: "Policy", items: [L("p", "Overview", "/policy"), L("p", "Policy on the AI Exponential", "/policy-on-the-ai-exponential")] },
-  { id: "commitments", label: "Commitments", items: [L("cm", "Claude’s Constitution", "/constitution"), L("cm", "Beneficial Deployments", "/beneficial-deployments"), L("cm", "Responsible Scaling Policy", "/responsible-scaling-policy"), L("cm", "Frontier Safety Roadmap", "/responsible-scaling-policy/roadmap"), L("cm", "Transparency", "/transparency"), L("cm", "Threat Intelligence", "/threat-intelligence")] },
-  { id: "company", label: "Company", items: [L("co", "About us", "/company"), L("co", "Leadership", "/company/leadership"), L("co", "Public benefit report", "/public-benefit-report"), L("co", "Customers", `${CL}/customers`), L("co", "News", "/news"), L("co", "Careers", "/careers"), L("co", "Policy", "/policy"), L("co", "Economic Futures", "/economic-futures"), L("co", "Claude's Constitution", "/constitution"), L("co", "Policy on the AI Exponential", "/policy-on-the-ai-exponential"), L("co", "Responsible Scaling Policy", "/responsible-scaling-policy"), L("co", "Security and compliance", "https://trust.anthropic.com/"), L("co", "Transparency", "/transparency")] },
-  { id: "products", label: "Products", items: [L("pr", "Claude", `${CL}/product/overview`), L("pr", "Claude Code", `${CL}/product/claude-code`), L("pr", "Claude Code Enterprise", `${CL}/product/claude-code/enterprise`), L("pr", "Claude Cowork", `${CL}/product/cowork`), L("pr", "@Claude", `${CL}/product/tag`), L("pr", "Claude Design", `${CL}/product/design`), L("pr", "Claude Duet", `${CL}/product/claude-duet`), L("pr", "Claude Science", `${CL}/product/claude-science`), L("pr", "Claude Security", `${CL}/product/claude-security`), L("pr", "Claude for Chrome", `${CL}/claude-for-chrome`), L("pr", "Claude for Microsoft 365", `${CL}/claude-for-microsoft-365`), L("pr", "Skills", `${CL}/skills`), L("pr", "Pricing", `${CL}/pricing`), L("pr", "Claude Platform", `${CL}/platform/api`)] },
-  { id: "models", label: "Models", items: [L("m", "Mythos", "/claude/mythos"), L("m", "Fable", "/claude/fable"), L("m", "Opus", "/claude/opus"), L("m", "Sonnet", "/claude/sonnet"), L("m", "Haiku", "/claude/haiku")] },
-  { id: "solutions", label: "Solutions", items: [["AI agents", "agents"], ["Code modernization", "code-modernization"], ["Coding", "coding"], ["Customer support", "customer-support"], ["Cybersecurity", "cybersecurity"], ["Enterprise", "enterprise"], ["Financial advisors", "financial-advisors"], ["Financial services", "financial-services"], ["Government", "government"], ["Healthcare", "healthcare"], ["Higher education", "education"], ["K-12 teachers", "teachers"], ["Legal", "legal"], ["Life sciences", "life-sciences"]].map(([l, s]) => L("s", l, `${CL}/solutions/${s}`)).concat([L("s", "Managed Agents", `${CL}/platform/claude-managed-agents`), L("s", "Nonprofits", `${CL}/solutions/nonprofits`), L("s", "Small business", `${CL}/solutions/small-business`)]) },
-  { id: "help", label: "Help and security", items: [L("h", "Availability", "/legal/supported-regions"), L("h", "Check files", `${CL}/check-files`), L("h", "Regional compliance", `${CL}/regional-compliance`), L("h", "Report abuse", `${CL}/form/anthropic-content-reporting`), L("h", "Status", "https://status.claude.com/"), L("h", "Support center", "https://support.claude.com/en/"), L("h", "Security and compliance", "https://trust.anthropic.com/")] },
-  { id: "terms", label: "Terms and policies", privacy: true, items: [L("t", "Legal center", "/legal"), L("t", "Privacy policy", "/legal/privacy"), L("t", "Responsible disclosure policy", "/responsible-disclosure-policy"), L("t", "Terms of service: Commercial", "/legal/commercial-terms"), L("t", "Terms of service: Consumer", "/legal/consumer-terms"), L("t", "Terms of service: US K-12", "/legal/k12-terms"), L("t", "Consumer health data privacy policy", "/legal/consumer-health-data-privacy-policy"), L("t", "Usage policy", "/legal/aup")] },
+export const sintropia = {
+  titulo: "Sintropia",
+  texto: "Sintropia é a tendência de um sistema a se organizar. É o nosso critério: menos ruído, mais sentido, com tecnologia a serviço das pessoas.",
+};
+export const heroCta = link("sintropia-cta", "Conheça o estúdio", "/sobre");
+/** Segundo caminho no palco da home: porta de entrada para o negócio local (10/11/2026). */
+export const localCta = link("sintropia-local", "Tenho um negócio local", "/negocios-locais");
+
+export interface Destaque { eyebrow: string; titulo: string; texto: string; link: SiteLinkDef; entregas: string[]; imagem: string; cta: string }
+export const destaquesFrase = "Construímos a forma como empresas aparecem, operam e crescem.";
+/* Três frentes nomeadas pelo efeito no negócio, nunca pelo tipo de entrega (pedido de 09/11/2026). */
+export const destaques: Destaque[] = [
+  { eyebrow: "Presença", titulo: "Como a sua empresa é vista?", texto: "Uma marca que se reconhece de longe e uma presença digital que explica, convence e abre a conversa.",
+    link: link("dq-presenca", "Presença", "/servicos#presenca"), cta: "Conhecer a frente", imagem: `${AC}/farol-green-cape.webp`,
+    entregas: ["Posicionamento e narrativa", "Identidade visual", "Experiência digital de marca"] },
+  { eyebrow: "Operação", titulo: "Como o trabalho acontece por dentro?", texto: "O que hoje depende de planilha, memória e mensagem ganha uma ferramenta desenhada para o jeito da sua equipe.",
+    link: link("dq-operacao", "Operação", "/servicos#operacao"), cta: "Conhecer a frente", imagem: `${AC}/oficina-encyclopedie.webp`,
+    entregas: ["Agendas e fluxos de atendimento", "Portais para clientes", "Painéis e relatórios"] },
+  { eyebrow: "Crescimento", titulo: "Como cada cliente volta?", texto: "Da primeira conversa à renovação: a jornada comercial fica visível, medida e pronta para ganhar escala.",
+    link: link("dq-crescimento", "Crescimento", "/servicos#crescimento"), cta: "Conhecer a frente", imagem: `${AC}/girassol-hortus.webp`,
+    entregas: ["Jornada comercial", "Receita recorrente", "Indicadores do negócio"] },
 ];
 
 /**
- * Acordeões do menu em tela cheia: conteúdo e ordem próprios (≠ footer), capturados em 2026-11-07.
- * `columns` = coluna esquerda / direita exatamente como aparecem; `privacy` abre a coluna esquerda.
+ * "Como pensamos" (função do "Learn more" da referência: páginas permanentes de valores, sem tom de venda). Arte do catálogo de syntropic-studio (codex/consolidar-arte-original @ 2da9e00),
+ * copiada sem alteração; `estado` vem do catalogo.json e aparece no card enquanto não houver aprovação.
  */
-export interface MenuGroup { id: string; label: string; columns: SiteLinkDef[][]; privacy?: boolean }
-const fg = (id: string) => footerGroups.find((g) => g.id === id)!.items;
-const byLabel = (id: string, labels: string[]) => labels.map((l) => fg(id).find((i) => i.label === l) ?? L(id, l, "/"));
-const alternate = (items: SiteLinkDef[]) => [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
-const solutionsMenu = fg("solutions").filter((i) => i.label !== "Managed Agents");
-solutionsMenu.splice(solutionsMenu.findIndex((i) => i.label === "Nonprofits") + 1, 0, L("s", "Sales", `${CL}/solutions/sales`));
-export const menuGroups: MenuGroup[] = [
-  { id: "products", label: "Products", columns: alternate(fg("products")) },
-  { id: "models", label: "Models", columns: [fg("models")] },
-  { id: "solutions", label: "Solutions", columns: alternate(solutionsMenu) },
-  { id: "help", label: "Help and security", columns: [
-    byLabel("help", ["Availability", "Check files", "Regional compliance", "Report abuse"]),
-    [...byLabel("help", ["Security and compliance"]), L("hm", "Status", "https://status.anthropic.com/"), ...byLabel("help", ["Support center"])],
-  ] },
-  { id: "terms", label: "Terms and policies", privacy: true, columns: [
-    byLabel("terms", ["Privacy policy", "Responsible disclosure policy", "Terms of service: Consumer", "Terms of service: Commercial"]),
-    byLabel("terms", ["Legal center", "Consumer health data privacy policy", "Usage policy", "Terms of service: US K-12"]),
-  ] },
+export interface LearnCard { category: SiteLinkDef; link: SiteLinkDef; title: string; body: string; image?: string; alt: string; estado?: "referencia-aprovada" | "estudo-em-revisao" }
+/**
+ * Imagens editoriais (estilo da referência: colagem de arquivo, blocos de cor, 4:5 em sangria) pedidas ao Codex na issue #59.
+ * Decisão em 07/11/2026: sem desenhos de traço na home; imagens REAIS de domínio público pesquisadas por Claude 02
+ * (Wikimedia Commons) e escolhidas por ele. Fonte, autor, licença e SHA-256 em public/syntropic/editorial/creditos.json.
+ */
+const ED = "/syntropic/editorial";
+/** Peças do mosaico do palco, na ordem de leitura (mistura cor, gravura, foto e objeto, como a grade da referência). */
+/**
+ * Palco: 17 peças de temas misturados (escolha, 07/11/2026: "diversifique, não tudo de um sentido"),
+ * mais 2 de reserva que entram nas trocas. As 14 primeiras aparecem também no celular.
+ */
+const PA = `${ED}/palco`;
+/* Revisão de 09/11/2026: imagens que falam de sistema, ordem, luz e rede; a patente colorizada saiu a pedido. */
+export const palco = [`${PA}/neuronios.jpg`, `${AC}/05-empty-quarter.webp`, `${PA}/klint-altar.jpg`, `${ED}/palco-6.jpg`, `${AC}/08-azurite-and-malachite.webp`, `${PA}/cartoes-jacquard.jpg`, `${AC}/07-icelandic-tiger.webp`, `${PA}/orquidea-1.jpg`, `${PA}/kandinsky-8.jpg`, `${AC}/10-marey.webp`, `${PA}/harmonografo.jpg`, `${ED}/palco-24.jpg`, `${PA}/rio-mackenzie.jpg`, `${PA}/mondrian.jpg`, `${PA}/klint-retabulo.jpg`, `${AC}/06-namib-desert.webp`, `${PA}/cortex-cajal.jpg`];
+export const learnMore: LearnCard[] = [
+  { category: link("lm-produto-cat", "Método", "/sobre#produto-inteiro"), link: link("lm-produto", "Produto inteiro", "/sobre#produto-inteiro"), title: "Produto inteiro", body: "Estratégia, marca, interface e código pensados juntos, como uma oficina em que cada etapa conhece a seguinte.", image: `${AC}/09-klee.webp`, alt: "Pintura de Paul Klee: jardins e templos construídos em planos geométricos de cor" },
+  { category: link("lm-durar-cat", "Qualidade", "/sobre#feito-para-durar"), link: link("lm-durar", "Feito para durar", "/sobre#feito-para-durar"), title: "Feito para durar", body: "Estrutura antes de enfeite: o que construímos carrega rápido, aguenta o crescimento e envelhece bem.", image: "/syntropic/editorial/grande/imprensa.jpg", alt: "Prancha da Encyclopédie: oficina de tipografia e tipos móveis de metal alinhados" },
+  { category: link("lm-clareza-cat", "Comunicação", "/sobre#clareza"), link: link("lm-clareza", "Clareza antes de tudo", "/sobre#clareza"), title: "Clareza antes de tudo", body: "Um jeito simples e direto de explicar cada escolha, sem jargão, para você decidir com segurança.", image: `${AC}/12-mar.webp`, alt: "Aquarela de um horizonte calmo sobre o mar ao entardecer" },
+  { category: link("lm-brasil-cat", "Atendimento", "/sobre#todo-o-brasil"), link: link("lm-brasil", "Para todo o Brasil", "/sobre#todo-o-brasil"), title: "Para todo o Brasil", body: "Atendimento a distância, para negócios de qualquer lugar do país.", image: `${AC}/11-onda.webp`, alt: "Fotografia antiga de uma onda quebrando sob um céu carregado" },
 ];
 
-// texto alterado no original entre 2026-11-02 e 2026-11-07 (ver docs/research/anthropic-com/10-mudancas-no-original.md)
-export const footerMission = "Anthropic is a Public Benefit Corporation. Our mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity.";
-export const footerLogin = [link("login-claude", "Claude.ai", "https://claude.ai/"), link("login-console", "Claude console", "https://platform.claude.com/")];
-export const socials = [
-  link("social-youtube", "YouTube", "https://www.youtube.com/@anthropic-ai"),
-  link("social-x", "X", "https://x.com/AnthropicAI"),
-  link("social-linkedin", "LinkedIn", "https://www.linkedin.com/company/anthropicresearch"),
+/* ───────── footer e menu ───────── */
+export interface FooterGroup { id: string; label: string; items: SiteLinkDef[] }
+export const footerGroups: FooterGroup[] = [
+  { id: "servicos", label: "Serviços", items: [...servicos.map((s) => ({ ...s, id: `f-${s.id}` })), link("f-sv-todos", "Todas as frentes", "/servicos")] },
+  { id: "como-trabalhamos", label: "Como trabalhamos", items: [link("f-ct-processo", "O processo", "/como-trabalhamos"), link("f-ct-diag", "Diagnóstico grátis", "/diagnostico"), link("f-ct-projeto", "Projeto", "/como-trabalhamos#projeto"), link("f-ct-uso", "Em uso", "/como-trabalhamos#no-ar")] },
+  { id: "estudio", label: "Estúdio", items: [link("f-sobre", "Sobre o estúdio", "/sobre"), link("f-sintropia", "O que é sintropia", "/sobre#sintropia"), link("f-modelos", "Modelos", "/modelos")] },
+  { id: "compromissos", label: "Compromissos", items: [link("f-c-combinado", "O combinado", "/sobre#combinado"), link("f-c-produto", "Produto inteiro", "/sobre#produto-inteiro"), link("f-c-durar", "Feito para durar", "/sobre#feito-para-durar"), link("f-c-clareza", "Clareza antes de tudo", "/sobre#clareza")] },
+  { id: "ajuda", label: "Ajuda", items: [link("f-faq", "Perguntas frequentes", "/como-trabalhamos#perguntas"), link("f-contato", "Canais de contato", "/contato"), link("f-atendimento", "Atendimento", "/contato#atendimento")] },
+  { id: "termos", label: "Termos e políticas", items: [link("f-privacidade2", "Política de privacidade", "/privacidade"), link("f-termos2", "Termos de uso", "/termos"), link("f-acess", "Acessibilidade", "/acessibilidade"), link("f-seg", "Segurança", "/seguranca")] },
 ];
-export const cookiePolicy = link("cookie-policy", "here", "https://www.anthropic.com/legal/cookies");
 
-/** Menu em tela cheia (botão hambúrguer) — conteúdo capturado em 2026-11-07. */
-export interface MenuNewsItem { date: string; title: string; category?: SiteLinkDef; link: SiteLinkDef; image: string }
-const news = (date: string, title: string, original: string, image: string, category?: SiteLinkDef): MenuNewsItem => ({
-  date, title, image, category, link: link(`menu-news-${image.replace(/\.jpg$/, "")}`, title, original),
-});
+export interface MenuGroup { id: string; label: string; columns: SiteLinkDef[][] }
+const half = (items: SiteLinkDef[]) => [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
+export const menuGroups: MenuGroup[] = footerGroups.map((g) => ({ id: g.id, label: g.label, columns: g.items.length > 3 ? half(g.items) : [g.items] }));
+
+export const footerFrase = "Damos ordem ao que é complexo.";
+export const footerApoio = "Conte o que a sua empresa precisa resolver. A primeira conversa é sem compromisso.";
+export const linkPrivacidade = link("f-privacidade", "Privacidade", "/privacidade");
+export const linkTermos = link("f-termos", "Termos", "/termos");
+export const footerMissionTitle = "Nossa missão";
+export const footerMission = "A Syntropic Studio é um estúdio brasileiro de design e tecnologia. Nossa missão é dar ordem ao que é complexo, para que empresas de qualquer tamanho cresçam com clareza e a tecnologia sirva às pessoas.";
+export const footerContactTitle = "Fale com a gente";
+export const footerLogin = [link("ft-wa", "WhatsApp", WA), link("ft-email", "E-mail", "mailto:contato@syntropicstudio.com.br")];
+export const socials: SiteLinkDef[] = [];
+
+/** Cards da coluna lateral do menu em tela cheia: as mesmas páginas de "Conheça" (não há notícias inventadas). */
+export interface MenuNewsItem { date: string; title: string; category?: SiteLinkDef; link: SiteLinkDef; image?: string }
+const MN = "/syntropic/editorial/menu";
 export const menuNews: MenuNewsItem[] = [
-  news("Nov 6, 2026", "The components of agent memory", "/research/components-of-agent-memory", "menu-agent-memory.jpg"),
-  news("Nov 6, 2026", "Teaching AI to build scientific models", "/research/teaching-ai-to-build-scientific-models", "menu-scientific-models.jpg"),
-  news("Nov 5, 2026", "AI for scientific discovery: How researchers use Claude", "/research/how-researchers-use-claude", "menu-researchers-claude.jpg"),
-  news("Nov 4, 2026", "Investigating vault particles with Claude", "/research/investigating-vault-particles-with-claude", "menu-vault-particles.jpg"),
-  news("Oct 28, 2026", "AI for Science expands to foundations and research institutions", "/news/ai-for-science-expands-foundations-research-institutions", "menu-ai-for-science.jpg", link("menu-news-cat", "Announcements", "/news/announcements")),
+  { date: "Estúdio", title: "Por que nos chamamos Syntropic", link: link("mn-sintropia", "Por que nos chamamos Syntropic", "/sobre#sintropia"), image: `${MN}/sat-gelo.jpg` },
+  { date: "Presença", title: "O que o cliente vê antes da primeira conversa", link: link("mn-presenca", "O que o cliente vê antes da primeira conversa", "/servicos#presenca"), image: `${MN}/klint-triangulo.jpg` },
+  { date: "Operação", title: "Quando a planilha deixa de dar conta", link: link("mn-operacao", "Quando a planilha deixa de dar conta", "/servicos#operacao"), image: `${MN}/oficio-estrutura.jpg` },
+  { date: "Crescimento", title: "O caminho entre a primeira venda e a renovação", link: link("mn-crescimento", "O caminho entre a primeira venda e a renovação", "/servicos#crescimento"), image: `${MN}/delta-infra.jpg` },
+  { date: "Processo", title: "Como funciona o diagnóstico grátis", link: link("mn-diagnostico", "Como funciona o diagnóstico grátis", "/diagnostico"), image: `${MN}/paris-minard.jpg` },
+  { date: "Compromissos", title: "O combinado entre o estúdio e o cliente", link: link("mn-combinado", "O combinado entre o estúdio e o cliente", "/sobre#combinado"), image: `${MN}/conchas.jpg` },
+  { date: "Modelos", title: "Aberturas criadas pelo estúdio", link: link("mn-modelos", "Aberturas criadas pelo estúdio", "/modelos"), image: `${MN}/kandinsky-preto.jpg` },
 ];
-export const menuActions = [
-  link("menu-contact-sales", "Contact Sales", "https://claude.com/contact-sales"),
-  link("menu-download-app", "Download app", "https://claude.com/download"),
-];
+export const menuActions = [link("menu-whatsapp", "Falar no WhatsApp", WA), link("menu-diagnostico", "Diagnóstico grátis", "/diagnostico"), link("menu-contato", "Contato", "/contato")];

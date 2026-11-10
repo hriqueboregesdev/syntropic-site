@@ -1,6 +1,6 @@
 # Plano das páginas internas (não implementadas — aguardando aprovação da home)
 
-Derivado do inventário de 142 clicáveis (`research/anthropic-com/09-inventario-clicaveis.md`). As rotas locais seguem o caminho original e, por enquanto, caem em `/destino-pendente`. Complexidade: B (baixa), M (média), A (alta). **Layout e interações das páginas internas NÃO foram inspecionados**; colunas "layout" e "componentes" são hipóteses a validar na hora da reconstrução.
+Derivado do inventário de 142 clicáveis (`research/syntropic/09-inventario-clicaveis.md`). As rotas locais seguem o caminho original e, por enquanto, caem em `/destino-pendente`. Complexidade: B (baixa), M (média), A (alta). **Layout e interações das páginas internas NÃO foram inspecionados**; colunas "layout" e "componentes" são hipóteses a validar na hora da reconstrução.
 
 | Ordem | Página (URL original) | Relação com a home | Layout | Componentes prováveis | Complexidade |
 |---|---|---|---|---|---|

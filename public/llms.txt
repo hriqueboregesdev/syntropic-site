@@ -1,0 +1,20 @@
+# Syntropic Studio
+
+> Estúdio brasileiro de design e tecnologia. Constrói a forma como empresas aparecem, operam e crescem: estratégia, marca, interface e código. Atende todo o Brasil a distância, em português, inglês e espanhol.
+
+## O que faz
+- Criação de sites institucionais, páginas de campanha e lojas virtuais
+- Sistemas e portais sob medida: agendamento, área do cliente, painéis e relatórios
+- Desenvolvimento de SaaS e CRM com funil, automações e cobrança recorrente
+- Identidade visual, posicionamento e narrativa de marca
+- Integrações com WhatsApp, pagamentos e gestão
+
+## Páginas
+- [Serviços](https://syntropicstudio.com.br/servicos)
+- [Como trabalhamos](https://syntropicstudio.com.br/como-trabalhamos)
+- [Modelos](https://syntropicstudio.com.br/modelos)
+- [Diagnóstico](https://syntropicstudio.com.br/diagnostico)
+- [Sobre](https://syntropicstudio.com.br/sobre)
+- [Contato](https://syntropicstudio.com.br/contato)
+
+Contato: contato@syntropicstudio.com.br · WhatsApp +55 35 98403-8390

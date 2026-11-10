@@ -1,0 +1,929 @@
+{
+  "data": "2026-11-07",
+  "escolha": "Henrique: 'Todas as A + palco'",
+  "pesquisa": "Claude 02, navegador do app, Wikimedia Commons",
+  "itens": [
+    {
+      "id": "1A",
+      "arquivo": "grande/escrivaninha-mecanica.jpg",
+      "titulo": "Drawing, Design for Mechanical Furniture: Secretary Desk, ca. 1805",
+      "autor": "Artista desconhecido · Cooper Hewitt, Smithsonian Design Museum (CH 18172147)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Drawing,_Design_for_Mechanical_Furniture-_Secretary_Desk,_ca._1805_(CH_18172147).jpg",
+      "original": {
+        "largura": 3160,
+        "altura": 4096,
+        "sha256": "e6bef84148b1e0de561efc8df6d58228c8520ee86665a81815549a7f46099195"
+      },
+      "derivado": {
+        "largura": 1852,
+        "altura": 2400,
+        "bytes": 306079,
+        "sha256": "ef00388aef8f77ca345a6457be5a69de39ea252e6a35aa4c667b127aeda15258",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (Como pensamos: Produto inteiro)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "2A",
+      "arquivo": "grande/germinacao.jpg",
+      "titulo": "Graine – germination (prancha escolar)",
+      "autor": "Émile Deyrolle (1838-1917)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Deyrolle_422033.jpg",
+      "original": {
+        "largura": 2988,
+        "altura": 3939,
+        "sha256": "aa693eaa51fea3e3d59a28b2d5e88d50bfb455870650111ee6784e8129d986ce"
+      },
+      "derivado": {
+        "largura": 1821,
+        "altura": 2400,
+        "bytes": 520806,
+        "sha256": "98efff1f91d78db7153f270544e1917d53ef02f273060779c539e1a2bb99e9d5",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (Como pensamos: Feito para durar)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "3A",
+      "arquivo": "clareza.jpg",
+      "titulo": "Plate B: Modifications of Crystalline Planes, Axes of Crystals, Optical Phenomena of Crystals",
+      "autor": "J. G. Kurr (1798-1870) · via DPLA",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plate_B-_Modifications_of_Crystalline_Planes,_Axes_of_Crystals,_Optical_Phenomena_of_Crystals_-_DPLA_-_ae79d32eecf3772d15903c81b51cd9ba.jpg",
+      "original": {
+        "largura": 6460,
+        "altura": 9095,
+        "sha256": "1c7183bf61c1005f7f799c85ee4e6aa51029c6a6685dccc04c37ba291ef4f225"
+      },
+      "derivado": {
+        "largura": 1705,
+        "altura": 2400,
+        "bytes": 360603,
+        "sha256": "7c04bc270ff3c951d7a6a1dd93c95476635dbdde203106a8fdf087213387205f",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (Como pensamos: Clareza antes de tudo)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "4A",
+      "arquivo": "todo-o-brasil.jpg",
+      "titulo": "Map of Brazil, Paraguay and Guiana, 1850",
+      "autor": "Samuel Augustus Mitchell · Geographicus",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:1850_Mitchell_Map_of_Brazil,_Paraguay_and_Guiana_-_Geographicus_-_Brazil-m-1849.jpg",
+      "original": {
+        "largura": 3342,
+        "altura": 4000,
+        "sha256": "a6f2cf8953762b02046f932a7de45da68f1f1c888a2f5e5dd572c39a0efd0ccc"
+      },
+      "derivado": {
+        "largura": 2005,
+        "altura": 2400,
+        "bytes": 1032493,
+        "sha256": "1e28cdd0a4a2f71701feeb2fba4c4ebb07a0a50ec8f2fd8900feef39b6b8988b",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (Como pensamos: Para todo o Brasil)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "P2",
+      "arquivo": "palco-2.jpg",
+      "titulo": "Kunstformen der Natur: Spumellaria",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Spumellaria.jpg",
+      "original": {
+        "largura": 2344,
+        "altura": 3324,
+        "sha256": "eec0b801f8a7be00e4fc55a3a22ca9b3d15322c08f264ca3225969fd4178d321"
+      },
+      "derivado": {
+        "largura": 1692,
+        "altura": 2400,
+        "bytes": 638289,
+        "sha256": "f3e44b40245fe85dfc39e7d1083bb07e34c34bb9614051c6eb98169d9351731e",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, reserva das trocas)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "P3",
+      "arquivo": "palco-3.jpg",
+      "titulo": "Cucurbita, 1928 (Urformen der Kunst)",
+      "autor": "Karl Blossfeldt (1865-1932)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Karl_Blossfeldt._Cucurbita,_1928.jpg",
+      "original": {
+        "largura": 4874,
+        "altura": 6203,
+        "sha256": "14b8beb445811f3eafdcf51cacf733711817800797cfab2ce86559889e03de7e"
+      },
+      "derivado": {
+        "largura": 1886,
+        "altura": 2400,
+        "bytes": 197325,
+        "sha256": "952ac58c9bb753ce594b37144a3131f05d8f89635a2ccc3fb43b5cde4c4f3ede",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "P4",
+      "arquivo": "palco-4.jpg",
+      "titulo": "Acanthus mollis, 1928 (Urformen der Kunst)",
+      "autor": "Karl Blossfeldt (1865-1932)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Karl_Blossfeldt._Acanthus_mollis,_1928.jpg",
+      "original": {
+        "largura": 4798,
+        "altura": 6220,
+        "sha256": "b42eb2f454f6540b9ba1018890f0c3055f57789b5c31ad986c4795bc5c47d913"
+      },
+      "derivado": {
+        "largura": 1851,
+        "altura": 2400,
+        "bytes": 225440,
+        "sha256": "a79afdc25fd029deca606015ba3ef2286c70d7a320771917cf61cf695d6aaa7d",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, reserva das trocas)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "P5",
+      "arquivo": "palco-5.jpg",
+      "titulo": "Lapis Polaris, pl. 2 de Nova Reperta, ca. 1575",
+      "autor": "Artista desconhecido · Cooper Hewitt, Smithsonian Design Museum (CH 18606173)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Print,_Lapis_Polaris_pl._2_of_Nova_Reperta,_ca._1575_(CH_18606173).jpg",
+      "original": {
+        "largura": 3223,
+        "altura": 2439,
+        "sha256": "355088195e787517800f987f569af9d80a8a94c4adcdde9af24624e82bfd2263"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1816,
+        "bytes": 1193151,
+        "sha256": "556b5a760e5500d456326402a801c877f77ce7caf19fd046e18dcae71f97636a",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "P6",
+      "arquivo": "palco-6.jpg",
+      "titulo": "Snowflake micrograph no. 777",
+      "autor": "Wilson A. Bentley (1865-1931)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Bentley_snowflake_micrograph_no._777.jpg",
+      "original": {
+        "largura": 6282,
+        "altura": 5432,
+        "sha256": "a24b76713c8c8119d56b5052fd3784b32a00af04b239163a8e5c76e3df022557"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 2075,
+        "bytes": 480070,
+        "sha256": "203dd73d5a0be5147a5022b557162fc9948adecf3472fca73437f3143020f7f1",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "P23",
+      "arquivo": "palco-17.jpg",
+      "titulo": "Sample Book, Cotton Prints Samples, 1845–60 (CH 18482013-13)",
+      "autor": "Artista desconhecido · Cooper Hewitt, Smithsonian Design Museum",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sample_Book,_Cotton_Prints_Samples,_1845%E2%80%9360_(CH_18482013-13).jpg",
+      "original": {
+        "largura": 3770,
+        "altura": 4000,
+        "sha256": "e4c8a01f96df2be4195e4f954e7c5b827b4e125c7761b4dacc6cff12f47fcabf"
+      },
+      "derivado": {
+        "largura": 2262,
+        "altura": 2400,
+        "bytes": 762056,
+        "sha256": "492d93befe51c0ebf85faaf8fe1e9bea61618f2ff8c086110ad66e0a5395798b",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "Q5",
+      "arquivo": "grande/carta-portulano.jpg",
+      "titulo": "World chart, Portolan atlas and nautical almanac (HM 46), França, 1543",
+      "autor": "Guillaume Brouscon · Huntington Library",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Guillaume_Brouscon._World_chart,_which_includes_America_and_a_large_Terra_Java_(Australia)._HM_46._PORTOLAN_ATLAS_and_NAUTICAL_ALMANAC._France,_1543.A.jpg",
+      "original": {
+        "largura": 3513,
+        "altura": 2232,
+        "sha256": "2db8fbf6640a1b921ce42719176d37d1c41a55dd0202e9cd15cff9ecb857a9a6"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1525,
+        "bytes": 623306,
+        "sha256": "369321058cee50382f798a4d3c6f29d636baaf1fed1867d3a0426f74498f5812",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs; no site, enquadrado na rosa dos ventos maior (object-position 20% 50%)"
+      },
+      "uso": "/sobre, bloco Quem conduz (escolha do Henrique: Q5)",
+      "tipo": "arquivo"
+    },
+    {
+      "id": "S1",
+      "arquivo": "palco-18.jpg",
+      "titulo": "US Patent 253,868, figuras 2 e 3 (colorizada)",
+      "autor": "Anthony Iske (patente); coloração: MichaelFrey (Wikimedia Commons)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:US253868-Figure_2_and_3.png",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 1968,
+        "altura": 1752,
+        "sha256": "cae09d3527d02aa6e1f7b5b5ccb7427129846856cf6db9164100f4f4418b2d4b"
+      },
+      "derivado": {
+        "largura": 1968,
+        "altura": 1752,
+        "bytes": 276635,
+        "sha256": "e456f06797555bc10cca60522e6944c7f5ef33afdb97e1ec4b5870f66112d3d3",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S2",
+      "arquivo": "palco-19.jpg",
+      "titulo": "Eastside Plant: vista de cima da turbina (HAER ID-39-AMFA,1-45)",
+      "autor": "Historic American Engineering Record (Library of Congress)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:EASTSIDE_PLANT-_GENERAL_VIEW_OF_TOP_OF_TURBINE_-_American_Falls_Water,_Power_and_Light_Company,_Island_Power_Plant,_Snake_River,_below_American_Falls_Dam,_American_Falls,_Power_HAER_ID,39-AMFA,1-45.tif",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 4933,
+        "altura": 3928,
+        "sha256": "5a4528fae7314abc92976bd2c0099d0f54c6ad5cebe3467d140b769a1215d3dc"
+      },
+      "derivado": {
+        "largura": 2400,
+        "altura": 1911,
+        "bytes": 357775,
+        "sha256": "50769d761e8cda84a994c786fe3290cfbbd4743e370972278e91321d255db0bf",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S3",
+      "arquivo": "palco-20.jpg",
+      "titulo": "Plantstudie, Urformen der Kunst (RP-F-2008-51-2170-35)",
+      "autor": "Karl Blossfeldt (1865-1932) · Rijksmuseum",
+      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plantstudie_Urformen_der_Kunst_(serietitel),_RP-F-2008-51-2170-35.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 4230,
+        "altura": 5242,
+        "sha256": "fa671609c026e7e1f483b1ee10570dfbed2692966280efbf55435ac5e9938ab7"
+      },
+      "derivado": {
+        "largura": 1937,
+        "altura": 2400,
+        "bytes": 274965,
+        "sha256": "a76df65ee7ff46515298bc009ead9499f88dc452ca966458b5ee9d80ecca4d34",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S5",
+      "arquivo": "palco-22.jpg",
+      "titulo": "Slide rule (Keuffel & Esser), William J. Powell, p. 11",
+      "autor": "Keuffel & Esser Company · Smithsonian via DPLA",
+      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Slide_Rule,_William_J._Powell_-_DPLA_-_661e1c576bcf9db101d7bd163aebe0e2_(page_11).jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 1699,
+        "altura": 2000,
+        "sha256": "241b30fdea7d648e3f9a38973a28c1e0a7b1c1d2266d9e80a7dd5ccff59ea483"
+      },
+      "derivado": {
+        "largura": 1699,
+        "altura": 2000,
+        "bytes": 185427,
+        "sha256": "8897dab982c380409a2278d2bf6553cf06a56688038b767b449de1d25373bcc8",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S6",
+      "arquivo": "grande/oficio-maos.jpg",
+      "titulo": "Allgemeine Abhandlung von den Fischereyen, prancha III",
+      "autor": "Duhamel du Monceau; L. H. de La Marre; D. G. Schreber · via Biodiversity Heritage Library",
+      "licenca": "Domínio público (obra do séc. XVIII; a direção pede conferir licenças da BHL caso a caso — Commons marca domínio público)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Allgemeine_Abhandlung_von_den_Fischereyen,_und_Geschichte_der_Fische_(Plate_III)_BHL5330348.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 1872,
+        "altura": 2823,
+        "sha256": "77b2027ca1c665268868bbdaf3d04f9d5709dce5183916bd4f67cb5d72542429"
+      },
+      "derivado": {
+        "largura": 1591,
+        "altura": 2400,
+        "bytes": 475371,
+        "sha256": "a0570671612922032b1487276f2ec57c538068daa13f191ee2f45144a97f7e0b",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S8",
+      "arquivo": "palco-25.jpg",
+      "titulo": "Kunstformen der Natur: Phaeodaria (pr. 61)",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Phaeodaria_61.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 2314,
+        "altura": 3290,
+        "sha256": "c90bdb2fe0ee454b1bf1ed889abc9b9d2ea8ce9c2a4700d18d35f8c9238a3792"
+      },
+      "derivado": {
+        "largura": 1688,
+        "altura": 2400,
+        "bytes": 660187,
+        "sha256": "90b27227f035c8e21d3ffb6165c5e6cd298929c773003573b90f92db2f232f48",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S9",
+      "arquivo": "palco-26.jpg",
+      "titulo": "Kunstformen der Natur: Filicinae",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Filicinae.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 2323,
+        "altura": 3212,
+        "sha256": "89fb7f2c39d9110251d475fec8dc6eed33f77464fac88411cadc0acef70fadd0"
+      },
+      "derivado": {
+        "largura": 1736,
+        "altura": 2400,
+        "bytes": 714875,
+        "sha256": "ceee589d61e39de952e0f981aae02a24ebb0fc8052b40dcc83ec386de6aec6a8",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S10",
+      "arquivo": "palco-27.jpg",
+      "titulo": "Kunstformen der Natur: Filicinae (pr. 92)",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Filicinae_92.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 2396,
+        "altura": 3363,
+        "sha256": "872f878d9c42033f46f04ee5319765cd8f698dd484560552eeefbb95417d1d2a"
+      },
+      "derivado": {
+        "largura": 1710,
+        "altura": 2400,
+        "bytes": 853464,
+        "sha256": "47fac59656ae81aaee22e564fbfae270cdacbaca4981caf3cb530fb3b7f75607",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S11",
+      "arquivo": "palco-28.jpg",
+      "titulo": "Plate XVI: Copper, Malachite",
+      "autor": "J. G. Kurr (1798-1870) · via DPLA",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plate_XVI-_Copper,_Malachite_-_DPLA_-_7d63fa8d962f50f3bd86588b67cfc20a.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 6460,
+        "altura": 9095,
+        "sha256": "ebed9e627de016c4d9189baacd06792c2808342c167dd4881a17b2bcf4882ac1"
+      },
+      "derivado": {
+        "largura": 1705,
+        "altura": 2400,
+        "bytes": 397678,
+        "sha256": "5f19b3674cde76b49975ae93991dfbf9b0917b2918cee13c10cfb580f9b8ecef",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S12",
+      "arquivo": "palco-29.jpg",
+      "titulo": "Plate XX: Galena, Cerussite, Anglesite… Zinc Ores",
+      "autor": "J. G. Kurr (1798-1870) · via DPLA",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plate_XX-_Galena,_Cerussite,_Anglesite,_Pyromorphite,_Molybdate,_Chromate,_Tin_Ore,_Zinc_Ores_-_DPLA_-_a5eef0c3a6f7477af22a3c38dc15bde9.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 6460,
+        "altura": 9095,
+        "sha256": "702e6d0e5319c49528af2eb993462f36bee0c9dac827e4bee4bea9811587bdef"
+      },
+      "derivado": {
+        "largura": 1705,
+        "altura": 2400,
+        "bytes": 397128,
+        "sha256": "e0039090a869649e9cee3deccf6c6167fc0e4516b1ee9d99637e6c209bc910f4",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S4",
+      "arquivo": "palco-21.jpg",
+      "titulo": "Plantstudie, Urformen der Kunst (RP-F-2008-51-2170-43)",
+      "autor": "Karl Blossfeldt (1865-1932) · Rijksmuseum",
+      "licenca": "CC0 (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Plantstudie_Urformen_der_Kunst_(serietitel),_RP-F-2008-51-2170-43.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 4230,
+        "altura": 5188,
+        "sha256": "e4f5347b662749d980698833ac4bdc8bc8967edecf915fe82a9a70aa05296145"
+      },
+      "derivado": {
+        "largura": 1957,
+        "altura": 2400,
+        "bytes": 433811,
+        "sha256": "32028639da7e4618139bd041548c1e056f92fe0cf5dd2e9146d88f7d4a7a83a4",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "S7",
+      "arquivo": "palco-24.jpg",
+      "titulo": "Kunstformen der Natur: Phaeodaria (pr. 1)",
+      "autor": "Ernst Haeckel (1834-1919)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Haeckel_Phaeodaria_1.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 2320,
+        "altura": 3284,
+        "sha256": "a4e3273ae0a0472f8eb4a7ba34ac949baae18daa824837b5e3b71b6fe94a3d67"
+      },
+      "derivado": {
+        "largura": 1695,
+        "altura": 2400,
+        "bytes": 685684,
+        "sha256": "7bf74b78a66d4c82d08a183af22dddecb4777b302ddfb0ca666155d084893e39",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "C3",
+      "arquivo": "palco-30.jpg",
+      "titulo": "Cercle chromatique (Des couleurs et de leurs applications aux arts industriels, 1864)",
+      "autor": "Michel-Eugène Chevreul (1786-1889)",
+      "licenca": "Domínio público (conforme Wikimedia Commons, conferido em 07/11/2026)",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Cercle_chromatique_Chevreul_3.jpg",
+      "tipo": "arquivo",
+      "original": {
+        "largura": 1728,
+        "altura": 1866,
+        "sha256": "ba354d6381dd3e335d54091be51f552af876ab9948f059c3d422d58b53327d26"
+      },
+      "derivado": {
+        "largura": 1728,
+        "altura": 1866,
+        "bytes": 392736,
+        "sha256": "accfcdebc88bdebc5c7dacc9d24691f2ee4eb7ca780ee1725d71fc5e31cd8dbd",
+        "processo": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs"
+      },
+      "uso": "/ (palco Sintropia, mosaico)"
+    },
+    {
+      "id": "03-madeira-micro",
+      "arquivo": "acervo/03-madeira-micro.webp",
+      "titulo": "Madeira ao microscópio",
+      "autor": "Berkshire Community College Bioscience Image Library",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Gymnosperm_Stem_Tracheids_and_Rays_in_Pinus_Soft_Wood_(36087422180).jpg",
+      "uso": "home",
+      "tipo": "Fotomicrografia"
+    },
+    {
+      "id": "05-empty-quarter",
+      "arquivo": "acervo/05-empty-quarter.webp",
+      "titulo": "Deserto em linhas",
+      "autor": "USGS / EROS · Landsat 7",
+      "licenca": "Public Domain (declarado na página do item)",
+      "fonte": "https://www.usgs.gov/media/images/empty-quarter",
+      "uso": "home",
+      "tipo": "Imagem Landsat / cores de sensoriamento remoto"
+    },
+    {
+      "id": "06-namib-desert",
+      "arquivo": "acervo/06-namib-desert.webp",
+      "titulo": "Dunas do Namibe",
+      "autor": "USGS / EROS · Landsat 7",
+      "licenca": "Public Domain (declarado na página do item)",
+      "fonte": "https://www.usgs.gov/media/images/namib-desert",
+      "uso": "home",
+      "tipo": "Imagem Landsat / cores de sensoriamento remoto"
+    },
+    {
+      "id": "07-icelandic-tiger",
+      "arquivo": "acervo/07-icelandic-tiger.webp",
+      "titulo": "Relevo e contraste",
+      "autor": "USGS / EROS · Landsat 7",
+      "licenca": "Public Domain (declarado na página do item)",
+      "fonte": "https://www.usgs.gov/media/images/icelandic-tiger",
+      "uso": "home",
+      "tipo": "Imagem Landsat / cores de sensoriamento remoto"
+    },
+    {
+      "id": "08-azurite-and-malachite",
+      "arquivo": "acervo/08-azurite-and-malachite.webp",
+      "titulo": "Azurita e malaquita",
+      "autor": "Carlin J. Green / USGS",
+      "licenca": "Public Domain (declarado na página do item)",
+      "fonte": "https://www.usgs.gov/media/images/azurite-and-malachite",
+      "uso": "home",
+      "tipo": "Fotografia de mineral"
+    },
+    {
+      "id": "09-klee",
+      "arquivo": "acervo/09-klee.webp",
+      "titulo": "Jardins e geometria",
+      "autor": "Paul Klee",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Temple_Gardens,_1920_-_Paul_Klee,_MET_DT1372.jpg",
+      "uso": "home",
+      "tipo": "Obra de arquivo"
+    },
+    {
+      "id": "10-marey",
+      "arquivo": "acervo/10-marey.webp",
+      "titulo": "Ritmo em sequência",
+      "autor": "Étienne Jules Marey",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:%C3%89tienne_Jules_Marey,_Chronophotograph_of_a_Man_on_a_Bicycle,_c._1885-1890,_NGA_125658.jpg",
+      "uso": "home",
+      "tipo": "Fotografia de arquivo"
+    },
+    {
+      "id": "11-onda",
+      "arquivo": "acervo/11-onda.webp",
+      "titulo": "Onda e luz",
+      "autor": "Gustave Le Gray",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:-The_Great_Wave,_S%C3%A8te-_MET_DT1167.jpg",
+      "uso": "home",
+      "tipo": "Fotografia de arquivo"
+    },
+    {
+      "id": "12-mar",
+      "arquivo": "acervo/12-mar.webp",
+      "titulo": "Luz pintada sobre o mar",
+      "autor": "John Singer Sargent",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Sunset_at_Sea_MET_DT235919.jpg",
+      "uso": "home",
+      "tipo": "Obra de arquivo"
+    },
+    {
+      "id": "farol-green-cape",
+      "arquivo": "acervo/farol-green-cape.webp",
+      "titulo": "Green Cape Lighthouse, particulars of light and lantern, 1883.jpg",
+      "autor": "Unknown authorUnknown author",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Green_Cape_Lighthouse,_particulars_of_light_and_lantern,_1883.jpg",
+      "uso": "home"
+    },
+    {
+      "id": "oficina-encyclopedie",
+      "arquivo": "acervo/oficina-encyclopedie.webp",
+      "titulo": "Planche de l’Encyclopédie de Diderot et d’Alembert. Pl. 1. Imprimerie en Lettres, L’Opération de la casse, G.33153.jpg",
+      "autor": "Goussier, dessinateur",
+      "licenca": "CC0",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Planche_de_l%E2%80%99Encyclop%C3%A9die_de_Diderot_et_d%E2%80%99Alembert._Pl._1._Imprimerie_en_Lettres,_L%E2%80%99Op%C3%A9ration_de_la_casse,_G.33153.jpg",
+      "uso": "home"
+    },
+    {
+      "id": "girassol-hortus",
+      "arquivo": "acervo/girassol-hortus.webp",
+      "titulo": "Unidentified artist - Large Sunflower (Flos Solis Maior), plate 1 from part 5, B. Besler, \"Hortus Eystettensis\", 1713 edit... - Google Art Project.jpg",
+      "autor": "Basilius Besler",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Unidentified_artist_-_Large_Sunflower_(Flos_Solis_Maior),_plate_1_from_part_5,_B._Besler,_%22Hortus_Eystettensis%22,_1713_edit..._-_Google_Art_Project.jpg",
+      "uso": "home"
+    }
+  ],
+  "escolha_2": "Henrique: 'As 12 sugeridas' (P22 e P23 baixadas depois, numa nova tentativa, após limite temporário do Wikimedia)",
+  "removidos": [
+    {
+      "ids": [
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "motivo": "Desenhos astronômicos de Trouvelot: espaço só no Nível 3 (direção audiovisual oficial, regra 4, PR #61 de 07/11/2026)."
+    },
+    {
+      "ids": [
+        "P1",
+        "P16",
+        "P19",
+        "P22",
+        "P7"
+      ],
+      "motivo": "Troca pedida pelo Henrique em 07/11/2026: diversificar os temas do palco (saíram Haeckel Diatomea e Cyrtoidea, o segundo floco de Bentley, uma planta de Blossfeldt e o favo)."
+    },
+    {
+      "ids": [
+        "P13",
+        "P15",
+        "P8"
+      ],
+      "motivo": "Troca pedida pelo Henrique em 07/11/2026 (Byrne, estojo de desenho e prumos)."
+    }
+  ],
+  "tratamento": "redimensionado (lado maior ≤ 2400 px); tratamento de cor da direção audiovisual (dessaturação 30%, sombras→Dark #141413, brancos→Ivory #FAF9F5, grão 6% com semente fixa); JPEG q82 sRGB; sem crop. Script: scripts/tratar-editorial.mjs",
+  "escolha_3": "Henrique, 07/11/2026: 'todas do anexo 1 estão melhores… diversifique as imagens, não tudo de um sentido'. Entraram S1, S2, S3, S5, S6, S8, S9, S10, S11 e S12; S4 e S7 aguardam download (limite do Wikimedia).",
+  "revisao_2026_11_09": {
+    "pesquisa": "Wikimedia Commons, licenças conferidas pela API em 09/11/2026",
+    "tratamento": "redimensionada; saturação 86%",
+    "itens": [
+      {
+        "slug": "delta-lena",
+        "big": true,
+        "titulo": "Lena River Delta - Landsat 2000.jpg",
+        "autor": "none (Landsat)",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg",
+        "sha256": "1525fca6b60298076aefb80e8bc3fd69b6d4a0ce03543a0f4531d60dc2607b9f"
+      },
+      {
+        "slug": "rio-mackenzie",
+        "big": true,
+        "titulo": "Mackenzie River Outflow.jpg",
+        "autor": "Operational Land Imager on the Landsat 8 satellite",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Mackenzie_River_Outflow.jpg",
+        "sha256": "36efdceb425203e69966c7099f2fafa9855c3050ce04394b6b149973945e94f3"
+      },
+      {
+        "slug": "memoria-nucleo",
+        "big": true,
+        "titulo": "16Kb Rope Core Memory Board from Wagner WAC-40.jpg",
+        "autor": "Richstraka",
+        "licenca": "CC0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:16Kb_Rope_Core_Memory_Board_from_Wagner_WAC-40.jpg",
+        "sha256": "7d11139eb077683278f5c86e4f1d41ce957dd9c6e0142b8487fe85442b768e44"
+      },
+      {
+        "slug": "klint-altar",
+        "big": true,
+        "titulo": "Hilma af Klint - Altarpiece No. 1 Group X (13919).jpg",
+        "autor": "Rhododendrites",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Altarpiece_No._1_Group_X_(13919).jpg",
+        "sha256": "9dd3e9472cd6335d090fed8105d1e905a2d94721bca82f6711e00f10968ade65"
+      },
+      {
+        "slug": "klint-retabulo",
+        "big": false,
+        "titulo": "Retable 6.jpg",
+        "autor": "Hilma af Klint",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Retable_6.jpg",
+        "sha256": "f213f9747bb7e1967703a493151c09844384b1236b58ad9aec05c7c56eb7ad09"
+      },
+      {
+        "slug": "kandinsky-8",
+        "big": false,
+        "titulo": "Kandinsky - Composition 8, 1923.jpg",
+        "autor": "Wassily Kandinsky",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8,_1923.jpg",
+        "sha256": "88cca6b0b7630fe82be681cf31753d02c519558b9299ff704d23b27c28908aa0"
+      },
+      {
+        "slug": "lente-farol",
+        "big": true,
+        "titulo": "(no plate) Section of first order lens from Block Island Light - Block Island Southeast Light, Spring Street and Mohegan Trail at Mohegan Bluffs, New Shoreham, Washington County, HAER RI,5-NESH,1-42.tif",
+        "autor": "",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:(no_plate)_Section_of_first_order_lens_from_Block_Island_Light_-_Block_Island_Southeast_Light,_Spring_Street_and_Mohegan_Trail_at_Mohegan_Bluffs,_New_Shoreham,_Washington_County,_HAER_RI,5-NESH,1-42.tif",
+        "sha256": "29afbe1d55562260222db5d2c66400c6cd6bf76dffbf69401cdb21b9f43057ad"
+      },
+      {
+        "slug": "orquidea-1",
+        "big": false,
+        "titulo": "Alfred Cogniaux - Flora Brasiliensis vol. 3 pt. 5 - Orchidaceae - plate 008 (1898-1902).jpg",
+        "autor": "Eichler, August Wilhelm; Endlicher, István László; Fenzl, Eduard; Martius, Karl ",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Alfred_Cogniaux_-_Flora_Brasiliensis_vol._3_pt._5_-_Orchidaceae_-_plate_008_(1898-1902).jpg",
+        "sha256": "0273e0e7c498d28a929be66152ff44ba7e797672083ae34b2451dc3da86bae9e"
+      },
+      {
+        "slug": "orquidea-2",
+        "big": false,
+        "titulo": "Alfred Cogniaux - Flora Brasiliensis vol. 3 pt. 6 - Orchidaceae - plate 076 (1904-1906).jpg",
+        "autor": "Eichler, August Wilhelm; Endlicher, István László; Fenzl, Eduard; Martius, Karl ",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Alfred_Cogniaux_-_Flora_Brasiliensis_vol._3_pt._6_-_Orchidaceae_-_plate_076_(1904-1906).jpg",
+        "sha256": "6adc399d3b6be22d515569e0f8ee9d634fa9a3075a029d16f109bae0215ed296"
+      },
+      {
+        "slug": "luzes-terra",
+        "big": true,
+        "titulo": "City Lights of Asia and Middle East 2016.png",
+        "autor": "NASA Earth Observatory",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:City_Lights_of_Asia_and_Middle_East_2016.png",
+        "sha256": "b4051f62bc9efed24d69ea6bfbfc913586f414464ead356061aa86c90c0d272a"
+      },
+      {
+        "slug": "imprensa",
+        "big": true,
+        "titulo": "Planche de l’Encyclopédie de Diderot et d’Alembert. Pl. 1. Imprimerie en Lettres, L’Opération de la casse, G.33153.jpg",
+        "autor": "Goussier, dessinateur",
+        "licenca": "CC0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Planche_de_l%E2%80%99Encyclop%C3%A9die_de_Diderot_et_d%E2%80%99Alembert._Pl._1._Imprimerie_en_Lettres,_L%E2%80%99Op%C3%A9ration_de_la_casse,_G.33153.jpg",
+        "sha256": "0d9e5b125713197f02b9b6525c8d9779885814d84ee034256e7ac96b1b2f0812"
+      },
+      {
+        "slug": "ponte-salario",
+        "big": true,
+        "titulo": "Giovanni Battista Piranesi, Veduta del Ponte Salario, 1756-1757, NGA 30162.jpg",
+        "autor": "\nGiovanni Battista Piranesi",
+        "licenca": "CC0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Piranesi,_Veduta_del_Ponte_Salario,_1756-1757,_NGA_30162.jpg",
+        "sha256": "8e484a34b70013a92ed7511587804f15c00a5de49e76c42a4d4ed039ea439808"
+      },
+      {
+        "slug": "harmonografo",
+        "big": false,
+        "titulo": "Harmonograph 9998.png",
+        "autor": "Simpsons contributor (talk)",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Harmonograph_9998.png",
+        "sha256": "ba52901d6f7e0d94f912278667bd2ac2f88f598f0128a382cc29e7d324a4c0e0"
+      },
+      {
+        "slug": "galope",
+        "big": true,
+        "titulo": "The Horse in Motion high res.jpg",
+        "autor": "Eadweard Muybridge",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg",
+        "sha256": "4389d6b8b0dc4fd4ddb8525cc47cc9beff952af2a44d6fa9918e527ffdfdc399"
+      },
+      {
+        "slug": "floresta",
+        "big": true,
+        "titulo": "Forèt Vierge Près Manqueritipa.jpg",
+        "autor": "Johann Moritz Rugendas",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:For%C3%A8t_Vierge_Pr%C3%A8s_Manqueritipa.jpg",
+        "sha256": "d0c2a4a47c6f87ab8da5e69f7587dbb089810845a405d60739aa24004b9ff01c"
+      },
+      {
+        "slug": "mondrian",
+        "big": false,
+        "titulo": "Tableau I, by Piet Mondriaan.jpg",
+        "autor": "Piet Mondrian",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Tableau_I,_by_Piet_Mondriaan.jpg",
+        "sha256": "89677798fb7198894bc81620cd7cd9ca1a657aa5d541365f1b9369c214d0c89f"
+      },
+      {
+        "slug": "basic-isotype",
+        "big": true,
+        "titulo": "Basic by Isotype.jpg",
+        "autor": "Otto Neurath",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Basic_by_Isotype.jpg",
+        "sha256": "114876854914d8d9c3d3c722693a5303b7a5e13e308febe4f6ebd63c6bfa17fd"
+      },
+      {
+        "slug": "carta-minard",
+        "big": true,
+        "titulo": "Charles Minard - 1858 - Carte figurative et approximative des quantités de viandes de boucherie envoyées sur pied par les départements et consommateurs à Paris.jpg",
+        "autor": "Charles Joseph Minard",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Charles_Minard_-_1858_-_Carte_figurative_et_approximative_des_quantit%C3%A9s_de_viandes_de_boucherie_envoy%C3%A9es_sur_pied_par_les_d%C3%A9partements_et_consommateurs_%C3%A0_Paris.jpg",
+        "sha256": "c674f24996f5d6103b4fc0e086a6e8a67a85caaeba4c14f5c6aa8e5b36d9aa8d"
+      },
+      {
+        "slug": "neuronios",
+        "big": false,
+        "titulo": "PurkinjeCell.jpg",
+        "autor": "",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg",
+        "sha256": "f40ae40002c36d64769eb3950a145feb287b90bf1a0da7fee2f6ccd5aea00c99"
+      },
+      {
+        "slug": "cartoes-jacquard",
+        "big": true,
+        "titulo": "Jacquard loom cards.jpg",
+        "autor": "Robert-brook",
+        "licenca": "CC0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Jacquard_loom_cards.jpg",
+        "sha256": "5ed4f395486bbc38ebbdab11a98d6117bb45708cb9915d416e68ff0b0cdd69d6"
+      },
+      {
+        "slug": "cortex-cajal",
+        "big": false,
+        "titulo": "Cajal cortex drawings.png",
+        "autor": "User:Looie496 created file, Santiago Ramon y Cajal created artwork",
+        "licenca": "Public domain",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Cajal_cortex_drawings.png",
+        "sha256": "ab324d066348e1f18b108b4db8461916be0f4fe1f3d6e0e2429c792c3c375c4e"
+      }
+    ]
+  },
+  "menu_2026_11_09": [
+    {
+      "slug": "sat-gelo",
+      "titulo": "File:A Delta Oasis in Southeastern Kazakhstan.jpg",
+      "autor": "NASA Earth Observatory images by Joshua Stevens, using Landsat data from the U.S",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:A_Delta_Oasis_in_Southeastern_Kazakhstan.jpg"
+    },
+    {
+      "slug": "klint-triangulo",
+      "titulo": "File:Hilma af Klint - Altarpiece No. 2 (13916).jpg",
+      "autor": "Rhododendrites",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_Altarpiece_No._2_(13916).jpg"
+    },
+    {
+      "slug": "oficio-estrutura",
+      "titulo": "File:Recueil de planches, sur les sciences, les arts libéraux, et les arts méchaniques - avec leur explication (1765) (14761524246).jpg",
+      "autor": "Diderot, Denis, 1713-1784;\nAlembert, Jean Le Rond d', 1717-1783;\nBénard, Robert,",
+      "licenca": "No restrictions",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Recueil_de_planches,_sur_les_sciences,_les_arts_lib%C3%A9raux,_et_les_arts_m%C3%A9chaniques_-_avec_leur_explication_(1765)_(14761524246).jpg"
+    },
+    {
+      "slug": "delta-infra",
+      "titulo": "File:Landsat View, Pearl River Delta, China - Flickr - NASA Goddard Photo and Video.jpg",
+      "autor": "NASA Goddard Space Flight Center from Greenbelt, MD, USA",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Landsat_View,_Pearl_River_Delta,_China_-_Flickr_-_NASA_Goddard_Photo_and_Video.jpg"
+    },
+    {
+      "slug": "paris-minard",
+      "titulo": "File:Carte figurative relative aux choix de l'emplacement d'un nouvel Hôtel des Postes de Paris.jpg",
+      "autor": "Charles Joseph Minard",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Carte_figurative_relative_aux_choix_de_l%27emplacement_d%27un_nouvel_H%C3%B4tel_des_Postes_de_Paris.jpg"
+    },
+    {
+      "slug": "kandinsky-preto",
+      "titulo": "File:Kandinsky - Weißer Punkt (Komposition 248), 1923.jpg",
+      "autor": "Wassily Kandinsky",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Wei%C3%9Fer_Punkt_(Komposition_248),_1923.jpg"
+    },
+    {
+      "slug": "conchas",
+      "titulo": "File:Tab. XVI. Geve. Pinxit. (IA dr tab-xvi-geve-pinxit-14324021).jpg",
+      "autor": "\nGeve, Nicolaus Georg\nSchultze, Johann Dominik 1751-",
+      "licenca": "Public domain",
+      "fonte": "https://commons.wikimedia.org/wiki/File:Tab._XVI._Geve._Pinxit._(IA_dr_tab-xvi-geve-pinxit-14324021).jpg"
+    }
+  ]
+}

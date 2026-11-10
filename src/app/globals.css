@@ -10,8 +10,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Instrument Sans", system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -131,7 +131,7 @@
     @apply font-sans;
   }
 }
-/* ===== anthropic.com — tokens verificados (docs/research/anthropic-com/02) ===== */
+/* ===== referência — tokens verificados (referência) ===== */
 :root {
   --color-gray-000: #fff;
   --color-gray-050: #faf9f5;
@@ -155,9 +155,10 @@
   --grid-margin: 32px;
   --grid-gutter: 16px;
   --grid-max-width: 1920px;
-  --font-anthropic-sans: var(--anthropic-sans), system-ui, sans-serif;
-  --font-anthropic-serif: var(--anthropic-serif), Georgia, serif;
-  --font-anthropic-mono: var(--anthropic-mono), ui-monospace, monospace;
+  /* nomes herdados da estrutura de referência; valores = tipografia oficial Syntropic v5-editorial (sem mono) */
+  --font-syntropic-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-syntropic-serif: "Newsreader", Georgia, serif;
+  --font-syntropic-mono: "Instrument Sans", system-ui, sans-serif;
 }
 @media (min-width: 768px) { :root { --grid-margin: 48px; } }
 @media (min-width: 1280px) { :root { --grid-margin: 80px; } }
@@ -166,18 +167,18 @@ html { scroll-behavior: auto; scrollbar-gutter: stable; } /* igual ao original: 
 body {
   background: var(--color-gray-050);
   color: var(--color-gray-950);
-  font-family: var(--font-anthropic-sans);
+  font-family: var(--font-syntropic-sans);
   font-size: calc(16px + 1 * var(--rl));
   line-height: 1.53;
 }
 .a-h1 { font-size: calc(25px + 23 * var(--rl)); line-height: 1.3; letter-spacing: -0.01em; }
 @media (min-width: 1280px) { .a-h1 { line-height: 1.25; } }
-.a-h3 { font-size: calc(20px + 2 * var(--rl)); line-height: 1.25; font-weight: 700; font-variation-settings: "opsz" 16; }
-.a-h2-display { font-size: calc(32px + 29 * var(--rl)); line-height: 1.08; font-weight: 600; font-variation-settings: "opsz" 48; text-wrap: balance; }
+.a-h3 { font-size: calc(20px + 2 * var(--rl)); line-height: 1.25; font-weight: 680; font-stretch: 96%; letter-spacing: -.01em; }
+.a-h2-display { font-family: var(--s-fonte-titulo); font-size: calc(36px + 28 * var(--rl)); line-height: 1.05; font-weight: 500; font-variation-settings: "opsz" 48; letter-spacing: -.005em; text-wrap: balance; }
 .a-meta { font-size: 13px; line-height: 20.02px; letter-spacing: 0.01em; }
 .a-container { margin-inline: auto; max-width: var(--grid-max-width); padding-inline: var(--grid-margin); }
-.a-serif { font-family: var(--font-anthropic-serif); }
-.a-mono { font-family: var(--font-anthropic-mono); }
+.a-serif { font-family: var(--font-syntropic-serif); }
+.a-mono { font-family: var(--font-syntropic-mono); font-weight: 500; font-variant-numeric: tabular-nums lining-nums; }
 .a-pill {
   display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 8px 16px;
   border: 1px solid var(--color-gray-200); border-radius: 999999px; background: var(--color-gray-100);
@@ -249,22 +250,239 @@ button.a-pill.\!size-7:hover { background: var(--color-gray-200); border-color: 
 .a-header-dark .a-pill { background: var(--color-gray-800); border-color: var(--color-gray-700); color: var(--color-gray-050); }
 .a-header-dark .a-pill:hover, .a-header-dark .a-pill[aria-expanded="true"] { background: var(--color-gray-050); border-color: var(--color-gray-050); color: var(--color-gray-950); }
 /* nome Syntropic (substitui a animação do wordmark do original): letras entram cinza → escuras em cascata */
-.s-name { font-family: var(--syntropic-display), "Sora", system-ui, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+.s-name { font-family: "Sora", var(--s-fonte-texto); font-weight: 800; font-size: 19px; letter-spacing: .01em; line-height: 1; white-space: nowrap; }
 /* tempos do vídeo 1 (12 fps): recolher = letras somem em ~120ms enquanto S e "/" se juntam em ~350ms;
    abrir = S e "/" se afastam primeiro (350ms) e as letras voltam depois (atraso 200ms), cinza → escuras */
 @media (prefers-reduced-motion: no-preference) {
   .s-name[data-ready] .s-name-move { transition: transform .35s cubic-bezier(.65, 0, .35, 1), opacity .12s ease-out; }
   .s-name[data-ready].is-mark .s-name-letter { transition: opacity .12s ease-out, color .12s ease-out; }
   .s-name[data-ready].is-full .s-name-letter { transition: opacity .18s ease-out .24s, color .3s ease-out .3s; }
-  .s-name[data-ready].is-full .s-name-slash { transition: transform .35s cubic-bezier(.65, 0, .35, 1), opacity .15s ease-out .2s; }
 }
 /* footer: gatilhos 16→17px (fluido), cinza-500; hover/aberto branco; ao passar o mouse num item, os vizinhos vão a cinza-600 (.1s) */
-.a-foot-trigger { font-size: calc(16px + var(--rl)); line-height: 1.53; color: var(--color-gray-500); transition: color .1s ease-out; cursor: pointer; }
-.a-foot-trigger:hover, .a-foot-trigger[aria-expanded="true"] { color: var(--color-gray-050); }
-.a-foot-groups:has(.a-foot-trigger:hover) .a-foot-trigger:not(:hover) { color: var(--color-gray-600); }
-.a-foot-panel { box-sizing: border-box; }
-@media (prefers-reduced-motion: no-preference) { .a-foot-panel { transition: height .4s cubic-bezier(.4, 0, .2, 1), opacity .4s cubic-bezier(.4, 0, .2, 1); } }
-.a-foot-sub { transition: color .1s ease-out; }
-.a-foot-sublink { color: var(--color-gray-400); transition: color .1s ease-out; }
-.a-foot-sublink:hover { color: var(--color-gray-050); }
-.a-foot-groups ul:has(.a-foot-sublink:hover) .a-foot-sublink:not(:hover) { color: var(--color-gray-600); }
+
+/* ───────── Syntropic Studio · tipografia oficial v5-editorial (syntropic-studio @ 2da9e00, contexto/marca/v5-editorial)
+   Newsreader 500 títulos grandes · Instrument Sans 400 texto · 500 subtítulos/dados · 680 wdth 96% títulos menores/botões/etiquetas.
+   SIL OFL 1.1 (licenças em public/fonts/syntropic/v5-editorial). Sem itálico, sem mono. ───────── */
+@font-face { font-family: "Sora"; src: url("/fonts/syntropic/sora-syntropic-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: block; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/syntropic/v5-editorial/newsreader-latin-ext-opsz-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/syntropic/v5-editorial/instrument-sans-latin-wdth-normal.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/syntropic/v5-editorial/instrument-sans-latin-ext-wdth-normal.woff2") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-style: normal; font-display: swap; unicode-range: U+0100-02AF, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --s-clay: #D97757; --s-ivory: #FAF9F5; --s-dark: #141413; --s-gray: #B0AEA5; --s-soft-gray: #E8E6DC; --s-blue: #6A9BCC; --s-olive: #788C5D;
+  --s-clay-700: #A5462B; /* texto de destaque sobre Ivory */
+  --s-texto-2: #63615B;
+  --s-fonte-titulo: "Newsreader", Georgia, serif;
+  --s-fonte-texto: "Instrument Sans", system-ui, sans-serif;
+}
+
+/* Seção de demonstração: diagnóstico (escala do tipografia.css dividida por ~2 para o site) */
+.s-demo { background: var(--s-ivory); color: var(--s-dark); font-family: var(--s-fonte-texto); padding-block: clamp(56px, 8vw, 128px); }
+.s-demo * { font-style: normal; }
+.s-demo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (min-width: 1024px) { .s-demo-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); } }
+.s-etiqueta { font-weight: 680; font-stretch: 96%; font-size: 13px; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--s-clay-700); margin: 0 0 16px; }
+.s-titulo-2 { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 48; font-size: clamp(36px, 2.4rem + 1.6vw, 60px); line-height: 1.05; letter-spacing: -.005em; margin: 0 0 20px; text-wrap: balance; }
+.s-titulo-4 { font-weight: 680; font-stretch: 96%; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 4px; }
+.s-texto { font-weight: 400; font-size: clamp(17px, 1rem + .25vw, 20px); line-height: 1.55; max-width: 52ch; margin: 0; text-wrap: pretty; }
+.s-texto-p { font-weight: 400; font-size: 16px; line-height: 1.5; color: var(--s-texto-2); margin: 0; }
+.s-dado { font-weight: 500; font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums lining-nums; color: var(--s-clay-700); }
+.s-passos { list-style: none; margin: 32px 0 36px; padding: 0; display: grid; gap: 0; max-width: 52ch; }
+.s-passos li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 16px; border-top: 1px solid var(--s-soft-gray); }
+.s-passos li:last-child { border-bottom: 1px solid var(--s-soft-gray); }
+.s-botao { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: var(--s-clay); color: var(--s-dark); font-weight: 680; font-stretch: 96%; font-size: 16px; letter-spacing: -.01em; transition: background-color .15s ease-out; }
+.s-botao:hover { background: #E08A6E; }
+.s-botao:focus-visible { outline: 2px solid var(--s-dark); outline-offset: 3px; }
+.s-nota { margin: 20px 0 0; font-size: 14px; line-height: 1.5; color: var(--s-texto-2); max-width: 52ch; }
+/* Arte: matriz 1:1 inteira, contain, sobre Ivory (igual ao fundo do PNG) — sem crop, filtro, blend ou sombra */
+.s-arte { margin: 0; background: var(--s-ivory); width: 100%; max-width: 560px; justify-self: center; }
+@media (min-width: 1024px) { .s-arte { max-width: 640px; } }
+.s-arte img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.s-legenda { margin-top: 8px; font-weight: 500; font-size: 13px; line-height: 1.4; color: var(--s-texto-2); text-align: center; }
+
+/* ───────── home Syntropic ───────── */
+html { font-style: normal; }
+body *, body *::before, body *::after { font-style: normal !important; } /* zero itálico (tipografia.css) */
+.s-hero { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; letter-spacing: -.005em; text-wrap: pretty; }
+.s-botao-escuro { display: inline-flex; align-items: center; height: 40px; padding-inline: 20px; border-radius: 999px; background: var(--s-dark); color: var(--s-ivory); font-weight: 680; font-stretch: 96%; font-size: 15px; transition: background-color .15s ease-out; }
+.s-botao-escuro:hover { background: #30302e; }
+/* par do botão escuro: mesmo tamanho, só contorno (segundo caminho no palco da home) */
+.s-botao-contorno { display: inline-flex; align-items: center; height: 40px; padding-inline: 20px; border-radius: 999px; border: 1px solid var(--s-dark); color: var(--s-dark); font-weight: 680; font-stretch: 96%; font-size: 15px; transition: background-color .15s ease-out, color .15s ease-out; }
+.s-botao-contorno:hover { background: var(--s-dark); color: var(--s-ivory); }
+.s-botao-contorno:focus-visible { outline: 2px solid var(--s-dark); outline-offset: 3px; }
+.s-palco-arte { margin: 0; justify-self: center; width: 100%; max-width: 520px; background: var(--s-ivory); border-radius: 16px; overflow: hidden; }
+.s-etiqueta-card { font-weight: 680; font-stretch: 96%; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; color: var(--s-clay-700); }
+.s-dado-inline { white-space: nowrap; font-weight: 500; font-variant-numeric: tabular-nums lining-nums; }
+.s-estado { padding: 2px 8px; white-space: nowrap; border-radius: 999px; background: var(--s-ivory); border: 1px solid var(--s-soft-gray); font-size: 11px; line-height: 16px; font-weight: 500; color: var(--s-texto-2); }
+.s-reservado { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-size: 12px; line-height: 1.4; font-weight: 500; color: var(--s-texto-2); }
+
+/* Palco: grade densa de material de arquivo (referência: grade de peças quadradas com o centro livre para o texto). */
+.s-mosaico { position: absolute; inset: 0; display: grid; gap: 8px; padding: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); }
+.s-peca { position: relative; overflow: hidden; background: var(--s-ivory); grid-column: var(--mc); grid-row: var(--mr); }
+.s-peca-so-md { display: none; }
+@media (min-width: 768px) {
+  .s-mosaico { gap: 12px; padding: 12px; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+  .s-peca, .s-peca-so-md { display: block; grid-column: var(--c); grid-row: var(--r); }
+}
+.s-palco-texto { position: relative; z-index: 1; }
+@media (max-width: 767px) { .s-palco-texto { padding-block: 33svh; } }
+
+/* Páginas internas (molde "Company" da referência): tipografia oficial Syntropic */
+.s-pg-h1 { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: clamp(40px, 2rem + 3vw, 72px); line-height: 1.04; letter-spacing: -.01em; color: var(--s-dark); text-wrap: balance; }
+.s-pg-apoio { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 24; font-size: clamp(20px, 1.1rem + .5vw, 26px); line-height: 1.4; color: var(--s-dark); max-width: 34ch; text-wrap: pretty; }
+.s-pg-rotulo { font-family: var(--s-fonte-texto); font-weight: 680; font-stretch: 96%; font-size: 12px; line-height: 1.6; letter-spacing: .12em; text-transform: uppercase; color: var(--s-clay-700); }
+.s-pg-frase { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: clamp(34px, 1.4rem + 3vw, 64px); line-height: 1.06; letter-spacing: -.015em; color: var(--s-dark); text-wrap: balance; }
+.s-pg-fecho { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 48; font-size: clamp(30px, 1.3rem + 2vw, 48px); line-height: 1.08; letter-spacing: -.01em; color: var(--s-dark); text-wrap: balance; }
+.s-pg-h2 { font-family: var(--s-fonte-texto); font-weight: 680; font-stretch: 96%; font-size: clamp(22px, 1.2rem + .6vw, 30px); line-height: 1.2; letter-spacing: -.015em; color: var(--s-dark); }
+.s-pg-h3 { font-family: var(--s-fonte-texto); font-weight: 680; font-stretch: 96%; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; color: var(--s-dark); }
+.s-pg-texto { font-family: var(--s-fonte-texto); font-weight: 400; font-size: 16px; line-height: 1.55; color: var(--s-texto-2); text-wrap: pretty; }
+.s-pg-lista { font-family: var(--s-fonte-texto); font-weight: 500; font-size: 15px; line-height: 1.5; color: var(--s-dark); }
+.s-pg-lista li { padding-block: 6px; border-bottom: 1px solid var(--s-soft-gray); }
+.s-botao-claro { display: inline-flex; align-items: center; height: 44px; padding-inline: 22px; border-radius: 999px; background: var(--s-ivory); color: var(--s-dark); font-weight: 680; font-stretch: 96%; font-size: 15px; transition: background-color .15s ease-out; white-space: nowrap; }
+.s-botao-claro:hover { background: var(--s-soft-gray); }
+/* /modelos: composição das telas reais (computador + celular sobreposto) */
+.s-telas { position: relative; padding-right: 14%; padding-bottom: 8%; }
+.s-tela-pc { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; border: 1px solid var(--color-gray-250); background: var(--s-ivory); box-shadow: 0 4px 24px rgba(20,20,19,.06); }
+.s-tela-cel { position: absolute; right: 0; bottom: 0; width: 26%; aspect-ratio: 390 / 844; overflow: hidden; border-radius: 16px; border: 4px solid var(--s-dark); background: var(--s-ivory); box-shadow: 0 6px 24px rgba(20,20,19,.12); }
+
+/* celular/iOS: sem flash cinza ao tocar, sem o Safari aumentar texto sozinho ao girar a tela */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* ───────── revisão de 09/11/2026 ───────── */
+
+/* hero: cada letra ganha o laranja conforme a rolagem */
+.s-hero-scroll { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: clamp(34px, 1.3rem + 3.7vw, 80px); line-height: 1.16; letter-spacing: -.012em; text-wrap: pretty; }
+
+/* painel do menu */
+
+/* imagem editorial com legenda */
+.s-legenda-ed { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--s-texto-2); max-width: 46ch; }
+.s-img-zoom img { transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+.s-img-zoom:hover img, .a-card:hover .s-img-zoom img { transform: scale(1.025); }
+.s-pergunta { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 48; font-size: clamp(32px, 1.4rem + 2.2vw, 56px); line-height: 1.08; letter-spacing: -.012em; color: var(--s-dark); text-wrap: balance; }
+.s-canal { display: flex; flex-direction: column; gap: 4px; padding-block: 18px; border-top: 1px solid var(--color-gray-250); color: var(--s-dark); }
+@media (min-width: 768px) { .s-canal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; padding-block: 24px; } }
+.s-canal-valor { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 36; font-size: clamp(20px, .8rem + 2.2vw, 46px); line-height: 1.15; overflow-wrap: anywhere; background: linear-gradient(#D97757, #D97757) 0 100% / 0 .06em no-repeat; transition: background-size .35s cubic-bezier(.2,.8,.2,1); }
+.s-canal:hover .s-canal-valor { background-size: 100% .06em; }
+.s-faq { border-top: 1px solid var(--color-gray-250); }
+.s-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 18px; cursor: pointer; list-style: none; }
+.s-faq summary::-webkit-details-marker { display: none; }
+.s-faq summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--s-clay-700); transition: transform .2s ease; }
+.s-faq[open] summary::after { transform: rotate(45deg); }
+
+/* sintropia: pontos que se organizam */
+.s-sintropia h2, .s-sintropia p { color: inherit; }
+
+/* rodapé */
+.s-rod-link { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 15px; color: var(--color-gray-400); transition: color .15s ease; }
+@media (max-width: 767px) { .s-rod-link { min-height: 40px; } }
+.s-rod-link:hover { color: var(--s-ivory); }
+
+
+/* símbolo vivo: a barra do S/ responde à página (variáveis definidas no Header) */
+
+/* ───────── recursos nativos do navegador ───────── */
+.s-hero-palco { view-timeline: --hero block; }
+.s-letra { color: var(--s-dark); transition: color .15s linear; }
+@keyframes s-letra-cor { to { color: #D97757; } }
+@keyframes s-revela { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .s-letra { transition: none; animation: s-letra-cor linear both; animation-timeline: --hero; animation-range: contain calc(var(--i) / var(--n) * 90%) contain calc((var(--i) + 2) / var(--n) * 90% + 2%); }
+    .s-revela, main .a-card, .s-pergunta:not(.s-sintropia .s-pergunta) { animation: s-revela linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .s-letra { color: #D97757; } }
+
+/* transição entre páginas: o topo fica parado e o conteúdo troca com um fade curto */
+header { view-transition-name: topo; }
+@keyframes s-vt-sai { to { opacity: 0; } }
+@keyframes s-vt-entra { from { opacity: 0; transform: translateY(10px); } }
+::view-transition-old(.s-pagina), ::view-transition-old(root) { animation: s-vt-sai .2s ease both; }
+::view-transition-new(.s-pagina), ::view-transition-new(root) { animation: s-vt-entra .38s cubic-bezier(.2,.8,.2,1) .06s both; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* índice que acompanha a leitura */
+@media (min-width: 1100px) {
+}
+
+/* diagnóstico */
+.s-diag-opcao { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; text-align: left; border-radius: 12px; background: var(--color-gray-100); color: var(--s-dark); font-size: 17px; font-weight: 500; line-height: 1.3; cursor: pointer; transition: background-color .15s ease, transform .15s ease; }
+.s-diag-opcao:hover { background: var(--s-soft-gray); }
+.s-diag-opcao:active { transform: scale(.99); }
+.s-diag-troca { animation: s-vt-entra .4s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .s-diag-troca { animation: none; } }
+
+
+/* palco Sintropia: posição certa desde o primeiro quadro, sem salto ao carregar */
+.s-palco-moldura { left: 30px; right: 30px; }
+@media (min-width: 768px) { .s-palco-moldura { left: 32px; right: 32px; } }
+@media (min-width: 1280px) { .s-palco-moldura { left: 52px; right: 52px; } }
+
+/* ao chegar na seção, as imagens se abrem do centro para as bordas e o texto entra depois. Segue a rolagem, sem JavaScript. */
+.s-peca { --dx: var(--dxm); --dy: var(--dym); --d: var(--dm); }
+@media (min-width: 768px) { .s-peca { --dx: var(--dxd); --dy: var(--dyd); --d: var(--dd); } }
+@keyframes s-peca-abre { from { opacity: 0; transform: translate(calc(var(--dx) * 34px), calc(var(--dy) * 34px)) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes s-palco-texto-entra { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .s-palco { view-timeline: --palco block; }
+    .s-peca { animation: s-peca-abre linear both; animation-timeline: --palco; animation-range: entry calc(8% + var(--d) * 5%) cover calc(30% + var(--d) * 4%); }
+    .s-palco-texto { animation: s-palco-texto-entra linear both; animation-timeline: --palco; animation-range: cover 26% cover 42%; }
+  }
+}
+
+/* painel do menu superior */
+.s-painel { animation: s-painel-in .22s cubic-bezier(.2,.8,.2,1) both; transform-origin: top left; }
+@keyframes s-painel-in { from { opacity: 0; transform: translateY(-6px) scale(.985); } to { opacity: 1; transform: none; } }
+.s-painel-link { display: block; padding: 10px 12px; border-radius: 10px; transition: background-color .15s ease; }
+.s-painel-link:hover, .s-painel-link:focus-visible { background: var(--color-gray-100); }
+@media (prefers-reduced-motion: reduce) { .s-painel { animation: none; } }
+
+/* ───────── Serviços: as perguntas organizam a página ───────── */
+.s-servico { padding-block: 48px 72px; border-top: 1px solid var(--color-gray-250); }
+.s-rotulo-ed { font-family: var(--s-fonte-texto); font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--s-dark); }
+.s-servico-pergunta { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: clamp(42px, 1.5rem + 4.6vw, 96px); line-height: 1.03; letter-spacing: -.015em; color: var(--s-dark); text-wrap: balance; max-width: 15em; }
+.s-servico-casos li { padding-block: 14px; border-top: 1px solid var(--color-gray-250); font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 24; font-size: 21px; line-height: 1.28; color: var(--s-dark); text-wrap: pretty; }
+.s-servico-entregas li { padding-block: 5px; font-size: 16px; line-height: 1.45; font-weight: 500; color: var(--s-dark); }
+.s-servico-indice li { border-top: 1px solid var(--color-gray-250); }
+.s-servico-indice li:last-child { border-bottom: 1px solid var(--color-gray-250); }
+.s-servico-indice a { display: flex; align-items: center; min-height: 52px; font-size: 16px; font-weight: 500; color: var(--s-dark); transition: color 150ms ease; }
+.s-servico-indice a:active { opacity: .6; }
+@media (hover: hover) and (pointer: fine) { .s-servico-indice a:hover { color: var(--s-clay-700); } }
+.s-prancha { overflow: hidden; border-radius: 12px; }
+@media (min-width: 768px) { .s-servico { padding-block: 64px 112px; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .s-prancha { animation: s-prancha-abre linear both; animation-timeline: view(); animation-range: entry 5% cover 40%; }
+  }
+}
+@keyframes s-prancha-abre { from { clip-path: inset(7% 7% 7% 7% round 12px); } to { clip-path: inset(0 round 12px); } }
+.s-conviccao { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: clamp(34px, 1.2rem + 2.6vw, 60px); line-height: 1.06; letter-spacing: -.012em; color: var(--s-dark); text-wrap: balance; }
+.s-numeral { display: block; font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: clamp(96px, 6rem + 7vw, 220px); line-height: .86; letter-spacing: -.03em; color: var(--s-dark); }
+.s-modelo-link::after { content: ""; position: absolute; inset: 0; }
+.s-modelo-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ───────── molde Company da referência (/sobre e /negocios-locais, 10/11/2026) ───────── */
+.s-ref-rotulo { font-family: var(--s-fonte-texto); font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; color: var(--color-gray-750); }
+.s-ref-h2 { font-family: var(--s-fonte-texto); font-weight: 680; font-stretch: 96%; font-size: clamp(24px, 1.2rem + .7vw, 30px); line-height: 1.2; letter-spacing: -.015em; color: var(--s-dark); text-wrap: balance; }
+.s-ref-corpo { font-family: var(--s-fonte-texto); font-size: 16px; line-height: 1.6; color: var(--color-gray-700); text-wrap: pretty; }
+.s-ref-painel { background: var(--color-gray-150); border-radius: 8px; padding: 24px; }
+@media (min-width: 768px) { .s-ref-painel { padding: 40px; } }
+@media (min-width: 1024px) { .s-ref-painel { padding: 64px 32px; } }
+.s-ref-slide { transition: opacity .5s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { .s-ref-slide { transition: none; } }
+.s-ref-faixa { background: var(--color-gray-850); color: var(--s-ivory); }
+.s-ref-faixa-titulo { font-family: var(--s-fonte-texto); font-weight: 680; font-stretch: 96%; font-size: clamp(26px, 1.2rem + 1.4vw, 40px); line-height: 1.15; letter-spacing: -.02em; color: var(--s-ivory); text-wrap: balance; }
+.s-mock-palco { display: grid; place-items: center; height: 300px; padding: 24px; background: var(--color-gray-200); }
+@media (min-width: 1024px) { .s-mock-palco { height: 320px; } }
+.s-mock-cel { display: flex; flex-direction: column; height: 100%; overflow: hidden; aspect-ratio: 9 / 17; padding: 8px; border: 3px solid var(--s-dark); border-radius: 18px; background: var(--s-ivory); }
+.s-mock-cartao { width: min(100%, 260px); padding: 12px; border-radius: 10px; background: var(--color-gray-000); border: 1px solid var(--color-gray-250); }
+.s-ref-h2-g { font-family: var(--s-fonte-texto); font-weight: 680; font-stretch: 96%; font-size: clamp(28px, 1.3rem + 1.3vw, 40px); line-height: 1.12; letter-spacing: -.02em; color: var(--s-dark); text-wrap: balance; }
+.s-ref-lista li { padding-block: 8px; border-top: 1px solid var(--color-gray-250); font-size: 15px; line-height: 1.45; color: var(--s-dark); }
+.s-ref-link { color: inherit; transition: color .15s ease; }
+@media (hover: hover) and (pointer: fine) { .s-ref-link:hover { color: var(--s-clay-700); } }
+.s-ref-indice { display: block; padding-block: 6px; font-size: 14px; line-height: 1.4; color: var(--color-gray-600); transition: color .15s ease; }
+.s-ref-indice:hover { color: var(--s-dark); }
