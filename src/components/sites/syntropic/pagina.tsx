@@ -39,7 +39,20 @@ function Prancha({ src, legenda, aspecto = "aspect-[16/10]", sizes = "(min-width
   );
 }
 
-export function Abertura({ titulo, apoio, cta, ctaLink }: { titulo: string; apoio: string; cta?: string; ctaLink?: SiteLinkDef }) {
+export function Abertura({ titulo, apoio, cta, ctaLink, largo }: { titulo: string; apoio: string; cta?: string; ctaLink?: SiteLinkDef; /** título longo: largura total, apoio abaixo à direita */ largo?: boolean }) {
+  if (largo) return (
+    <section className="pb-16 pt-12 md:pb-24 md:pt-16">
+      <div className="a-container">
+        <h1 className="s-pg-h1 max-w-[18em]">{titulo}</h1>
+        <div className="mt-8 md:mt-10 md:grid md:grid-cols-2 md:gap-4">
+          <div className="md:col-start-2">
+            <p className="s-pg-apoio">{apoio}</p>
+            {cta && ctaLink && <SiteLink to={ctaLink} className="s-botao-escuro mt-6">{cta}</SiteLink>}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
   return (
     <section className="pb-16 pt-12 md:pb-24 md:pt-16">
       <div className="a-container grid gap-6 md:grid-cols-2 md:gap-4">
@@ -194,12 +207,12 @@ export function ModelosVitrine({ itens, etiqueta, links, breve, criterios }: {
         {itens.map((m) => (
           <li key={m.id} id={m.id} className="relative scroll-mt-28">
             {/* celular: a tela do template no celular (4:5); a partir de 768 px, a tela do computador */}
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-[var(--color-gray-250)] md:hidden"><Image src={m.celular} alt={`Abertura do template ${m.nome} no celular`} fill sizes="92vw" className="object-cover object-top" /></div>
-            <div className="relative hidden aspect-[16/9] overflow-hidden rounded-xl border border-[var(--color-gray-250)] md:block"><Image src={m.computador} alt={`Abertura do template ${m.nome}`} fill sizes="92vw" className="object-cover object-top" /></div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[8px] border border-[var(--color-gray-250)] md:hidden"><Image src={m.celular} alt={`Abertura do template ${m.nome} no celular`} fill sizes="92vw" className="object-cover object-top" /></div>
+            <div className="relative hidden aspect-[16/9] overflow-hidden rounded-[8px] border border-[var(--color-gray-250)] md:block"><Image src={m.computador} alt={`Abertura do template ${m.nome}`} fill sizes="92vw" className="object-cover object-top" /></div>
             <div className="mt-6 grid gap-4 md:mt-8 md:grid-cols-12 md:gap-x-6">
               <div className="md:col-span-4">
-                <p className="s-rotulo-ed">{m.tipo}</p>
-                <h2 className="s-pg-fecho mt-1"><SiteLink to={links[m.id]} className="s-modelo-link">{m.nome}</SiteLink></h2>
+                <p className="s-ref-rotulo">{m.tipo}</p>
+                <h2 className="s-ref-h2-g mt-2"><SiteLink to={links[m.id]} className="s-modelo-link">{m.nome}</SiteLink></h2>
               </div>
               <div className="md:col-span-7 md:col-start-6">
                 <p className="s-pg-apoio">{m.texto}</p>
@@ -210,15 +223,15 @@ export function ModelosVitrine({ itens, etiqueta, links, breve, criterios }: {
         ))}
       </ul>
       <div className="mt-16 grid gap-8 border-t border-[var(--color-gray-250)] pt-8 md:mt-24 md:grid-cols-12 md:gap-x-6 md:pt-12">
-        <h2 className="s-pg-fecho md:col-span-4">{breve.titulo}</h2>
+        <h2 className="s-ref-h2 md:col-span-4">{breve.titulo}</h2>
         <div className="md:col-span-7 md:col-start-6">
           <p className="s-pg-apoio">{breve.texto}</p>
           <SiteLink to={breve.link} className="s-botao-escuro mt-6">{breve.cta}</SiteLink>
           <ul className="mt-12 grid gap-x-6 sm:grid-cols-2">
             {criterios.map((c) => (
               <li key={c.titulo} className="border-t border-[var(--color-gray-250)] py-5">
-                <h3 className="s-pg-h3">{c.titulo}</h3>
-                <p className="s-pg-texto mt-1">{c.texto}</p>
+                <h3 className="a-h3">{c.titulo}</h3>
+                <p className="s-ref-corpo mt-1">{c.texto}</p>
               </li>
             ))}
           </ul>

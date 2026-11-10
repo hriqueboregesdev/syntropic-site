@@ -13,7 +13,7 @@ export default function DestinoPendente() {
       <Header />
       <main id="main-content" className="pb-24 pt-16 md:pb-32 md:pt-24">
         <div className="a-container">
-          <p className="s-pg-rotulo">Em breve</p>
+          <p className="s-ref-rotulo">Em breve</p>
           <h1 className="s-pg-frase mt-4 max-w-[20ch]">Esta página está sendo preparada.</h1>
           <p className="s-pg-texto mt-6 max-w-[48ch] text-[17px]">Enquanto isso, conheça o estúdio pela página inicial ou fale com a gente.</p>
           <div className="mt-8 flex flex-wrap gap-3">

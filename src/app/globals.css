@@ -480,3 +480,9 @@ header { view-transition-name: topo; }
 @media (min-width: 1024px) { .s-mock-palco { height: 320px; } }
 .s-mock-cel { display: flex; flex-direction: column; height: 100%; overflow: hidden; aspect-ratio: 9 / 17; padding: 8px; border: 3px solid var(--s-dark); border-radius: 18px; background: var(--s-ivory); }
 .s-mock-cartao { width: min(100%, 260px); padding: 12px; border-radius: 10px; background: var(--color-gray-000); border: 1px solid var(--color-gray-250); }
+.s-ref-h2-g { font-family: var(--s-fonte-texto); font-weight: 680; font-stretch: 96%; font-size: clamp(28px, 1.3rem + 1.3vw, 40px); line-height: 1.12; letter-spacing: -.02em; color: var(--s-dark); text-wrap: balance; }
+.s-ref-lista li { padding-block: 8px; border-top: 1px solid var(--color-gray-250); font-size: 15px; line-height: 1.45; color: var(--s-dark); }
+.s-ref-link { color: inherit; transition: color .15s ease; }
+@media (hover: hover) and (pointer: fine) { .s-ref-link:hover { color: var(--s-clay-700); } }
+.s-ref-indice { display: block; padding-block: 6px; font-size: 14px; line-height: 1.4; color: var(--color-gray-600); transition: color .15s ease; }
+.s-ref-indice:hover { color: var(--s-dark); }

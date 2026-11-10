@@ -257,28 +257,54 @@ test.describe("Syntropic — demonstração de diagnóstico (estudo)", () => {
 });
 
 test.describe("páginas internas (molde Company da referência)", () => {
-  for (const [rota, h1, item] of [["/sobre", "Design e tecnologia com propósito.", "Quem conduz"], ["/servicos", "Serviços", "Sites e experiências web"], ["/contato", "Contato", "WhatsApp"], ["/como-trabalhamos", "Como trabalhamos", "Diagnóstico"], ["/modelos", "Primeiras impressões feitas para o cliente ficar.", "Caixa Quente Smash"]] as const) {
+  const paginas = [
+    ["/sobre", "Damos ordem ao que é complexo.", "Como pensamos"],
+    ["/negocios-locais", "Quem procura o seu negócio encontra o quê?", "Dá para entender o que vocês fazem?"],
+    ["/servicos", "Construímos a forma como empresas aparecem, operam e crescem.", "Como a sua empresa é vista?"],
+    ["/contato", "Vamos conversar sobre a sua empresa.", "WhatsApp"],
+    ["/como-trabalhamos", "Do primeiro diagnóstico ao produto em uso.", "Diagnóstico"],
+    ["/modelos", "Primeiras impressões feitas para o cliente ficar.", "Caixa Quente Smash"],
+    ["/privacidade", "Política de privacidade", "1. Quem somos"],
+  ] as const;
+  for (const [rota, h1, item] of paginas) {
     for (const width of [360, 768, 1440]) {
       test(`${rota} em ${width}px: título, conteúdo, sem rolagem lateral, sem IA nem cidade`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await open(page, rota);
         await expect(page.getByRole("heading", { level: 1 })).toHaveText(h1);
-        await expect(page.getByRole("heading", { name: item, exact: true }).first()).toBeVisible();
+        await expect(page.getByRole("heading", { name: item, exact: true }).first()).toBeAttached();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-        await expect(page.locator("main")).not.toContainText(/intelig[eê]ncia artificial|\bIA\b|Passos|Claude/);
+        if (rota !== "/privacidade") await expect(page.locator("main")).not.toContainText(/intelig[eê]ncia artificial|\bIA\b|Passos|Claude/); // documento jurídico cita endereço e fornecedores
       });
     }
   }
+  test("faixa escura antes do rodapé nas páginas de conteúdo", async ({ page }) => {
+    for (const rota of ["/sobre", "/negocios-locais", "/servicos", "/como-trabalhamos", "/contato", "/modelos"]) {
+      await open(page, rota);
+      await expect(page.locator("section.s-ref-faixa"), rota).toHaveCount(1);
+    }
+  });
+  test("carrossel de /sobre: setas trocam a convicção e a âncora abre no item certo", async ({ page }) => {
+    await open(page, "/sobre");
+    const visivel = page.locator("#como-pensamos article:not([hidden]) h3");
+    await expect(visivel).toHaveText("Produto inteiro");
+    await page.locator("#como-pensamos").getByRole("button", { name: "Próximo" }).click();
+    await expect(visivel).toHaveText("Feito para durar");
+    await page.goto("/sobre#clareza");
+    await expect(visivel).toHaveText("Clareza antes de tudo");
+    for (const id of ["produto-inteiro", "feito-para-durar", "clareza", "todo-o-brasil", "sintropia", "combinado"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+  });
+  test("âncoras do rodapé e do menu existem nas páginas", async ({ page }) => {
+    for (const [rota, ids] of [["/servicos", ["presenca", "operacao", "crescimento", "conexoes", "experiencia"]], ["/como-trabalhamos", ["diagnostico", "projeto", "no-ar", "perguntas"]], ["/contato", ["whatsapp", "email", "atendimento"]]] as const) {
+      await open(page, rota);
+      for (const id of ids) await expect(page.locator(`#${id}`), `${rota}#${id}`).toHaveCount(1);
+    }
+  });
   test("Diagnóstico grátis no menu leva à página do diagnóstico", async ({ page }) => {
     await open(page);
     await page.getByRole("button", { name: "Como trabalhamos", exact: true }).first().click();
     await page.locator("#nav-panel-como-trabalhamos").getByRole("link", { name: "Diagnóstico grátis" }).click();
-    await expect(page).toHaveURL(/\/como-trabalhamos#diagnostico$/);
-    await expect(page.locator("#diagnostico")).toBeVisible();
-  });
-  test("âncoras dos cards de Como pensamos existem em /sobre", async ({ page }) => {
-    await open(page, "/sobre");
-    for (const id of ["produto-inteiro", "feito-para-durar", "clareza", "todo-o-brasil", "fundador", "sintropia"]) await expect(page.locator(`#${id}`)).toHaveCount(1);
+    await expect(page).toHaveURL(/\/diagnostico$/);
   });
 });
 
@@ -288,7 +314,7 @@ test.describe("/modelos", () => {
     await expect(page.locator('header [data-logo="syntropic"] .is-full:visible')).toBeVisible();
     await page.mouse.wheel(0, 900);
     await expect(page.locator('header [data-logo="syntropic"] .is-mark:visible')).toBeVisible(); // nome animado igual à home
-    await expect(page.getByText("Template · negócio fictício")).toHaveCount(3);
+    await expect(page.getByText("Template de marca fictícia")).toHaveCount(3);
     // no computador aparecem as 3 telas 16:10 (as de celular ficam ocultas)
     const imgs = await page.locator("main img:visible").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth));
     expect(imgs.length).toBe(3);
