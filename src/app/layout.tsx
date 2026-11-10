@@ -7,7 +7,13 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "pt_BR", siteName: "Syntropic Studio", url: "./" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "./" },
-  title: "Syntropic Studio",
+  title: "Syntropic Studio · Estúdio de design e tecnologia",
+  // Ícone oficial da marca v4 (Selo): SVG para navegadores atuais, ICO (16/32/48/64) para os demais. Arquivos em public/.
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64", type: "image/x-icon" }, { url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
   keywords: ["estúdio de design e tecnologia", "criação de sites", "criação de site profissional", "loja virtual", "desenvolvimento de sistemas sob medida", "software sob medida", "desenvolvimento de SaaS", "CRM personalizado", "identidade visual", "branding", "integração com WhatsApp", "agência digital Brasil"],
   description:
     "Estúdio brasileiro de design e tecnologia que constrói o produto inteiro: estratégia, marca, interface e código.",
@@ -40,6 +46,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <head><link rel="preload" href="/fonts/syntropic/sora-syntropic-800.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/syntropic/v5-editorial/instrument-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
       <body className="min-h-full">
+        {/* Sem JavaScript: as entradas ligadas à rolagem ficam desligadas e o conteúdo aparece direto. Com JavaScript nada muda. */}
+        <noscript><style>{`.s-peca, .s-palco-texto, .s-revela, main .a-card, .s-pergunta { animation: none !important; }`}</style></noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([dadosEstruturados, { "@context": "https://schema.org", "@type": "WebSite", name: "Syntropic Studio", url: "https://syntropicstudio.com.br" }]) }} />
         <ViewTransition default="s-pagina"><div>{children}</div></ViewTransition>
       </body>

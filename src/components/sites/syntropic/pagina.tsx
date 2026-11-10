@@ -310,10 +310,10 @@ export function Compromissos({ rotulo, titulo, itens }: { rotulo: string; titulo
 
 /** Frentes do estúdio em linhas alternadas, abertas pela pergunta que cada uma responde. */
 
-function ListaServico({ titulo, itens, serifa }: { titulo: string; itens: string[]; serifa?: boolean }) {
+function ListaServico({ titulo, itens, serifa, nivel: Titulo = "h3" }: { titulo: string; itens: string[]; serifa?: boolean; nivel?: "h2" | "h3" }) {
   return (
     <div>
-      <h3 className="s-rotulo-ed">{titulo}</h3>
+      <Titulo className="s-rotulo-ed">{titulo}</Titulo>
       <ul className={`mt-3 ${serifa ? "s-servico-casos" : "s-servico-entregas"}`}>{itens.map((x) => <li key={x}>{x}</li>)}</ul>
     </div>
   );
@@ -429,7 +429,7 @@ export function ContatoEd({ titulo, apoio, cta, ctaLink, canais, preparo, fatos,
         ))}
       </ul>
       <div className="mt-14 grid gap-8 md:mt-24 md:grid-cols-12 md:gap-x-6">
-        <div className="self-start md:sticky md:top-28 md:col-span-4"><ListaServico titulo={preparo.titulo} itens={preparo.itens} serifa /></div>
+        <div className="self-start md:sticky md:top-28 md:col-span-4"><ListaServico titulo={preparo.titulo} itens={preparo.itens} serifa nivel="h2" /></div>
         <div className="md:col-span-7 md:col-start-6"><Prancha src={imagem} legenda={legenda} /></div>
       </div>
       <dl className="mt-14 grid gap-6 sm:grid-cols-3 sm:gap-x-6 md:mt-20">

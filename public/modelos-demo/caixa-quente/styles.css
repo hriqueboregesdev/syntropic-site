@@ -33,3 +33,6 @@
 .order-button{text-decoration:none}
 .hero .delivery-signature p{font-weight:800}
 @media(max-width:700px){.info-dialog h2{font-size:clamp(32px,10vw,52px)}}
+
+/* texto só para leitores de tela (o título visível é desenhado em SVG) */
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
