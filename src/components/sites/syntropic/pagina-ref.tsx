@@ -20,8 +20,8 @@ export function Fileira({ id, rotulo, itens, numerado, colunas = 4 }: { id?: str
         {itens.map((it, i) => (
           <li key={it.titulo} id={it.id} className="scroll-mt-28 border-t border-[var(--color-gray-250)] pt-4">
             {numerado && <span className="s-dado mb-3 block" aria-hidden>{String(i + 1).padStart(2, "0")}</span>}
-            <h3 className="s-pg-h3 !text-[17px]">{it.titulo}</h3>
-            <p className="s-pg-texto mt-2 max-w-[44ch] !text-[15px]">{it.texto}</p>
+            <h3 className="s-pg-h3 !text-[17px]">{it.href ? <a href={it.href} className="s-ref-link" {...(it.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{it.titulo}</a> : it.titulo}</h3>
+            <p className="s-pg-texto mt-2 max-w-[44ch] !text-[15px] [overflow-wrap:anywhere]">{it.texto}</p>
           </li>
         ))}
       </Lista>
@@ -40,9 +40,10 @@ export function Valores({ id, titulo, texto, itens }: { id?: string; titulo: str
         </div>
         <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
           {itens.map((it) => (
-            <li key={it.titulo}>
+            <li key={it.titulo} id={it.id} className="scroll-mt-28">
               <h3 className="a-h3">{it.titulo}</h3>
               <p className="s-ref-corpo mt-2">{it.texto}</p>
+              {it.lista?.map((l) => <ListaRef key={l.rotulo} rotulo={l.rotulo} itens={l.itens} className="mt-5" />)}
             </li>
           ))}
         </ul>
@@ -52,20 +53,85 @@ export function Valores({ id, titulo, texto, itens }: { id?: string; titulo: str
 }
 
 /** Fatos do estúdio em colunas de lista simples. */
-export function Fatos({ titulo, texto, grupos }: { titulo: string; texto: string; grupos: { rotulo: string; itens: string[] }[] }) {
+export function Fatos({ titulo, texto, grupos }: { titulo: string; texto?: string; grupos: { id?: string; rotulo: string; itens: string[] }[] }) {
   return (
     <section id="estudio" className="a-container scroll-mt-28 pb-16 md:pb-28">
       <div className="grid gap-8 border-t border-[var(--color-gray-250)] pt-10 md:pt-14 lg:grid-cols-12 lg:gap-x-6">
         <div className="lg:col-span-4">
           <h2 className="s-ref-h2">{titulo}</h2>
-          <p className="s-ref-corpo mt-4 max-w-[40ch]">{texto}</p>
+          {texto && <p className="s-ref-corpo mt-4 max-w-[40ch]">{texto}</p>}
         </div>
         <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-8 lg:col-span-6 lg:col-start-7">
           {grupos.map((g) => (
-            <div key={g.rotulo}>
+            <div key={g.rotulo} id={g.id} className="scroll-mt-28">
               <h3 className="a-h3">{g.rotulo}</h3>
               <ul className="mt-2 grid gap-2">{g.itens.map((x) => <li key={x} className="s-ref-corpo">{x}</li>)}</ul>
             </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Lista curta com rótulo e fio entre os itens (entregas, o que você recebe, situações). */
+export function ListaRef({ rotulo, itens, className = "" }: { rotulo: string; itens: string[]; className?: string }) {
+  return (
+    <div className={className}>
+      <h3 className="s-pg-h3 !text-[15px]">{rotulo}</h3>
+      <ul className="s-ref-lista mt-2">{itens.map((x) => <li key={x}>{x}</li>)}</ul>
+    </div>
+  );
+}
+
+/**
+ * Painel bege de uma frente ou etapa (molde do painel "The Team" da referência, sem carrossel):
+ * rótulo, título e texto à esquerda; imagem no centro; listas à direita.
+ */
+export function PainelDetalhe({ id, rotulo, titulo, texto, imagem, legenda, listas, mais, ultimo, nivel: Titulo = "h2" }: {
+  id?: string; rotulo?: string; titulo: string; texto?: string; imagem: string; legenda?: string;
+  listas: { rotulo: string; itens: string[] }[]; mais?: { texto: string; href: string }; /** último painel da sequência: respiro grande depois */ ultimo?: boolean; nivel?: "h1" | "h2";
+}) {
+  return (
+    <section id={id} className={`a-container scroll-mt-28 ${ultimo ? "pb-16 md:pb-28" : "pb-4 md:pb-6"}`}>
+      <div className="s-ref-painel grid gap-8 lg:grid-cols-12 lg:gap-x-6">
+        <div className="lg:col-span-4">
+          {rotulo && <p className="s-ref-rotulo">{rotulo}</p>}
+          <Titulo className={`s-ref-h2-g ${rotulo ? "mt-3" : ""}`}>{titulo}</Titulo>
+          {texto && <p className="s-ref-corpo mt-4 max-w-[40ch]">{texto}</p>}
+          {mais && <p className="s-ref-corpo mt-6"><a href={mais.href} className="s-ref-link underline decoration-1 underline-offset-4">{mais.texto}</a></p>}
+        </div>
+        <figure className="lg:col-span-5 lg:col-start-5">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-[var(--s-soft-gray)]">
+            <Image src={imagem} alt="" fill sizes="(min-width: 1024px) 36vw, 92vw" className="object-cover" />
+          </div>
+          {legenda && <figcaption className="s-legenda-ed">{legenda}</figcaption>}
+        </figure>
+        <div className="grid content-start gap-8 sm:grid-cols-2 lg:col-span-3 lg:col-start-10 lg:grid-cols-1">
+          {listas.map((l) => <ListaRef key={l.rotulo} rotulo={l.rotulo} itens={l.itens} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Documento longo (privacidade, termos…): índice preso à esquerda e coluna de leitura à direita. */
+export function DocumentoRef({ atualizado, secoes }: { atualizado: string; secoes: { titulo: string; paragrafos: string[] }[] }) {
+  return (
+    <section className="a-container pb-16 md:pb-28">
+      <div className="grid gap-10 border-t border-[var(--color-gray-250)] pt-10 lg:grid-cols-12 lg:gap-x-6 lg:pt-14">
+        <nav aria-label="Seções do documento" className="self-start lg:sticky lg:top-28 lg:col-span-3">
+          <p className="s-ref-rotulo">Atualizado em {atualizado}</p>
+          <ol className="mt-5 hidden gap-1 lg:grid">
+            {secoes.map((s, i) => <li key={s.titulo}><a href={`#secao-${i + 1}`} className="s-ref-indice">{i + 1}. {s.titulo}</a></li>)}
+          </ol>
+        </nav>
+        <div className="max-w-[68ch] lg:col-span-7 lg:col-start-5">
+          {secoes.map((s, i) => (
+            <article key={s.titulo} id={`secao-${i + 1}`} className="scroll-mt-28 pb-10 first:pt-0">
+              <h2 className="a-h3">{i + 1}. {s.titulo}</h2>
+              {s.paragrafos.map((p) => <p key={p.slice(0, 40)} className="s-ref-corpo mt-3">{p}</p>)}
+            </article>
           ))}
         </div>
       </div>

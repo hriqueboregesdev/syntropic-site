@@ -16,7 +16,7 @@ export default function NaoEncontrada() {
       <Header />
       <main id="main-content" className="pb-24 pt-16 md:pb-32 md:pt-24">
         <div className="a-container">
-          <p className="s-pg-rotulo">Erro 404</p>
+          <p className="s-ref-rotulo">Erro 404</p>
           <h1 className="s-pg-frase mt-4 max-w-[20ch]">Esta página não existe.</h1>
           <p className="s-pg-texto mt-6 max-w-[48ch] text-[17px]">O endereço pode ter mudado ou sido digitado errado. Siga por um destes caminhos.</p>
           <div className="mt-8 flex flex-wrap gap-3">
