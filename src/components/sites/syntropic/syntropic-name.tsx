@@ -17,7 +17,7 @@ const ANTES = "YNTROP";
 const DEPOIS = "C";
 const INCLINA = "skewX(24deg)";
 const RETO = "skewX(0deg)";
-const FOLGA = 3; // px entre o S e a barra inclinada
+const FOLGA = 0; // px entre a caixa do S e a da barra inclinada: em 0 a barra encaixa na curva do S, com um fio de respiro (pedido do Henrique, 10/11/2026)
 
 type Geo = { sShift: number; barraShift: number };
 
