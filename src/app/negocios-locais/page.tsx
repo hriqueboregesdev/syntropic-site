@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/sites/syntropic/header";
 import { Footer } from "@/components/sites/syntropic/footer";
-import { Abertura, Compromissos, Fechamento, PerguntasAbrir, Principios } from "@/components/sites/syntropic/pagina";
+import { Abertura, PerguntasAbrir } from "@/components/sites/syntropic/pagina";
+import { CartoesLocais, FechamentoEscuro, Fileira, Valores } from "@/components/sites/syntropic/pagina-ref";
 import { linkWhatsAppCom } from "@/config/links";
 import { negociosLocais as nl } from "@/config/paginas";
 
@@ -9,18 +10,19 @@ export const metadata: Metadata = { title: "Negócios locais · Syntropic Studio
 
 const proposta = linkWhatsAppCom("Olá! Tenho um negócio local e quero uma proposta de página, Google e WhatsApp.");
 
+/** Molde: página Company e cartões da home da referência. */
 export default function NegociosLocais() {
   return (
     <>
       <Header />
       <main id="main-content">
         <Abertura titulo={nl.titulo} apoio={nl.apoio} cta={nl.cta} ctaLink={proposta} />
-        <Principios frase={nl.frase} itens={nl.perguntasCliente} />
-        <Compromissos id="como-funciona" rotulo={nl.rotuloPassos} titulo={nl.tituloPassos} itens={nl.passos} />
-        <Compromissos rotulo={nl.combinado.rotulo} titulo={nl.combinado.titulo} itens={nl.combinado.itens} />
-        <PerguntasAbrir id="perguntas" titulo={nl.perguntas.titulo} itens={nl.perguntas.itens} />
+        <CartoesLocais id="o-que-entregamos" rotulo={nl.rotuloEntregas} titulo={nl.frase} itens={nl.perguntasCliente} nota={nl.notaEntregas} />
+        <Fileira id="como-funciona" rotulo={nl.rotuloPassos} itens={nl.passos} numerado colunas={3} />
+        <Valores id="combinado" titulo={nl.combinado.titulo} itens={nl.combinado.itens} />
+        <PerguntasAbrir id="perguntas" titulo={nl.perguntas.titulo} itens={nl.perguntas.itens} tituloClasse="s-ref-h2" />
       </main>
-      <Fechamento titulo={nl.fechamento.titulo} cta={nl.fechamento.cta} ctaLink={proposta} />
+      <FechamentoEscuro titulo={nl.fechamento.titulo} apoio={nl.fechamento.apoio} cta={nl.fechamento.cta} ctaLink={proposta} />
       <Footer />
     </>
   );

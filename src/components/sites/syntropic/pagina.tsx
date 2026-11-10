@@ -389,11 +389,11 @@ export function PassosEd({ itens }: { itens: Passo[] }) {
 }
 
 /** Perguntas em acordeão nativo. */
-export function PerguntasAbrir({ id, titulo, itens }: { id?: string; titulo: string; itens: Item[] }) {
+export function PerguntasAbrir({ id, titulo, itens, tituloClasse = "s-pg-fecho" }: { id?: string; titulo: string; itens: Item[]; tituloClasse?: string }) {
   return (
     <section id={id} className="scroll-mt-28 pb-16 md:pb-24">
       <div className="a-container grid gap-8 md:grid-cols-12 md:gap-x-6">
-        <h2 className="s-pg-fecho md:col-span-4">{titulo}</h2>
+        <h2 className={`${tituloClasse} md:col-span-4`}>{titulo}</h2>
         <div className="border-b border-[var(--color-gray-250)] md:col-span-7 md:col-start-6">
           {itens.map((it) => (
             <details key={it.titulo} className="s-faq">

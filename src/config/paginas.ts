@@ -23,7 +23,8 @@ export const sobre = {
     texto: "Deixadas sozinhas, as coisas caminham para a desordem. Sintropia é o movimento contrário: intenção e energia colocadas para que um sistema ganhe forma. É o nosso critério em cada decisão: menos ruído, mais sentido, com tecnologia a serviço das pessoas.",
     inicio: "Ruído", fim: "Sentido",
   },
-  fraseprincipios: "Quatro convicções que aparecem em cada projeto.",
+  rotuloPrincipios: "Como pensamos",
+  fraseprincipios: "Quatro convicções que aparecem em cada projeto, do primeiro esboço à entrega.",
   principios: [
     { id: "produto-inteiro", titulo: "Produto inteiro", texto: "Estratégia, marca, interface e código nascem na mesma mesa. Quem desenha sabe como vai ser construído, e quem constrói sabe por que foi desenhado assim.", imagem: `${G}/escrivaninha-mecanica.jpg`, legenda: "Projeto de escrivaninha mecânica, c. 1805. Forma e mecanismo pensados juntos." },
     { id: "feito-para-durar", titulo: "Feito para durar", texto: "Estrutura antes de enfeite. O que entregamos carrega rápido, aguenta o crescimento e continua fazendo sentido quando a moda passar.", imagem: `${G}/ponte-salario.jpg`, legenda: "Ponte Salario, Roma, por Piranesi, 1757. Pedra sobre pedra, séculos depois." },
@@ -48,7 +49,7 @@ export const sobre = {
       { rotulo: "Agenda", itens: ["Recebendo novos projetos"] },
     ],
   },
-  fechamento: { titulo: "Quer ver o que dá para melhorar na sua empresa?", cta: "Falar no WhatsApp" },
+  fechamento: { titulo: "Quer ver o que dá para melhorar na sua empresa?", apoio: "Uma conversa curta, sem compromisso, para entender o momento do seu negócio.", cta: "Falar no WhatsApp" },
 };
 
 export const servicos = {
@@ -191,7 +192,9 @@ export const negociosLocais = {
   titulo: "Quem procura o seu negócio encontra o quê?",
   apoio: "Para o comércio e os serviços da cidade: uma página que explica o que você faz, um perfil completo no Google e um WhatsApp pronto para atender.",
   cta: "Pedir uma proposta",
+  rotuloEntregas: "O que entregamos",
   frase: "Três perguntas que o seu cliente faz antes de entrar.",
+  notaEntregas: "Ilustrações com um negócio fictício.",
   perguntasCliente: [
     { id: "pagina", titulo: "Dá para entender o que vocês fazem?", texto: "Uma página rápida, com os seus serviços, as suas fotos, o horário, o endereço e um botão que abre a conversa no WhatsApp." },
     { id: "google", titulo: "Vocês aparecem quando eu procuro?", texto: "O Perfil da Empresa no Google completo: categoria certa, horário, fotos, serviços, link da página e um jeito simples de pedir avaliações." },
@@ -224,5 +227,5 @@ export const negociosLocais = {
       { titulo: "E se eu quiser mudar algo depois?", texto: "Com a assistência mensal, pequenas alterações de texto e imagem estão incluídas. Sem ela, cada ajuste recebe um orçamento antes de ser feito." },
     ] as Item[],
   },
-  fechamento: { titulo: "Conte o nome do seu negócio. A gente mostra o que o seu cliente encontra hoje.", cta: "Falar no WhatsApp" },
+  fechamento: { titulo: "Conte o nome do seu negócio. A gente mostra o que o seu cliente encontra hoje.", apoio: "Sem compromisso. A resposta chega pelo próprio WhatsApp.", cta: "Falar no WhatsApp" },
 };
