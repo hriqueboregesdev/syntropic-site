@@ -1,11 +1,13 @@
 {
   // Site oficial da Syntropic Studio: estático (Next.js export em out/), servido pelo Worker "syntropic-studio".
-  // Publicar: npm run build && node scripts/preparar-publicacao.mjs && npx wrangler deploy
+  // Publicar: npx wrangler deploy (o build abaixo roda antes). Cada push na main também publica, pelo build da Cloudflare.
   // Voltar à versão anterior: npx wrangler rollback
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "syntropic-studio",
   "compatibility_date": "2026-11-02",
   "main": "worker/index.js",
+  // O wrangler deploy monta o site antes de publicar (também no build automático da Cloudflare ligado ao GitHub).
+  "build": { "command": "npm ci && npm run build && node scripts/preparar-publicacao.mjs" },
   "observability": { "enabled": true },
   "assets": {
     "directory": "./out",
