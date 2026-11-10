@@ -287,9 +287,9 @@ export function Principios({ frase, itens }: { frase: string; itens: Item[] }) {
 }
 
 /** Lista numerada em faixa cinza: compromissos concretos. */
-export function Compromissos({ rotulo, titulo, itens }: { rotulo: string; titulo: string; itens: Item[] }) {
+export function Compromissos({ rotulo, titulo, itens, id = "combinado" }: { rotulo: string; titulo: string; itens: Item[]; id?: string }) {
   return (
-    <section id="combinado" className="a-container scroll-mt-28 pb-16 md:pb-24">
+    <section id={id} className="a-container scroll-mt-28 pb-16 md:pb-24">
       <div className="grid gap-8 border-t border-[var(--color-gray-250)] pt-8 md:grid-cols-12 md:gap-x-6 md:pt-12">
         <div className="self-start md:sticky md:top-28 md:col-span-4">
           <p className="s-rotulo-ed">{rotulo}</p>
@@ -335,6 +335,7 @@ export function Frentes({ itens }: { itens: Frente[] }) {
                 {f.quando && <div className="sm:col-span-4"><ListaServico titulo="Quando faz sentido" itens={f.quando} serifa /></div>}
                 <div className="sm:col-span-3"><ListaServico titulo="O que entregamos" itens={f.entrega} /></div>
               </div>
+              {f.mais && <p className="s-pg-texto mt-10"><a href={f.mais.href} className="underline decoration-1 underline-offset-4 hover:decoration-2">{f.mais.texto}</a></p>}
             </div>
           </div>
         </article>
@@ -388,11 +389,11 @@ export function PassosEd({ itens }: { itens: Passo[] }) {
 }
 
 /** Perguntas em acordeão nativo. */
-export function PerguntasAbrir({ id, titulo, itens }: { id?: string; titulo: string; itens: Item[] }) {
+export function PerguntasAbrir({ id, titulo, itens, tituloClasse = "s-pg-fecho" }: { id?: string; titulo: string; itens: Item[]; tituloClasse?: string }) {
   return (
     <section id={id} className="scroll-mt-28 pb-16 md:pb-24">
       <div className="a-container grid gap-8 md:grid-cols-12 md:gap-x-6">
-        <h2 className="s-pg-fecho md:col-span-4">{titulo}</h2>
+        <h2 className={`${tituloClasse} md:col-span-4`}>{titulo}</h2>
         <div className="border-b border-[var(--color-gray-250)] md:col-span-7 md:col-start-6">
           {itens.map((it) => (
             <details key={it.titulo} className="s-faq">

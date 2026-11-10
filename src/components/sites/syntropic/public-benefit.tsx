@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { SiteLink } from "./site-link";
 import Image from "next/image";
-import { heroCta, palco, sintropia } from "@/config/links";
+import { heroCta, localCta, palco, sintropia } from "@/config/links";
 
 /**
  * Palco "Sintropia": moldura que cresce com a rolagem e 17 imagens, cada uma usada uma única vez, que se abrem do centro para as bordas.
@@ -63,7 +63,10 @@ export function PublicBenefit() {
           <div className="a-pbr-copy s-palco-texto flex flex-col items-center text-center">
             <h2 id="sintropia-title" className="a-h2-display w-full">{sintropia.titulo}</h2>
             <p className="mt-4 max-w-[520px] text-[var(--s-dark)]">{sintropia.texto}</p>
-            <SiteLink to={heroCta} className="s-botao-escuro mt-6">{heroCta.label}</SiteLink>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <SiteLink to={localCta} className="s-botao-escuro">{localCta.label}</SiteLink>
+              <SiteLink to={heroCta} className="s-botao-contorno">{heroCta.label}</SiteLink>
+            </div>
           </div>
         </div>
       </div>

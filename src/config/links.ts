@@ -25,7 +25,7 @@ export interface SiteLinkDef {
 }
 
 /** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
-export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos", "/privacidade", "/termos", "/diagnostico", "/acessibilidade", "/seguranca"];
+export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos", "/privacidade", "/termos", "/diagnostico", "/acessibilidade", "/seguranca", "/negocios-locais"];
 const implementada = (original: string) => ROTAS_IMPLEMENTADAS.includes(original.split("#")[0]);
 /** Links externos liberados: canais públicos do estúdio. */
 const externoLiberado = (original: string) => /^(https:\/\/(wa\.me|instagram\.com|www\.tiktok\.com)\/|mailto:contato@syntropicstudio\.com\.br)/.test(original);
@@ -144,6 +144,8 @@ export const sintropia = {
   texto: "Sintropia é a tendência de um sistema a se organizar. É o nosso critério: menos ruído, mais sentido, com tecnologia a serviço das pessoas.",
 };
 export const heroCta = link("sintropia-cta", "Conheça o estúdio", "/sobre");
+/** Segundo caminho no palco da home: porta de entrada para o negócio local (10/11/2026). */
+export const localCta = link("sintropia-local", "Tenho um negócio local", "/negocios-locais");
 
 export interface Destaque { eyebrow: string; titulo: string; texto: string; link: SiteLinkDef; entregas: string[]; imagem: string; cta: string }
 export const destaquesFrase = "Construímos a forma como empresas aparecem, operam e crescem.";
