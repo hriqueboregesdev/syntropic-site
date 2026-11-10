@@ -5,7 +5,7 @@
 import { WA, WHATSAPP } from "./links";
 
 export interface Item { id?: string; titulo: string; texto: string; href?: string; imagem?: string; legenda?: string; lista?: { rotulo: string; itens: string[] }[] }
-export interface Frente { id: string; nome: string; pergunta: string; texto: string; imagem: string; legenda: string; quando?: string[]; entrega: string[] }
+export interface Frente { id: string; nome: string; pergunta: string; texto: string; imagem: string; legenda: string; quando?: string[]; entrega: string[]; /** chamada discreta no fim da frente */ mais?: { texto: string; href: string } }
 export interface Passo { id: string; titulo: string; texto: string; recebe: string[]; imagem: string; legenda: string }
 
 const G = "/syntropic/editorial/grande";
@@ -58,7 +58,8 @@ export const servicos = {
   frentes: [
     { id: "presenca", nome: "Presença", pergunta: "Como a sua empresa é vista?", texto: "Antes de qualquer conversa, alguém já formou uma opinião sobre você. Trabalhamos para que essa primeira impressão diga a verdade sobre o seu negócio e faça a pessoa querer continuar.", imagem: `${G}/lente-farol.jpg`, legenda: "Corte de uma lente de farol, feita para ser vista de muito longe.",
       quando: ["A empresa cresceu e a imagem ficou para trás", "Quem chega não entende o que vocês fazem", "O cliente compara só pelo preço"],
-      entrega: ["Posicionamento e narrativa", "Identidade visual completa", "Experiência digital de marca", "Vendas online e campanhas", "Presença forte nas buscas"] },
+      entrega: ["Posicionamento e narrativa", "Identidade visual completa", "Experiência digital de marca", "Vendas online", "Presença forte nas buscas"],
+      mais: { texto: "Tem um negócio local? Veja por onde começamos.", href: "/negocios-locais" } },
     { id: "operacao", nome: "Operação", pergunta: "Como o trabalho acontece por dentro?", texto: "Toda empresa tem um jeito próprio de funcionar, e quase sempre ele está espalhado em planilhas e conversas. Transformamos esse jeito em uma ferramenta que a equipe gosta de usar.", imagem: `${G}/memoria-nucleo.jpg`, legenda: "Memória de núcleo trançada à mão. Cada fio no lugar certo.",
       quando: ["A rotina depende de planilhas e mensagens", "A informação mora na cabeça de poucas pessoas", "Cada novo cliente aumenta o retrabalho"],
       entrega: ["Agendas e fluxos de atendimento", "Portais para clientes", "Perfis, permissões e aprovações", "Painéis e relatórios"] },
@@ -180,4 +181,48 @@ export const modelos = {
     apoio: "Uma conversa curta, sem compromisso. Você sai com ideias claras para a primeira impressão da sua empresa.",
     cta: "Falar no WhatsApp",
   },
+};
+
+/**
+ * /negocios-locais — porta de entrada para o comércio e os serviços da cidade (10/11/2026). Mesmas peças das páginas
+ * internas; menu, topo da home e rodapé não mudam. Sem preço na página (decisão do fundador). Rascunho: aguarda aprovação.
+ */
+export const negociosLocais = {
+  titulo: "Quem procura o seu negócio encontra o quê?",
+  apoio: "Para o comércio e os serviços da cidade: uma página que explica o que você faz, um perfil completo no Google e um WhatsApp pronto para atender.",
+  cta: "Pedir uma proposta",
+  frase: "Três perguntas que o seu cliente faz antes de entrar.",
+  perguntasCliente: [
+    { id: "pagina", titulo: "Dá para entender o que vocês fazem?", texto: "Uma página rápida, com os seus serviços, as suas fotos, o horário, o endereço e um botão que abre a conversa no WhatsApp." },
+    { id: "google", titulo: "Vocês aparecem quando eu procuro?", texto: "O Perfil da Empresa no Google completo: categoria certa, horário, fotos, serviços, link da página e um jeito simples de pedir avaliações." },
+    { id: "whatsapp", titulo: "Alguém vai me responder?", texto: "O WhatsApp Business organizado: perfil, respostas rápidas, mensagem de ausência e catálogo, para ninguém ficar sem retorno." },
+  ] as Item[],
+  rotuloPassos: "Como funciona",
+  tituloPassos: "Três passos, da primeira conversa ao ar.",
+  passos: [
+    { titulo: "Conversa", texto: "Você conta como atende hoje e envia fotos, serviços e horários. A proposta chega com valor e prazo." },
+    { titulo: "Primeira versão", texto: "Você recebe a página e o perfil no celular, olha com calma e pede os ajustes." },
+    { titulo: "No ar", texto: "Página publicada, Google em ordem e WhatsApp pronto para receber clientes." },
+  ] as Item[],
+  combinado: {
+    rotulo: "O combinado",
+    titulo: "O que fica acertado antes de começar.",
+    itens: [
+      { titulo: "De 5 a 7 dias úteis", texto: "Contados a partir do envio das fotos e das informações." },
+      { titulo: "Valor fechado", texto: "A proposta diz o que está incluído e quanto custa. Sem surpresa no meio." },
+      { titulo: "O que é seu continua seu", texto: "Endereço da página, perfil no Google e número de WhatsApp ficam no seu nome." },
+      { titulo: "Alguém para chamar depois", texto: "Assistência mensal opcional para hospedagem, ajustes e suporte." },
+    ] as Item[],
+  },
+  perguntas: {
+    titulo: "Perguntas frequentes",
+    itens: [
+      { titulo: "Já tenho Instagram. Preciso disso?", texto: "O Instagram fala com quem já segue você. Quem procura no Google ainda não conhece o seu negócio, e é essa pessoa que a página e o perfil recebem." },
+      { titulo: "Vocês garantem o primeiro lugar no Google?", texto: "Não, e ninguém pode garantir. O que fazemos é deixar página e perfil completos e corretos, que é o que o Google considera, e mostrar os números de visitas e contatos." },
+      { titulo: "Quanto custa?", texto: "O valor vem na proposta, antes de começar, junto com o que está incluído e o prazo." },
+      { titulo: "Preciso entender de tecnologia?", texto: "Não. Você envia fotos e informações pelo WhatsApp e aprova o resultado no celular." },
+      { titulo: "E se eu quiser mudar algo depois?", texto: "Com a assistência mensal, pequenas alterações de texto e imagem estão incluídas. Sem ela, cada ajuste recebe um orçamento antes de ser feito." },
+    ] as Item[],
+  },
+  fechamento: { titulo: "Conte o nome do seu negócio. A gente mostra o que o seu cliente encontra hoje.", cta: "Falar no WhatsApp" },
 };
