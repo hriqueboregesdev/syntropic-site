@@ -72,6 +72,7 @@ export const linkWhatsApp = link("pg-whatsapp", "WhatsApp", WA);
 export const home = link("home", "Syntropic Studio", "/");
 export const newsLink = link("sobre", "Sobre", "/sobre");
 export const linkContato = link("pg-contato", "Contato", "/contato");
+export const linkServicos = link("pg-servicos", "Serviços", "/servicos");
 /** Cada modelo aberto em página própria: rota preparada (/modelos/<id>), não implementada até o fundador aprovar publicar o modelo. */
 export const linkModelo = (id: string, nome: string) => link(`modelo-${id}`, nome, `/modelos/${id}`);
 /** Modelo já construído e servido pelo próprio site (página estática em public/modelos-demo). */
@@ -186,7 +187,7 @@ export const learnMore: LearnCard[] = [
 ];
 
 /* ───────── footer e menu ───────── */
-export interface FooterGroup { id: string; label: string; items: SiteLinkDef[]; privacy?: boolean }
+export interface FooterGroup { id: string; label: string; items: SiteLinkDef[] }
 export const footerGroups: FooterGroup[] = [
   { id: "servicos", label: "Serviços", items: [...servicos.map((s) => ({ ...s, id: `f-${s.id}` })), link("f-sv-todos", "Todas as frentes", "/servicos")] },
   { id: "como-trabalhamos", label: "Como trabalhamos", items: [link("f-ct-processo", "O processo", "/como-trabalhamos"), link("f-ct-diag", "Diagnóstico grátis", "/diagnostico"), link("f-ct-projeto", "Projeto", "/como-trabalhamos#projeto"), link("f-ct-uso", "Em uso", "/como-trabalhamos#no-ar")] },
@@ -196,9 +197,9 @@ export const footerGroups: FooterGroup[] = [
   { id: "termos", label: "Termos e políticas", items: [link("f-privacidade2", "Política de privacidade", "/privacidade"), link("f-termos2", "Termos de uso", "/termos"), link("f-acess", "Acessibilidade", "/acessibilidade"), link("f-seg", "Segurança", "/seguranca")] },
 ];
 
-export interface MenuGroup { id: string; label: string; columns: SiteLinkDef[][]; privacy?: boolean }
+export interface MenuGroup { id: string; label: string; columns: SiteLinkDef[][] }
 const half = (items: SiteLinkDef[]) => [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
-export const menuGroups: MenuGroup[] = footerGroups.map((g) => ({ id: g.id, label: g.label, privacy: g.privacy, columns: g.items.length > 3 ? half(g.items) : [g.items] }));
+export const menuGroups: MenuGroup[] = footerGroups.map((g) => ({ id: g.id, label: g.label, columns: g.items.length > 3 ? half(g.items) : [g.items] }));
 
 export const footerFrase = "Damos ordem ao que é complexo.";
 export const footerApoio = "Conte o que a sua empresa precisa resolver. A primeira conversa é sem compromisso.";
@@ -209,7 +210,6 @@ export const footerMission = "A Syntropic Studio é um estúdio brasileiro de de
 export const footerContactTitle = "Fale com a gente";
 export const footerLogin = [link("ft-wa", "WhatsApp", WA), link("ft-email", "E-mail", "mailto:contato@syntropicstudio.com.br")];
 export const socials: SiteLinkDef[] = [];
-export const cookiePolicy = link("cookie-policy", "aqui", "/privacidade");
 
 /** Cards da coluna lateral do menu em tela cheia: as mesmas páginas de "Conheça" (não há notícias inventadas). */
 export interface MenuNewsItem { date: string; title: string; category?: SiteLinkDef; link: SiteLinkDef; image?: string }

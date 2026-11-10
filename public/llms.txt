@@ -12,6 +12,7 @@
 ## Páginas
 - [Serviços](https://syntropicstudio.com.br/servicos)
 - [Como trabalhamos](https://syntropicstudio.com.br/como-trabalhamos)
+- [Modelos](https://syntropicstudio.com.br/modelos)
 - [Diagnóstico](https://syntropicstudio.com.br/diagnostico)
 - [Sobre](https://syntropicstudio.com.br/sobre)
 - [Contato](https://syntropicstudio.com.br/contato)

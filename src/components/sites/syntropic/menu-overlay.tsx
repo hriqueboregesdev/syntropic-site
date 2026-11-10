@@ -5,19 +5,17 @@ import { SiteLink } from "./site-link";
 import { CarouselControls } from "./carousel-controls";
 import { MenuMarquee, NewsCard } from "./menu-marquee";
 import { ArrowRight, ChevronDown, CloseX, External } from "./icons";
-import { openCookieSettings } from "./cookie-banner";
 import { SyntropicName } from "./syntropic-name";
 import { home, menuActions, menuGroups, menuNews, navGroups, newsLink, type NavGroup, type SiteLinkDef } from "@/config/links";
 
 
-/** Colunas exatamente como no original (esquerda/direita); `privacy` = botão "Privacy choices" no topo da 1ª coluna. */
-function SubLinks({ columns, onNavigate, tone, privacy }: { columns: SiteLinkDef[][]; onNavigate: () => void; tone: "nav" | "acc"; privacy?: boolean }) {
+/** Colunas de links (esquerda/direita). */
+function SubLinks({ columns, onNavigate, tone }: { columns: SiteLinkDef[][]; onNavigate: () => void; tone: "nav" | "acc" }) {
   const cls = `a-meta flex h-8 items-center gap-1.5 transition-colors duration-150 hover:text-[var(--color-gray-050)] ${tone === "nav" ? "text-[var(--color-gray-500)]" : "text-[var(--color-gray-400)]"}`;
   return (
     <div className="grid grid-cols-2 gap-x-4 py-4">
       {columns.map((col, c) => (
         <ul key={c}>
-          {privacy && c === 0 && (<li><button type="button" onClick={() => { openCookieSettings(); onNavigate(); }} className={`${cls} text-left`}>Preferências de privacidade</button></li>)}
           {col.map((l) => (
             <li key={l.id}>
               <SiteLink to={l} onClick={onNavigate} className={cls}>{l.label}{l.kind === "externo" && <External />}</SiteLink>
@@ -145,7 +143,7 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
                           {g.label}<ChevronDown className={`size-5 transition-transform duration-100 ${open ? "rotate-180" : ""}`} />
                         </button>
                       </h3>
-                      <Collapse open={open} id={`menu-acc-${g.id}`}><SubLinks columns={g.columns} privacy={g.privacy} onNavigate={onClose} tone="acc" /></Collapse>
+                      <Collapse open={open} id={`menu-acc-${g.id}`}><SubLinks columns={g.columns} onNavigate={onClose} tone="acc" /></Collapse>
                     </li>
                   );
                 })}
