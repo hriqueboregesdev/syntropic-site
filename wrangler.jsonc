@@ -16,6 +16,14 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // Briefing e contrato (/briefing e /api/briefing/*): briefings e contratos assinados ficam neste KV.
+  "kv_namespaces": [{ "binding": "DOCS", "id": "f498475445894bd3bd04c5c0735656d8" }],
+  // WHATS_HENRIQUE recebe os avisos (CallMeBot, se CALLMEBOT_APIKEY existir). DOC_CONTRATADA (CPF) e
+  // CALLMEBOT_APIKEY entram como segredo: npx wrangler secret put DOC_CONTRATADA
+  "vars": { "WHATS_HENRIQUE": "5535998906255", "SITE_URL": "https://syntropicstudio.com.br" },
+  // E-mail com o .md anexado: ligar quando o endereço de destino estiver verificado no Email Routing
+  // e definir EMAIL_FROM / EMAIL_TO em "vars".
+  // "send_email": [{ "name": "EMAIL" }],
   "routes": [
     { "pattern": "syntropicstudio.com.br", "custom_domain": true },
     { "pattern": "www.syntropicstudio.com.br", "custom_domain": true }
