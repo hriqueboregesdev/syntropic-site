@@ -9,7 +9,7 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
   </div>
 
   <div class="progresso" id="progresso" aria-live="polite">
-    <div class="txt"><span>Passo <b id="p-num">1</b> de <b id="p-tot">6</b></span><span id="p-nome"></span></div>
+    <div class="txt"><span>Passo <b id="p-num">1</b> de <b id="p-tot"></b></span><span id="p-nome"></span></div>
     <div class="barra" role="progressbar" aria-label="Progresso do briefing" aria-valuemin="1" aria-valuenow="1"><i id="p-barra"></i></div>
   </div>
 
