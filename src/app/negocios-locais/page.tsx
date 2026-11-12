@@ -6,7 +6,7 @@ import { CartoesLocais, FechamentoEscuro, Fileira, Valores } from "@/components/
 import { linkWhatsAppCom } from "@/config/links";
 import { negociosLocais as nl } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Negócios locais · Syntropic Studio", description: nl.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: nl.apoio };
 
 const proposta = linkWhatsAppCom("Olá! Tenho um negócio local e quero uma proposta de página, Google e WhatsApp.");
 

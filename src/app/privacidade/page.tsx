@@ -5,7 +5,7 @@ import { Abertura } from "@/components/sites/syntropic/pagina";
 import { DocumentoRef } from "@/components/sites/syntropic/pagina-ref";
 import { privacidade } from "@/config/legal";
 
-export const metadata: Metadata = { title: "Política de privacidade · Syntropic Studio", description: privacidade.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: privacidade.apoio };
 
 export default function Pagina() {
   return (

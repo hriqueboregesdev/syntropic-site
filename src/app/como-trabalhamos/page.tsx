@@ -6,7 +6,7 @@ import { FechamentoEscuro, Fileira, PainelDetalhe } from "@/components/sites/syn
 import { linkDiagnostico, linkWhatsAppCom } from "@/config/links";
 import { comoTrabalhamos as ct } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Como trabalhamos · Syntropic Studio", description: ct.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: ct.apoio };
 
 /** Molde: página Company da referência. Etapas numeradas em fileira, um painel bege por etapa, perguntas e faixa escura. */
 export default function ComoTrabalhamos() {

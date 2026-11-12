@@ -6,7 +6,7 @@ import { Fatos, FechamentoEscuro, Fileira, PainelDetalhe } from "@/components/si
 import { linkWhatsApp } from "@/config/links";
 import { contato } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Contato · Syntropic Studio", description: contato.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: contato.apoio };
 
 /** Molde: página Company da referência. Canais em fileira, preparo da conversa em painel bege, fatos e faixa escura. */
 export default function Contato() {

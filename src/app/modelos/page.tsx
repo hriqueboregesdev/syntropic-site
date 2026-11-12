@@ -6,7 +6,7 @@ import { FechamentoEscuro } from "@/components/sites/syntropic/pagina-ref";
 import { linkContato, linkDemo, linkModelo, linkWhatsAppCom } from "@/config/links";
 import { modelos } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Modelos · Syntropic Studio", description: modelos.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: modelos.apoio };
 
 /** Molde: referência/research (abertura) + grade lado a lado. Só heros de templates (negócios fictícios). */
 export default function Modelos() {

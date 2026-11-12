@@ -7,7 +7,7 @@ import { EscolhaPacote } from "@/components/sites/syntropic/briefing-escolha";
 import { briefing as b, linkEscolha } from "@/config/briefing";
 
 export const metadata: Metadata = {
-  title: "Comece seu projeto · Syntropic Studio",
+  title: "Syntropic Studio",
   description: b.apoio,
   robots: { index: false, follow: false },
   openGraph: { title: b.titulo, description: "Site, perfil no Google e WhatsApp prontos, em seu nome e com valor fechado. Comece pelo briefing.", url: "/briefing" },
