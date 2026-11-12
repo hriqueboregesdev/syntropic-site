@@ -8,9 +8,9 @@ export const metadata: Metadata = { title: "Briefing do seu site · Syntropic St
 export default function Pagina() {
   return (
     <>
-      <div className="b-nao-imprimir"><Header /></div>
+      <Header />
       <FormularioBriefing />
-      <div className="b-nao-imprimir"><Footer /></div>
+      <Footer />
     </>
   );
 }

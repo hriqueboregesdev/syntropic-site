@@ -8,9 +8,9 @@ export const metadata: Metadata = { title: "Verificar contrato · Syntropic Stud
 export default function Pagina() {
   return (
     <>
-      <div className="b-nao-imprimir"><Header /></div>
+      <Header />
       <VerificarContrato />
-      <div className="b-nao-imprimir"><Footer /></div>
+      <Footer />
     </>
   );
 }
