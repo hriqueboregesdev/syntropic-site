@@ -191,7 +191,7 @@ export const modelos = {
 export const negociosLocais = {
   titulo: "Quem procura o seu negócio encontra o quê?",
   apoio: "Para o comércio e os serviços da cidade: uma página que explica o que você faz, um perfil completo no Google e um WhatsApp pronto para atender.",
-  cta: "Pedir uma proposta",
+  cta: "Começar meu projeto",
   rotuloEntregas: "O que entregamos",
   frase: "Três perguntas que o seu cliente faz antes de entrar.",
   notaEntregas: "Ilustrações com um negócio fictício.",
@@ -222,7 +222,7 @@ export const negociosLocais = {
     itens: [
       { titulo: "Já tenho Instagram. Preciso disso?", texto: "O Instagram fala com quem já segue você. Quem procura no Google ainda não conhece o seu negócio, e é essa pessoa que a página e o perfil recebem." },
       { titulo: "Vocês garantem o primeiro lugar no Google?", texto: "Não, e ninguém pode garantir. O que fazemos é deixar página e perfil completos e corretos, que é o que o Google considera, e mostrar os números de visitas e contatos." },
-      { titulo: "Quanto custa?", texto: "O valor vem na proposta, antes de começar, junto com o que está incluído e o prazo." },
+      { titulo: "Quanto custa?", texto: "Valor fechado, pagamento único: Essencial R$ 1.490 (página e Google) ou Completo R$ 2.490 (com WhatsApp configurado). Em Começar meu projeto você vê o que cada um inclui, escolhe e recebe o contrato." },
       { titulo: "Preciso entender de tecnologia?", texto: "Não. Você envia fotos e informações pelo WhatsApp e aprova o resultado no celular." },
       { titulo: "E se eu quiser mudar algo depois?", texto: "Com a assistência mensal, pequenas alterações de texto e imagem estão incluídas. Sem ela, cada ajuste recebe um orçamento antes de ser feito." },
     ] as Item[],
