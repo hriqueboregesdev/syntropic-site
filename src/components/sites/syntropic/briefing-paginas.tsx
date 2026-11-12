@@ -13,7 +13,11 @@ export function FormularioBriefing() {
 }
 
 export function ViaContrato() {
-  useEffect(() => { import("@/lib/briefing/via.js").then((m) => m.iniciarVia()); }, []);
+  useEffect(() => {
+    let limpar: (() => void) | undefined, saiu = false;
+    import("@/lib/briefing/via.js").then((m) => { if (!saiu) limpar = m.iniciarVia(); });
+    return () => { saiu = true; limpar?.(); };
+  }, []);
   return <div dangerouslySetInnerHTML={{ __html: HTML_VIA }} />;
 }
 

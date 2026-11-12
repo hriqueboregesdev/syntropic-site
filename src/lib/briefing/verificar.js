@@ -2,7 +2,6 @@ import { escapeHtml, dataHoraBR } from './core.js';
 import { $, api } from './ui.js';
 const id = new URLSearchParams(location.search).get('id') || '';
 export async function iniciarVerificar() {
-  if (document.body.dataset.iniciarVerificar) return; document.body.dataset.iniciarVerificar = "1";
   await (async () => {
   const el0 = $('#res');
   if (!id) { el0.className = 'aviso atencao'; el0.innerHTML = '<p>Use o endereço de verificação impresso no rodapé do contrato.</p>'; return; }
