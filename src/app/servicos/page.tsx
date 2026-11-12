@@ -6,7 +6,7 @@ import { FechamentoEscuro, Fileira, PainelDetalhe, Valores } from "@/components/
 import { linkContato, linkWhatsAppCom } from "@/config/links";
 import { servicos } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Serviços · Syntropic Studio", description: servicos.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: servicos.apoio };
 
 /** Molde: página Company da referência. Índice em fileira, um painel bege por frente, apoios em grade e faixa escura. */
 export default function Servicos() {

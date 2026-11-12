@@ -46,7 +46,10 @@ export async function iniciarVia() {
   const vias = lado === 'ambas' ? ['Via do contratante', 'Via da contratada'] : [lado === 'cliente' ? 'Via do contratante' : 'Via da contratada'];
   $('#folhas').innerHTML = vias.map((v) => folha(c, v)).join('');
   const nomeVia = lado === 'ambas' ? 'duas vias' : lado === 'cliente' ? 'via do contratante' : 'via da contratada';
-  document.title = `Contrato ${c.numero.replace('/', '-')} ${c.contratante.nome} (${nomeVia})`;
+  // a aba fica "Syntropic Studio"; o nome do PDF (que vem do título) usa o número do contrato só na hora de imprimir
+  const tituloPdf = `Contrato ${c.numero.replace('/', '-')} ${c.contratante.nome} (${nomeVia})`;
+  window.addEventListener('beforeprint', () => { document.title = tituloPdf; });
+  window.addEventListener('afterprint', () => { document.title = 'Syntropic Studio'; });
   $('#acoes').hidden = false; $('#dica-pdf').hidden = false;
   $('#dica-pdf').textContent = ios
     ? 'No iPhone: toque em "Baixar PDF ou imprimir". Na tela que abrir, toque em Compartilhar e depois em "Salvar em Arquivos".'

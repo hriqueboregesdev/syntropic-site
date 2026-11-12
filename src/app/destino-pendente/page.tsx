@@ -4,7 +4,7 @@ import { Footer } from "@/components/sites/syntropic/footer";
 import { SiteLink } from "@/components/sites/syntropic/site-link";
 import { home, linkContato } from "@/config/links";
 
-export const metadata: Metadata = { title: "Em breve · Syntropic Studio", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Syntropic Studio", robots: { index: false, follow: false } };
 
 /** Páginas previstas e ainda não publicadas caem aqui (o ?ref= fica só no endereço). Estática: funciona no site exportado. */
 export default function DestinoPendente() {

@@ -4,7 +4,7 @@ import { Footer } from "@/components/sites/syntropic/footer";
 import { Diagnostico } from "@/components/sites/syntropic/diagnostico";
 import { diagnostico } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Diagnóstico · Syntropic Studio", description: diagnostico.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: diagnostico.apoio };
 
 export default function Pagina() {
   return (
