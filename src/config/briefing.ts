@@ -7,6 +7,7 @@ import type { SiteLinkDef } from "./links";
  */
 const interno = (id: string, label: string, caminho: string): SiteLinkDef => ({ id, label, kind: "interno", original: caminho, local: caminho, status: "implementada" });
 export const linkEscolha = interno("briefing-escolha", "Escolher meu pacote", "/briefing#escolha");
+export const linkBriefing = interno("briefing", "Começar meu projeto", "/briefing");
 
 export const briefing = {
   titulo: "Seu negócio no Google e no WhatsApp em 5 dias úteis.",

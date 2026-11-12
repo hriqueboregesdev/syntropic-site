@@ -29,7 +29,8 @@
     "EMAIL_TO": "syntropicstudio.com.br@gmail.com"
   },
   "routes": [
-    { "pattern": "syntropicstudio.com.br", "custom_domain": true },
-    { "pattern": "www.syntropicstudio.com.br", "custom_domain": true }
+    // Rotas (e não "custom_domain"): o domínio já tem registros de DNS com proxy; o www é redirecionado pelo worker.
+    { "pattern": "syntropicstudio.com.br/*", "zone_name": "syntropicstudio.com.br" },
+    { "pattern": "*.syntropicstudio.com.br/*", "zone_name": "syntropicstudio.com.br" }
   ]
 }

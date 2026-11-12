@@ -5,7 +5,7 @@ import { SiteLink } from "@/components/sites/syntropic/site-link";
 import { home, linkContato, linkServicos } from "@/config/links";
 
 // O Next.js já acrescenta <meta name="robots" content="noindex"> em toda resposta 404.
-export const metadata: Metadata = { title: "Página não encontrada · Syntropic Studio", description: "O endereço que você abriu não existe neste site.", alternates: { canonical: null }, openGraph: { type: "website", locale: "pt_BR", siteName: "Syntropic Studio" } };
+export const metadata: Metadata = { title: "Syntropic Studio", description: "O endereço que você abriu não existe neste site.", alternates: { canonical: null }, openGraph: { type: "website", locale: "pt_BR", siteName: "Syntropic Studio" } };
 
 const secundario = "inline-flex h-10 items-center rounded-full border border-[var(--color-gray-250)] px-5 text-[15px] font-medium text-[var(--s-dark)] transition-colors hover:bg-[var(--color-gray-100)]";
 

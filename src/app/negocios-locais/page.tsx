@@ -5,8 +5,9 @@ import { Abertura, PerguntasAbrir } from "@/components/sites/syntropic/pagina";
 import { CartoesLocais, FechamentoEscuro, Fileira, Valores } from "@/components/sites/syntropic/pagina-ref";
 import { linkWhatsAppCom } from "@/config/links";
 import { negociosLocais as nl } from "@/config/paginas";
+import { linkBriefing } from "@/config/briefing";
 
-export const metadata: Metadata = { title: "Negócios locais · Syntropic Studio", description: nl.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: nl.apoio };
 
 const proposta = linkWhatsAppCom("Olá! Tenho um negócio local e quero uma proposta de página, Google e WhatsApp.");
 
@@ -16,7 +17,7 @@ export default function NegociosLocais() {
     <>
       <Header />
       <main id="main-content">
-        <Abertura titulo={nl.titulo} apoio={nl.apoio} cta={nl.cta} ctaLink={proposta} />
+        <Abertura titulo={nl.titulo} apoio={nl.apoio} cta={nl.cta} ctaLink={linkBriefing} />
         <CartoesLocais id="o-que-entregamos" rotulo={nl.rotuloEntregas} titulo={nl.frase} itens={nl.perguntasCliente} nota={nl.notaEntregas} />
         <Fileira id="como-funciona" rotulo={nl.rotuloPassos} itens={nl.passos} numerado colunas={3} />
         <Valores id="combinado" titulo={nl.combinado.titulo} itens={nl.combinado.itens} />

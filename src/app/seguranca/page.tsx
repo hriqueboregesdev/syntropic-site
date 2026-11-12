@@ -5,7 +5,7 @@ import { Abertura } from "@/components/sites/syntropic/pagina";
 import { DocumentoRef } from "@/components/sites/syntropic/pagina-ref";
 import { seguranca as doc } from "@/config/legal";
 
-export const metadata: Metadata = { title: "Segurança · Syntropic Studio", description: doc.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: doc.apoio };
 
 export default function Pagina() {
   return (

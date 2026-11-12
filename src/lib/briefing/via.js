@@ -36,9 +36,11 @@ function folha(c, qual) {
   </article>`;
 }
 
-export async function iniciarVia() {
-  if (document.body.dataset.iniciarVia) return; document.body.dataset.iniciarVia = "1";
-  await (async () => {
+/** Liga a via ao contrato do link. Devolve a limpeza: tira os ouvintes de impressão ao sair da página. */
+export function iniciarVia() {
+  const ac = new AbortController();
+  (async () => {
+  if (!id || !t) { $('#carregando').hidden = true; aviso($('#falha'), 'atencao', '<p>Abra a sua via pelo link que você recebeu ao assinar o contrato.</p><p>Não encontrou? Fale conosco pelo WhatsApp que a gente reenvia.</p>'); return; }
   const r = await api(`/api/briefing/contrato/${encodeURIComponent(id)}?t=${encodeURIComponent(t)}`);
   $('#carregando').hidden = true;
   if (!r.ok) { aviso($('#falha'), 'erro', `<p>${escapeHtml(r.erro || 'Não deu para abrir o contrato.')}</p><p>Confira o link ou fale conosco pelo WhatsApp.</p>`); return; }
@@ -46,7 +48,10 @@ export async function iniciarVia() {
   const vias = lado === 'ambas' ? ['Via do contratante', 'Via da contratada'] : [lado === 'cliente' ? 'Via do contratante' : 'Via da contratada'];
   $('#folhas').innerHTML = vias.map((v) => folha(c, v)).join('');
   const nomeVia = lado === 'ambas' ? 'duas vias' : lado === 'cliente' ? 'via do contratante' : 'via da contratada';
-  document.title = `Contrato ${c.numero.replace('/', '-')} ${c.contratante.nome} (${nomeVia})`;
+  // a aba fica "Syntropic Studio"; o nome do PDF (que vem do título) usa o número do contrato só na hora de imprimir
+  const tituloPdf = `Contrato ${c.numero.replace('/', '-')} ${c.contratante.nome} (${nomeVia})`;
+  window.addEventListener('beforeprint', () => { document.title = tituloPdf; }, { signal: ac.signal });
+  window.addEventListener('afterprint', () => { document.title = 'Syntropic Studio'; }, { signal: ac.signal });
   $('#acoes').hidden = false; $('#dica-pdf').hidden = false;
   $('#dica-pdf').textContent = ios
     ? 'No iPhone: toque em "Baixar PDF ou imprimir". Na tela que abrir, toque em Compartilhar e depois em "Salvar em Arquivos".'
@@ -55,4 +60,5 @@ export async function iniciarVia() {
   $('#b-zap').href = linkWhatsApp('', `Contrato nº ${c.numero} (${nomeVia}):\n${location.href.replace(/&imprimir=1/, '')}`);
   if (q.get('imprimir') === '1') setTimeout(() => window.print(), 600);
 })();
+  return () => { ac.abort(); document.title = 'Syntropic Studio'; };
 }

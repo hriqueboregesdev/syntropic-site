@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "pt_BR", siteName: "Syntropic Studio", url: "./" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "./" },
-  title: "Syntropic Studio · Estúdio de design e tecnologia",
+  title: "Syntropic Studio",
   // Ícone oficial da marca v4 (Selo): SVG para navegadores atuais, ICO (16/32/48/64) para os demais. Arquivos em public/.
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64", type: "image/x-icon" }, { url: "/favicon.svg", type: "image/svg+xml" }],

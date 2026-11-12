@@ -7,7 +7,7 @@ import { PainelCarrossel, SintropiaPainel } from "@/components/sites/syntropic/p
 import { linkContato, linkWhatsApp } from "@/config/links";
 import { sobre } from "@/config/paginas";
 
-export const metadata: Metadata = { title: "Sobre · Syntropic Studio", description: sobre.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: sobre.apoio };
 
 /** Molde: página Company da referência (abertura, fileira de 4, painel com carrossel, valores, fatos, faixa escura). */
 export default function Sobre() {
