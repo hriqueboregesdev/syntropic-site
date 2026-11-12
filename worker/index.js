@@ -1,4 +1,6 @@
 // Porta de entrada do site: força HTTPS e o domínio sem www (301), depois entrega os arquivos estáticos de out/.
+// /api/briefing/* é a API do briefing e do contrato (worker/briefing.js).
+import { briefingApi } from "./briefing.js";
 
 // Contato de segurança (RFC 9116). A data de validade precisa ser renovada uma vez por ano.
 const SECURITY_TXT = `Contact: mailto:contato@syntropicstudio.com.br
@@ -25,7 +27,7 @@ const CSP = [
 ].join("; ");
 
 const worker = {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.protocol === "http:" || url.hostname === "www.syntropicstudio.com.br") {
       url.protocol = "https:";
@@ -33,6 +35,7 @@ const worker = {
       return Response.redirect(url.toString(), 301);
     }
     const caminho = url.pathname;
+    if (caminho.startsWith("/api/briefing/")) return briefingApi(request, env, ctx);
     if (caminho === "/.well-known/security.txt") return new Response(SECURITY_TXT, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff" } });
     const res = await env.ASSETS.fetch(request);
     const h = new Headers(res.headers);

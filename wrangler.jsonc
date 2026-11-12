@@ -16,6 +16,18 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // Briefing e contrato (/briefing e /api/briefing/*): briefings e contratos assinados ficam neste KV.
+  "kv_namespaces": [{ "binding": "DOCS", "id": "f498475445894bd3bd04c5c0735656d8" }],
+  // Briefings e contratos chegam por e-mail (com o .md anexado) em EMAIL_TO, que precisa ser um destino verificado
+  // no Email Routing. WHATS_HENRIQUE recebe avisos se CALLMEBOT_APIKEY existir.
+  // DOC_CONTRATADA (CPF que sai no contrato) é segredo: painel > Workers > syntropic-studio > Settings > Variables and Secrets.
+  "send_email": [{ "name": "EMAIL", "destination_address": "syntropicstudio.com.br@gmail.com" }],
+  "vars": {
+    "WHATS_HENRIQUE": "5535998906255",
+    "SITE_URL": "https://syntropicstudio.com.br",
+    "EMAIL_FROM": "briefing@syntropicstudio.com.br",
+    "EMAIL_TO": "syntropicstudio.com.br@gmail.com"
+  },
   "routes": [
     { "pattern": "syntropicstudio.com.br", "custom_domain": true },
     { "pattern": "www.syntropicstudio.com.br", "custom_domain": true }

@@ -55,3 +55,5 @@ playwright-report/
 # Recursos de terceiros (estudo local privado): baixar com scripts/fetch-reference-assets.sh
 
 # Capturas do site original (terceiros): só locais
+.dev.vars
+.wrangler/
