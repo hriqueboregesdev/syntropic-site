@@ -4,6 +4,8 @@ const id = new URLSearchParams(location.search).get('id') || '';
 export async function iniciarVerificar() {
   if (document.body.dataset.iniciarVerificar) return; document.body.dataset.iniciarVerificar = "1";
   await (async () => {
+  const el0 = $('#res');
+  if (!id) { el0.className = 'aviso atencao'; el0.innerHTML = '<p>Use o endereço de verificação impresso no rodapé do contrato.</p>'; return; }
   const r = await api(`/api/briefing/verificar/${encodeURIComponent(id)}`);
   const el = $('#res');
   if (!r.ok) { el.className = 'aviso erro'; el.innerHTML = '<p>Contrato não encontrado.</p>'; return; }

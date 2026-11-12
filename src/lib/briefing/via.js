@@ -39,6 +39,7 @@ function folha(c, qual) {
 export async function iniciarVia() {
   if (document.body.dataset.iniciarVia) return; document.body.dataset.iniciarVia = "1";
   await (async () => {
+  if (!id || !t) { $('#carregando').hidden = true; aviso($('#falha'), 'atencao', '<p>Abra a sua via pelo link que você recebeu ao assinar o contrato.</p><p>Não encontrou? Fale conosco pelo WhatsApp que a gente reenvia.</p>'); return; }
   const r = await api(`/api/briefing/contrato/${encodeURIComponent(id)}?t=${encodeURIComponent(t)}`);
   $('#carregando').hidden = true;
   if (!r.ok) { aviso($('#falha'), 'erro', `<p>${escapeHtml(r.erro || 'Não deu para abrir o contrato.')}</p><p>Confira o link ou fale conosco pelo WhatsApp.</p>`); return; }
