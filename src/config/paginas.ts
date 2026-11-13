@@ -197,13 +197,13 @@ export const modelos = {
  */
 export const negociosLocais = {
   titulo: "Quem procura o seu negócio encontra o quê?",
-  apoio: "Para o comércio e os serviços da cidade: uma página que explica o que você faz, um perfil completo no Google e um WhatsApp pronto para atender.",
+  apoio: "Para o comércio e os serviços da cidade: um site completo que explica o que você faz, um perfil completo no Google e um WhatsApp pronto para atender.",
   cta: "Começar meu projeto",
   rotuloEntregas: "O que entregamos",
   frase: "Três perguntas que o seu cliente faz antes de entrar.",
   notaEntregas: "Ilustrações com um negócio fictício.",
   perguntasCliente: [
-    { id: "pagina", titulo: "Dá para entender o que vocês fazem?", texto: "Uma página rápida, com os seus serviços, as suas fotos, o horário, o endereço e um botão que abre a conversa no WhatsApp." },
+    { id: "pagina", titulo: "Dá para entender o que vocês fazem?", texto: "Um site completo e rápido, com uma página para cada serviço, as suas fotos, o horário, o endereço e um botão que abre a conversa no WhatsApp." },
     { id: "google", titulo: "Vocês aparecem quando eu procuro?", texto: "O Perfil da Empresa no Google completo: categoria certa, horário, fotos, serviços, link da página e um jeito simples de pedir avaliações." },
     { id: "whatsapp", titulo: "Alguém vai me responder?", texto: "O WhatsApp Business organizado: perfil, respostas rápidas, mensagem de ausência e catálogo, para ninguém ficar sem retorno." },
   ] as Item[],
@@ -229,7 +229,7 @@ export const negociosLocais = {
     itens: [
       { titulo: "Já tenho Instagram. Preciso disso?", texto: "O Instagram fala com quem já segue você. Quem procura no Google ainda não conhece o seu negócio, e é essa pessoa que a página e o perfil recebem." },
       { titulo: "Vocês garantem o primeiro lugar no Google?", texto: "Não, e ninguém pode garantir. O que fazemos é deixar página e perfil completos e corretos, que é o que o Google considera, e mostrar os números de visitas e contatos." },
-      { titulo: "Quanto custa?", texto: "Valor fechado, pagamento único: Essencial R$ 1.490 (página e Google) ou Completo R$ 2.490 (com WhatsApp configurado). Em Começar meu projeto você vê o que cada um inclui, escolhe e recebe o contrato." },
+      { titulo: "Quanto custa?", texto: "Valor fechado, pagamento único: Essencial R$ 1.490 (site completo e Google) ou Completo R$ 2.490 (com WhatsApp configurado). Em Começar meu projeto você vê o que cada um inclui, escolhe e recebe o contrato." },
       { titulo: "Preciso entender de tecnologia?", texto: "Não. Você envia fotos e informações pelo WhatsApp e aprova o resultado no celular." },
       { titulo: "E se eu quiser mudar algo depois?", texto: "Com a assistência mensal, pequenas alterações de texto e imagem estão incluídas. Sem ela, cada ajuste recebe um orçamento antes de ser feito." },
     ] as Item[],
