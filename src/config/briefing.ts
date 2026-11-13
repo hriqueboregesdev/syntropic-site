@@ -23,7 +23,7 @@ export const briefing = {
     rotulo: "O que você ganha",
     itens: [
       { titulo: "Encontrado", texto: "Perfil no Google com endereço, horário, fotos e botão de contato. O site com o nome certo, a cidade certa e o que você faz, do jeito que as pessoas pesquisam." },
-      { titulo: "Convincente", texto: "A maior parte das visitas vem do telefone. Seu site abre rápido mesmo com sinal fraco, mostra o essencial em uma tela e leva direto para a conversa." },
+      { titulo: "Convincente", texto: "A maior parte das visitas vem do telefone. Seu site abre rápido mesmo com sinal fraco, cada página mostra o essencial logo de cara e leva direto para a conversa." },
       { titulo: "Atendido", texto: "Mensagem de boas-vindas, respostas para as perguntas de sempre, catálogo e agenda dentro do próprio WhatsApp. Quem escreve às 22h recebe resposta às 22h." },
     ] as Item[],
   },
@@ -31,7 +31,7 @@ export const briefing = {
     titulo: "Tudo pronto, no seu nome.",
     texto: "Cada item é entregue funcionando e registrado em contas suas. Se um dia quiser trocar de fornecedor, você leva tudo.",
     itens: [
-      { titulo: "Site", texto: "Uma página direta: o que você faz, para quem e como falar com você.", lista: [{ rotulo: "Inclui", itens: ["Textos escritos a partir do seu briefing", "Suas fotos tratadas ou imagens escolhidas com critério", "Botão de WhatsApp em toda a página", "Domínio próprio e certificado de segurança"] }] },
+      { titulo: "Site", texto: "Site completo: início, uma página por serviço, sobre, perguntas frequentes e contato.", lista: [{ rotulo: "Inclui", itens: ["Textos escritos a partir do seu briefing", "Suas fotos tratadas ou imagens escolhidas com critério", "Botão de WhatsApp em todas as páginas", "Domínio próprio e certificado de segurança"] }] },
       { titulo: "Google", texto: "Perfil da Empresa criado ou corrigido, em seu nome.", lista: [{ rotulo: "Inclui", itens: ["Categoria, horário, área de atendimento e telefone certos", "Fotos e descrição que fazem a pessoa clicar", "Botão de mensagem ligado ao seu WhatsApp"] }] },
       { titulo: "WhatsApp", texto: "No pacote Completo: o WhatsApp Business pronto para atender.", lista: [{ rotulo: "Inclui", itens: ["Perfil, horário, boas-vindas e ausência", "Respostas prontas para as perguntas que mais chegam", "Catálogo, agenda e etiquetas", "30 dias de ajustes depois da entrega"] }] },
     ] as Item[],

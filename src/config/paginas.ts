@@ -197,13 +197,13 @@ export const modelos = {
  */
 export const negociosLocais = {
   titulo: "Quem procura o seu negócio encontra o quê?",
-  apoio: "Para o comércio e os serviços da cidade: uma página que explica o que você faz, um perfil completo no Google e um WhatsApp pronto para atender.",
+  apoio: "Para o comércio e os serviços da cidade: um site completo que explica o que você faz, um perfil completo no Google e um WhatsApp pronto para atender.",
   cta: "Começar meu projeto",
   rotuloEntregas: "O que entregamos",
   frase: "Três perguntas que o seu cliente faz antes de entrar.",
   notaEntregas: "Ilustrações com um negócio fictício.",
   perguntasCliente: [
-    { id: "pagina", titulo: "Dá para entender o que vocês fazem?", texto: "Uma página rápida, com os seus serviços, as suas fotos, o horário, o endereço e um botão que abre a conversa no WhatsApp." },
+    { id: "pagina", titulo: "Dá para entender o que vocês fazem?", texto: "Um site completo e rápido, com uma página para cada serviço, as suas fotos, o horário, o endereço e um botão que abre a conversa no WhatsApp." },
     { id: "google", titulo: "Vocês aparecem quando eu procuro?", texto: "O Perfil da Empresa no Google completo: categoria certa, horário, fotos, serviços, link da página e um jeito simples de pedir avaliações." },
     { id: "whatsapp", titulo: "Alguém vai me responder?", texto: "O WhatsApp Business organizado: perfil, respostas rápidas, mensagem de ausência e catálogo, para ninguém ficar sem retorno." },
   ] as Item[],
