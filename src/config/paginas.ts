@@ -175,6 +175,13 @@ export const modelos = {
       computador: `${MOD}/casa-vell-capa.jpg`, celular: `${MOD}/casa-vell-celular.jpg`,
       linhas: [], demo: "/modelos-demo/casa-vell/",
     },
+    {
+      /* Ateliê e coleções fictícios; mídias originais do briefing Foldwild Studio. */
+      id: "vira-folha", nome: "Ateliê Vira Folha", tipo: "Ateliê de arte em papel",
+      texto: "Um pequeno mundo de esculturas em papel. Cinco coleções entre cores suaves, filme de abertura e transições que transformam a vitrine em cada peça.",
+      computador: `${MOD}/vira-folha-capa.jpg`, celular: `${MOD}/vira-folha-celular.jpg`,
+      linhas: [], demo: "/modelos-demo/vira-folha/",
+    },
   ] as Modelo[],
   breve: { titulo: "Mais templates a caminho.", texto: "Estamos preparando novas aberturas. Quer ver uma pensada para o seu ramo?", cta: "Pedir um template" },
   fechamento: {

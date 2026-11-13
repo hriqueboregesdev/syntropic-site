@@ -9,3 +9,8 @@ npm run build && node scripts/preparar-publicacao.mjs && npx wrangler deploy
 ```
 
 Publicar só com ok explícito. Textos em `src/config/`, componentes em `src/components/sites/syntropic/`.
+
+Prévias de branches usam `npx wrangler preview` e o bloco `previews` de `wrangler.jsonc`.
+Elas exibem o site e os modelos sem KV, e-mail ou WhatsApp de produção. O modo
+`PREVIEW_MODE=true` desativa a API de briefing e contrato nas prévias (HTTP 503),
+para que nenhum envio de teste alcance dados ou destinatários reais.

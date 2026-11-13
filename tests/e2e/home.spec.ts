@@ -314,14 +314,15 @@ test.describe("/modelos", () => {
     await expect(page.locator('header [data-logo="syntropic"] .is-full:visible')).toBeVisible();
     await page.mouse.wheel(0, 900);
     await expect(page.locator('header [data-logo="syntropic"] .is-mark:visible')).toBeVisible(); // nome animado igual à home
-    await expect(page.getByText("Template de marca fictícia")).toHaveCount(3);
-    // no computador aparecem as 3 telas 16:10 (as de celular ficam ocultas)
+    await expect(page.getByText("Template de marca fictícia")).toHaveCount(4);
+    // no computador aparecem as 4 telas 16:10 (as de celular ficam ocultas)
     const imgs = await page.locator("main img:visible").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth));
-    expect(imgs.length).toBe(3);
+    expect(imgs.length).toBe(4);
     expect(imgs.every((w) => w > 0)).toBe(true);
     await expect(page.getByRole("link", { name: "Caixa Quente Smash" })).toHaveAttribute("href", "/modelos-demo/caixa-quente/");
     await expect(page.getByRole("link", { name: "Acervo Leon Vasari" })).toHaveAttribute("href", "/modelos-demo/acervo-vhs/");
     await expect(page.getByRole("link", { name: "Casa Vell" })).toHaveAttribute("href", "/modelos-demo/casa-vell/");
+    await expect(page.getByRole("link", { name: "Ateliê Vira Folha" })).toHaveAttribute("href", "/modelos-demo/vira-folha/");
     await expect(page.getByText("Mais templates a caminho.")).toBeVisible();
     await expect(page.locator("body")).not.toContainText(/Lume|Climatização/);
     await page.goto("/");
@@ -381,7 +382,7 @@ test.describe("celular @mobile", () => {
 test.describe("correções da auditoria (10/11/2026)", () => {
   test("cards de /modelos abrem o demo em nova aba, na URL final", async ({ page }) => {
     await open(page, "/modelos");
-    for (const nome of ["Caixa Quente Smash", "Acervo Leon Vasari", "Casa Vell"]) {
+    for (const nome of ["Caixa Quente Smash", "Acervo Leon Vasari", "Casa Vell", "Ateliê Vira Folha"]) {
       const a = page.getByRole("link", { name: nome });
       await expect(a).toHaveAttribute("target", "_blank");
       await expect(a).toHaveAttribute("rel", "noopener noreferrer");
@@ -390,7 +391,7 @@ test.describe("correções da auditoria (10/11/2026)", () => {
   });
 
   test("demos: noindex, título com '·' e h1 com texto", async ({ page }) => {
-    for (const d of ["caixa-quente", "acervo-vhs", "casa-vell"]) {
+    for (const d of ["caixa-quente", "acervo-vhs", "casa-vell", "vira-folha"]) {
       await page.goto(`/modelos-demo/${d}/`);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
       expect(await page.title()).toMatch(/ · /);

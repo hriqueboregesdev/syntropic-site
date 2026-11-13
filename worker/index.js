@@ -1,6 +1,7 @@
 // Porta de entrada do site: força HTTPS e o domínio sem www (301), depois entrega os arquivos estáticos de out/.
 // /api/briefing/* é a API do briefing e do contrato (worker/briefing.js).
 import { briefingApi } from "./briefing.js";
+import { politicaDeConteudo } from "./csp.mjs";
 
 // Contato de segurança (RFC 9116). A data de validade precisa ser renovada uma vez por ano.
 const SECURITY_TXT = `Contact: mailto:contato@syntropicstudio.com.br
@@ -9,22 +10,6 @@ Preferred-Languages: pt-BR, en, es
 Canonical: https://syntropicstudio.com.br/.well-known/security.txt
 Policy: https://syntropicstudio.com.br/seguranca
 `;
-
-// Política de conteúdo: tudo vem do próprio domínio. 'unsafe-inline' fica porque o Next.js exportado
-// e os modelos em /modelos-demo usam <script> e <style> embutidos na página.
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  "connect-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'self'",
-  "upgrade-insecure-requests",
-].join("; ");
 
 const worker = {
   async fetch(request, env, ctx) {
@@ -35,7 +20,14 @@ const worker = {
       return Response.redirect(url.toString(), 301);
     }
     const caminho = url.pathname;
-    if (caminho.startsWith("/api/briefing/")) return briefingApi(request, env, ctx);
+    if (caminho.startsWith("/api/briefing/")) {
+      if (env.PREVIEW_MODE === "true") {
+        return Response.json({ ok: false, erro: "Este formulário está disponível apenas no site oficial." }, {
+          status: 503, headers: { "Cache-Control": "no-store" },
+        });
+      }
+      return briefingApi(request, env, ctx);
+    }
     if (caminho === "/.well-known/security.txt") return new Response(SECURITY_TXT, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff" } });
     const res = await env.ASSETS.fetch(request);
     const h = new Headers(res.headers);
@@ -46,7 +38,7 @@ const worker = {
     h.set("Referrer-Policy", "strict-origin-when-cross-origin");
     h.set("X-Frame-Options", "SAMEORIGIN");
     h.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-    h.set("Content-Security-Policy", CSP);
+    h.set("Content-Security-Policy", politicaDeConteudo(caminho));
     // A hospedagem ajusta a barra final (/contato/ -> /contato) com 307 (temporário); o destino é fixo, então vai como 308 (permanente).
     if (res.status === 307) return new Response(null, { status: 308, headers: h });
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
