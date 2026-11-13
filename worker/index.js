@@ -20,7 +20,14 @@ const worker = {
       return Response.redirect(url.toString(), 301);
     }
     const caminho = url.pathname;
-    if (caminho.startsWith("/api/briefing/")) return briefingApi(request, env, ctx);
+    if (caminho.startsWith("/api/briefing/")) {
+      if (env.PREVIEW_MODE === "true") {
+        return Response.json({ ok: false, erro: "Este formulário está disponível apenas no site oficial." }, {
+          status: 503, headers: { "Cache-Control": "no-store" },
+        });
+      }
+      return briefingApi(request, env, ctx);
+    }
     if (caminho === "/.well-known/security.txt") return new Response(SECURITY_TXT, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff" } });
     const res = await env.ASSETS.fetch(request);
     const h = new Headers(res.headers);

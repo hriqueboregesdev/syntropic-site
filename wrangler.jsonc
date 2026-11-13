@@ -28,6 +28,12 @@
     "EMAIL_FROM": "briefing@syntropicstudio.com.br",
     "EMAIL_TO": "syntropicstudio.com.br@gmail.com"
   },
+  // Prévia de branches: somente demonstração. Não conecta KV, e-mail ou WhatsApp reais.
+  "previews": {
+    "vars": { "PREVIEW_MODE": "true" },
+    "kv_namespaces": [],
+    "send_email": []
+  },
   "routes": [
     // Rotas (e não "custom_domain"): o domínio já tem registros de DNS com proxy; o www é redirecionado pelo worker.
     { "pattern": "syntropicstudio.com.br/*", "zone_name": "syntropicstudio.com.br" },
