@@ -11,7 +11,7 @@ const valor = (n: number) => `R$ ${moeda(n).replace(/,00$/, "")}`;
 
 const PACOTES = [
   { id: "essencial" as const, nome: "Essencial", desc: "Para ser encontrado e receber a primeira mensagem.", valor: 1490,
-    itens: ["Site completo, rápido no celular", "Textos e imagens organizados por nós", "Botão de WhatsApp em todas as páginas", "Perfil da Empresa no Google configurado", "Domínio e certificado de segurança", "No ar em até 5 dias úteis"] },
+    itens: ["Site completo, rápido no celular", "Textos e imagens organizados por nós", "Botão de WhatsApp em todas as páginas", "Perfil da Empresa no Google configurado", "Domínio e certificado de segurança", "No ar em até 7 dias úteis"] },
   { id: "completo" as const, nome: "Completo", desc: "Para ser encontrado e responder bem, mesmo quando você não pode.", valor: 2490, recomendado: true,
     itens: ["Tudo do Essencial", "WhatsApp Business configurado: perfil, horário, boas-vindas e ausência", "Respostas prontas para as perguntas de sempre", "Catálogo, agenda e etiquetas no WhatsApp", "30 dias de ajustes após a entrega"] },
 ];

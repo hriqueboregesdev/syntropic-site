@@ -10,7 +10,7 @@ export const linkEscolha = interno("briefing-escolha", "Escolher meu pacote", "/
 export const linkBriefing = interno("briefing", "Começar meu projeto", "/briefing");
 
 export const briefing = {
-  titulo: "Seu negócio no Google e no WhatsApp em 5 dias úteis.",
+  titulo: "Seu negócio no Google e no WhatsApp em 7 dias úteis.",
   apoio: "Site, perfil no Google e atendimento prontos, sem tomar o seu tempo. Você aprova pelo celular. Nós fazemos o resto.",
   cta: "Escolher meu pacote",
   escolha: {
