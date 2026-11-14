@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": { "react": ["./node_modules/@types/react"], "react/*": ["./node_modules/@types/react/*"], "lucide-react": ["./node_modules/lucide-react"] }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "remotion.config.ts", "../src/components/intelligence/**/*.ts", "../src/components/intelligence/**/*.tsx"],
+  "exclude": ["../src/components/intelligence/screens/IntelligenceApp.tsx"]
+}
