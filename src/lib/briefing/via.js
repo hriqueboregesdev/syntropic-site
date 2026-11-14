@@ -1,11 +1,15 @@
 import { mdParaHtml, escapeHtml, dataHoraBR, mascaraDoc, linkWhatsApp } from './core.js';
 import { $, api, aviso } from './ui.js';
 
-const q = new URLSearchParams(location.search);
-const id = q.get('id') || '', t = q.get('t') || '';
-const lado = ['cliente', 'contratada', 'ambas'].includes(q.get('lado')) ? q.get('lado') : 'cliente';
-const papel = q.get('papel') === '1';
-const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Lidos a cada abertura da via (a navegação interna reaproveita o módulo, então nada fica fixo na importação).
+let q, id, t, lado, papel, ios;
+function lerLink() {
+  q = new URLSearchParams(location.search);
+  id = q.get('id') || ''; t = q.get('t') || '';
+  lado = ['cliente', 'contratada', 'ambas'].includes(q.get('lado')) ? q.get('lado') : 'cliente';
+  papel = q.get('papel') === '1';
+  ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
 
 function bloco(rot, nome, extra, a) {
   if (a && !papel) {
@@ -38,6 +42,7 @@ function folha(c, qual) {
 
 /** Liga a via ao contrato do link. Devolve a limpeza: tira os ouvintes de impressão ao sair da página. */
 export function iniciarVia() {
+  lerLink();
   const ac = new AbortController();
   (async () => {
   if (!id || !t) { $('#carregando').hidden = true; aviso($('#falha'), 'atencao', '<p>Abra a sua via pelo link que você recebeu ao assinar o contrato.</p><p>Não encontrou? Fale conosco pelo WhatsApp que a gente reenvia.</p>'); return; }
