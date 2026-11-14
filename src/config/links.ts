@@ -136,7 +136,7 @@ export const idiomas = [
 /* ───────── home ───────── */
 export const hero = {
   titulo: "Design e tecnologia com propósito.",
-  apoio: "A Syntropic Studio é um estúdio brasileiro que constrói o produto inteiro: estratégia, marca, interface e código.",
+  apoio: "A Syntropic Studio é uma startup brasileira que constrói o produto inteiro: estratégia, marca, interface e código.",
 };
 
 export const sintropia = {
@@ -208,7 +208,7 @@ export const footerApoio = "Conte o que a sua empresa precisa resolver. A primei
 export const linkPrivacidade = link("f-privacidade", "Privacidade", "/privacidade");
 export const linkTermos = link("f-termos", "Termos", "/termos");
 export const footerMissionTitle = "Nossa missão";
-export const footerMission = "A Syntropic Studio é um estúdio brasileiro de design e tecnologia. Nossa missão é dar ordem ao que é complexo, para que empresas de qualquer tamanho cresçam com clareza e a tecnologia sirva às pessoas.";
+export const footerMission = "A Syntropic Studio é uma startup brasileira de tecnologia e inovação. Nossa missão é dar ordem ao que é complexo, para que empresas de qualquer tamanho cresçam com clareza e a tecnologia sirva às pessoas.";
 export const footerContactTitle = "Fale com a gente";
 export const footerLogin = [link("ft-wa", "WhatsApp", WA), link("ft-email", "E-mail", "mailto:contato@syntropicstudio.com.br")];
 export const socials: SiteLinkDef[] = [];
