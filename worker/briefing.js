@@ -160,7 +160,7 @@ async function api(req, env, ctx, url) {
   if ((m = /^\/api\/briefing\/verificar\/([\w-]{6,40})$/.exec(p)) && req.method === 'GET') {
     const c = await env.DOCS.get(`contrato:${m[1]}`, 'json');
     if (!c) return erro('Não encontrado.', 404);
-    return json({ ok: true, numero: c.numero, hash: c.hash, status: statusContrato(c), criado: c.criado,
+    return json({ ok: true, numero: c.numero, hash: c.hash, situacao: statusContrato(c), criado: c.criado,
       contratante_em: c.assinaturas.contratante?.em || null, contratada_em: c.assinaturas.contratada?.em || null });
   }
   return erro('Rota não encontrada.', 404);

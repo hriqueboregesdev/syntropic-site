@@ -42,8 +42,9 @@ function restaurar() {
     else els.value = v;
   }
 }
-let tSalvar;
+let tSalvar, finalizado = false, respAnterior = '';
 function salvar() {
+  if (finalizado) return; // depois do envio o rascunho não volta (recarregar mostrava o formulário cheio e permitia reenviar)
   LS.set(K, coletar());
   $('#salvo').textContent = `Rascunho salvo neste aparelho ✓ ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 }
@@ -57,12 +58,21 @@ f.addEventListener('change', (e) => {
   salvar();
 });
 f.addEventListener('input', (e) => {
+  // pessoa física: o nome do contratante acompanha o do responsável enquanto for igual a ele (ou estiver vazio)
+  if (e.target.name === 'resp_nome' && termos && f.elements.c_tipo.value === 'pf') {
+    const cn = f.elements.c_nome;
+    if (!cn.value || cn.value === respAnterior) { cn.value = e.target.value; if (cn.getAttribute('aria-invalid')) marcarErro(cn, ''); }
+  }
+  if (e.target.name === 'resp_nome') respAnterior = e.target.value;
   clearTimeout(tSalvar); tSalvar = setTimeout(salvar, 800);
   if (e.target.getAttribute('aria-invalid')) marcarErro(e.target, validarCampoBasico(e.target));
 });
 
 function ajustarTipo() {
   const pj = f.elements.c_tipo.value === 'pj';
+  // trocou para empresa: o nome copiado do responsável não serve como razão social
+  if (pj && f.elements.c_nome.value && f.elements.c_nome.value === f.elements.resp_nome.value) f.elements.c_nome.value = '';
+  if (!pj && !f.elements.c_nome.value) f.elements.c_nome.value = f.elements.resp_nome.value;
   $('[data-so-pj]').hidden = !pj;
   $('#l-c_nome').firstChild.textContent = pj ? 'Razão social ' : 'Nome completo ';
   $('#l-c_doc').firstChild.textContent = pj ? 'CNPJ ' : 'CPF ';
@@ -111,7 +121,10 @@ async function montarContrato() {
   const visivel = modelo.replace('{{NUMERO}}', 'gerado no envio').replace('{{DATA}}', dataPorExtenso());
   $('#contrato').innerHTML = mdParaHtml(visivel);
   $('#contrato').scrollTop = 0;
-  if (!pad) pad = criarAssinatura($('#pad'));
+  if (!pad) {
+    pad = criarAssinatura($('#pad'));
+    $('#pad').addEventListener('mudou', () => { if (pad.temAssinatura()) $('#envio-aviso').hidden = true; });
+  }
 }
 
 // ---------- navegação ----------
@@ -163,6 +176,7 @@ f.addEventListener('submit', async (e) => {
   btn.disabled = false; btn.textContent = rot;
   if (r.ok) {
     const env = { protocolo: r.protocolo, md: r.md, empresa: dados.empresa, contrato: r.contrato, em: new Date().toISOString(), servidor: true };
+    finalizado = true; clearTimeout(tSalvar);
     LS.set(K_ENVIADO, env); LS.del(K); LS.del(K_PASSO); LS.del(K_INICIO);
     return mostrarPronto(env);
   }
@@ -172,9 +186,18 @@ f.addEventListener('submit', async (e) => {
     for (const [k, msg] of Object.entries(r.erros)) marcarErro(f.elements[k], msg);
     return;
   }
-  if (r.status === 0 || r.status >= 500) {
+  if (r.status === 0) {
+    // sem internet: nada se perde (nem a assinatura); a pessoa tenta de novo ou manda o briefing pelo WhatsApp
+    const md = gerarBriefingMd(dados, { data: dataHoraBR() });
+    const zap = linkWhatsApp(WHATS_STUDIO, textoWhats({ md, empresa: dados.empresa, servidor: false }));
+    aviso($('#envio-aviso'), 'erro', `<p><b>Sem conexão.</b> Suas respostas${termos ? ' e a assinatura' : ''} continuam aqui. Confira a internet e toque em "${rot}" de novo.</p><p>Se não der, <a href="${zap}" target="_blank" rel="noopener">mande o briefing pelo WhatsApp</a>${termos ? ' e a gente envia o contrato em seguida' : ''}.</p>`);
+    $('#envio-aviso').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return;
+  }
+  if (r.status >= 500) {
     const env = { md: gerarBriefingMd(dados, { data: dataHoraBR() }), empresa: dados.empresa, contrato: null, servidor: false };
-    LS.set(K_ENVIADO, env);
+    finalizado = true; clearTimeout(tSalvar);
+    LS.set(K_ENVIADO, env); LS.del(K); LS.del(K_PASSO);
     return mostrarPronto(env);
   }
   aviso($('#envio-aviso'), 'erro', `<p>${r.erro || 'Não deu para enviar. Tente de novo.'}</p>`);
@@ -205,7 +228,7 @@ function mostrarPronto(env) {
       $('#pc-pdf').textContent = 'Imprimir as duas vias'; $('#pc-pdf').href = `/briefing/via?${q}&lado=ambas&papel=1&imprimir=1`;
       $('#pc-zap').textContent = 'Mandar a foto pelo WhatsApp'; $('#pc-zap').href = linkWhatsApp(WHATS_STUDIO, `Olá, Henrique! Segue a foto do contrato nº ${c.numero} assinado.`);
     } else {
-      $('#pc-txt').textContent = `Contrato nº ${c.numero}, assinado por você em ${dataHoraBR(c.assinaturas.contratante.em)}. A Syntropic assina a via dela e devolve para você.`;
+      $('#pc-txt').textContent = `Contrato nº ${c.numero}, assinado por você em ${dataHoraBR(c.assinaturas.contratante.em)}. A Syntropic confere, assina a via dela e envia para você pelo WhatsApp.`;
       $('#pc-pdf').href = `/briefing/via?${q}&lado=cliente&imprimir=1`;
       const meu = soDigitos(c.contratante.whats).replace(/^55/, '');
       $('#pc-zap').href = linkWhatsApp(meu ? `55${meu}` : '', `Minha via do contrato nº ${c.numero} com a Syntropic Studio:\n${location.origin}/briefing/via?${q}&lado=cliente`);
@@ -223,6 +246,7 @@ $('#b-novo').addEventListener('click', () => {
 
 // ---------- início ----------
 restaurar();
+respAnterior = f.elements.resp_nome.value;
 ligarMascaras(f);
 ajustarTipo();
 $('#bloco-ass').hidden = f.elements.modo.value === 'papel';
