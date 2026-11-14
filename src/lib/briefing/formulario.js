@@ -4,7 +4,7 @@ import { $, $$, api, LS, baixar, aviso, ligarMascaras, marcarErro, validarCampoB
 
 export function iniciarFormulario() {
 const WHATS_STUDIO = '5535984038390'; // WhatsApp Business do site
-const K = 'briefing_syntropic', K_PASSO = 'briefing_syntropic_passo', K_ENVIADO = 'briefing_syntropic_enviado', K_INICIO = 'briefing_syntropic_inicio';
+const K = 'briefing_syntropic', K_PASSO = 'briefing_syntropic_passo', K_ENVIADO = 'briefing_syntropic_enviado', K_INICIO = 'briefing_syntropic_inicio', K_CHAVE = 'briefing_syntropic_chave';
 const LIMITE_WHATS = 3500;
 
 const f = $('#f');
@@ -52,7 +52,7 @@ f.addEventListener('change', (e) => {
   const n = e.target.name;
   if (n === 'foto_nenhuma' && e.target.checked) for (const k of ['foto_fachada', 'foto_equipe', 'foto_trabalhos', 'foto_estrutura']) f.elements[k].checked = false;
   else if (/^foto_/.test(n) && e.target.checked) f.elements.foto_nenhuma.checked = false;
-  if (n === 'c_tipo') ajustarTipo();
+  if (n === 'c_tipo') ajustarTipo(true);
   if (n === 'modo') $('#bloco-ass').hidden = f.elements.modo.value === 'papel';
   if (e.target.getAttribute('aria-invalid')) marcarErro(e.target, '');
   salvar();
@@ -68,11 +68,11 @@ f.addEventListener('input', (e) => {
   if (e.target.getAttribute('aria-invalid')) marcarErro(e.target, validarCampoBasico(e.target));
 });
 
-function ajustarTipo() {
+function ajustarTipo(trocou = false) {
   const pj = f.elements.c_tipo.value === 'pj';
-  // trocou para empresa: o nome copiado do responsável não serve como razão social
-  if (pj && f.elements.c_nome.value && f.elements.c_nome.value === f.elements.resp_nome.value) f.elements.c_nome.value = '';
-  if (!pj && !f.elements.c_nome.value) f.elements.c_nome.value = f.elements.resp_nome.value;
+  // só quando a pessoa troca o tipo agora (não ao restaurar um rascunho, em que a razão social pode ser igual ao nome)
+  if (trocou && pj && f.elements.c_nome.value && f.elements.c_nome.value === f.elements.resp_nome.value) f.elements.c_nome.value = '';
+  if (trocou && !pj && !f.elements.c_nome.value) f.elements.c_nome.value = f.elements.resp_nome.value;
   $('[data-so-pj]').hidden = !pj;
   $('#l-c_nome').firstChild.textContent = pj ? 'Razão social ' : 'Nome completo ';
   $('#l-c_doc').firstChild.textContent = pj ? 'CNPJ ' : 'CPF ';
@@ -94,7 +94,7 @@ function validarPasso(n) {
   }
   if (n === TOTAL) {
     if (termos && f.elements.modo.value === 'eletronica') {
-      if (!pad?.temAssinatura()) { aviso($('#envio-aviso'), 'erro', '<p>Faça a sua assinatura no quadro, ou escolha assinar no papel.</p>'); primeiro ||= $('#pad canvas'); }
+      if (!pad?.temAssinatura()) { aviso($('#envio-aviso'), 'erro', '<p>Faça a sua assinatura no quadro, ou escolha assinar no papel.</p>'); $('#envio-aviso').dataset.sobre = 'assinatura'; primeiro ||= $('#pad canvas'); }
       if (!$('#aceite').checked) marcar($('#aceite'), 'Marque que leu e concorda com o contrato.');
       else marcarErro($('#aceite'), '');
     }
@@ -123,7 +123,10 @@ async function montarContrato() {
   $('#contrato').scrollTop = 0;
   if (!pad) {
     pad = criarAssinatura($('#pad'));
-    $('#pad').addEventListener('mudou', () => { if (pad.temAssinatura()) $('#envio-aviso').hidden = true; });
+    $('#pad').addEventListener('mudou', () => {
+      const av = $('#envio-aviso');
+      if (pad.temAssinatura() && av.dataset.sobre === 'assinatura') { av.hidden = true; delete av.dataset.sobre; }
+    });
   }
 }
 
@@ -167,7 +170,10 @@ f.addEventListener('submit', async (e) => {
   const btn = $('#enviar'), rot = btn.textContent;
   btn.disabled = true; btn.textContent = 'Enviando…';
   const dados = limpaBriefing(coletar());
-  const corpo = { dados, site_url: f.elements.site_url.value, tempo_ms: Date.now() - LS.get(K_INICIO, Date.now()) };
+  // a mesma chave em todas as tentativas: se a resposta se perdeu no caminho, o servidor devolve o envio já feito
+  let chave = LS.get(K_CHAVE);
+  if (!chave) { chave = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`; LS.set(K_CHAVE, chave); }
+  const corpo = { dados, chave, site_url: f.elements.site_url.value, tempo_ms: Date.now() - LS.get(K_INICIO, Date.now()) };
   if (termos) {
     Object.assign(corpo, { termos: location.search, cliente: limpaCliente(coletar()), modo: f.elements.modo.value, hash: hashModelo });
     if (corpo.modo === 'eletronica') Object.assign(corpo, { imagem: pad.imagem(), metodo: pad.metodo, aceite: true });
@@ -177,7 +183,7 @@ f.addEventListener('submit', async (e) => {
   if (r.ok) {
     const env = { protocolo: r.protocolo, md: r.md, empresa: dados.empresa, contrato: r.contrato, em: new Date().toISOString(), servidor: true };
     finalizado = true; clearTimeout(tSalvar);
-    LS.set(K_ENVIADO, env); LS.del(K); LS.del(K_PASSO); LS.del(K_INICIO);
+    LS.set(K_ENVIADO, env); LS.del(K); LS.del(K_PASSO); LS.del(K_INICIO); LS.del(K_CHAVE);
     return mostrarPronto(env);
   }
   if (r.status === 422 && r.erros) {
@@ -190,6 +196,7 @@ f.addEventListener('submit', async (e) => {
     // sem internet: nada se perde (nem a assinatura); a pessoa tenta de novo ou manda o briefing pelo WhatsApp
     const md = gerarBriefingMd(dados, { data: dataHoraBR() });
     const zap = linkWhatsApp(WHATS_STUDIO, textoWhats({ md, empresa: dados.empresa, servidor: false }));
+    delete $('#envio-aviso').dataset.sobre;
     aviso($('#envio-aviso'), 'erro', `<p><b>Sem conexão.</b> Suas respostas${termos ? ' e a assinatura' : ''} continuam aqui. Confira a internet e toque em "${rot}" de novo.</p><p>Se não der, <a href="${zap}" target="_blank" rel="noopener">mande o briefing pelo WhatsApp</a>${termos ? ' e a gente envia o contrato em seguida' : ''}.</p>`);
     $('#envio-aviso').scrollIntoView({ block: 'center', behavior: 'smooth' });
     return;
@@ -241,7 +248,7 @@ function mostrarPronto(env) {
 }
 $('#b-novo').addEventListener('click', () => {
   if (!confirm('Começar um briefing novo? O anterior já foi enviado.')) return;
-  LS.del(K_ENVIADO); location.reload();
+  LS.del(K_ENVIADO); LS.del(K_CHAVE); location.reload();
 });
 
 // ---------- início ----------
