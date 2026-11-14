@@ -45,7 +45,7 @@ export function ThinkingV2() {
         }}
       >
        <div style={{ display: "flex", alignItems: "center", gap: 26, ...focusIn(inP, { blur: 22, scale: 0.86, y: 20 }) }}>
-        <div style={{ transform: `rotate(${(360 * ease.inOut(clamp((f - 312) / 50))).toFixed(2)}deg)` }}>
+        <div>
           {/* único trecho com o Selo vivo: 10 s a 12 s */}
           <LiveSelo size={96} t={f * 1.4} amp={1.2 * (1 - progress(f, 350, 362, ease.inOut))} />
         </div>

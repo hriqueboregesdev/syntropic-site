@@ -23,16 +23,17 @@ ou `REMOTION_BROWSER=/caminho/do/chrome`; sem nenhum dos dois, o Remotion baixa 
 ## Versão atual: v2 (linguagem da referência do fundador)
 
 A v2 refaz o filme no estilo do vídeo de referência enviado pelo fundador:
-- **Selo:** é o vetor oficial estático em todo o filme. Ele só ganha vida (a borda ondula e dá uma volta suave, terminando na posição original) entre 10 s e 12 s, no "Pensando" (`src/v2/LiveSelo.tsx`).
+- **Selo:** é o vetor oficial estático em todo o filme. Ele só ganha vida entre 10 s e 12 s, no "Pensando": a borda ondula e o Selo não gira (`src/v2/LiveSelo.tsx`).
 - **Abertura:** o Selo entra pelo foco no centro, o nome sai de trás dele e o conjunto se dissolve suavemente na interface. Sem barras ou blocos Clay.
 - **Fundo vivo:** grandes luzes Clay em deriva constante sobre o Dark, mais uma grade de pontos discreta.
 - **Interface em tela cheia:** o compositor ocupa a largura do quadro, como na referência. Mostra só o texto, "+", "Syntropic Core · Médio", microfone e onda de voz. As letras nascem em Clay e esfriam para Ivory, a luz Clay entra por baixo e o menu abre para baixo com a linha ativa em degradê. Saudação e compositor entram pelo foco. A câmera mergulha no texto digitado, viaja até o seletor (o menu abre com desfoque), escolhe o Syntropic Pro, mergulha na barra inferior e chega ao botão de envio, que passa de contorno a preenchido. Há desfoque de movimento proporcional à velocidade da câmera.
+- **Ponteiro e câmera na escrita:** a câmera acompanha a digitação letra a letra. Um ponteiro fino (Ivory com contorno Dark e sombra suave) clica no seletor, escolhe o Syntropic Pro e clica em enviar, com um anel discreto em cada clique.
 - **Cortina:** uma cortina clara sobe da borda inferior. Depois vem "Pensando" com brilho percorrendo o texto e um código real escrito linha a linha, em tela cheia, com a câmera rolando. O código é uma página Next.js + Tailwind válida (`src/v2/siteCode.ts`), conferida com o TypeScript e o ESLint do site.
 - **Tipografia cinética:** "Crie sites em horas → minutos → segundos", como na referência.
 - **Assinatura:** o Selo oficial entra pelo foco, o nome sai de trás dele, a frase entra e o filme fecha em Dark.
 
 Código em `src/v2/`. Trilha em `audio/score-v2.mjs`, com cues em `audio/cues-v2.json` (120 BPM, batida, sopros nos movimentos de câmera, impacto na cortina).
-Nota de marca: o manual pede que o Selo não gire. Por pedido do fundador, ele só gira e ondula entre 10 s e 12 s.
+Nota de marca: o manual pede que o Selo não gire. Por pedido do fundador, ele só ondula (sem girar) entre 10 s e 12 s.
 
 ## Arquitetura
 
