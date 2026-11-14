@@ -41,7 +41,7 @@ for (const [a, b] of cues.beat) {
 bell(sec(cues.greeting), 81, 0.05, 1.6, -0.2);
 bell(sec(cues.greetingName), 86, 0.04, 1.4, 0.3);
 whoosh(cues.composerIn - 4, cues.composerIn + 14, 0.07, true);
-const N = Array.from("Crie um site completo para o meu negócio, com WhatsApp e Google.").length;
+const N = Array.from("Crie um site profissional para a minha empresa!").length;
 let typed = 0;
 for (let f = cues.typing[0]; f <= cues.typing[1]; f++) {
   const c = Math.round(((f - cues.typing[0]) / (cues.typing[1] - cues.typing[0])) * N);
@@ -71,10 +71,8 @@ pad(sec(cues.thinking[0]), sec(cues.thinking[1] - cues.thinking[0]) + 1.2, [46, 
 for (let f = cues.thinking[0] + 6; f < cues.thinking[1]; f += 6) pluck(sec(f), [81, 84, 88, 86][Math.floor((f - cues.thinking[0]) / 6) % 4], 0.025, 0.25, Math.sin(f) * 0.4);
 const { start, step, count } = cues.codeLines;
 for (let i = 0; i < count; i++) click(sec(start + i * step), 0.03, 4200 - (i % 5) * 200, 0, (i % 2) * 0.4 - 0.2);
-pad(sec(362), sec(578 - 362), [41, 48, 57, 60, 67], 0.1, 0.8, 0.8);
-whoosh(cues.site - 6, cues.site + 10, 0.1, true);
-cues.siteSections.forEach((f, k) => { bell(sec(f), [79, 83, 86, 81, 88][k], 0.045, 1.2, (k % 2) * 0.4 - 0.2); click(sec(f), 0.03, 2600, 0, 0); });
-whoosh(cues.siteScroll[0], cues.siteScroll[1], 0.1, false);
+pad(sec(362), sec(580 - 362), [41, 48, 57, 60, 67], 0.1, 0.8, 0.8);
+
 
 // ─── Tipografia cinética ────────────────────────────────────
 for (let f = cues.kineticType[0]; f < cues.kineticType[1]; f += 1) click(sec(f), 0.035, 3600, 100, 0);

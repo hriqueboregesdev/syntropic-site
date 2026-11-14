@@ -63,8 +63,8 @@ export const SUGGESTIONS: { label: string; prompt: string; icon: LucideIcon }[] 
   { label: "Automatizar um processo", prompt: "Automatize o processo de aprovação de propostas da equipe.", icon: Workflow },
 ];
 
-/** Pedido digitado no filme v2: o que a Syntropic Studio de fato entrega (site completo, Google e WhatsApp). */
-export const SITE_PROMPT = "Crie um site completo para o meu negócio, com WhatsApp e Google.";
+/** Pedido digitado no filme v2: a Syntropic Studio faz sites. */
+export const SITE_PROMPT = "Crie um site profissional para a minha empresa!";
 
 /** Pedido digitado no filme v1 (texto do briefing original). */
 export const FILM_PROMPT = "Crie uma plataforma digital completa para gestão inteligente de projetos.";

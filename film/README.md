@@ -27,9 +27,8 @@ A v2 refaz o filme no estilo do vídeo de referência enviado pelo fundador:
 - **Abertura do Selo:** o símbolo sobe girando da borda inferior e assenta. O nome sai de trás dele, um bloco Clay percorre as letras e tudo se dissolve pelo foco.
 - **Fundo vivo:** grandes luzes Clay em deriva constante sobre o Dark, mais uma grade de pontos discreta.
 - **Interface em tela cheia:** o compositor ocupa a largura do quadro, como na referência. Mostra só o texto, "+", "Syntropic Core · Médio", microfone e onda de voz. As letras nascem em Clay e esfriam para Ivory, a luz Clay entra por baixo e o menu abre para baixo com a linha ativa em degradê. Saudação e compositor entram pelo foco. A câmera mergulha no texto digitado, viaja até o seletor (o menu abre com desfoque), escolhe o Syntropic Pro, mergulha na barra inferior e chega ao botão de envio, que passa de contorno a preenchido. Há desfoque de movimento proporcional à velocidade da câmera.
-- **Cortina:** uma cortina clara sobe da borda inferior, seguida de "Pensando" com brilho percorrendo o texto e do código do site escrito linha a linha com a câmera rolando.
-- **Site em tela cheia:** um site completo de negócio local fictício (Ateliê Aurora) se monta seção por seção no quadro inteiro, e a câmera rola por ele: início, botão de WhatsApp, serviços, Perfil da Empresa no Google e botão flutuante de WhatsApp.
-- **Tipografia cinética:** "Seu negócio pronto no site → Google → WhatsApp", os três serviços reais da Syntropic Studio (sem promessa de prazo).
+- **Cortina:** uma cortina clara sobe da borda inferior. Depois vem "Pensando" com brilho percorrendo o texto e um código real escrito linha a linha, em tela cheia, com a câmera rolando. O código é uma página Next.js + Tailwind válida (`src/v2/siteCode.ts`), conferida com o TypeScript e o ESLint do site.
+- **Tipografia cinética:** "Crie sites em horas → minutos → segundos", como na referência.
 - **Assinatura:** o Selo entra girando e o nome sai de trás dele. Fecha em Dark.
 
 Código em `src/v2/`. Trilha em `audio/score-v2.mjs`, com cues em `audio/cues-v2.json` (120 BPM, batida, sopros nos movimentos de câmera, impacto na cortina).

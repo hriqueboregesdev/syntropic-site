@@ -28,7 +28,7 @@
     ],
     [
       362,
-      576
+      578
     ]
   ],
   "greeting": 98,
@@ -81,17 +81,17 @@
   ],
   "codeLines": {
     "start": 375,
-    "step": 2.4,
-    "count": 22
+    "step": 2.6,
+    "count": 39
   },
   "kineticType": [
-    520,
-    532
+    486,
+    498
   ],
   "wordSwaps": [
-    530,
-    546,
-    562
+    502,
+    522,
+    542
   ],
   "signatureSelo": 580,
   "signatureName": 598,
@@ -99,17 +99,5 @@
   "fadeOut": [
     648,
     660
-  ],
-  "site": 424,
-  "siteSections": [
-    428,
-    434,
-    450,
-    458,
-    468
-  ],
-  "siteScroll": [
-    474,
-    514
   ]
 }

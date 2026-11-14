@@ -7,6 +7,7 @@ import { LightBackground } from "./Background";
 import { drift, focusIn, focusOut, motionBlur } from "./fx";
 import { LiveSelo } from "./LiveSelo";
 import { textWidth } from "./measure";
+import { SITE_CODE } from "./siteCode";
 
 const SANS = "'Syntropic Sans', sans-serif";
 
@@ -69,66 +70,57 @@ export function ThinkingV2() {
   );
 }
 
-type Tok = [string, "k" | "s" | "f" | "c" | "t" | "p"];
-const C: Tok[][] = [
-  [["import ", "k"], ["{ Inicio, Servicos, Sobre } ", "t"], ["from ", "k"], ['"./paginas"', "s"]],
-  [["import ", "k"], ["{ Perguntas, Contato } ", "t"], ["from ", "k"], ['"./paginas"', "s"]],
-  [["import ", "k"], ["{ BotaoWhatsApp, PerfilGoogle } ", "t"], ["from ", "k"], ['"./presenca"', "s"]],
-  [],
-  [["export default function ", "k"], ["Site", "f"], ["() {", "p"]],
-  [["  const ", "k"], ["negocio ", "t"], ["= {", "p"]],
-  [['    nome: ', "p"], ['"Ateliê Aurora"', "s"], [",", "p"]],
-  [['    cidade: ', "p"], ['"Passos, MG"', "s"], [",", "p"]],
-  [['    horario: ', "p"], ['"8h às 18h"', "s"], [",", "p"]],
-  [["  }", "p"]],
-  [],
-  [["  return ", "k"], ["(", "p"]],
-  [["    <", "p"], ["Layout ", "f"], ["titulo", "t"], ["={negocio.nome}>", "p"]],
-  [["      <", "p"], ["Inicio ", "f"], ["destaque", "t"], ["=", "p"], ['"Doces feitos à mão"', "s"], [" />", "p"]],
-  [["      <", "p"], ["Servicos ", "f"], ["paginas", "t"], ["={", "p"], ["3", "k"], ["} />", "p"]],
-  [["      <", "p"], ["Sobre ", "f"], ["/>  <", "p"], ["Perguntas ", "f"], ["/>", "p"]],
-  [["      <", "p"], ["Contato ", "f"], ["cidade", "t"], ["={negocio.cidade} />", "p"]],
-  [["      <", "p"], ["BotaoWhatsApp ", "f"], ["sempreVisivel ", "t"], ["/>", "p"]],
-  [["      <", "p"], ["PerfilGoogle ", "f"], ["horario", "t"], ["={negocio.horario} />", "p"]],
-  [["    </", "p"], ["Layout", "f"], [">", "p"]],
-  [["  )", "p"]],
-  [["}", "p"]],
-];
-const COLORS: Record<Tok[1], string> = { k: "#A5462B", s: "#56673F", f: "#3F6E9C", c: "#9A988F", t: "#141413", p: "#6E6C66" };
+type Kind = "k" | "s" | "f" | "t" | "p" | "c";
+const COLORS: Record<Kind, string> = { k: "#A5462B", s: "#56673F", f: "#3F6E9C", t: "#141413", p: "#6E6C66", c: "#9A988F" };
+const KEYWORDS = new Set(["import", "from", "export", "default", "function", "return", "const"]);
 
-/** Código do site sendo escrito, linha a linha, com a câmera rolando junto (366–452). */
+/** Realce simples, feito a partir do próprio código real (sem reescrever o texto). */
+function tokenize(line: string): [string, Kind][] {
+  const out: [string, Kind][] = [];
+  const re = /(\/\/.*$)|("[^"]*")|(<\/?[A-Za-z][\w.]*)|([A-Za-z_]\w*)(?==)|([A-Za-z_]\w*)|(\s+|[^\sA-Za-z_"<]+|<)/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(line))) {
+    if (m[1]) out.push([m[1], "c"]);
+    else if (m[2]) out.push([m[2], "s"]);
+    else if (m[3]) out.push([m[3], "f"]);
+    else if (m[4]) out.push([m[4], "t"]);
+    else if (m[5]) out.push([m[5], KEYWORDS.has(m[5]) ? "k" : m[5] === "Home" || m[5] === "map" ? "f" : "t"]);
+    else out.push([m[0], "p"]);
+  }
+  return out;
+}
+const LINES = SITE_CODE.split("\n").map(tokenize);
+
+/** Código real do site sendo escrito, linha a linha, com a câmera rolando junto (375–486). */
 export function CodeStream() {
   const f = useCurrentFrame();
-  if (f < 364 || f > 438) return null;
-  const START = 375, STEP = 2.4, LH = 80, TOP = 380;
-  const n = (f - START) / STEP; // linhas já iniciadas (contínuo)
-  const scroll = Math.max(0, TOP + n * LH - 1520);
-  const smoothScroll = scroll; // a própria entrada contínua já é suave
-  const out = progress(f, 422, 436, ease.inOut);
-  const push = mix(1, 1.08, progress(f, 366, 436, ease.camera));
+  if (f < 364 || f > 488) return null;
+  const START = 375, STEP = 2.6, LH = 70, TOP = 380;
+  const n = (f - START) / STEP;
+  const scroll = Math.max(0, TOP + n * LH - 1560);
+  const out = progress(f, 474, 486, ease.inOut);
+  const push = mix(1, 1.08, progress(f, 366, 486, ease.camera));
 
   return (
     <AbsoluteFill style={{ fontFamily: SANS, ...focusOut(out, { blur: 24, scale: 1.05, y: -30 }) }}>
+      <div style={{ position: "absolute", inset: 0, maskImage: "linear-gradient(to bottom, transparent 6%, black 17%, black 88%, transparent 98%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 6%, black 17%, black 88%, transparent 98%)" }}>
       <div
         style={{
           position: "absolute",
           inset: 0,
-          transform: `scale(${push.toFixed(4)}) translateY(${(-smoothScroll).toFixed(2)}px)`,
+          transform: `scale(${push.toFixed(4)}) translateY(${(-scroll).toFixed(2)}px)`,
           transformOrigin: "50% 40%",
-          maskImage: "linear-gradient(to bottom, transparent 6%, black 18%, black 86%, transparent 97%)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent 6%, black 18%, black 86%, transparent 97%)",
         }}
       >
-        {/* Selo + "Pensando" ficam como cabeçalho do código */}
-        <div style={{ position: "absolute", left: 96, top: 270, display: "flex", alignItems: "center", gap: 16, opacity: progress(f, 382, 394, ease.inOut) }}>
+        <div style={{ position: "absolute", left: 64, top: 270, display: "flex", alignItems: "center", gap: 16, opacity: progress(f, 382, 394, ease.inOut) }}>
           <Selo color="clay" size={64} />
           <span style={{ fontSize: 44, fontWeight: 600, color: "#6E6C66" }}>Escrevendo o site</span>
         </div>
-        {C.map((line, i) => {
+        {LINES.map((line, i) => {
           const lp = clamp((f - START - i * STEP) / 7);
           if (lp <= 0) return null;
-          const chars = Math.round(ease.out(clamp((f - START - i * STEP) / 9)) * line.reduce((a, [t]) => a + t.length, 0));
-          let left = chars;
+          const total = line.reduce((acc, [t]) => acc + t.length, 0);
+          let left = Math.round(ease.out(clamp((f - START - i * STEP) / 9)) * total);
           return (
             <div
               key={i}
@@ -136,7 +128,7 @@ export function CodeStream() {
                 position: "absolute",
                 left: 64,
                 top: TOP + i * LH,
-                fontSize: 39,
+                fontSize: 35,
                 fontWeight: 500,
                 fontStretch: "88%",
                 whiteSpace: "pre",
@@ -154,25 +146,26 @@ export function CodeStream() {
           );
         })}
       </div>
+      </div>
     </AbsoluteFill>
   );
 }
 
-const WORDS = ["site.", "Google.", "WhatsApp."];
-const SWAP = [530, 546, 562];
+const WORDS = ["horas", "minutos", "segundos"];
+const SWAP = [502, 522, 542];
 
-/** Tipografia cinética: "Seu negócio pronto no site → Google → WhatsApp" (518–608): os três serviços reais. */
+/** Tipografia cinética, como na referência: "Crie sites em horas → minutos → segundos" (484–578). */
 export function Kinetic() {
   const f = useCurrentFrame();
-  if (f < 516 || f > 590) return null;
-  const PX = 140;
-  const line1 = "Seu negócio";
-  const PER = 12 / line1.length; // quadros por letra
-  const typedN = Math.min(line1.length, Math.floor(Math.max(0, f - 520) / PER) + (f >= 520 ? 1 : 0));
-  const blockVisible = f >= 518 && f < 534;
-  const em = progress(f, 530, 540, ease.out);
-  const out = progress(f, 574, 588, ease.inOut);
-  const cam = progress(f, 518, 588, ease.camera);
+  if (f < 482 || f > 580) return null;
+  const PX = 146;
+  const line1 = "Crie sites";
+  const PER = 12 / line1.length;
+  const typedN = Math.min(line1.length, Math.floor(Math.max(0, f - 486) / PER) + (f >= 486 ? 1 : 0));
+  const blockVisible = f >= 484 && f < 502;
+  const em = progress(f, 498, 508, ease.out);
+  const out = progress(f, 564, 578, ease.inOut);
+  const cam = progress(f, 484, 578, ease.camera);
 
   const word = (i: number): ReactNode => {
     const start = SWAP[i], end = SWAP[i + 1] ?? 9999;
@@ -187,42 +180,35 @@ export function Kinetic() {
     );
   };
 
+  const emW = textWidth("em ", PX, 700, -0.03);
   return (
     <AbsoluteFill style={{ fontFamily: SANS, ...focusOut(out, { blur: 28, y: -30, scale: 1.04 }) }}>
       <div
         style={{
           position: "absolute",
-          left: 92,
-          top: 620,
+          left: 80,
+          top: 760,
           fontSize: PX,
           fontWeight: 700,
           letterSpacing: "-0.03em",
           lineHeight: 1.04,
           color: "#141413",
-          transform: `translate(${mix(0, -26, cam).toFixed(2)}px, ${mix(0, -20, cam).toFixed(2)}px) scale(${mix(1, 1.06, cam).toFixed(4)})`,
+          transform: `translate(${mix(0, -24, cam).toFixed(2)}px, ${mix(0, -16, cam).toFixed(2)}px) scale(${mix(1, 1.06, cam).toFixed(4)})`,
           transformOrigin: "0 50%",
         }}
       >
-        {["Seu", "negócio"].map((w, li) => {
-          const offset = li === 0 ? 0 : 4;
-          const last = li === 1;
-          return (
-            <div key={w} style={{ whiteSpace: "nowrap", position: "relative", minHeight: "1.04em" }}>
-              {Array.from(w).map((ch, i) =>
-                offset + i < typedN ? (
-                  <span key={i} style={{ display: "inline-block", ...focusIn(clamp((f - 520 - (offset + i) * PER) / 2.2 + 0.35), { blur: 10, y: 0 }) }}>{ch}</span>
-                ) : null,
-              )}
-              {blockVisible && ((last && typedN > 4) || (!last && typedN <= 4)) && (
-                <span style={{ display: "inline-block", width: "0.46em", height: "0.7em", marginLeft: "0.06em", background: "#D97757", borderRadius: 8, verticalAlign: "-0.04em" }} />
-              )}
-            </div>
-          );
-        })}
-        <div style={{ whiteSpace: "nowrap", minHeight: "1.04em" }}>
-          <span style={{ display: "inline-block", ...focusIn(em, { blur: 14, x: -30, y: 0 }) }}>pronto no</span>
+        <div style={{ whiteSpace: "pre", position: "relative", minHeight: "1.04em" }}>
+          {Array.from(line1).map((ch, i) =>
+            i < typedN ? (
+              <span key={i} style={{ display: "inline-block", ...focusIn(clamp((f - 486 - i * PER) / 2.2 + 0.35), { blur: 10, y: 0 }) }}>{ch === " " ? "\u00a0" : ch}</span>
+            ) : null,
+          )}
+          {blockVisible && <span style={{ display: "inline-block", width: "0.46em", height: "0.7em", marginLeft: "0.06em", background: "#D97757", borderRadius: 8, verticalAlign: "-0.04em" }} />}
         </div>
-        <div style={{ position: "relative", height: "1.1em", whiteSpace: "nowrap" }}>{WORDS.map((_, i) => word(i))}</div>
+        <div style={{ position: "relative", height: "1.1em", whiteSpace: "nowrap" }}>
+          <span style={{ display: "inline-block", ...focusIn(em, { blur: 14, x: -30, y: 0 }) }}>em&nbsp;</span>
+          <span style={{ position: "absolute", left: emW, top: 0 }}>{WORDS.map((_, i) => word(i))}</span>
+        </div>
       </div>
     </AbsoluteFill>
   );
