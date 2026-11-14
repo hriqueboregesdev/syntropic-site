@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { clamp, ease, mix, progress } from "../../../src/components/intelligence/animations/motion";
 import { SITE_PROMPT, type ModelId } from "../../../src/components/intelligence/content";
-import { cameraAt, cameraStyle, type CameraKey } from "../lib/camera";
+import { cameraSmooth, cameraStyle, type CameraKey } from "../lib/camera";
 import { drift, focusIn, motionBlur } from "./fx";
 import { LiveSelo } from "./LiveSelo";
 import { chipBox, MENU, RC, RefComposer, RefModelMenu } from "./RefComposer";
@@ -25,13 +25,13 @@ export function InterfaceV2() {
   const chip = chipBox(model);
   const chipCore = chipBox("core");
 
-  const CAMERA: CameraKey[] = [
-    { f: 88, x: 540, y: 1000, s: 1.0 },
+  const CAMERA: (CameraKey & { hold?: boolean })[] = [
+    { f: 88, x: 540, y: 1000, s: 1.0, hold: true },
     { f: 150, x: 540, y: 1000, s: 1.07, ease: ease.camera },
     { f: 170, x: 360, y: 960, s: 1.7 },
     { f: 192, x: 580, y: 975, s: 1.78, ease: ease.camera },
     { f: 206, x: chipCore.cx + 40, y: RC.rowY - 10, s: 2.15 },
-    { f: 222, x: chipCore.left + MENU.width / 2 - 10, y: 1360, s: 1.32 },
+    { f: 224, x: chipCore.left + MENU.width / 2 - 10, y: 1360, s: 1.32 },
     { f: 246, x: chipCore.left + MENU.width / 2, y: 1370, s: 1.35, ease: ease.camera },
     { f: 260, x: 700, y: RC.rowY, s: 2.6 },
     { f: 278, x: 880, y: RC.rowY, s: 2.85, ease: ease.camera },
@@ -39,8 +39,8 @@ export function InterfaceV2() {
     { f: 322, x: RC.send.cx, y: RC.rowY - 6, s: 3.8, ease: ease.camera },
   ];
 
-  const cam = cameraAt(f, CAMERA);
-  const a = cameraAt(f - 0.5, CAMERA), b = cameraAt(f + 0.5, CAMERA);
+  const cam = cameraSmooth(f, CAMERA);
+  const a = cameraSmooth(f - 0.5, CAMERA), b = cameraSmooth(f + 0.5, CAMERA);
   const screenV = Math.hypot(b.x * b.s - a.x * a.s, b.y * b.s - a.y * a.s) + Math.abs(b.s - a.s) * 600;
   const camBlur = motionBlur(screenV, 0.012, 2) + progress(f, 294, 320, ease.in) * 16;
 
@@ -97,7 +97,7 @@ export function InterfaceV2() {
           <span style={focusIn(name, { blur: 28, x: 90, y: -70, scale: 0.88 })}>Henrique</span>
         </div>
 
-        <div style={{ position: "absolute", inset: 0, ...focusIn(box, { blur: 24, y: 120, scale: 0.95 }) }}>
+        <div style={{ position: "absolute", inset: 0, ...focusIn(box, { blur: 24, y: 120, scale: 0.95 }), translate: `0 ${drift(f, 75, 6).toFixed(2)}px` }}>
           <RefComposer
             text={text}
             charBirth={(i) => T0 + i * PER}

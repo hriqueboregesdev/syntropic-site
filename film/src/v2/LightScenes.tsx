@@ -162,20 +162,23 @@ export function Kinetic() {
   const line1 = "Crie sites";
   const PER = 12 / line1.length;
   const typedN = Math.min(line1.length, Math.floor(Math.max(0, f - 486) / PER) + (f >= 486 ? 1 : 0));
-  const blockVisible = f >= 484 && f < 502;
   const em = progress(f, 498, 508, ease.out);
   const out = progress(f, 564, 578, ease.inOut);
   const cam = progress(f, 484, 578, ease.camera);
 
+  // cada palavra entra e sai letra a letra, com desfoque (mais suave e viva)
   const word = (i: number): ReactNode => {
     const start = SWAP[i], end = SWAP[i + 1] ?? 9999;
-    if (f < start - 1 || f > end + 10) return null;
-    const pin = progress(f, start, start + 10, ease.out);
-    const pout = progress(f, end, end + 9, ease.inOut);
-    const st: CSSProperties = f < end ? focusIn(pin, { blur: 24, y: -90, scale: 1 }) : focusOut(pout, { blur: 24, y: 90 });
+    if (f < start - 1 || f > end + 16) return null;
+    const letters = Array.from(WORDS[i]);
     return (
-      <span key={i} style={{ position: "absolute", left: 0, top: 0, color: "#D97757", whiteSpace: "nowrap", ...st }}>
-        {WORDS[i]}
+      <span key={i} style={{ position: "absolute", left: 0, top: 0, color: "#D97757", whiteSpace: "nowrap" }}>
+        {letters.map((ch, j) => {
+          const pin = progress(f, start + j * 1.1, start + j * 1.1 + 12, ease.out);
+          const pout = progress(f, end + j * 0.8, end + j * 0.8 + 10, ease.inOut);
+          const st: CSSProperties = f < end ? focusIn(pin, { blur: 18, y: -70, scale: 1 }) : focusOut(pout, { blur: 18, y: 70 });
+          return <span key={j} style={{ display: "inline-block", ...st }}>{ch}</span>;
+        })}
       </span>
     );
   };
@@ -187,7 +190,7 @@ export function Kinetic() {
         style={{
           position: "absolute",
           left: 80,
-          top: 760,
+          top: 640,
           fontSize: PX,
           fontWeight: 700,
           letterSpacing: "-0.03em",
@@ -197,14 +200,16 @@ export function Kinetic() {
           transformOrigin: "0 50%",
         }}
       >
-        <div style={{ whiteSpace: "pre", position: "relative", minHeight: "1.04em" }}>
-          {Array.from(line1).map((ch, i) =>
-            i < typedN ? (
-              <span key={i} style={{ display: "inline-block", ...focusIn(clamp((f - 486 - i * PER) / 2.2 + 0.35), { blur: 10, y: 0 }) }}>{ch === " " ? "\u00a0" : ch}</span>
-            ) : null,
-          )}
-          {blockVisible && <span style={{ display: "inline-block", width: "0.46em", height: "0.7em", marginLeft: "0.06em", background: "#D97757", borderRadius: 8, verticalAlign: "-0.04em" }} />}
-        </div>
+        {[["Crie", 0], ["sites", 5]].map(([w, offset]) => (
+          <div key={w as string} style={{ whiteSpace: "nowrap", minHeight: "1.04em" }}>
+            {Array.from(w as string).map((ch, k) => {
+              const i = (offset as number) + k;
+              return i < typedN ? (
+                <span key={k} style={{ display: "inline-block", ...focusIn(clamp((f - 486 - i * PER) / 3 + 0.25), { blur: 14, y: 24 }) }}>{ch}</span>
+              ) : null;
+            })}
+          </div>
+        ))}
         <div style={{ position: "relative", height: "1.1em", whiteSpace: "nowrap" }}>
           <span style={{ display: "inline-block", ...focusIn(em, { blur: 14, x: -30, y: 0 }) }}>em&nbsp;</span>
           <span style={{ position: "absolute", left: emW, top: 0 }}>{WORDS.map((_, i) => word(i))}</span>
@@ -230,7 +235,7 @@ export function SignatureV2() {
   const tBlur = motionBlur(dp * (W + GAP + S / 2), 0.3, 16);
   const tag = progress(f, 618, 636, ease.out);
   const black = progress(f, 648, 659, ease.inOut);
-  const breathe = 1 + drift(f, 90, 0.006) * (1 - progress(f, 614, 644, ease.inOut));
+  const breathe = 1 + drift(f, 90, 0.01);
 
   return (
     <AbsoluteFill style={{ fontFamily: SANS }}>
@@ -264,7 +269,7 @@ export function SignatureV2() {
         }}
       >
         {/* vivo enquanto entra; em repouso volta a ser exatamente o vetor oficial */}
-        <LiveSelo size={S} t={f} amp={mix(1, 0, progress(f, 606, 642, ease.inOut))} />
+        <LiveSelo size={S} t={f} amp={mix(1, 0.5, progress(f, 606, 630, ease.inOut)) * (1 - progress(f, 646, 658, ease.inOut))} />
       </div>
       <p
         style={{
