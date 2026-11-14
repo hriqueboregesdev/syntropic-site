@@ -79,7 +79,7 @@ export function RefComposer({ text, charBirth, f, caret, model, chipActive, send
       <div style={{ position: "absolute", left: RC.pad, right: RC.pad, top: 38, fontSize: RC.textSize, fontWeight: 500, lineHeight: 1.35, color: "#FAF9F5", letterSpacing: "-0.01em" }}>
         {chars.length === 0 ? (
           <span style={{ color: "rgba(250,249,245,0.42)" }}>
-            {caret ? <span style={{ display: "inline-block", width: 3, height: "1.05em", background: "#D97757", verticalAlign: "-0.18em", marginRight: 2 }} /> : null}
+            {caret ? <span style={{ display: "inline-block", width: 3, height: "1.05em", background: "rgba(250,249,245,0.85)", verticalAlign: "-0.18em", marginRight: 2 }} /> : null}
             Como posso ajudar hoje?
           </span>
         ) : (
@@ -90,7 +90,7 @@ export function RefComposer({ text, charBirth, f, caret, model, chipActive, send
               const r = Math.round(mix(217, 250, k)), g = Math.round(mix(119, 249, k)), b = Math.round(mix(87, 245, k));
               return <span key={i} style={{ color: `rgb(${r},${g},${b})`, textShadow: age < 1 ? `0 0 ${((1 - age) * 18).toFixed(1)}px rgba(217,119,87,${(0.8 * (1 - age)).toFixed(2)})` : undefined }}>{ch}</span>;
             })}
-            {caret ? <span style={{ display: "inline-block", width: 3, height: "1.05em", background: "#D97757", verticalAlign: "-0.18em", marginLeft: 2 }} /> : null}
+            {caret ? <span style={{ display: "inline-block", width: 3, height: "1.05em", background: "rgba(250,249,245,0.85)", verticalAlign: "-0.18em", marginLeft: 2 }} /> : null}
           </>
         )}
       </div>

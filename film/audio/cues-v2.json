@@ -3,23 +3,13 @@
   "fps": 30,
   "durationInFrames": 660,
   "bpm": 120,
-  "logoRise": [
-    0,
-    40
-  ],
-  "logoSettle": 40,
   "nameSlide": [
-    44,
-    70
-  ],
-  "blockTicks": [
-    70,
-    74,
-    79
+    36,
+    66
   ],
   "logoOut": [
-    84,
-    98
+    78,
+    102
   ],
   "beat": [
     [
@@ -93,11 +83,15 @@
     522,
     542
   ],
-  "signatureSelo": 580,
-  "signatureName": 598,
-  "signatureTagline": 618,
+  "signatureSelo": 572,
+  "signatureName": 590,
+  "signatureTagline": 610,
   "fadeOut": [
     648,
     660
+  ],
+  "seloVivo": [
+    312,
+    362
   ]
 }

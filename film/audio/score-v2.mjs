@@ -12,12 +12,11 @@ const { rnd, pad, sub, bell, pluck, click, swell, finish } = createSynth({ secon
 const whoosh = (a, b, amp = 0.12, up = true) => swell(sec(a), sec(b - a) + 0.25, amp, up ? 400 : 6000, up ? 7000 : 300, up ? 0.8 : 0.35);
 
 // ─── Abertura do Selo ───────────────────────────────────────
-whoosh(cues.logoRise[0], cues.logoRise[1], 0.2, true);
-sub(sec(cues.logoSettle), 0.5, 70, 36, 1.3);
-bell(sec(cues.logoSettle), 74, 0.12, 2.6);
+swell(0, 1.4, 0.08, 300, 2400, 0.7);
+sub(sec(10), 0.45, 66, 34, 1.4);
+bell(sec(12), 74, 0.12, 2.8);
 whoosh(cues.nameSlide[0], cues.nameSlide[0] + 16, 0.09, true);
 for (let i = 0; i < 9; i++) click(sec(cues.nameSlide[0] + 6 + i * 2), 0.035, 3400 + i * 90, 0, (i % 2) * 0.4 - 0.2);
-cues.blockTicks.forEach((f, k) => click(sec(f), 0.07, 2100 + k * 300, 140, 0.15));
 whoosh(cues.logoOut[0], cues.logoOut[1], 0.1, false);
 pad(0, sec(300), [38, 45, 52, 57, 64], 0.11, 1.8, 1.0);
 

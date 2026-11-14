@@ -4,7 +4,7 @@ import { clamp, ease, mix, progress } from "../../../src/components/intelligence
 import { SITE_PROMPT, type ModelId } from "../../../src/components/intelligence/content";
 import { cameraSmooth, cameraStyle, type CameraKey } from "../lib/camera";
 import { drift, focusIn, motionBlur } from "./fx";
-import { LiveSelo } from "./LiveSelo";
+import { Selo } from "../../../src/components/intelligence/brand/selo";
 import { chipBox, MENU, RC, RefComposer, RefModelMenu } from "./RefComposer";
 
 /**
@@ -19,7 +19,7 @@ const PER = (T1 - T0) / Array.from(SITE_PROMPT).length;
 
 export function InterfaceV2() {
   const f = useCurrentFrame();
-  if (f < 86 || f > 322) return null;
+  if (f < 80 || f > 326) return null;
 
   const model: ModelId = f >= 244 ? "pro" : "core";
   const chip = chipBox(model);
@@ -45,9 +45,9 @@ export function InterfaceV2() {
   const camBlur = motionBlur(screenV, 0.012, 2) + progress(f, 294, 320, ease.in) * 16;
 
   // entradas
-  const greet = progress(f, 94, 114, ease.out);
+  const greet = progress(f, 90, 114, ease.out);
   const name = progress(f, 106, 126, ease.out);
-  const box = progress(f, 98, 122, ease.out);
+  const box = progress(f, 94, 122, ease.out);
 
   // digitação: cada letra nasce em Clay e esfria para Ivory
   const total = Array.from(SITE_PROMPT).length;
@@ -74,7 +74,7 @@ export function InterfaceV2() {
   };
 
   return (
-    <AbsoluteFill style={{ opacity: progress(f, 86, 96, ease.inOut) }}>
+    <AbsoluteFill style={{ opacity: progress(f, 82, 102, ease.inOut) }}>
       <div style={world}>
         {/* luz Clay que cresce sob o compositor */}
         <div
@@ -91,7 +91,7 @@ export function InterfaceV2() {
         {/* saudação */}
         <div style={{ position: "absolute", left: 0, right: 0, top: 690, display: "flex", justifyContent: "center", alignItems: "center", gap: 26, fontFamily: "'Syntropic Sans', sans-serif", fontSize: 84, fontWeight: 600, letterSpacing: "-0.03em", color: "#FAF9F5", whiteSpace: "nowrap" }}>
           <span style={{ ...focusIn(greet, { blur: 22, y: -50 }), display: "flex", alignItems: "center", gap: 24 }}>
-            <LiveSelo size={78} t={f} amp={0.55} />
+            <Selo color="clay" size={78} />
             Boa noite,
           </span>
           <span style={focusIn(name, { blur: 28, x: 90, y: -70, scale: 0.88 })}>Henrique</span>

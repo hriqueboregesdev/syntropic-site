@@ -14,9 +14,9 @@ const SANS = "'Syntropic Sans', sans-serif";
 /** Cortina clara que sobe da borda inferior com borda difusa (292–320) e permanece até o fim. */
 export function LightWipe() {
   const f = useCurrentFrame();
-  if (f < 290) return null;
-  const pos = mix(-45, 150, progress(f, 290, 322, bezier(0.55, 0, 0.25, 1)));
-  const mask = `linear-gradient(to top, black ${(pos - 40).toFixed(2)}%, transparent ${pos.toFixed(2)}%)`;
+  if (f < 286) return null;
+  const pos = mix(-55, 160, progress(f, 286, 328, bezier(0.6, 0, 0.3, 1)));
+  const mask = `linear-gradient(to top, black ${(pos - 55).toFixed(2)}%, transparent ${pos.toFixed(2)}%)`;
   return (
     <AbsoluteFill style={{ maskImage: mask, WebkitMaskImage: mask }}>
       <LightBackground />
@@ -45,8 +45,9 @@ export function ThinkingV2() {
         }}
       >
        <div style={{ display: "flex", alignItems: "center", gap: 26, ...focusIn(inP, { blur: 22, scale: 0.86, y: 20 }) }}>
-        <div style={{ transform: `rotate(${(f * 1.6).toFixed(2)}deg)` }}>
-          <LiveSelo size={96} t={f * 1.4} amp={1.2} />
+        <div style={{ transform: `rotate(${(360 * ease.inOut(clamp((f - 312) / 50))).toFixed(2)}deg)` }}>
+          {/* único trecho com o Selo vivo: 10 s a 12 s */}
+          <LiveSelo size={96} t={f * 1.4} amp={1.2 * (1 - progress(f, 350, 362, ease.inOut))} />
         </div>
         <span
           style={{
@@ -94,12 +95,12 @@ const LINES = SITE_CODE.split("\n").map(tokenize);
 /** Código real do site sendo escrito, linha a linha, com a câmera rolando junto (375–486). */
 export function CodeStream() {
   const f = useCurrentFrame();
-  if (f < 364 || f > 488) return null;
+  if (f < 364 || f > 492) return null;
   const START = 375, STEP = 2.6, LH = 70, TOP = 380;
   const n = (f - START) / STEP;
   const scroll = Math.max(0, TOP + n * LH - 1560);
-  const out = progress(f, 474, 486, ease.inOut);
-  const push = mix(1, 1.08, progress(f, 366, 486, ease.camera));
+  const out = progress(f, 468, 490, ease.inOut);
+  const push = mix(1, 1.08, progress(f, 366, 490, ease.camera));
 
   return (
     <AbsoluteFill style={{ fontFamily: SANS, ...focusOut(out, { blur: 24, scale: 1.05, y: -30 }) }}>
@@ -141,7 +142,6 @@ export function CodeStream() {
                 left -= t.length;
                 return <span key={j} style={{ color: COLORS[k], fontWeight: k === "k" || k === "f" ? 700 : 500 }}>{shown}</span>;
               })}
-              {lp < 1 && i === Math.floor(n) ? <span style={{ display: "inline-block", width: 16, height: 34, marginLeft: 4, background: "#D97757", verticalAlign: -4, borderRadius: 2 }} /> : null}
             </div>
           );
         })}
@@ -157,14 +157,14 @@ const SWAP = [502, 522, 542];
 /** Tipografia cinética, como na referência: "Crie sites em horas → minutos → segundos" (484–578). */
 export function Kinetic() {
   const f = useCurrentFrame();
-  if (f < 482 || f > 580) return null;
+  if (f < 480 || f > 584) return null;
   const PX = 146;
   const line1 = "Crie sites";
   const PER = 12 / line1.length;
   const typedN = Math.min(line1.length, Math.floor(Math.max(0, f - 486) / PER) + (f >= 486 ? 1 : 0));
   const em = progress(f, 498, 508, ease.out);
-  const out = progress(f, 564, 578, ease.inOut);
-  const cam = progress(f, 484, 578, ease.camera);
+  const out = progress(f, 560, 582, ease.inOut);
+  const cam = progress(f, 484, 582, ease.camera);
 
   // cada palavra entra e sai letra a letra, com desfoque (mais suave e viva)
   const word = (i: number): ReactNode => {
@@ -222,23 +222,23 @@ export function Kinetic() {
 /** Assinatura: Selo entra girando, o nome sai de trás dele, a frase entra pelo foco; fecha em Dark (566–660). */
 export function SignatureV2() {
   const f = useCurrentFrame();
-  if (f < 578) return null;
+  if (f < 570) return null;
   const S = 150, PX = 74, GAP = 26, CX = 540, CY = 900;
   const W = textWidth("Syntropic Studio", PX, 700, -0.02);
   const total = S + GAP + W;
-  const seloIn = progress(f, 580, 606, bezier(0.2, 0.9, 0.25, 1));
-  const lockP = bezier(0.65, 0, 0.2, 1)(clamp((f - 598) / 22));
+  const seloIn = progress(f, 572, 600, bezier(0.2, 0.8, 0.2, 1));
+  const lockP = bezier(0.65, 0, 0.2, 1)(clamp((f - 590) / 26));
   const seloX = mix(CX, CX - total / 2 + S / 2, lockP);
   const textLeft = CX - total / 2 + S + GAP;
   const textX = mix(seloX - W - GAP, textLeft, lockP);
-  const dp = bezier(0.65, 0, 0.2, 1)(clamp((f - 597.5) / 22)) - bezier(0.65, 0, 0.2, 1)(clamp((f - 598.5) / 22));
+  const dp = bezier(0.65, 0, 0.2, 1)(clamp((f - 589.5) / 26)) - bezier(0.65, 0, 0.2, 1)(clamp((f - 590.5) / 26));
   const tBlur = motionBlur(dp * (W + GAP + S / 2), 0.3, 16);
-  const tag = progress(f, 618, 636, ease.out);
+  const tag = progress(f, 610, 632, ease.out);
   const black = progress(f, 648, 659, ease.inOut);
-  const breathe = 1 + drift(f, 90, 0.01);
+  const push = mix(1, 1.03, progress(f, 572, 660, ease.camera));
 
   return (
-    <AbsoluteFill style={{ fontFamily: SANS }}>
+    <AbsoluteFill style={{ fontFamily: SANS, transform: `scale(${push.toFixed(4)})` }}>
       <div style={{ position: "absolute", left: seloX, top: 0, right: 0, bottom: 0, overflow: "hidden" }}>
         <div
           style={{
@@ -263,13 +263,11 @@ export function SignatureV2() {
           position: "absolute",
           left: seloX - S / 2,
           top: CY - S / 2,
-          transform: `translateY(${mix(220, 0, seloIn).toFixed(2)}px) rotate(${mix(-70, 0, seloIn).toFixed(2)}deg) scale(${(mix(0.7, 1, seloIn) * breathe).toFixed(4)})`,
-          opacity: clamp(seloIn * 2.5),
-          filter: seloIn < 0.98 ? `blur(${((1 - seloIn) * 16).toFixed(2)}px)` : undefined,
+          ...focusIn(seloIn, { blur: 22, y: 0, scale: 0.86 }),
         }}
       >
-        {/* vivo enquanto entra; em repouso volta a ser exatamente o vetor oficial */}
-        <LiveSelo size={S} t={f} amp={mix(1, 0.5, progress(f, 606, 630, ease.inOut)) * (1 - progress(f, 646, 658, ease.inOut))} />
+        {/* Selo oficial, estático */}
+        <Selo color="clay" size={S} />
       </div>
       <p
         style={{
