@@ -1,4 +1,4 @@
-import { CONFIG, gerarBriefingMd, limpaBriefing, mdParaHtml, linkWhatsApp, dataHoraBR, dataPorExtenso, moeda,
+import { CONFIG, valorDoPacote, gerarBriefingMd, limpaBriefing, mdParaHtml, linkWhatsApp, dataHoraBR, dataPorExtenso, moeda,
   termosDoLink, limpaCliente, validarCliente, gerarContratoMd, sha256Hex, soDigitos, mascaraTelefone } from './core.js';
 import { $, $$, api, LS, baixar, aviso, ligarMascaras, marcarErro, validarCampoBasico, criarAssinatura } from './ui.js';
 
@@ -98,9 +98,10 @@ function validarPasso(n) {
 // ---------- contrato ----------
 const nomePacote = () => CONFIG.pacotes[termos.pacote];
 function mostrarPacote() {
-  const p = nomePacote(), ent = Math.round(p.valor * termos.entrada) / 100;
-  $('#pacote').innerHTML = `<p class="etiqueta">Seu pacote</p><h3>${p.nome} <a class="troca-pacote" href="/briefing${location.search}#escolha">trocar</a></h3><p class="preco">R$ ${moeda(p.valor).replace(/,00$/, '')}</p>
-    <p class="peq suave">${termos.pagamento === 'vista' ? 'À vista, por Pix, na assinatura.' : `Entrada de R$ ${moeda(ent)} na assinatura e R$ ${moeda(p.valor - ent)} antes da publicação, por Pix.`}
+  const p = nomePacote(), v = valorDoPacote(termos), ent = Math.round(v * termos.entrada) / 100;
+  const lanc = v !== p.valor ? `<p class="peq">Condição de lançamento para os ${CONFIG.lancamento.vagas} primeiros clientes (tabela: R$ ${moeda(p.valor).replace(/,00$/, '')}). Não inclui o WhatsApp Business configurado.</p>` : '';
+  $('#pacote').innerHTML = `<p class="etiqueta">Seu pacote</p><h3>${p.nome} <a class="troca-pacote" href="/briefing${location.search}#escolha">trocar</a></h3><p class="preco">R$ ${moeda(v).replace(/,00$/, '')}</p>${lanc}
+    <p class="peq suave">${termos.pagamento === 'vista' ? 'À vista, por Pix, na assinatura.' : `Entrada de R$ ${moeda(ent)} na assinatura e R$ ${moeda(v - ent)} antes da publicação, por Pix.`}
     Entrega em até ${termos.prazo} dias úteis.${termos.mensal ? ` Assistência mensal de R$ ${moeda(CONFIG.mensalidadePadrao)}.` : ''}</p>`;
 }
 async function montarContrato() {

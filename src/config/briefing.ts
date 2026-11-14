@@ -17,7 +17,7 @@ export const briefing = {
     rotulo: "Investimento",
     titulo: "Valor fechado. Sem surpresa depois.",
     texto: "Os dois pacotes incluem site e Google. O Completo acrescenta o WhatsApp configurado e 30 dias de ajustes. Escolha um para começar.",
-    validade: "Valores em reais, válidos para contratos assinados até 31/12/2026. Fora do pacote e orçados à parte: loja virtual, mais idiomas, várias páginas, sistemas e agendamento online.",
+    validade: "Valores em reais, válidos para contratos assinados até 31/12/2026. Fora dos pacotes e orçados à parte: loja virtual, outros idiomas, sistemas e agendamento online. A configuração do WhatsApp Business é só do Completo.",
   },
   ganha: {
     rotulo: "O que você ganha",

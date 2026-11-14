@@ -18,8 +18,8 @@ const PACOTES = [
 
 /** Escolha do pacote, da forma de pagamento e da assistência. O botão leva tudo para o formulário (e o contrato). */
 export function EscolhaPacote({ validade }: { validade: string }) {
-  const [e, setE] = useState<{ pacote: Pacote; pagamento: Pagamento; mensal: boolean; retomar: boolean }>({ pacote: "completo", pagamento: "vista", mensal: false, retomar: false });
-  const { pacote, pagamento, mensal, retomar } = e;
+  const [e, setE] = useState<{ pacote: Pacote; pagamento: Pagamento; mensal: boolean; retomar: boolean; lancamento: boolean }>({ pacote: "completo", pagamento: "vista", mensal: false, retomar: false, lancamento: false });
+  const { pacote, pagamento, mensal, retomar, lancamento } = e;
   const setPacote = (pacote: Pacote) => setE((x) => ({ ...x, pacote }));
   const setPagamento = (pagamento: Pagamento) => setE((x) => ({ ...x, pagamento }));
   const setMensal = (mensal: boolean) => setE((x) => ({ ...x, mensal }));
@@ -38,6 +38,8 @@ export function EscolhaPacote({ validade }: { validade: string }) {
         pagamento: pg === "entrada" ? "entrada" : "vista",
         mensal: q.get("mensal") === "1" || !!salvo?.mensal,
         retomar: !!localStorage.getItem("briefing_syntropic"),
+        // condição de lançamento: só chega pelo link que o Henrique envia (lancamento=1)
+        lancamento: q.get("lancamento") === "1",
       };
     } catch { /* sem armazenamento: segue o padrão */ }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- leitura única de dados que só existem no navegador
@@ -49,11 +51,14 @@ export function EscolhaPacote({ validade }: { validade: string }) {
     if (!pacote) return "/briefing/preencher";
     const q = new URLSearchParams({ pacote, pagamento });
     if (mensal) q.set("mensal", "1");
+    if (lancamento && pacote === CONFIG.lancamento.pacote) q.set("lancamento", "1");
     return `/briefing/preencher?${q}`;
-  }, [pacote, pagamento, mensal]);
+  }, [pacote, pagamento, mensal, lancamento]);
 
+  /** Preço mostrado: o de lançamento só no Essencial e só quando o link traz a condição. */
+  const precoDe = (id: Pacote, tabela: number) => (lancamento && id === CONFIG.lancamento.pacote ? CONFIG.lancamento.valor : tabela);
   const p = PACOTES.find((x) => x.id === pacote);
-  const metade = p ? p.valor / 2 : 0;
+  const metade = p ? precoDe(p.id, p.valor) / 2 : 0;
 
   return (
     <div className="b-escolha">
@@ -69,8 +74,11 @@ export function EscolhaPacote({ validade }: { validade: string }) {
                 <span className="b-marca ml-auto" aria-hidden />
               </span>
               <span className="b-pacote-desc mt-1 block">{x.desc}</span>
-              <span className="b-pacote-preco mt-5 block">{valor(x.valor)}</span>
+              <span className="b-pacote-preco mt-5 block">{valor(precoDe(x.id, x.valor))}</span>
               <span className="b-pacote-desc block">pagamento único</span>
+              {lancamento && x.id === CONFIG.lancamento.pacote && (
+                <span className="b-pacote-desc block">Condição de lançamento para os {CONFIG.lancamento.vagas} primeiros clientes (tabela: {valor(x.valor)}). Não inclui o WhatsApp Business configurado.</span>
+              )}
               <ul className="b-pacote-itens mt-5">{x.itens.map((i) => <li key={i}>{i}</li>)}</ul>
             </label>
           ))}
@@ -107,7 +115,7 @@ export function EscolhaPacote({ validade }: { validade: string }) {
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" aria-live="polite">
         <Link href={href} className="s-botao">{retomar ? "Continuar o briefing" : "Começar o briefing"}</Link>
         <p className="s-pg-texto">
-          {p ? <><strong className="font-semibold text-[var(--s-dark)]">{p.nome}, {valor(p.valor)}</strong>{pagamento === "vista" ? " à vista" : " em duas vezes"}{mensal ? `, com assistência de ${valor(CONFIG.mensalidadePadrao)} por mês` : ""}. O contrato sai com esses valores no fim do briefing.</> : "Você responde só o briefing. O contrato vem depois da conversa."}
+          {p ? <><strong className="font-semibold text-[var(--s-dark)]">{p.nome}, {valor(precoDe(p.id, p.valor))}</strong>{pagamento === "vista" ? " à vista" : " em duas vezes"}{mensal ? `, com assistência de ${valor(CONFIG.mensalidadePadrao)} por mês` : ""}. O contrato sai com esses valores no fim do briefing.</> : "Você responde só o briefing. O contrato vem depois da conversa."}
         </p>
       </div>
       <p className="s-legenda-ed !max-w-none">{validade}</p>
