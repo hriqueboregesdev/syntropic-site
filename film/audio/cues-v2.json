@@ -3,33 +3,113 @@
   "fps": 30,
   "durationInFrames": 660,
   "bpm": 120,
-  "logoRise": [0, 40],
+  "logoRise": [
+    0,
+    40
+  ],
   "logoSettle": 40,
-  "nameSlide": [44, 70],
-  "blockTicks": [70, 74, 79],
-  "logoOut": [84, 98],
-  "beat": [[96, 288], [362, 558]],
+  "nameSlide": [
+    44,
+    70
+  ],
+  "blockTicks": [
+    70,
+    74,
+    79
+  ],
+  "logoOut": [
+    84,
+    98
+  ],
+  "beat": [
+    [
+      96,
+      290
+    ],
+    [
+      362,
+      576
+    ]
+  ],
   "greeting": 98,
   "greetingName": 108,
   "composerIn": 104,
-  "typing": [134, 182],
-  "cameraWhooshes": [[150, 168], [186, 200], [204, 216], [240, 254], [256, 272]],
-  "modelHover": 192,
-  "menuOpen": 204,
-  "menuHover": [216, 222],
-  "modelSelect": 232,
-  "menuClose": 236,
-  "sendFill": 278,
-  "sendPress": 282,
-  "riser": [286, 318],
-  "lightImpact": 318,
-  "thinking": [318, 372],
-  "codeLines": { "start": 370, "step": 3, "count": 21 },
-  "dashboard": 446,
-  "kineticType": [484, 496],
-  "wordSwaps": [496, 516, 536],
-  "signatureSelo": 568,
-  "signatureName": 584,
-  "signatureTagline": 604,
-  "fadeOut": [638, 660]
+  "typing": [
+    134,
+    188
+  ],
+  "cameraWhooshes": [
+    [
+      150,
+      170
+    ],
+    [
+      192,
+      206
+    ],
+    [
+      206,
+      222
+    ],
+    [
+      246,
+      260
+    ],
+    [
+      262,
+      278
+    ]
+  ],
+  "modelHover": 198,
+  "menuOpen": 210,
+  "menuHover": [
+    228,
+    236
+  ],
+  "modelSelect": 244,
+  "menuClose": 248,
+  "sendFill": 282,
+  "sendPress": 286,
+  "riser": [
+    290,
+    320
+  ],
+  "lightImpact": 320,
+  "thinking": [
+    318,
+    372
+  ],
+  "codeLines": {
+    "start": 375,
+    "step": 2.4,
+    "count": 22
+  },
+  "kineticType": [
+    520,
+    532
+  ],
+  "wordSwaps": [
+    530,
+    546,
+    562
+  ],
+  "signatureSelo": 580,
+  "signatureName": 598,
+  "signatureTagline": 618,
+  "fadeOut": [
+    648,
+    660
+  ],
+  "site": 424,
+  "siteSections": [
+    428,
+    434,
+    450,
+    458,
+    468
+  ],
+  "siteScroll": [
+    474,
+    514
+  ]
 }

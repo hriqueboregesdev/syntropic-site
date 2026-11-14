@@ -1,127 +1,117 @@
 import type { CSSProperties } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { clamp, ease, mix, progress, typed } from "../../../src/components/intelligence/animations/motion";
-import { Selo } from "../../../src/components/intelligence/brand/selo";
-import { Composer } from "../../../src/components/intelligence/Composer/Composer";
+import { clamp, ease, mix, progress } from "../../../src/components/intelligence/animations/motion";
 import { SITE_PROMPT, type ModelId } from "../../../src/components/intelligence/content";
 import { cameraAt, cameraStyle, type CameraKey } from "../lib/camera";
-import { focusIn, motionBlur } from "./fx";
+import { drift, focusIn, motionBlur } from "./fx";
+import { LiveSelo } from "./LiveSelo";
+import { chipBox, MENU, RC, RefComposer, RefModelMenu } from "./RefComposer";
 
 /**
- * Interface (088–322), como na referência: saudação e compositor surgem pelo foco,
- * a câmera mergulha no texto digitado, viaja até o seletor de modelos, abre o menu,
- * escolhe o Syntropic Pro, mergulha na barra inferior e termina no botão de envio.
+ * Interface (088–322) em tela cheia, como na referência:
+ * saudação e compositor entram pelo foco e ocupam a largura do quadro; a digitação acende o Clay;
+ * a câmera mergulha no texto, segue até "Syntropic Core · Médio", o menu abre para baixo,
+ * o destaque desliza até o Syntropic Pro; mergulho na barra inferior até o envio, que surge
+ * em contorno e se preenche de Clay no clique.
  */
-const FS = 30;
-const COMPOSER = { left: 70, top: 960, width: 940 };
-export const TARGETS = {
-  modelBtn: { x: 535, y: 1142 },
-  send: { x: 945, y: 1142 },
-};
-
-const CAMERA: CameraKey[] = [
-  { f: 88, x: 540, y: 1000, s: 1.0 },
-  { f: 132, x: 540, y: 1010, s: 1.07, ease: ease.camera },
-  { f: 152, x: 540, y: 1030, s: 1.12, ease: ease.camera },
-  { f: 168, x: 330, y: 1030, s: 1.9 },
-  { f: 186, x: 540, y: 1040, s: 2.0, ease: ease.camera },
-  { f: 200, x: 560, y: 1120, s: 2.15 },
-  { f: 216, x: 720, y: 840, s: 1.42 },
-  { f: 240, x: 720, y: 850, s: 1.46, ease: ease.camera },
-  { f: 254, x: 620, y: 1135, s: 2.7 },
-  { f: 272, x: 860, y: 1138, s: 2.95, ease: ease.camera },
-  { f: 288, x: 935, y: 1140, s: 3.15 },
-  { f: 322, x: 945, y: 1120, s: 3.7, ease: ease.camera },
-];
+const T0 = 134, T1 = 188; // digitação
+const PER = (T1 - T0) / Array.from(SITE_PROMPT).length;
 
 export function InterfaceV2() {
   const f = useCurrentFrame();
   if (f < 86 || f > 322) return null;
 
-  // câmera e desfoque de movimento proporcional à velocidade dela
+  const model: ModelId = f >= 244 ? "pro" : "core";
+  const chip = chipBox(model);
+  const chipCore = chipBox("core");
+
+  const CAMERA: CameraKey[] = [
+    { f: 88, x: 540, y: 1000, s: 1.0 },
+    { f: 150, x: 540, y: 1000, s: 1.07, ease: ease.camera },
+    { f: 170, x: 360, y: 960, s: 1.7 },
+    { f: 192, x: 580, y: 975, s: 1.78, ease: ease.camera },
+    { f: 206, x: chipCore.cx + 40, y: RC.rowY - 10, s: 2.15 },
+    { f: 222, x: chipCore.left + MENU.width / 2 - 10, y: 1360, s: 1.32 },
+    { f: 246, x: chipCore.left + MENU.width / 2, y: 1370, s: 1.35, ease: ease.camera },
+    { f: 260, x: 700, y: RC.rowY, s: 2.6 },
+    { f: 278, x: 880, y: RC.rowY, s: 2.85, ease: ease.camera },
+    { f: 290, x: RC.send.cx - 10, y: RC.rowY, s: 3.15 },
+    { f: 322, x: RC.send.cx, y: RC.rowY - 6, s: 3.8, ease: ease.camera },
+  ];
+
   const cam = cameraAt(f, CAMERA);
   const a = cameraAt(f - 0.5, CAMERA), b = cameraAt(f + 0.5, CAMERA);
-  const screenV = Math.hypot((b.x * b.s - a.x * a.s), (b.y * b.s - a.y * a.s)) + Math.abs(b.s - a.s) * 600;
-  const camBlur = motionBlur(screenV, 0.045, 7);
-  const wipeBlur = progress(f, 292, 320, ease.in) * 18;
-  const totalBlur = camBlur + wipeBlur;
+  const screenV = Math.hypot(b.x * b.s - a.x * a.s, b.y * b.s - a.y * a.s) + Math.abs(b.s - a.s) * 600;
+  const camBlur = motionBlur(screenV, 0.012, 2) + progress(f, 294, 320, ease.in) * 16;
 
   // entradas
-  const greet = progress(f, 96, 114, ease.out);
-  const name = progress(f, 106, 124, ease.out);
-  const composerIn = progress(f, 100, 122, ease.out);
+  const greet = progress(f, 94, 114, ease.out);
+  const name = progress(f, 106, 126, ease.out);
+  const box = progress(f, 98, 122, ease.out);
 
-  // digitação
-  const typing = progress(f, 134, 182, ease.linear);
-  const text = typed(SITE_PROMPT, typing);
-  const isTyping = f >= 134 && f < 183;
-  const caret = f >= 126 && f < 290 && (isTyping || Math.floor((f - 126) / 14) % 2 === 0);
-  const glow = mix(0.25, 1, progress(f, 130, 200, ease.inOut));
+  // digitação: cada letra nasce em Clay e esfria para Ivory
+  const total = Array.from(SITE_PROMPT).length;
+  const count = f < T0 ? 0 : Math.min(total, Math.floor((f - T0) / PER) + 1);
+  const text = Array.from(SITE_PROMPT).slice(0, count).join("");
+  const caret = f >= 124 && f < 292 && (f < T1 + 2 || Math.floor((f - 124) / 14) % 2 === 0);
+  const glow = mix(0.35, 1, progress(f, T0, 200, ease.inOut)) * (1 + drift(f, 50, 0.08));
 
-  // seletor
-  const btnHover = f >= 192 && f < 246;
-  const menu = f < 204 ? 0 : f < 236 ? progress(f, 204, 216, ease.out) : 1 - progress(f, 236, 246, ease.inOut);
-  const hovered: ModelId | null = f >= 216 && f < 222 ? "core" : f >= 222 && f < 240 ? "pro" : null;
-  const model: ModelId = f >= 232 ? "pro" : "core";
+  // modelo
+  const chipActive = f < 198 ? 0 : f < 252 ? progress(f, 198, 206, ease.out) : 1 - progress(f, 252, 262, ease.inOut);
+  const menu = f < 210 ? 0 : f < 248 ? progress(f, 210, 224, ease.out) : 1 - progress(f, 248, 258, ease.inOut);
+  const highlight = progress(f, 228, 238, ease.inOut); // Core → Pro
 
-  // envio: contorno → preenchido → clique
-  const fill = progress(f, 278, 286, ease.inOut);
-  const press = f >= 282 && f < 292 ? Math.sin(((f - 282) / 10) * Math.PI) : 0;
-  const sendStyle: CSSProperties = {
-    background: `rgba(217,119,87,${fill.toFixed(3)})`,
-    boxShadow: `inset 0 0 0 ${mix(2.5, 0, fill).toFixed(2)}px rgba(250,249,245,0.75)`,
-    color: "#FAF9F5",
-  };
+  // envio
+  const sendIn = progress(f, T1 - 4, T1 + 10, ease.out);
+  const sendFill = progress(f, 282, 288, ease.inOut);
+  const press = f >= 286 && f < 296 ? Math.sin(((f - 286) / 10) * Math.PI) : 0;
 
   const world: CSSProperties = {
     ...cameraStyle(cam),
     width: 1080,
     height: 1920,
-    filter: totalBlur > 0.15 ? `blur(${(totalBlur / Math.max(1, cam.s * 0.6)).toFixed(2)}px)` : undefined,
+    filter: camBlur > 0.15 ? `blur(${(camBlur / Math.max(1, cam.s * 0.6)).toFixed(2)}px)` : undefined,
   };
 
   return (
     <AbsoluteFill style={{ opacity: progress(f, 86, 96, ease.inOut) }}>
-      <div style={world} className="si-film">
-        {/* luz Clay sob o compositor, cresce durante a digitação */}
+      <div style={world}>
+        {/* luz Clay que cresce sob o compositor */}
         <div
           style={{
             position: "absolute",
-            left: COMPOSER.left - 160,
-            width: COMPOSER.width + 320,
-            top: COMPOSER.top - 40,
-            height: 520,
-            opacity: glow * composerIn,
-            background: "radial-gradient(50% 50% at 50% 55%, rgba(217,119,87,0.75) 0%, rgba(165,70,43,0.32) 45%, rgba(20,20,19,0) 75%)",
+            left: -120,
+            right: -120,
+            top: RC.top + 40,
+            height: 760,
+            opacity: clamp(glow) * box,
+            background: "radial-gradient(45% 40% at 30% 30%, rgba(217,119,87,0.7) 0%, rgba(165,70,43,0.28) 45%, rgba(20,20,19,0) 75%)",
           }}
         />
-        <div className="si-app si-theme-dark" style={{ position: "absolute", inset: 0, fontSize: FS, background: "transparent", ["--si-menu-w" as string]: "21.5em" } as CSSProperties}>
-          {/* saudação */}
-          <div style={{ position: "absolute", left: 0, right: 0, top: 820, display: "flex", justifyContent: "center", alignItems: "center", gap: "0.45em", fontSize: "2.05em", fontWeight: 600, letterSpacing: "-0.02em", color: "#FAF9F5" }}>
-            <span style={{ ...focusIn(greet, { blur: 20, y: -40 }), display: "flex", alignItems: "center", gap: "0.42em" }}>
-              <Selo color="clay" size="0.9em" />
-              Boa noite,
-            </span>
-            <span style={focusIn(name, { blur: 26, x: 70, y: -60, scale: 0.9 })}>Henrique</span>
-          </div>
-
-          {/* compositor */}
-          <div style={{ position: "absolute", left: COMPOSER.left, width: COMPOSER.width, top: COMPOSER.top, ...focusIn(composerIn, { blur: 22, y: 90, scale: 0.96 }) }}>
-            <Composer
-              value={text}
-              model={model}
-              menuProgress={menu}
-              hoveredModel={hovered}
-              modelBtnHover={btnHover}
-              focused={f >= 126 && f < 300}
-              caret={caret}
-              sendPressed={press > 0.05}
-              sendScale={1 - 0.12 * press}
-              sendStyle={sendStyle}
-              contextPercent={4 + Math.round(clamp(typing) * 3)}
-            />
-          </div>
+        {/* saudação */}
+        <div style={{ position: "absolute", left: 0, right: 0, top: 690, display: "flex", justifyContent: "center", alignItems: "center", gap: 26, fontFamily: "'Syntropic Sans', sans-serif", fontSize: 84, fontWeight: 600, letterSpacing: "-0.03em", color: "#FAF9F5", whiteSpace: "nowrap" }}>
+          <span style={{ ...focusIn(greet, { blur: 22, y: -50 }), display: "flex", alignItems: "center", gap: 24 }}>
+            <LiveSelo size={78} t={f} amp={0.55} />
+            Boa noite,
+          </span>
+          <span style={focusIn(name, { blur: 28, x: 90, y: -70, scale: 0.88 })}>Henrique</span>
         </div>
+
+        <div style={{ position: "absolute", inset: 0, ...focusIn(box, { blur: 24, y: 120, scale: 0.95 }) }}>
+          <RefComposer
+            text={text}
+            charBirth={(i) => T0 + i * PER}
+            f={f}
+            caret={caret}
+            model={model}
+            chipActive={chipActive}
+            sendIn={sendIn}
+            sendFill={sendFill}
+            sendScale={1 - 0.12 * press}
+            glow={clamp(glow)}
+          />
+        </div>
+        <RefModelMenu left={chip.left - 10} progress={menu} highlight={highlight} selected={model} />
       </div>
     </AbsoluteFill>
   );
