@@ -11,8 +11,8 @@ export const CONFIG = {
   pacotes: {
     essencial: {
       nome: 'Essencial', valor: 1490,
-      resumo: 'Site de uma página e Perfil da Empresa no Google',
-      itens: ['criação de site de uma página, adaptado a celulares, com botão direto para o WhatsApp da CONTRATANTE', 'organização dos textos e das imagens fornecidos', 'criação ou otimização do Perfil da Empresa no Google', 'configuração de domínio e certificado de segurança'],
+      resumo: 'Site completo e Perfil da Empresa no Google',
+      itens: ['criação de site completo, adaptado a celulares, com página inicial, uma página para cada serviço principal informado no briefing, página sobre, perguntas frequentes e contato, e botão direto para o WhatsApp da CONTRATANTE em todas as páginas', 'organização dos textos e das imagens fornecidos', 'criação ou otimização do Perfil da Empresa no Google', 'configuração de domínio e certificado de segurança'],
     },
     completo: {
       nome: 'Completo', valor: 2490,
@@ -21,7 +21,14 @@ export const CONFIG = {
     },
   },
   mensalidadePadrao: 149,
+  // Condição de lançamento (decisão do fundador, 13/11/2026): só o Essencial, para os 5 primeiros clientes.
+  // Entra no contrato quando o link do Henrique traz lancamento=1. Não inclui o WhatsApp Business configurado.
+  lancamento: { pacote: 'essencial', valor: 990, vagas: 5 },
 };
+
+/** Valor do contrato: o de tabela, ou o da condição de lançamento quando o link a traz. */
+export const valorDoPacote = (termos, cfg = CONFIG) =>
+  termos.lancamento && termos.pacote === cfg.lancamento.pacote ? cfg.lancamento.valor : cfg.pacotes[termos.pacote].valor;
 
 // ---------- utilidades ----------
 export const soDigitos = (s) => String(s ?? '').replace(/\D+/g, '');
@@ -190,7 +197,7 @@ ${serv}
 - Referência de site: ${c('referencia')}
 ${nao}${extras}
 ## Instruções para o Claude Code
-Gerar site de 1 página (Astro, build estático) com: hero com chamada direta para o WhatsApp (link wa.me com mensagem pré-preenchida), seção de serviços com o principal em destaque, prova social (depoimentos ou nota do Google), apresentação pessoal, mapa e horário, rodapé com contato. Mobile-first, abre em menos de 1s, imagens otimizadas. Respeitar TOM, CORES, ESTILO e principalmente a seção NÃO FAZER. Onde o cliente deixou "${VAZIO}", criar com bom senso no tom definido e marcar [SUGESTÃO: REVISAR COM CLIENTE].
+Gerar site completo (Astro, build estático) com: página inicial com chamada direta para o WhatsApp (link wa.me com mensagem pré-preenchida), uma página para cada serviço principal (cada uma com botão de WhatsApp), página sobre, perguntas frequentes e contato; na página inicial, os serviços com o principal em destaque, prova social (depoimentos ou nota do Google), apresentação pessoal, mapa e horário, rodapé com contato. Mobile-first, abre em menos de 1s, imagens otimizadas. Respeitar TOM, CORES, ESTILO e principalmente a seção NÃO FAZER. Onde o cliente deixou "${VAZIO}", criar com bom senso no tom definido e marcar [SUGESTÃO: REVISAR COM CLIENTE].
 `;
 }
 
@@ -203,8 +210,9 @@ export function termosDoLink(params) {
   const pagamento = g('pagamento') === 'entrada' ? 'entrada' : 'vista';
   let entrada = Number(g('entrada')) || 50;
   if (!(entrada >= 10 && entrada <= 90)) entrada = 50;
-  const prazo = Math.min(60, Math.max(3, Number(g('prazo')) || 5));
-  return { pacote, pagamento, entrada, prazo, mensal: g('mensal') === '1', ia: g('ia') === '1' };
+  const prazo = Math.min(60, Math.max(3, Number(g('prazo')) || 7)); // prazo público: até 7 dias úteis (13/11/2026)
+  const lancamento = g('lancamento') === '1' && pacote === CONFIG.lancamento.pacote;
+  return { pacote, pagamento, entrada, prazo, mensal: g('mensal') === '1', ia: g('ia') === '1', lancamento };
 }
 
 export const CAMPOS_CLIENTE = ['c_tipo', 'c_nome', 'c_doc', 'c_rep_nome', 'c_rep_cpf', 'c_end', 'c_cidade', 'c_email', 'c_whats', 'portfolio'];
@@ -270,7 +278,7 @@ export function gerarContratoMd(cli, termos, opts = {}) {
   const data = opts.data || '{{DATA}}';
   const docContratada = opts.docContratada || '[CPF DA CONTRATADA]';
   const pac = cfg.pacotes[termos.pacote];
-  const total = pac.valor;
+  const total = valorDoPacote(termos, cfg);
   const ent = Math.round(total * termos.entrada) / 100;
   let n = 0;
   const cl = (t) => `## CLÁUSULA ${ORD[n++]}. ${t}`;
@@ -291,14 +299,14 @@ export function gerarContratoMd(cli, termos, opts = {}) {
   s.push(cl('DO OBJETO'));
   s.push(`1.1. O presente contrato tem por objeto a prestação, pela CONTRATADA, dos serviços do pacote **${pac.nome}**, que compreende: ${pac.itens.join('; ')}.`);
   if (termos.ia) s.push(`1.2. O objeto inclui a configuração de assistente virtual para atendimento no WhatsApp, nos termos da Cláusula Oitava.`);
-  s.push(`${termos.ia ? '1.3' : '1.2'}. Não integram este contrato serviços não descritos nesta cláusula, como loja virtual, páginas adicionais, versões em outros idiomas, sistemas, aplicativos, tráfego pago ou produção de fotografias. Tais serviços, se solicitados, serão objeto de orçamento e aditivo próprios, firmados por escrito.`);
+  s.push(`${termos.ia ? '1.3' : '1.2'}. Não integram este contrato serviços não descritos nesta cláusula, como ${termos.pacote === 'essencial' ? 'a configuração do WhatsApp Business (perfil, mensagens automáticas, respostas prontas, catálogo, agenda e etiquetas), que integra somente o pacote Completo, ' : ''}loja virtual, páginas além das previstas no item 1.1, versões em outros idiomas, sistemas, aplicativos, tráfego pago ou produção de fotografias. Tais serviços, se solicitados, serão objeto de orçamento e aditivo próprios, firmados por escrito.`);
 
   s.push(cl('DO PRAZO DE EXECUÇÃO'));
   s.push(`2.1. A CONTRATADA entregará os serviços em até ${termos.prazo} (${porExtenso(termos.prazo)}) dias úteis, contados a partir da data em que ocorrerem, cumulativamente, o pagamento previsto na Cláusula Terceira e o recebimento dos materiais necessários (textos, fotografias, logotipo e informações do briefing).`);
   s.push(`2.2. O atraso da CONTRATANTE no envio de materiais, informações ou aprovações prorroga o prazo de entrega por igual período, sem qualquer ônus para a CONTRATADA.`);
 
   s.push(cl('DO PREÇO E DA FORMA DE PAGAMENTO'));
-  s.push(`3.1. Pelos serviços contratados, a CONTRATANTE pagará à CONTRATADA o valor total e fixo de **${valorFmt(total)}**.`);
+  s.push(`3.1. Pelos serviços contratados, a CONTRATANTE pagará à CONTRATADA o valor total e fixo de **${valorFmt(total)}**${termos.lancamento && termos.pacote === cfg.lancamento.pacote ? `, correspondente à condição de lançamento oferecida aos ${porExtenso(cfg.lancamento.vagas)} primeiros clientes (valor de tabela do pacote: R$ ${moeda(pac.valor)}). A condição não inclui a configuração do WhatsApp Business` : ''}.`);
   s.push(termos.pagamento === 'vista'
     ? `3.2. O pagamento será feito à vista, por Pix, na data da assinatura deste contrato.`
     : `3.2. O pagamento será feito por Pix, em duas parcelas: entrada de **${valorFmt(ent)}**, na data da assinatura deste contrato, e saldo de **${valorFmt(total - ent)}**, antes da publicação do site.`);
