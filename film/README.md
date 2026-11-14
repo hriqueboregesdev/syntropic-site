@@ -9,15 +9,30 @@ A interface do filme é o mesmo código da página interativa `/intelligence` do
 ```bash
 cd film
 npm install
-npm run audio      # gera a trilha original em public/audio/ (Node puro, sem dependências)
+npm run audio      # gera as trilhas originais (v2 e v1) em public/audio/ (Node puro, sem dependências)
 npm run studio     # Remotion Studio: revisão quadro a quadro no navegador
-npm run preview    # out/syntropic-intelligence-preview-540x960.mp4 (revisão rápida)
-npm run render     # out/syntropic-intelligence-1080x1920.mp4 (final)
+npm run preview    # out/syntropic-intelligence-v2-preview-540x960.mp4 (revisão rápida)
+npm run render     # out/syntropic-intelligence-v2-1080x1920.mp4 (final)
+node scripts/render.mjs final v1                            # primeira versão (storyboard original)
 node scripts/stills.mjs out/stills 0,150,250,450,659 0.5   # quadros soltos
 ```
 
 O render usa o Chrome headless do Playwright em `/opt/pw-browsers` quando ele existe,
 ou `REMOTION_BROWSER=/caminho/do/chrome`; sem nenhum dos dois, o Remotion baixa o próprio navegador.
+
+## Versão atual: v2 (linguagem da referência do fundador)
+
+A v2 refaz o filme no estilo do vídeo de referência enviado pelo fundador:
+- **Abertura do Selo:** o símbolo sobe girando da borda inferior e assenta. O nome sai de trás dele, um bloco Clay percorre as letras e tudo se dissolve pelo foco.
+- **Fundo vivo:** grandes luzes Clay em deriva constante sobre o Dark, mais uma grade de pontos discreta.
+- **Interface:** saudação e compositor entram pelo foco. A câmera mergulha no texto digitado, viaja até o seletor (o menu abre com desfoque), escolhe o Syntropic Pro, mergulha na barra inferior e chega ao botão de envio, que passa de contorno a preenchido. Há desfoque de movimento proporcional à velocidade da câmera.
+- **Cortina:** uma cortina clara sobe da borda inferior, seguida de "Pensando" com brilho percorrendo o texto e do código escrito linha a linha com a câmera rolando.
+- **Plataforma:** a plataforma Prumo ganha forma.
+- **Tipografia cinética:** "Crie plataformas em horas → minutos → segundos".
+- **Assinatura:** o Selo entra girando e o nome sai de trás dele. Fecha em Dark.
+
+Código em `src/v2/`. Trilha em `audio/score-v2.mjs`, com cues em `audio/cues-v2.json` (120 BPM, batida, sopros nos movimentos de câmera, impacto na cortina).
+Nota de marca: o manual pede que o Selo não gire. A v2 gira o Selo na abertura e na assinatura porque o fundador pediu a animação da referência.
 
 ## Arquitetura
 

@@ -5,7 +5,7 @@
   "description": "Filme institucional Syntropic Intelligence (Remotion, 1080×1920, 30 fps, 22 s)",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "audio": "node audio/score.mjs public/audio/syntropic-intelligence.wav",
+    "audio": "node audio/score-v2.mjs public/audio/syntropic-intelligence-v2.wav && node audio/score.mjs public/audio/syntropic-intelligence.wav",
     "preview": "node scripts/render.mjs preview",
     "render": "node scripts/render.mjs final",
     "stills": "node scripts/stills.mjs",

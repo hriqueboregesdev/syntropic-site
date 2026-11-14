@@ -20,6 +20,8 @@ type ComposerProps = {
   modelBtnHover?: boolean;
   sendPressed?: boolean;
   sendScale?: number;
+  /** filme: estilo extra do botão de envio (ex.: contorno antes de preencher) */
+  sendStyle?: CSSProperties;
   contextPercent?: number;
   note?: string;
   inputRef?: Ref<HTMLTextAreaElement>;
@@ -40,7 +42,7 @@ function ContextRing({ percent }: { percent: number }) {
 /** Compositor de mensagens premium. */
 export function Composer({
   value, onChange, onSend, model, menuOpen, menuProgress, hoveredModel, onToggleMenu, onSelectModel,
-  focused, caret, modelBtnHover, sendPressed, sendScale, contextPercent = 4, note, inputRef, onFocusChange, style,
+  focused, caret, modelBtnHover, sendPressed, sendScale, sendStyle, contextPercent = 4, note, inputRef, onFocusChange, style,
 }: ComposerProps) {
   const info = modelById(model);
   const canSend = value.trim().length > 0;
@@ -101,7 +103,7 @@ export function Composer({
               disabled={onChange ? !canSend : false}
               onClick={onSend}
               aria-label="Enviar mensagem"
-              style={sendScale !== undefined ? { transform: `scale(${sendScale.toFixed(4)})` } : undefined}
+              style={sendScale !== undefined || sendStyle ? { ...sendStyle, ...(sendScale !== undefined ? { transform: `scale(${sendScale.toFixed(4)})` } : null) } : undefined}
             >
               <ArrowUp size="1.15em" strokeWidth={2.3} />
             </button>

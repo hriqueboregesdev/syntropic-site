@@ -60,8 +60,7 @@ export function rise(p: number | undefined, distance = 0.6, scaleFrom = 1): CSSP
   const s = mix(scaleFrom, 1, p);
   return {
     opacity: p,
-    transform: `translate3d(0, ${y.toFixed(4)}em, 0)${s !== 1 ? ` scale(${s.toFixed(4)})` : ""}`,
-    willChange: "opacity, transform",
+    transform: `translate(0, ${y.toFixed(4)}em)${s !== 1 ? ` scale(${s.toFixed(4)})` : ""}`,
   };
 }
 

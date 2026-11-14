@@ -21,6 +21,7 @@ export function ModelMenu({ selected, open = false, progress, hovered, onSelect,
       : {
           opacity: Math.min(1, progress * 1.6),
           transform: `translateY(${((1 - progress) * 0.5).toFixed(4)}em) scale(${(0.97 + 0.03 * progress).toFixed(4)})`,
+          filter: progress < 0.999 ? `blur(${((1 - progress) * 10).toFixed(2)}px)` : undefined,
         };
   return (
     <div id={id} className={`si-menu${isOpen ? " is-open" : ""}`} style={style} role="listbox" aria-label="Modelos" aria-hidden={!isOpen}>
