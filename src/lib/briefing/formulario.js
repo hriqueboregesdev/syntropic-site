@@ -181,7 +181,7 @@ f.addEventListener('submit', async (e) => {
   const r = await api('/api/briefing/enviar', { metodo: 'POST', corpo });
   btn.disabled = false; btn.textContent = rot;
   if (r.ok) {
-    const env = { protocolo: r.protocolo, md: r.md, empresa: dados.empresa, contrato: r.contrato, em: new Date().toISOString(), servidor: true };
+    const env = { protocolo: r.protocolo, md: r.md, empresa: dados.empresa, contrato: r.contrato, em: new Date().toISOString(), servidor: true, mudouDepois: !!r.mudou_depois };
     finalizado = true; clearTimeout(tSalvar);
     LS.set(K_ENVIADO, env); LS.del(K); LS.del(K_PASSO); LS.del(K_INICIO); LS.del(K_CHAVE);
     return mostrarPronto(env);
@@ -220,7 +220,10 @@ function textoWhats(env) {
 function mostrarPronto(env) {
   f.hidden = true; $('#progresso').hidden = true; $('#intro').hidden = true;
   const s = $('#pronto'); s.hidden = false;
-  if (env.servidor) $('#pronto-txt').innerHTML = `Protocolo <span class="dado">${env.protocolo}</span>. O Henrique vai ler e falar com você pelo WhatsApp.`;
+  if (env.servidor) {
+    $('#pronto-txt').innerHTML = `Protocolo <span class="dado">${env.protocolo}</span>. O Henrique vai ler e falar com você pelo WhatsApp.`;
+    if (env.mudouDepois) aviso($('#pronto-aviso'), 'atencao', '<p>O seu primeiro envio já tinha chegado. O que você mudou depois dele não entrou: conte a mudança pelo WhatsApp.</p>');
+  }
   else {
     $('#pronto-txt').textContent = 'Seu briefing está pronto, mas a internet falhou no envio.';
     aviso($('#pronto-aviso'), 'atencao', '<p><b>Falta um passo:</b> toque em "Enviar pelo WhatsApp" para o briefing chegar até nós. O contrato a gente manda em seguida.</p>');

@@ -86,7 +86,12 @@ async function enviar(req, env, ctx) {
   if (Number(corpo.tempo_ms) > 0 && Number(corpo.tempo_ms) < 15000) return erro('Envio rápido demais. Confira as respostas e tente de novo.', 429);
   // nova tentativa do mesmo envio (a resposta anterior se perdeu): devolve o resultado guardado, sem duplicar briefing nem contrato
   const chave = typeof corpo.chave === 'string' && /^[\w-]{8,64}$/.test(corpo.chave) ? `envio-feito:${corpo.chave}` : null;
-  if (chave) { const feito = await env.DOCS.get(chave); if (feito) return new Response(feito, { headers: JSON_H }); }
+  const assinaturaEnvio = chave ? await sha256Hex(JSON.stringify([corpo.dados, corpo.cliente, corpo.termos, corpo.modo])) : '';
+  if (chave) {
+    const feito = await env.DOCS.get(chave, 'json');
+    // se a pessoa mudou alguma resposta entre as tentativas, avisa que vale a versão que já tinha chegado
+    if (feito) return json(feito.conteudo === assinaturaEnvio ? feito.resposta : { ...feito.resposta, mudou_depois: true });
+  }
   if (!(await limitar(env, `envio:${ip(req)}`, Number(env.LIMITE_ENVIOS) || 5, 3600))) return erro('Muitos envios deste aparelho. Tente de novo em 1 hora ou fale conosco pelo WhatsApp.', 429);
 
   const dados = limpaBriefing(corpo.dados || {});
@@ -146,9 +151,10 @@ async function enviar(req, env, ctx) {
     assunto: `Briefing${contrato ? ' e contrato' : ''}: ${dados.empresa}`, texto, anexos,
     whats: `Novo briefing: ${dados.empresa} (${protocolo})${contrato ? `\nContrato nº ${contrato.numero}: ${statusContrato(contrato)}\nSua via: ${viaLink('contratada')}` : ''}`,
   });
-  const resposta = JSON.stringify({ ok: true, protocolo, md, entregue: canais, contrato: contrato ? { ...publico(contrato), token: contrato.token } : null });
-  if (chave) await env.DOCS.put(chave, resposta, { expirationTtl: 2 * 86400 });
-  return new Response(resposta, { headers: JSON_H });
+  const resposta = { ok: true, protocolo, md, entregue: canais, contrato: contrato ? { ...publico(contrato), token: contrato.token } : null };
+  // o envio já está gravado: uma falha aqui não pode virar erro para quem enviou
+  if (chave) await env.DOCS.put(chave, JSON.stringify({ conteudo: assinaturaEnvio, resposta }), { expirationTtl: 2 * 86400 }).catch((e) => console.log('memória do envio falhou:', e.message));
+  return json(resposta);
 }
 
 async function api(req, env, ctx, url) {
