@@ -13,7 +13,7 @@ const ED = "/syntropic/editorial";
 
 export const sobre = {
   titulo: "Damos ordem ao que é complexo.",
-  apoio: "A Syntropic Studio é um estúdio brasileiro de design e tecnologia. Entramos onde o negócio cresceu mais rápido do que a forma de apresentá-lo e de operá-lo.",
+  apoio: "A Syntropic Studio é uma startup brasileira de tecnologia e inovação. Entramos onde o negócio cresceu mais rápido do que a forma de apresentá-lo e de operá-lo.",
   cta: "Falar com o estúdio",
   imagem: `${G}/delta-lena.jpg`,
   legenda: "Delta do rio Lena visto do espaço. Milhares de canais, um único sistema.",

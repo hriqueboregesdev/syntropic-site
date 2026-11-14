@@ -14,7 +14,7 @@ export const privacidade: DocumentoLegal = {
   atualizado: "9 de novembro de 2026",
   secoes: [
     { titulo: "Quem somos", paragrafos: [
-      "Syntropic Studio, estúdio de design e tecnologia com sede em Passos, Minas Gerais, Brasil. Somos os controladores dos dados tratados neste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).",
+      "Syntropic Studio, startup de tecnologia e inovação com sede em Passos, Minas Gerais, Brasil. Somos os controladores dos dados tratados neste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).",
       `Contato para assuntos de privacidade: ${CONTATO}.`,
     ] },
     { titulo: "O que coletamos e por quê", paragrafos: [

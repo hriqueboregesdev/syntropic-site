@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/site.webmanifest",
-  keywords: ["estúdio de design e tecnologia", "criação de sites", "criação de site profissional", "loja virtual", "desenvolvimento de sistemas sob medida", "software sob medida", "desenvolvimento de SaaS", "CRM personalizado", "identidade visual", "branding", "integração com WhatsApp", "agência digital Brasil"],
+  keywords: ["startup de tecnologia e inovação", "criação de sites", "criação de site profissional", "site completo para empresas", "Perfil da Empresa no Google", "configuração do WhatsApp Business", "integração com WhatsApp", "Passos MG"],
   description:
-    "Estúdio brasileiro de design e tecnologia que constrói o produto inteiro: estratégia, marca, interface e código.",
+    "Startup brasileira de tecnologia e inovação que constrói o produto inteiro: estratégia, marca, interface e código.",
 };
 
 /** Dados estruturados para buscadores (schema.org). Só fatos públicos já no site. */
@@ -27,7 +27,7 @@ const dadosEstruturados = {
   url: "https://syntropicstudio.com.br",
   logo: "https://syntropicstudio.com.br/logo-syntropic.png",
   image: "https://syntropicstudio.com.br/logo-syntropic.png",
-  description: "Estúdio brasileiro de design e tecnologia que constrói o produto inteiro: estratégia, marca, interface e código.",
+  description: "Startup brasileira de tecnologia e inovação que constrói o produto inteiro: estratégia, marca, interface e código.",
   areaServed: "BR",
   telephone: "+55-35-98403-8390",
   email: "contato@syntropicstudio.com.br",
