@@ -86,75 +86,88 @@ async function enviar(req, env, ctx) {
   if (Number(corpo.tempo_ms) > 0 && Number(corpo.tempo_ms) < 15000) return erro('Envio rápido demais. Confira as respostas e tente de novo.', 429);
   // nova tentativa do mesmo envio (a resposta anterior se perdeu): devolve o resultado guardado, sem duplicar briefing nem contrato
   const chave = typeof corpo.chave === 'string' && /^[\w-]{8,64}$/.test(corpo.chave) ? `envio-feito:${corpo.chave}` : null;
-  const assinaturaEnvio = chave ? await sha256Hex(JSON.stringify([corpo.dados, corpo.cliente, corpo.termos, corpo.modo])) : '';
+  const assinaturaEnvio = chave ? await sha256Hex(JSON.stringify([corpo.dados, corpo.cliente, corpo.termos, corpo.modo, corpo.imagem, corpo.metodo])) : '';
   if (chave) {
     const feito = await env.DOCS.get(chave, 'json');
-    // se a pessoa mudou alguma resposta entre as tentativas, avisa que vale a versão que já tinha chegado
+    // outra tentativa do mesmo envio ainda está em andamento: não processa duas vezes
+    if (feito?.processando) return erro('Seu envio ainda está sendo registrado. Espere alguns segundos e toque em enviar de novo.', 409);
+    // se a pessoa mudou alguma resposta (ou a assinatura) entre as tentativas, avisa que vale a versão que já tinha chegado
     if (feito) return json(feito.conteudo === assinaturaEnvio ? feito.resposta : { ...feito.resposta, mudou_depois: true });
+    await env.DOCS.put(chave, JSON.stringify({ processando: true }), { expirationTtl: 60 });
   }
-  if (!(await limitar(env, `envio:${ip(req)}`, Number(env.LIMITE_ENVIOS) || 5, 3600))) return erro('Muitos envios deste aparelho. Tente de novo em 1 hora ou fale conosco pelo WhatsApp.', 429);
+  // qualquer saída sem sucesso libera a reserva, para a pessoa poder corrigir e enviar de novo na hora
+  const liberar = () => (chave ? env.DOCS.delete(chave).catch(() => {}) : null);
+  try {
+    const r = await processarEnvio();
+    if (!r.ok) await liberar();
+    return r;
+  } catch (e) { await liberar(); throw e; }
 
-  const dados = limpaBriefing(corpo.dados || {});
-  if (!dados.empresa || !dados.oquee) return erro('Preencha pelo menos o nome da empresa e o que ela faz.');
-  if (!telefoneValido(dados.whats)) return erro('Confira o WhatsApp (com DDD).');
-  if (!dados.lgpd) return erro('É preciso concordar com o uso dos dados para enviar.');
+  async function processarEnvio() {
+    if (!(await limitar(env, `envio:${ip(req)}`, Number(env.LIMITE_ENVIOS) || 5, 3600))) return erro('Muitos envios deste aparelho. Tente de novo em 1 hora ou fale conosco pelo WhatsApp.', 429);
 
-  const criado = agora(), ano = new Date().getFullYear();
-  const id = rid(9), protocolo = `B${ano}-${[...crypto.getRandomValues(new Uint8Array(6))].map((b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('')}`;
-  const termos = typeof corpo.termos === 'string' ? termosDoLink(new URLSearchParams(corpo.termos)) : null;
-  let contrato = null;
+    const dados = limpaBriefing(corpo.dados || {});
+    if (!dados.empresa || !dados.oquee) return erro('Preencha pelo menos o nome da empresa e o que ela faz.');
+    if (!telefoneValido(dados.whats)) return erro('Confira o WhatsApp (com DDD).');
+    if (!dados.lgpd) return erro('É preciso concordar com o uso dos dados para enviar.');
 
-  if (termos) {
-    const cliente = limpaCliente(corpo.cliente || {});
-    const erros = validarCliente(cliente);
-    if (Object.keys(erros).length) return erro('Confira os dados do contrato.', 422, { erros });
-    const modo = corpo.modo === 'papel' ? 'papel' : 'eletronica';
-    const modelo = gerarContratoMd(cliente, termos, { docContratada: docContratada(env) });
-    const hashModelo = await sha256Hex(modelo);
-    if (corpo.hash !== hashModelo) return erro('O texto do contrato mudou desde que a página foi aberta. Recarregue a página e confira de novo.', 409);
-    let assinatura = null;
-    if (modo === 'eletronica') {
-      if (corpo.aceite !== true) return erro('Marque que leu e concorda com o contrato.');
-      const quem = cliente.c_tipo === 'pj' ? cliente.c_rep_nome : cliente.c_nome;
-      assinatura = { nome: quem, doc: soDigitos(cliente.c_tipo === 'pj' ? cliente.c_rep_cpf : cliente.c_doc), imagem: validaImagem(corpo.imagem),
-        metodo: corpo.metodo === 'foto' ? 'foto' : 'desenho', em: criado, ip: ip(req), cidade: req.cf?.city || '',
-        agente: (req.headers.get('user-agent') || '').slice(0, 300), hash_modelo: hashModelo };
+    const criado = agora(), ano = new Date().getFullYear();
+    const id = rid(9), protocolo = `B${ano}-${[...crypto.getRandomValues(new Uint8Array(6))].map((b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('')}`;
+    const termos = typeof corpo.termos === 'string' ? termosDoLink(new URLSearchParams(corpo.termos)) : null;
+    let contrato = null;
+
+    if (termos) {
+      const cliente = limpaCliente(corpo.cliente || {});
+      const erros = validarCliente(cliente);
+      if (Object.keys(erros).length) return erro('Confira os dados do contrato.', 422, { erros });
+      const modo = corpo.modo === 'papel' ? 'papel' : 'eletronica';
+      const modelo = gerarContratoMd(cliente, termos, { docContratada: docContratada(env) });
+      const hashModelo = await sha256Hex(modelo);
+      if (corpo.hash !== hashModelo) return erro('O texto do contrato mudou desde que a página foi aberta. Recarregue a página e confira de novo.', 409);
+      let assinatura = null;
+      if (modo === 'eletronica') {
+        if (corpo.aceite !== true) return erro('Marque que leu e concorda com o contrato.');
+        const quem = cliente.c_tipo === 'pj' ? cliente.c_rep_nome : cliente.c_nome;
+        assinatura = { nome: quem, doc: soDigitos(cliente.c_tipo === 'pj' ? cliente.c_rep_cpf : cliente.c_doc), imagem: validaImagem(corpo.imagem),
+          metodo: corpo.metodo === 'foto' ? 'foto' : 'desenho', em: criado, ip: ip(req), cidade: req.cf?.city || '',
+          agente: (req.headers.get('user-agent') || '').slice(0, 300), hash_modelo: hashModelo };
+      }
+      let seq = (Number(await env.DOCS.get(`seq:${ano}`)) || 0) + 1;
+      while (await env.DOCS.get(`numero:${ano}-${seq}`)) seq++;
+      await env.DOCS.put(`seq:${ano}`, String(seq));
+      await env.DOCS.put(`numero:${ano}-${seq}`, '1');
+      const numero = numeroContrato(ano, seq);
+      const md = gerarContratoMd(cliente, termos, { numero, data: dataPorExtenso(criado), docContratada: docContratada(env) });
+      contrato = { id: rid(9), token: rid(18), numero, criado, cliente, termos, modo, md, hash: await sha256Hex(md), hash_modelo: hashModelo,
+        briefing: id, assinaturas: { contratante: assinatura, contratada: null } };
+      await env.DOCS.put(`contrato:${contrato.id}`, JSON.stringify(contrato), { metadata: { numero, cliente: cliente.c_nome, criado } });
     }
-    let seq = (Number(await env.DOCS.get(`seq:${ano}`)) || 0) + 1;
-    while (await env.DOCS.get(`numero:${ano}-${seq}`)) seq++;
-    await env.DOCS.put(`seq:${ano}`, String(seq));
-    await env.DOCS.put(`numero:${ano}-${seq}`, '1');
-    const numero = numeroContrato(ano, seq);
-    const md = gerarContratoMd(cliente, termos, { numero, data: dataPorExtenso(criado), docContratada: docContratada(env) });
-    contrato = { id: rid(9), token: rid(18), numero, criado, cliente, termos, modo, md, hash: await sha256Hex(md), hash_modelo: hashModelo,
-      briefing: id, assinaturas: { contratante: assinatura, contratada: null } };
-    await env.DOCS.put(`contrato:${contrato.id}`, JSON.stringify(contrato), { metadata: { numero, cliente: cliente.c_nome, criado } });
+
+    const md = gerarBriefingMd(dados, { data: dataHoraBR(criado), protocolo, contrato: contrato?.numero });
+    await env.DOCS.put(`briefing:${id}`, JSON.stringify({ id, protocolo, criado, dados, md, ip: ip(req), lgpd_em: criado, contrato: contrato?.id || null }),
+      { metadata: { protocolo, empresa: dados.empresa, criado } });
+
+    const b = base(req, env);
+    const viaLink = (lado) => `${b}/briefing/via?id=${contrato.id}&t=${contrato.token}&lado=${lado}`;
+    const linhasContrato = contrato ? [
+      '', `CONTRATO nº ${contrato.numero} (${statusContrato(contrato)})`,
+      `Contratante: ${contrato.cliente.c_nome}, ${mascaraDoc(contrato.cliente.c_doc)}`,
+      contrato.modo === 'eletronica' ? `Assinado eletronicamente em ${dataHoraBR(criado)}, IP ${ip(req)}.` : 'O cliente escolheu assinar no papel.',
+      `Sua via (para assinar): ${viaLink('contratada')}`, `Via do cliente: ${viaLink('cliente')}`,
+      `Duas vias para imprimir: ${viaLink('ambas')}&papel=1`,
+    ] : ['', 'Sem contrato (o link não tinha pacote).'];
+    const texto = [`Novo briefing: ${dados.empresa}`, `Protocolo ${protocolo}`, `Responsável: ${dados.resp_nome} · WhatsApp ${dados.whats}`, ...linhasContrato, '', 'O briefing (.md) está anexado.'].join('\n');
+    const anexos = [{ nome: `briefing-${slug(dados.empresa)}.md`, conteudo: md }];
+    if (contrato) anexos.push({ nome: `contrato-${contrato.numero.replace('/', '-')}.md`, conteudo: contrato.md });
+    const canais = await entregar(env, ctx, {
+      assunto: `Briefing${contrato ? ' e contrato' : ''}: ${dados.empresa}`, texto, anexos,
+      whats: `Novo briefing: ${dados.empresa} (${protocolo})${contrato ? `\nContrato nº ${contrato.numero}: ${statusContrato(contrato)}\nSua via: ${viaLink('contratada')}` : ''}`,
+    });
+    const resposta = { ok: true, protocolo, md, entregue: canais, contrato: contrato ? { ...publico(contrato), token: contrato.token } : null };
+    // o envio já está gravado: uma falha aqui não pode virar erro para quem enviou
+    if (chave) await env.DOCS.put(chave, JSON.stringify({ conteudo: assinaturaEnvio, resposta }), { expirationTtl: 2 * 86400 }).catch((e) => console.log('memória do envio falhou:', e.message));
+    return json(resposta);
   }
-
-  const md = gerarBriefingMd(dados, { data: dataHoraBR(criado), protocolo, contrato: contrato?.numero });
-  await env.DOCS.put(`briefing:${id}`, JSON.stringify({ id, protocolo, criado, dados, md, ip: ip(req), lgpd_em: criado, contrato: contrato?.id || null }),
-    { metadata: { protocolo, empresa: dados.empresa, criado } });
-
-  const b = base(req, env);
-  const viaLink = (lado) => `${b}/briefing/via?id=${contrato.id}&t=${contrato.token}&lado=${lado}`;
-  const linhasContrato = contrato ? [
-    '', `CONTRATO nº ${contrato.numero} (${statusContrato(contrato)})`,
-    `Contratante: ${contrato.cliente.c_nome}, ${mascaraDoc(contrato.cliente.c_doc)}`,
-    contrato.modo === 'eletronica' ? `Assinado eletronicamente em ${dataHoraBR(criado)}, IP ${ip(req)}.` : 'O cliente escolheu assinar no papel.',
-    `Sua via (para assinar): ${viaLink('contratada')}`, `Via do cliente: ${viaLink('cliente')}`,
-    `Duas vias para imprimir: ${viaLink('ambas')}&papel=1`,
-  ] : ['', 'Sem contrato (o link não tinha pacote).'];
-  const texto = [`Novo briefing: ${dados.empresa}`, `Protocolo ${protocolo}`, `Responsável: ${dados.resp_nome} · WhatsApp ${dados.whats}`, ...linhasContrato, '', 'O briefing (.md) está anexado.'].join('\n');
-  const anexos = [{ nome: `briefing-${slug(dados.empresa)}.md`, conteudo: md }];
-  if (contrato) anexos.push({ nome: `contrato-${contrato.numero.replace('/', '-')}.md`, conteudo: contrato.md });
-  const canais = await entregar(env, ctx, {
-    assunto: `Briefing${contrato ? ' e contrato' : ''}: ${dados.empresa}`, texto, anexos,
-    whats: `Novo briefing: ${dados.empresa} (${protocolo})${contrato ? `\nContrato nº ${contrato.numero}: ${statusContrato(contrato)}\nSua via: ${viaLink('contratada')}` : ''}`,
-  });
-  const resposta = { ok: true, protocolo, md, entregue: canais, contrato: contrato ? { ...publico(contrato), token: contrato.token } : null };
-  // o envio já está gravado: uma falha aqui não pode virar erro para quem enviou
-  if (chave) await env.DOCS.put(chave, JSON.stringify({ conteudo: assinaturaEnvio, resposta }), { expirationTtl: 2 * 86400 }).catch((e) => console.log('memória do envio falhou:', e.message));
-  return json(resposta);
 }
 
 async function api(req, env, ctx, url) {
