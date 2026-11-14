@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { clamp, ease, mix, progress, typed } from "../../../src/components/intelligence/animations/motion";
 import { Selo } from "../../../src/components/intelligence/brand/selo";
 import { Composer } from "../../../src/components/intelligence/Composer/Composer";
-import { FILM_PROMPT, type ModelId } from "../../../src/components/intelligence/content";
+import { SITE_PROMPT, type ModelId } from "../../../src/components/intelligence/content";
 import { cameraAt, cameraStyle, type CameraKey } from "../lib/camera";
 import { focusIn, motionBlur } from "./fx";
 
@@ -53,7 +53,7 @@ export function InterfaceV2() {
 
   // digitação
   const typing = progress(f, 134, 182, ease.linear);
-  const text = typed(FILM_PROMPT, typing);
+  const text = typed(SITE_PROMPT, typing);
   const isTyping = f >= 134 && f < 183;
   const caret = f >= 126 && f < 290 && (isTyping || Math.floor((f - 126) / 14) % 2 === 0);
   const glow = mix(0.25, 1, progress(f, 130, 200, ease.inOut));

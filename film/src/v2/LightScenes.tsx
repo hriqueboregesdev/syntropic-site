@@ -3,9 +3,10 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { bezier, clamp, ease, mix, progress } from "../../../src/components/intelligence/animations/motion";
 import { Selo } from "../../../src/components/intelligence/brand/selo";
 import { SIGNATURE } from "../../../src/components/intelligence/content";
-import { DashboardPreview } from "../../../src/components/intelligence/Dashboard/DashboardPreview";
+import { SitePreview } from "../../../src/components/intelligence/Dashboard/SitePreview";
 import { LightBackground } from "./Background";
 import { drift, focusIn, focusOut, motionBlur } from "./fx";
+import { LiveSelo } from "./LiveSelo";
 import { textWidth } from "./measure";
 
 const SANS = "'Syntropic Sans', sans-serif";
@@ -44,8 +45,8 @@ export function ThinkingV2() {
         }}
       >
        <div style={{ display: "flex", alignItems: "center", gap: 26, ...focusIn(inP, { blur: 22, scale: 0.86, y: 20 }) }}>
-        <div style={{ transform: `rotate(${(f * 1.4).toFixed(2)}deg)` }}>
-          <Selo color="clay" size={96} />
+        <div style={{ transform: `rotate(${(f * 1.6).toFixed(2)}deg)` }}>
+          <LiveSelo size={96} t={f * 1.4} amp={1.2} />
         </div>
         <span
           style={{
@@ -71,31 +72,32 @@ export function ThinkingV2() {
 
 type Tok = [string, "k" | "s" | "f" | "c" | "t" | "p"];
 const C: Tok[][] = [
-  [["import ", "k"], ["{ Painel, Projetos, Equipe } ", "t"], ["from ", "k"], ['"./modulos"', "s"]],
-  [["import ", "k"], ["{ prever, ordenarPor } ", "t"], ["from ", "k"], ['"./inteligencia"', "s"]],
+  [["import ", "k"], ["{ Inicio, Servicos, Sobre } ", "t"], ["from ", "k"], ['"./paginas"', "s"]],
+  [["import ", "k"], ["{ Perguntas, Contato } ", "t"], ["from ", "k"], ['"./paginas"', "s"]],
+  [["import ", "k"], ["{ BotaoWhatsApp, PerfilGoogle } ", "t"], ["from ", "k"], ['"./presenca"', "s"]],
   [],
-  [["export default function ", "k"], ["Plataforma", "f"], ["() {", "p"]],
-  [["  const ", "k"], ["projetos ", "t"], ["= [", "p"]],
-  [['    { nome: ', "p"], ['"Portal do cliente"', "s"], [", fase: ", "p"], ['"Em curso"', "s"], [" },", "p"]],
-  [['    { nome: ', "p"], ['"App de campo"', "s"], [", fase: ", "p"], ['"Revisão"', "s"], [" },", "p"]],
-  [['    { nome: ', "p"], ['"Financeiro"', "s"], [", fase: ", "p"], ['"Planejado"', "s"], [" },", "p"]],
-  [["  ]", "p"]],
-  [],
-  [["  const ", "k"], ["prioridades ", "t"], ["= ", "p"], ["ordenarPor", "f"], ["(projetos, ", "p"], ['"impacto"', "s"], [")", "p"]],
-  [["  const ", "k"], ["entregas ", "t"], ["= ", "p"], ["prever", "f"], ["(prioridades)", "p"]],
+  [["export default function ", "k"], ["Site", "f"], ["() {", "p"]],
+  [["  const ", "k"], ["negocio ", "t"], ["= {", "p"]],
+  [['    nome: ', "p"], ['"Ateliê Aurora"', "s"], [",", "p"]],
+  [['    cidade: ', "p"], ['"Passos, MG"', "s"], [",", "p"]],
+  [['    horario: ', "p"], ['"8h às 18h"', "s"], [",", "p"]],
+  [["  }", "p"]],
   [],
   [["  return ", "k"], ["(", "p"]],
-  [["    <", "p"], ["main ", "f"], ["className", "t"], ["=", "p"], ['"plataforma"', "s"], [">", "p"]],
-  [["      <", "p"], ["Painel ", "f"], ["indicadores", "t"], ["={entregas} />", "p"]],
-  [["      <", "p"], ["Projetos ", "f"], ["lista", "t"], ["={prioridades} />", "p"]],
-  [["      <", "p"], ["Equipe ", "f"], ["disponibilidade", "t"], ["=", "p"], ['"semana"', "s"], [" />", "p"]],
-  [["    </", "p"], ["main", "f"], [">", "p"]],
+  [["    <", "p"], ["Layout ", "f"], ["titulo", "t"], ["={negocio.nome}>", "p"]],
+  [["      <", "p"], ["Inicio ", "f"], ["destaque", "t"], ["=", "p"], ['"Doces feitos à mão"', "s"], [" />", "p"]],
+  [["      <", "p"], ["Servicos ", "f"], ["paginas", "t"], ["={", "p"], ["3", "k"], ["} />", "p"]],
+  [["      <", "p"], ["Sobre ", "f"], ["/>  <", "p"], ["Perguntas ", "f"], ["/>", "p"]],
+  [["      <", "p"], ["Contato ", "f"], ["cidade", "t"], ["={negocio.cidade} />", "p"]],
+  [["      <", "p"], ["BotaoWhatsApp ", "f"], ["sempreVisivel ", "t"], ["/>", "p"]],
+  [["      <", "p"], ["PerfilGoogle ", "f"], ["horario", "t"], ["={negocio.horario} />", "p"]],
+  [["    </", "p"], ["Layout", "f"], [">", "p"]],
   [["  )", "p"]],
   [["}", "p"]],
 ];
 const COLORS: Record<Tok[1], string> = { k: "#A5462B", s: "#56673F", f: "#3F6E9C", c: "#9A988F", t: "#141413", p: "#6E6C66" };
 
-/** Código sendo escrito, linha a linha, com a câmera rolando junto (366–452). */
+/** Código do site sendo escrito, linha a linha, com a câmera rolando junto (366–452). */
 export function CodeStream() {
   const f = useCurrentFrame();
   if (f < 364 || f > 456) return null;
@@ -121,7 +123,7 @@ export function CodeStream() {
         {/* Selo + "Pensando" ficam como cabeçalho do código */}
         <div style={{ position: "absolute", left: 96, top: 270, display: "flex", alignItems: "center", gap: 16, opacity: progress(f, 382, 394, ease.inOut) }}>
           <Selo color="clay" size={64} />
-          <span style={{ fontSize: 44, fontWeight: 600, color: "#6E6C66" }}>Escrevendo a plataforma</span>
+          <span style={{ fontSize: 44, fontWeight: 600, color: "#6E6C66" }}>Escrevendo o site</span>
         </div>
         {C.map((line, i) => {
           const lp = clamp((f - START - i * STEP) / 7);
@@ -157,7 +159,7 @@ export function CodeStream() {
   );
 }
 
-/** A plataforma ganha forma (446–488). */
+/** O site ganha forma (446–488). */
 export function BuildPreview() {
   const f = useCurrentFrame();
   if (f < 444 || f > 492) return null;
@@ -166,16 +168,16 @@ export function BuildPreview() {
   const style: CSSProperties = f < 478 ? focusIn(inP, { blur: 24, y: 140, scale: 0.9 }) : focusOut(out, { blur: 22, scale: 1.08, y: -40 });
   return (
     <AbsoluteFill style={{ fontFamily: SANS }}>
-      <div className="si-film" style={{ position: "absolute", left: 60, right: 60, top: 560, fontSize: 30, transform: `rotate(${mix(-2.5, 0, inP).toFixed(3)}deg)`, ...style }}>
-        <div className="si-app si-theme-light" style={{ display: "block", background: "transparent", fontSize: 30, height: "auto", overflow: "visible" }}>
-          <DashboardPreview
+      <div className="si-film" style={{ position: "absolute", left: 60, right: 60, top: 520, fontSize: 34, transform: `rotate(${mix(-2.5, 0, inP).toFixed(3)}deg)`, ...style }}>
+        <div className="si-app si-theme-light" style={{ display: "block", background: "transparent", fontSize: 34, height: "auto", overflow: "visible" }}>
+          <SitePreview
             reveal={{
-              rail: progress(f, 448, 460, ease.out),
-              top: progress(f, 450, 462, ease.out),
-              kpis: progress(f, 452, 468, ease.linear),
-              chart: progress(f, 455, 474, ease.inOut),
-              projects: progress(f, 458, 476, ease.inOut),
-              tasks: progress(f, 462, 476, ease.linear),
+              chrome: progress(f, 446, 456, ease.out),
+              nav: progress(f, 448, 460, ease.out),
+              hero: progress(f, 451, 465, ease.out),
+              cta: progress(f, 456, 468, ease.out),
+              cards: progress(f, 459, 474, ease.linear),
+              google: progress(f, 464, 476, ease.out),
             }}
           />
         </div>
@@ -184,16 +186,17 @@ export function BuildPreview() {
   );
 }
 
-const WORDS = ["horas", "minutos", "segundos"];
+const WORDS = ["site.", "Google.", "WhatsApp."];
 const SWAP = [496, 516, 536];
 
-/** Tipografia cinética: "Crie plataformas em horas → minutos → segundos" (482–572). */
+/** Tipografia cinética: "Seu negócio pronto no site → Google → WhatsApp" (482–572): os três serviços reais. */
 export function Kinetic() {
   const f = useCurrentFrame();
   if (f < 480 || f > 574) return null;
   const PX = 140;
-  const line1 = "Crie plataformas";
-  const typedN = Math.round(ease.out(clamp((f - 484) / 12)) * line1.length);
+  const line1 = "Seu negócio";
+  const PER = 12 / line1.length; // quadros por letra
+  const typedN = Math.min(line1.length, Math.floor(Math.max(0, f - 484) / PER) + (f >= 484 ? 1 : 0));
   const blockVisible = f >= 482 && f < 498;
   const em = progress(f, 494, 504, ease.out);
   const out = progress(f, 558, 572, ease.inOut);
@@ -212,14 +215,13 @@ export function Kinetic() {
     );
   };
 
-  const emW = textWidth("em ", PX, 700, -0.03);
   return (
     <AbsoluteFill style={{ fontFamily: SANS, ...focusOut(out, { blur: 28, y: -30, scale: 1.04 }) }}>
       <div
         style={{
           position: "absolute",
           left: 92,
-          top: 700,
+          top: 620,
           fontSize: PX,
           fontWeight: 700,
           letterSpacing: "-0.03em",
@@ -229,26 +231,26 @@ export function Kinetic() {
           transformOrigin: "0 50%",
         }}
       >
-        {["Crie", "plataformas"].map((w, li) => {
-          const offset = li === 0 ? 0 : 5;
+        {["Seu", "negócio"].map((w, li) => {
+          const offset = li === 0 ? 0 : 4;
           const last = li === 1;
           return (
             <div key={w} style={{ whiteSpace: "nowrap", position: "relative", minHeight: "1.04em" }}>
               {Array.from(w).map((ch, i) =>
                 offset + i < typedN ? (
-                  <span key={i} style={{ display: "inline-block", ...focusIn(clamp((f - 484 - ((offset + i) / line1.length) * 12) / 3 + 0.4), { blur: 12, y: 0 }) }}>{ch}</span>
+                  <span key={i} style={{ display: "inline-block", ...focusIn(clamp((f - 484 - (offset + i) * PER) / 2.2 + 0.35), { blur: 10, y: 0 }) }}>{ch}</span>
                 ) : null,
               )}
-              {blockVisible && ((last && typedN > 5) || (!last && typedN <= 5)) && (
+              {blockVisible && ((last && typedN > 4) || (!last && typedN <= 4)) && (
                 <span style={{ display: "inline-block", width: "0.46em", height: "0.7em", marginLeft: "0.06em", background: "#D97757", borderRadius: 8, verticalAlign: "-0.04em" }} />
               )}
             </div>
           );
         })}
-        <div style={{ position: "relative", height: "1.1em", whiteSpace: "nowrap" }}>
-          <span style={{ display: "inline-block", ...focusIn(em, { blur: 14, x: -30, y: 0 }) }}>em&nbsp;</span>
-          <span style={{ position: "absolute", left: emW, top: 0 }}>{WORDS.map((_, i) => word(i))}</span>
+        <div style={{ whiteSpace: "nowrap", minHeight: "1.04em" }}>
+          <span style={{ display: "inline-block", ...focusIn(em, { blur: 14, x: -30, y: 0 }) }}>pronto no</span>
         </div>
+        <div style={{ position: "relative", height: "1.1em", whiteSpace: "nowrap" }}>{WORDS.map((_, i) => word(i))}</div>
       </div>
     </AbsoluteFill>
   );
@@ -270,7 +272,7 @@ export function SignatureV2() {
   const tBlur = motionBlur(dp * (W + GAP + S / 2), 0.3, 16);
   const tag = progress(f, 604, 622, ease.out);
   const black = progress(f, 638, 659, ease.inOut);
-  const breathe = 1 + drift(f, 90, 0.006);
+  const breathe = 1 + drift(f, 90, 0.006) * (1 - progress(f, 600, 630, ease.inOut));
 
   return (
     <AbsoluteFill style={{ fontFamily: SANS }}>
@@ -298,12 +300,13 @@ export function SignatureV2() {
           position: "absolute",
           left: seloX - S / 2,
           top: CY - S / 2,
-          transform: `rotate(${mix(-260, 0, seloIn).toFixed(2)}deg) scale(${(mix(0.4, 1, seloIn) * breathe).toFixed(4)})`,
+          transform: `translateY(${mix(220, 0, seloIn).toFixed(2)}px) rotate(${mix(-70, 0, seloIn).toFixed(2)}deg) scale(${(mix(0.7, 1, seloIn) * breathe).toFixed(4)})`,
           opacity: clamp(seloIn * 2.5),
           filter: seloIn < 0.98 ? `blur(${((1 - seloIn) * 16).toFixed(2)}px)` : undefined,
         }}
       >
-        <Selo color="clay" size={S} />
+        {/* vivo enquanto entra; em repouso volta a ser exatamente o vetor oficial */}
+        <LiveSelo size={S} t={f} amp={mix(1, 0, progress(f, 592, 628, ease.inOut))} />
       </div>
       <p
         style={{

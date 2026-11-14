@@ -41,7 +41,7 @@ for (const [a, b] of cues.beat) {
 bell(sec(cues.greeting), 81, 0.05, 1.6, -0.2);
 bell(sec(cues.greetingName), 86, 0.04, 1.4, 0.3);
 whoosh(cues.composerIn - 4, cues.composerIn + 14, 0.07, true);
-const N = Array.from("Crie uma plataforma digital completa para gestão inteligente de projetos.").length;
+const N = Array.from("Crie um site completo para o meu negócio, com WhatsApp e Google.").length;
 let typed = 0;
 for (let f = cues.typing[0]; f <= cues.typing[1]; f++) {
   const c = Math.round(((f - cues.typing[0]) / (cues.typing[1] - cues.typing[0])) * N);

@@ -1,7 +1,7 @@
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { bezier, clamp, ease, mix, progress } from "../../../src/components/intelligence/animations/motion";
-import { Selo } from "../../../src/components/intelligence/brand/selo";
-import { focusOut, motionBlur } from "./fx";
+import { drift, focusOut, motionBlur } from "./fx";
+import { LiveSelo } from "./LiveSelo";
 import { textWidth } from "./measure";
 
 /**
@@ -29,7 +29,8 @@ export function LogoIntro() {
 
   // subida com giro
   const y = seloY(f);
-  const rot = mix(-600, 0, ease.out(clamp(f / 46)));
+  const rot = mix(-190, 0, ease.out(clamp(f / 46))) + drift(f, 70, 5);
+  const live = mix(1.15, 0.7, progress(f, 36, 70, ease.inOut));
   const pop = f < 30 ? mix(0.72, 1.1, ease.out(f / 30)) : mix(1.1, 1, ease.inOut(clamp((f - 30) / 18)));
   const vBlur = motionBlur(seloY(f + 0.5) - seloY(f - 0.5), 0.22, 22);
 
@@ -87,7 +88,7 @@ export function LogoIntro() {
           )}
         </div>
       </div>
-      {/* Selo oficial (vetor sem alteração; o giro é o gesto pedido para a abertura) */}
+      {/* Selo vivo: a borda ondula como os raios do símbolo da referência; o S não muda */}
       <div
         style={{
           position: "absolute",
@@ -95,11 +96,11 @@ export function LogoIntro() {
           top: CY - S / 2 + y,
           width: S,
           height: S,
-          transform: `rotate(${rot.toFixed(2)}deg) scale(${pop.toFixed(4)})`,
+          transform: `rotate(${(rot - 28 * p).toFixed(2)}deg) scale(${(pop * (1 + drift(f, 46, 0.025))).toFixed(4)})`,
           filter: vBlur > 0.1 ? `blur(${vBlur.toFixed(2)}px)` : undefined,
         }}
       >
-        <Selo color="clay" size={S} />
+        <LiveSelo size={S} t={f} amp={live} />
       </div>
     </AbsoluteFill>
   );
