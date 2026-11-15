@@ -14,13 +14,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/briefing" },
 };
 
-/** Entrada do briefing: o que o cliente recebe, escolha do pacote e o caminho até o contrato. */
+/** Entrada do briefing: escolha do pacote, como funciona e o combinado. Curta de propósito: o cliente decide aqui. */
 export default function Briefing() {
   return (
     <>
       <Header />
       <main id="main-content">
-        <section className="pb-16 pt-12 md:pb-24 md:pt-16">
+        <section className="pb-10 pt-10 md:pb-24 md:pt-16">
           <div className="a-container">
             <p className="s-pg-rotulo">Site · Google · WhatsApp</p>
             <h1 className="s-pg-h1 mt-4 max-w-[16em] !text-[clamp(40px,1.8rem+3.8vw,92px)]">{b.titulo}</h1>
@@ -46,17 +46,8 @@ export default function Briefing() {
           </div>
         </section>
 
-        <Fileira id="o-que-voce-ganha" rotulo={b.ganha.rotulo} itens={b.ganha.itens} colunas={3} />
-        <Valores id="o-que-entregamos" titulo={b.entregas.titulo} texto={b.entregas.texto} itens={b.entregas.itens} />
         <Fileira id="como-funciona" rotulo={b.passos.rotulo} itens={b.passos.itens} numerado colunas={3} />
-        <Valores id="combinado" titulo={b.combinado.titulo} itens={b.combinado.itens} />
-
-        <section className="a-container pb-16 md:pb-28">
-          <div className="s-ref-painel grid gap-6 lg:grid-cols-12 lg:gap-x-6">
-            <h2 className="s-ref-rotulo lg:col-span-4">{b.combinado.naoFazemos.rotulo}</h2>
-            <ul className="s-ref-lista lg:col-span-6 lg:col-start-7">{b.combinado.naoFazemos.itens.map((x) => <li key={x}>{x}</li>)}</ul>
-          </div>
-        </section>
+        <Valores id="combinado" titulo={b.combinado.titulo} texto={b.combinado.texto} itens={b.combinado.itens} />
       </main>
       <FechamentoEscuro titulo={b.fechamento.titulo} apoio={b.fechamento.apoio} cta={b.fechamento.cta} ctaLink={linkEscolha} />
       <Footer />
