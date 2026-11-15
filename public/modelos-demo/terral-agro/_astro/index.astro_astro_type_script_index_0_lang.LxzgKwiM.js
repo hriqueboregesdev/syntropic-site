@@ -1,0 +1,1 @@
+import{r as e}from"./movimento.Ber3DqWY.js";e();

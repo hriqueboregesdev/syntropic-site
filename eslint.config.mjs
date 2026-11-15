@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Modelos gerados em outros repositórios (código já compilado e minificado).
+    "public/modelos-demo/**/_astro/**",
   ]),
 ]);
 

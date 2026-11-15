@@ -1,0 +1,1 @@
+import{n as e,o as t}from"./movimento.BVBLgJ3l.js";var n=document.querySelector(`[data-processo]`);n&&!e&&t.to(n.querySelector(`[data-trilho]`),{scaleY:1,ease:`none`,scrollTrigger:{trigger:n,start:`top 70%`,end:`bottom 60%`,scrub:!0}});
