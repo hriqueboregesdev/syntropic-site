@@ -140,6 +140,7 @@ export const comoTrabalhamos = {
  * Modelos = templates em "Acervo Syntropic Studio/Templates" (negócios fictícios). Capturas reais, sem tratamento
  * de cor (REGRAS-FOTO 5: print verdadeiro do trabalho feito). BRIEF-PAGINA-EMPRESA: modelo identificado como fictício.
  * Textos tirados dos READMEs dos modelos; aguardam a aprovação.
+ * Ordem (15/11/2026, pedido do fundador): agro, odonto, hamburgueria, advocacia; os demais em ordem sorteada.
  */
 export interface Modelo { id: string; nome: string; tipo: string; texto: string; computador: string; celular: string; linhas: { label: string; valor: string }[]; /** página do modelo já construída e servida pelo site */ demo?: string }
 const MOD = "/syntropic/modelos";
@@ -155,11 +156,32 @@ export const modelos = {
   etiqueta: "Template de marca fictícia",
   heros: [
     {
+      /* construído pela Syntropic (repositório syntropic-templates); agropecuária, endereço e telefone fictícios; vídeo e fotos do Pexels */
+      id: "terral-agro", nome: "Terral Agropecuária", tipo: "Agropecuária e casa de ração",
+      texto: "Vídeo aéreo da lavoura na abertura e um mapa da região em que o cliente toca na cidade e vê a rota, os dias de entrega e o pedido pronto no WhatsApp.",
+      computador: `${MOD}/terral-agro-capa.jpg`, celular: `${MOD}/terral-agro-celular.jpg`,
+      linhas: [], demo: "/modelos-demo/terral-agro/",
+    },
+    {
+      /* construído pela Syntropic (repositório syntropic-templates); clínica, equipe, números e avaliações fictícios; fotos do Pexels */
+      id: "vertice-odonto", nome: "Vértice Odontologia", tipo: "Clínica odontológica",
+      texto: "Tratamentos em círculo, antes e depois arrastável junto das avaliações, mapa animado das cidades atendidas e agenda que já abre o WhatsApp.",
+      computador: `${MOD}/vertice-odonto-capa.jpg`, celular: `${MOD}/vertice-odonto-celular.jpg`,
+      linhas: [], demo: "/modelos-demo/vertice-odonto/",
+    },
+    {
       /* pacote "caixa-quente-hero-para-claude.zip": só a hero, assets do próprio pacote */
       id: "caixa-quente", nome: "Caixa Quente Smash", tipo: "Hamburgueria e delivery",
       texto: "Céu aberto, tipografia condensada em azul e o smash no centro, com pedido em destaque e versão própria para o celular.",
       computador: `${MOD}/caixa-quente-capa.jpg`, celular: `${MOD}/caixa-quente-celular.jpg`,
       linhas: [], demo: "/modelos-demo/caixa-quente/",
+    },
+    {
+      /* construído pela Syntropic (repositório syntropic-templates); escritório, equipe e inscrições fictícios; fotos do Pexels; publicidade conforme o Provimento 205/2021 da OAB */
+      id: "arantes-leme", nome: "Arantes Leme Advocacia", tipo: "Escritório de advocacia",
+      texto: "Têmis acendendo no escuro, áreas de atuação em sanfona, atendimento digital num celular que muda de tela com a rolagem e dúvidas com a base legal de cada resposta.",
+      computador: `${MOD}/arantes-leme-capa.jpg`, celular: `${MOD}/arantes-leme-celular.jpg`,
+      linhas: [], demo: "/modelos-demo/arantes-leme/",
     },
     {
       /* construído pela Syntropic a partir do prompt "Curved VHS Archive"; diretor e filmes fictícios */
@@ -169,18 +191,18 @@ export const modelos = {
       linhas: [], demo: "/modelos-demo/acervo-vhs/",
     },
     {
-      /* pacote "Maison Vell", traduzido e rebatizado; marca, peças e preços fictícios; modelos geradas por imagem */
-      id: "casa-vell", nome: "Casa Vell", tipo: "Moda e lookbook",
-      texto: "Passarela em profundidade: seis looks em fila e, a cada arraste, o próximo vem para a frente com as duas peças do look ao lado.",
-      computador: `${MOD}/casa-vell-capa.jpg`, celular: `${MOD}/casa-vell-celular.jpg`,
-      linhas: [], demo: "/modelos-demo/casa-vell/",
-    },
-    {
       /* Ateliê e coleções fictícios; mídias originais do briefing Foldwild Studio. */
       id: "vira-folha", nome: "Ateliê Vira Folha", tipo: "Ateliê de arte em papel",
       texto: "Um pequeno mundo de esculturas em papel. Cinco coleções entre cores suaves, filme de abertura e transições que transformam a vitrine em cada peça.",
       computador: `${MOD}/vira-folha-capa.jpg`, celular: `${MOD}/vira-folha-celular.jpg`,
       linhas: [], demo: "/modelos-demo/vira-folha/",
+    },
+    {
+      /* pacote "Maison Vell", traduzido e rebatizado; marca, peças e preços fictícios; modelos geradas por imagem */
+      id: "casa-vell", nome: "Casa Vell", tipo: "Moda e lookbook",
+      texto: "Passarela em profundidade: seis looks em fila e, a cada arraste, o próximo vem para a frente com as duas peças do look ao lado.",
+      computador: `${MOD}/casa-vell-capa.jpg`, celular: `${MOD}/casa-vell-celular.jpg`,
+      linhas: [], demo: "/modelos-demo/casa-vell/",
     },
   ] as Modelo[],
   breve: { titulo: "Mais templates a caminho.", texto: "Estamos preparando novas aberturas. Quer ver uma pensada para o seu ramo?", cta: "Pedir um template" },

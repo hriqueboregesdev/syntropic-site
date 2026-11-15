@@ -1,0 +1,1 @@
+import{n as e,o as t}from"./movimento.BVBLgJ3l.js";var n=document.querySelector(`[data-marca] span`);n&&!e&&t.fromTo(n,{yPercent:70},{yPercent:0,ease:`none`,scrollTrigger:{trigger:n.parentElement,start:`top bottom`,end:`bottom bottom`,scrub:!0}});

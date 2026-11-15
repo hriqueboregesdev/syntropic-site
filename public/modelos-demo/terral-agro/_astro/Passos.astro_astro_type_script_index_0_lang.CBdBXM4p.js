@@ -1,0 +1,1 @@
+import{a as e,n as t}from"./movimento.Ber3DqWY.js";var n=document.querySelector(`[data-passos]`);if(n&&!t){let t=matchMedia(`(min-width: 900px)`).matches;e.to(n.querySelector(`[data-trilho]`),{[t?`scaleX`:`scaleY`]:1,ease:`none`,scrollTrigger:{trigger:n,start:`top 75%`,end:`bottom 65%`,scrub:!0}})}

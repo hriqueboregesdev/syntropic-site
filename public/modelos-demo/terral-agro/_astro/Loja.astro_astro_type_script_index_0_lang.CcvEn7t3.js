@@ -1,0 +1,1 @@
+import{a as e,n as t}from"./movimento.Ber3DqWY.js";t||document.querySelectorAll(`.loja [data-conta]`).forEach(t=>{let n=Number(t.dataset.conta),r={v:n>1e3?n-30:0};t.textContent=String(Math.round(r.v)),e.to(r,{v:n,duration:1.6,ease:`power3.out`,scrollTrigger:{trigger:t,start:`top 90%`,once:!0},onUpdate:()=>t.textContent=String(Math.round(r.v))})});
