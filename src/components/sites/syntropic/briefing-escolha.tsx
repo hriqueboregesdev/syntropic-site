@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CONFIG, moeda } from "@/lib/briefing/core.js";
 
 type Pacote = "essencial" | "completo" | "";
@@ -58,10 +58,27 @@ export function EscolhaPacote({ validade }: { validade: string }) {
   /** Preço mostrado: o de lançamento só no Essencial e só quando o link traz a condição. */
   const precoDe = (id: Pacote, tabela: number) => (lancamento && id === CONFIG.lancamento.pacote ? CONFIG.lancamento.valor : tabela);
   const p = PACOTES.find((x) => x.id === pacote);
+
+  // Barra fixa no celular: aparece enquanto a escolha está na tela e o botão principal ainda não.
+  const caixa = useRef<HTMLDivElement>(null);
+  const botao = useRef<HTMLAnchorElement>(null);
+  const [barra, setBarra] = useState(false);
+  useEffect(() => {
+    const c = caixa.current, b = botao.current;
+    if (!c || !b || !("IntersectionObserver" in window)) return;
+    const vis = { c: false, b: false };
+    const atualiza = () => setBarra(vis.c && !vis.b);
+    // a escolha conta como "na tela" só quando passa da metade de baixo: na abertura, o botão do topo já basta
+    const ioC = new IntersectionObserver(([x]) => { vis.c = x.isIntersecting; atualiza(); }, { rootMargin: "0px 0px -50% 0px" });
+    const ioB = new IntersectionObserver(([x]) => { vis.b = x.isIntersecting; atualiza(); });
+    ioC.observe(c); ioB.observe(b);
+    return () => { ioC.disconnect(); ioB.disconnect(); };
+  }, []);
+  const rotuloBotao = retomar ? "Continuar o briefing" : "Começar o briefing";
   const metade = p ? precoDe(p.id, p.valor) / 2 : 0;
 
   return (
-    <div className="b-escolha">
+    <div className="b-escolha" ref={caixa}>
       <fieldset>
         <legend className="sr-only">Pacote</legend>
         <div className="grid gap-4 md:grid-cols-2">
@@ -113,12 +130,17 @@ export function EscolhaPacote({ validade }: { validade: string }) {
       )}
 
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" aria-live="polite">
-        <Link href={href} className="s-botao">{retomar ? "Continuar o briefing" : "Começar o briefing"}</Link>
+        <Link href={href} ref={botao} className="s-botao">{rotuloBotao}</Link>
         <p className="s-pg-texto">
           {p ? <><strong className="font-semibold text-[var(--s-dark)]">{p.nome}, {valor(precoDe(p.id, p.valor))}</strong>{pagamento === "vista" ? " à vista" : " em duas vezes"}{mensal ? `, com assistência de ${valor(CONFIG.mensalidadePadrao)} por mês` : ""}. O contrato sai com esses valores no fim do briefing.</> : "Você responde só o briefing. O contrato vem depois da conversa."}
         </p>
       </div>
       <p className="s-legenda-ed !max-w-none">{validade}</p>
+
+      <div className="b-barra" data-visivel={barra || undefined} aria-hidden={!barra} inert={!barra}>
+        <p className="b-barra-txt">{p ? <><strong>{p.nome}</strong> {valor(precoDe(p.id, p.valor))}</> : <strong>Só o briefing</strong>}</p>
+        <Link href={href} className="s-botao">{rotuloBotao}</Link>
+      </div>
     </div>
   );
 }

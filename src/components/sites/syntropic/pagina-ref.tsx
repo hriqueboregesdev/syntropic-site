@@ -21,7 +21,7 @@ export function Fileira({ id, rotulo, itens, numerado, colunas = 4 }: { id?: str
           <li key={it.titulo} id={it.id} className="scroll-mt-28 border-t border-[var(--color-gray-250)] pt-4">
             {numerado && <span className="s-dado mb-3 block" aria-hidden>{String(i + 1).padStart(2, "0")}</span>}
             <h3 className="s-pg-h3 !text-[17px]">{it.href ? <a href={it.href} className="s-ref-link" {...(it.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{it.titulo}</a> : it.titulo}</h3>
-            <p className="s-pg-texto mt-2 max-w-[44ch] !text-[15px] [overflow-wrap:anywhere]">{it.texto}</p>
+            <p className="s-pg-texto mt-2 max-w-[44ch] !text-[16px] [overflow-wrap:anywhere]">{it.texto}</p>
           </li>
         ))}
       </Lista>
