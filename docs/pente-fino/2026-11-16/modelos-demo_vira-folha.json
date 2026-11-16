@@ -1,0 +1,269 @@
+{
+  "url": "https://syntropicstudio.com.br/modelos-demo/vira-folha/",
+  "data": "2026-11-16T21:59:59.052Z",
+  "meta": {
+    "titulo": "Ateliê Vira Folha · Natureza em papel",
+    "canonical": null,
+    "ogImagem": null,
+    "robots": "noindex, follow",
+    "whatsapp": []
+  },
+  "range": [
+    "hf_20261111_224117_b319aa12-0927-4642-99b2-12727753649b.mp4: 206 ok"
+  ],
+  "video": {
+    "reduzir movimento": "NÃO toca",
+    "pouca energia (autoplay bloqueado)": "NÃO toca nem depois do 1º toque"
+  },
+  "bloqueios": [
+    "sem og:image: o link chega sem foto no WhatsApp/Instagram",
+    "vídeo com reduzir movimento: NÃO toca",
+    "vídeo com pouca energia (autoplay bloqueado): NÃO toca nem depois do 1º toque"
+  ],
+  "avisos": [
+    "falta og:title ou og:description",
+    "sem apple-touch-icon (ícone ao salvar na tela inicial do iPhone)",
+    "[iPhone SE (320)] alvos de toque menores que 32px: a \"Modelo por Syntropic Stud\" 123×12, button \"01Anil\" 22×32, button \"02Coral\" 31×32, button \"03Rubi\" 26×32",
+    "[iPhone 13 (390)] alvos de toque menores que 32px: a \"Modelo por Syntropic Stud\" 123×12, button \"01Anil\" 22×32, button \"02Coral\" 31×32, button \"03Rubi\" 26×32",
+    "[Pixel 7 (412)] alvos de toque menores que 32px: a \"Modelo por Syntropic Stud\" 123×12, button \"01Anil\" 22×32, button \"02Coral\" 31×32, button \"03Rubi\" 26×32",
+    "[iPhone deitado] alvos de toque menores que 32px: a \"O ateliê\" 35×31, button \"Rever filme\" 51×31, a \"Modelo por Syntropic Stud\" 123×12, button \"01Anil\" 73×24, button \"02Coral\" 73×24, button \"03Rubi\" 73×24, button \"04Violeta\" 73×24, button \"05Âmbar\" 73×24",
+    "[iPad Mini (768)] alvos de toque menores que 32px: a \"Modelo por Syntropic Stud\" 123×12, button \"01Anil\" 29×32"
+  ],
+  "aparelhos": [
+    {
+      "aparelho": "iPhone SE (320)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 320,
+        "larguraTela": 320,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "hf_20261111_224117_b319aa12-0927-4642-99b2-12727753649b.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": false,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"Modelo por Syntropic Stud\" 123×12",
+        "button \"01Anil\" 22×32",
+        "button \"02Coral\" 31×32",
+        "button \"03Rubi\" 26×32"
+      ]
+    },
+    {
+      "aparelho": "iPhone 13 (390)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 390,
+        "larguraTela": 390,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "hf_20261111_224117_b319aa12-0927-4642-99b2-12727753649b.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": false,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"Modelo por Syntropic Stud\" 123×12",
+        "button \"01Anil\" 22×32",
+        "button \"02Coral\" 31×32",
+        "button \"03Rubi\" 26×32"
+      ]
+    },
+    {
+      "aparelho": "Pixel 7 (412)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 412,
+        "larguraTela": 412,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "hf_20261111_224117_b319aa12-0927-4642-99b2-12727753649b.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": false,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"Modelo por Syntropic Stud\" 123×12",
+        "button \"01Anil\" 22×32",
+        "button \"02Coral\" 31×32",
+        "button \"03Rubi\" 26×32"
+      ]
+    },
+    {
+      "aparelho": "iPhone deitado",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 750,
+        "larguraTela": 750,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "hf_20261111_224117_b319aa12-0927-4642-99b2-12727753649b.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": false,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"O ateliê\" 35×31",
+        "button \"Rever filme\" 51×31",
+        "a \"Modelo por Syntropic Stud\" 123×12",
+        "button \"01Anil\" 73×24",
+        "button \"02Coral\" 73×24",
+        "button \"03Rubi\" 73×24",
+        "button \"04Violeta\" 73×24",
+        "button \"05Âmbar\" 73×24"
+      ]
+    },
+    {
+      "aparelho": "iPad Mini (768)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 768,
+        "larguraTela": 768,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "hf_20261111_224117_b319aa12-0927-4642-99b2-12727753649b.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": false,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"Modelo por Syntropic Stud\" 123×12",
+        "button \"01Anil\" 29×32"
+      ]
+    },
+    {
+      "aparelho": "Desktop 1366",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 1366,
+        "larguraTela": 1366,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "hf_20261111_224117_b319aa12-0927-4642-99b2-12727753649b.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": false,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": []
+    },
+    {
+      "aparelho": "Desktop 1920",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 1920,
+        "larguraTela": 1920,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "hf_20261111_224117_b319aa12-0927-4642-99b2-12727753649b.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": false,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": []
+    }
+  ]
+}

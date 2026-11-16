@@ -1,0 +1,90 @@
+{
+  "url": "https://syntropicstudio.com.br/contato",
+  "data": "2026-11-16T22:04:07.071Z",
+  "meta": {
+    "titulo": "Syntropic Studio",
+    "canonical": "https://syntropicstudio.com.br/contato",
+    "ogImagem": "https://syntropicstudio.com.br/opengraph-image.png?opengraph-image.3cgv_l48wb_k0.png",
+    "robots": null,
+    "whatsapp": [
+      "5535984038390"
+    ]
+  },
+  "range": [],
+  "video": null,
+  "bloqueios": [],
+  "avisos": [
+    "sem theme-color (cor da barra do navegador no celular)",
+    "aria-controls sem alvo: nav-panel-servicos, nav-panel-como-trabalhamos, nav-panel-contato",
+    "[iPhone 13 (390)] alvos de toque menores que 32px: a \"SYNTROPIC\" 120×24",
+    "[Pixel 7 (412)] alvos de toque menores que 32px: a \"SYNTROPIC\" 120×25"
+  ],
+  "aparelhos": [
+    {
+      "aparelho": "iPhone 13 (390)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 390,
+        "larguraTela": 390,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"SYNTROPIC\" 120×24"
+      ]
+    },
+    {
+      "aparelho": "Pixel 7 (412)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 412,
+        "larguraTela": 412,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"SYNTROPIC\" 120×25"
+      ]
+    },
+    {
+      "aparelho": "Desktop 1366",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 1351,
+        "larguraTela": 1366,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0.014,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0.014,
+      "cabecalhoCobre": []
+    }
+  ]
+}
