@@ -2,6 +2,7 @@
 // /api/briefing/* é a API do briefing e do contrato (worker/briefing.js).
 import { briefingApi } from "./briefing.js";
 import { politicaDeConteudo } from "./csp.mjs";
+import { comRange } from "./range.mjs";
 
 // Contato de segurança (RFC 9116). A data de validade precisa ser renovada uma vez por ano.
 const SECURITY_TXT = `Contact: mailto:contato@syntropicstudio.com.br
@@ -29,10 +30,11 @@ const worker = {
       return briefingApi(request, env, ctx);
     }
     if (caminho === "/.well-known/security.txt") return new Response(SECURITY_TXT, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff" } });
-    const res = await env.ASSETS.fetch(request);
+    // Vídeos respondem a Range (206): sem isso o Safari do iPhone não toca o vídeo dos modelos.
+    const res = await comRange(request, await env.ASSETS.fetch(request), caminho);
     const h = new Headers(res.headers);
     if (res.ok && (caminho.startsWith("/_next/static/") || caminho.startsWith("/fonts/"))) h.set("Cache-Control", "public, max-age=31536000, immutable");
-    else if (res.ok && (caminho.startsWith("/syntropic/") || caminho.startsWith("/modelos-demo/") && /\.(webp|jpe?g|png|woff2)$/.test(caminho))) h.set("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400");
+    else if (res.ok && (caminho.startsWith("/syntropic/") || caminho.startsWith("/modelos-demo/") && /\.(webp|jpe?g|png|woff2|mp4)$/.test(caminho))) h.set("Cache-Control", "public, max-age=2592000, stale-while-revalidate=86400");
     h.set("Strict-Transport-Security", "max-age=31536000");
     h.set("X-Content-Type-Options", "nosniff");
     h.set("Referrer-Policy", "strict-origin-when-cross-origin");
