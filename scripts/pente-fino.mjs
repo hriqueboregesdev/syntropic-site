@@ -79,7 +79,17 @@ async function auditarAparelho(b, url, nome, opc, pasta) {
   // (efeitos que somem de propósito ao rolar para longe, como o texto da abertura, não contam)
   r.invisiveis = await p.evaluate(async () => {
     const op = (e) => { let o = 1; for (let s = e; s && s.nodeType === 1; s = s.parentElement) { const cs = getComputedStyle(s); if (cs.display === "none" || cs.visibility === "hidden") return -1; o *= +cs.opacity; } return o; };
-    const invisivel = (e) => { const cs = getComputedStyle(e); const o = op(e); return (o >= 0 && o < 0.05) || (cs.clipPath && /inset\((100|9\d)%/.test(cs.clipPath)); };
+    // aba ou slide inativo: o ancestral escondido tem um irmão do mesmo tipo visível (escondido de propósito)
+    const abaInativa = (e) => {
+      for (let s = e; s && s !== document.body; s = s.parentElement) {
+        if (+getComputedStyle(s).opacity >= 0.05) continue;
+        const c1 = (x) => (x.getAttribute("class") || "").trim().split(/\s+/)[0];
+        const irmaos = [...(s.parentElement?.children || [])].filter((x) => x !== s && x.tagName === s.tagName && c1(x) === c1(s));
+        if (irmaos.some((x) => +getComputedStyle(x).opacity > 0.5)) return true;
+      }
+      return false;
+    };
+    const invisivel = (e) => { const cs = getComputedStyle(e); const o = op(e); return ((o >= 0 && o < 0.05) || (cs.clipPath && /inset\((100|9\d)%/.test(cs.clipPath))) && !abaInativa(e); };
     const suspeitos = [...document.querySelectorAll("h1,h2,h3,p,li,a,button,img,figure,dd,dt")].filter((e) => {
       if (e.closest("[hidden],[aria-hidden=true],dialog:not([open]),.sr-only,[inert]")) return false;
       const q = e.getBoundingClientRect(); if (!q.width || !q.height) return false;
@@ -88,8 +98,14 @@ async function auditarAparelho(b, url, nome, opc, pasta) {
     });
     const out = [];
     for (const e of suspeitos.slice(0, 25)) {
-      e.scrollIntoView({ block: "center", behavior: "instant" }); await new Promise((r) => setTimeout(r, 900));
-      if (invisivel(e)) out.push(`${e.tagName.toLowerCase()} "${(e.textContent || e.getAttribute("alt") || "").trim().slice(0, 40)}"`);
+      // posição de layout (sem transform): efeitos de rolagem deslocam o elemento e enganariam o scrollIntoView
+      // confere em mais de uma posição (sticky/pin também enganam o offsetTop); só conta se ficar invisível em todas
+      let y = 0; for (let s = e; s; s = s.offsetParent) y += s.offsetTop;
+      const r0 = e.getBoundingClientRect().top + scrollY;
+      const posicoes = [...new Set([y, r0].flatMap((v) => [Math.max(0, v - innerHeight / 2), Math.max(0, v - innerHeight * 0.2)]).concat(0))];
+      let visto = false;
+      for (const pos of posicoes) { scrollTo(0, pos); await new Promise((r) => setTimeout(r, pos === 0 ? 2500 : 1000)); if (!invisivel(e)) { visto = true; break; } }
+      if (!visto) out.push(`${e.tagName.toLowerCase()} "${(e.textContent || e.getAttribute("alt") || "").trim().slice(0, 40)}"`);
     }
     return [...new Set(out)].slice(0, 10);
   });
@@ -97,7 +113,9 @@ async function auditarAparelho(b, url, nome, opc, pasta) {
   r.clsTotal = await p.evaluate(() => +window.__cls.toFixed(3));
   // cabeçalho fixo cobrindo o título ao navegar por âncora
   r.cabecalhoCobre = await p.evaluate(async () => {
-    const ids = [...new Set([...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href").slice(1)).filter((x) => x && document.getElementById(x)))];
+    // links de seção; fica de fora o "Pular para o conteúdo", que aponta para a página inteira (<main> com o h1)
+    const ids = [...new Set([...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href").slice(1))
+      .filter((x) => { const el = x && document.getElementById(x); return el && el.tagName !== "MAIN" && !el.querySelector("h1") && el.tagName !== "BODY"; }))];
     const fixos = () => [...document.querySelectorAll("body *")].filter((e) => { const cs = getComputedStyle(e); if (!/fixed|sticky/.test(cs.position)) return false; const q = e.getBoundingClientRect(); return q.top < 40 && q.height > 30 && q.height < 220 && q.width > innerWidth * 0.5 && +cs.opacity > 0.1 && cs.visibility !== "hidden"; });
     const ruins = [];
     for (const id of ids.slice(0, 15)) {
@@ -111,7 +129,8 @@ async function auditarAparelho(b, url, nome, opc, pasta) {
   });
   // alvos de toque pequenos (celular)
   if (opc.isMobile) r.toquePequeno = await p.evaluate(() => [...document.querySelectorAll("a[href],button,[role=button],summary,input,select")].filter((e) => {
-    const q = e.getBoundingClientRect(); if (!q.width || !q.height || e.closest("[hidden],[aria-hidden=true]")) return false;
+    const q = e.getBoundingClientRect(); if (q.width <= 2 || q.height <= 2 || e.closest("[hidden],[aria-hidden=true]")) return false; // 1×1: escondido de propósito (sr-only, input personalizado)
+    if (e.matches("input") && e.labels?.length && [...e.labels].some((l) => { const lq = l.getBoundingClientRect(); return lq.width >= 32 && lq.height >= 32; })) return false; // o rótulo é a área de toque
     const cs = getComputedStyle(e); if (cs.visibility === "hidden" || +cs.opacity < 0.1) return false;
     const inline = cs.display === "inline" && e.closest("p,li,figcaption,dd");
     return !inline && (q.width < 32 || q.height < 32);
@@ -153,7 +172,8 @@ async function auditarHtml(b, url) {
       ogUrl: m('meta[property="og:url"]'), ogImagem: m('meta[property="og:image"]'), appleIcon: m('link[rel="apple-touch-icon"]'), favicon: m('link[rel~="icon"]'),
       themeColor: m('meta[name="theme-color"]'), robots: m('meta[name="robots"]'),
       urlsNoLd: [...ld.matchAll(/https?:\/\/[^"\s]+/g)].map((x) => x[0]),
-      ancorasQuebradas: [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href").slice(1)).filter((x) => x && !ids.has(x)),
+      // "#/rota" é rota de página única (hash router), não âncora
+      ancorasQuebradas: [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href").slice(1)).filter((x) => x && !x.startsWith("/") && !ids.has(x)),
       ariaQuebrado: [...document.querySelectorAll("[aria-controls]")].map((e) => e.getAttribute("aria-controls")).filter((x) => !ids.has(x)),
       idsDuplicados: [...ids].filter((i) => document.querySelectorAll("#" + CSS.escape(i)).length > 1),
       links: [...document.querySelectorAll("a[href]")].map((a) => ({ href: a.getAttribute("href"), blank: a.target === "_blank", rel: a.rel, texto: a.textContent.trim().slice(0, 30) })),
