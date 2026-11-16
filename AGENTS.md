@@ -13,7 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Nenhum site, página ou modelo de `/modelos-demo/` vai a cliente, ao ar ou para aprovação sem o processo de **[docs/PENTE-FINO.md](docs/PENTE-FINO.md)**:
 `node scripts/pente-fino.mjs <url> --saida docs/pente-fino/AAAA-MM-DD`, zerar os bloqueios, fazer a lista manual e registrar o relatório no GitHub.
 Corrigir não é mudar: num pedido de correção, texto, layout e dados de modelo ficam como estão. Prévia que o Henrique abra no celular antes de publicar; publicar só com o ok dele.
-Últimos relatórios: `docs/pente-fino/` (o mais recente lista o que falta corrigir em cada modelo).
+Último relatório: [docs/pente-fino/2026-11-16/README.md](docs/pente-fino/2026-11-16/README.md) (o que falta corrigir em cada modelo e no site).
 
 # Website Reverse-Engineer Template
 

@@ -1,0 +1,169 @@
+{
+  "url": "https://syntropicstudio.com.br/modelos-demo/casa-vell/",
+  "data": "2026-11-16T22:01:08.846Z",
+  "meta": {
+    "titulo": "Casa Vell · Template de moda",
+    "canonical": null,
+    "ogImagem": null,
+    "robots": "noindex, follow",
+    "whatsapp": []
+  },
+  "range": [],
+  "video": null,
+  "bloqueios": [
+    "sem og:image: o link chega sem foto no WhatsApp/Instagram"
+  ],
+  "avisos": [
+    "falta og:title ou og:description",
+    "sem apple-touch-icon (ícone ao salvar na tela inicial do iPhone)",
+    "sem theme-color (cor da barra do navegador no celular)",
+    "17 link(s) vazios (href=\"#\"): Casa Vell, Passarela, A Casa, Lookbook"
+  ],
+  "aparelhos": [
+    {
+      "aparelho": "iPhone SE (320)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 320,
+        "larguraTela": 320,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": []
+    },
+    {
+      "aparelho": "iPhone 13 (390)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 390,
+        "larguraTela": 390,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": []
+    },
+    {
+      "aparelho": "Pixel 7 (412)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 412,
+        "larguraTela": 412,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": []
+    },
+    {
+      "aparelho": "iPhone deitado",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 750,
+        "larguraTela": 750,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": []
+    },
+    {
+      "aparelho": "iPad Mini (768)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 768,
+        "larguraTela": 768,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": []
+    },
+    {
+      "aparelho": "Desktop 1366",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 1366,
+        "larguraTela": 1366,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0.041,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0.041,
+      "cabecalhoCobre": []
+    },
+    {
+      "aparelho": "Desktop 1920",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 1920,
+        "larguraTela": 1920,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0.041,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0.041,
+      "cabecalhoCobre": []
+    }
+  ]
+}

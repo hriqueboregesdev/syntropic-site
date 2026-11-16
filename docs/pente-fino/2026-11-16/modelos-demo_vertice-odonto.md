@@ -1,19 +1,12 @@
 # Pente fino — https://syntropicstudio.com.br/modelos-demo/vertice-odonto/
 
-Data: 2026-11-16 21:29 UTC · aparelhos: iPhone SE (320), iPhone 13 (390), Pixel 7 (412), iPhone deitado, iPad Mini (768), Desktop 1366, Desktop 1920
+Data: 2026-11-16 21:51 UTC · aparelhos: iPhone SE (320), iPhone 13 (390), Pixel 7 (412), iPhone deitado, iPad Mini (768), Desktop 1366, Desktop 1920
 
-## Bloqueios (corrigir antes de mandar) — 11
+## Bloqueios (corrigir antes de mandar) — 4
 - [ ] canonical aponta para outro domínio: https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/
 - [ ] og:url aponta para outro domínio: https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/
 - [ ] dados estruturados (JSON-LD) com domínio de rascunho: https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/#negocio, https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/
 - [ ] sem og:image: o link chega sem foto no WhatsApp/Instagram
-- [ ] [iPhone SE (320)] conteúdo que ficou invisível depois de rolar: img "Depois: sorriso após lentes de porcelana", img "Antes: sorriso antes de lentes de porcel", img "Depois: sorriso após limpeza e remoção d", img "Antes: sorriso antes de limpeza e remoçã"
-- [ ] [iPhone 13 (390)] conteúdo que ficou invisível depois de rolar: img "Depois: sorriso após lentes de porcelana", img "Antes: sorriso antes de lentes de porcel", img "Depois: sorriso após limpeza e remoção d", img "Antes: sorriso antes de limpeza e remoçã"
-- [ ] [Pixel 7 (412)] conteúdo que ficou invisível depois de rolar: img "Depois: sorriso após lentes de porcelana", img "Antes: sorriso antes de lentes de porcel", img "Depois: sorriso após limpeza e remoção d", img "Antes: sorriso antes de limpeza e remoçã"
-- [ ] [iPhone deitado] conteúdo que ficou invisível depois de rolar: img "Depois: sorriso após lentes de porcelana", img "Antes: sorriso antes de lentes de porcel", img "Depois: sorriso após limpeza e remoção d", img "Antes: sorriso antes de limpeza e remoçã"
-- [ ] [iPad Mini (768)] conteúdo que ficou invisível depois de rolar: img "Depois: sorriso após lentes de porcelana", img "Antes: sorriso antes de lentes de porcel", img "Depois: sorriso após limpeza e remoção d", img "Antes: sorriso antes de limpeza e remoçã"
-- [ ] [Desktop 1366] conteúdo que ficou invisível depois de rolar: img "Depois: sorriso após lentes de porcelana", img "Antes: sorriso antes de lentes de porcel", img "Depois: sorriso após limpeza e remoção d", img "Antes: sorriso antes de limpeza e remoçã"
-- [ ] [Desktop 1920] conteúdo que ficou invisível depois de rolar: img "Depois: sorriso após lentes de porcelana", img "Antes: sorriso antes de lentes de porcel", img "Depois: sorriso após limpeza e remoção d", img "Antes: sorriso antes de limpeza e remoçã"
 
 ## Avisos (olhar) — 9
 - [ ] sem apple-touch-icon (ícone ao salvar na tela inicial do iPhone)

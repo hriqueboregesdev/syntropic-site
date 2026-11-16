@@ -1,6 +1,6 @@
 {
   "url": "https://syntropicstudio.com.br/modelos-demo/vertice-odonto/",
-  "data": "2026-11-16T21:29:01.613Z",
+  "data": "2026-11-16T21:51:57.886Z",
   "meta": {
     "titulo": "Vértice Odontologia | Dentista em Passos-MG: implantes, lentes e ortodontia",
     "canonical": "https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/",
@@ -16,14 +16,7 @@
     "canonical aponta para outro domínio: https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/",
     "og:url aponta para outro domínio: https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/",
     "dados estruturados (JSON-LD) com domínio de rascunho: https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/#negocio, https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/",
-    "sem og:image: o link chega sem foto no WhatsApp/Instagram",
-    "[iPhone SE (320)] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
-    "[iPhone 13 (390)] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
-    "[Pixel 7 (412)] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
-    "[iPhone deitado] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
-    "[iPad Mini (768)] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
-    "[Desktop 1366] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
-    "[Desktop 1920] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\""
+    "sem og:image: o link chega sem foto no WhatsApp/Instagram"
   ],
   "avisos": [
     "sem apple-touch-icon (ícone ao salvar na tela inicial do iPhone)",
@@ -62,12 +55,7 @@
           "Atendimento de urgência(abre o"
         ]
       },
-      "invisiveis": [
-        "img \"Depois: sorriso após lentes de porcelana\"",
-        "img \"Antes: sorriso antes de lentes de porcel\"",
-        "img \"Depois: sorriso após limpeza e remoção d\"",
-        "img \"Antes: sorriso antes de limpeza e remoçã\""
-      ],
+      "invisiveis": [],
       "imagensQuebradas": [],
       "clsTotal": 0.005,
       "cabecalhoCobre": [],
@@ -100,12 +88,7 @@
           "Atendimento de urgência(abre o"
         ]
       },
-      "invisiveis": [
-        "img \"Depois: sorriso após lentes de porcelana\"",
-        "img \"Antes: sorriso antes de lentes de porcel\"",
-        "img \"Depois: sorriso após limpeza e remoção d\"",
-        "img \"Antes: sorriso antes de limpeza e remoçã\""
-      ],
+      "invisiveis": [],
       "imagensQuebradas": [],
       "clsTotal": 0.004,
       "cabecalhoCobre": [],
@@ -135,12 +118,7 @@
         "h1Visivel": true,
         "botoesAbaixoDaDobra": []
       },
-      "invisiveis": [
-        "img \"Depois: sorriso após lentes de porcelana\"",
-        "img \"Antes: sorriso antes de lentes de porcel\"",
-        "img \"Depois: sorriso após limpeza e remoção d\"",
-        "img \"Antes: sorriso antes de limpeza e remoçã\""
-      ],
+      "invisiveis": [],
       "imagensQuebradas": [],
       "clsTotal": 0.004,
       "cabecalhoCobre": [],
@@ -173,12 +151,7 @@
           "Atendimento de urgência(abre o"
         ]
       },
-      "invisiveis": [
-        "img \"Depois: sorriso após lentes de porcelana\"",
-        "img \"Antes: sorriso antes de lentes de porcel\"",
-        "img \"Depois: sorriso após limpeza e remoção d\"",
-        "img \"Antes: sorriso antes de limpeza e remoçã\""
-      ],
+      "invisiveis": [],
       "imagensQuebradas": [],
       "clsTotal": 0.002,
       "cabecalhoCobre": [],
@@ -208,12 +181,7 @@
         "h1Visivel": true,
         "botoesAbaixoDaDobra": []
       },
-      "invisiveis": [
-        "img \"Depois: sorriso após lentes de porcelana\"",
-        "img \"Antes: sorriso antes de lentes de porcel\"",
-        "img \"Depois: sorriso após limpeza e remoção d\"",
-        "img \"Antes: sorriso antes de limpeza e remoçã\""
-      ],
+      "invisiveis": [],
       "imagensQuebradas": [],
       "clsTotal": 0.005,
       "cabecalhoCobre": [],
@@ -243,12 +211,7 @@
         "h1Visivel": true,
         "botoesAbaixoDaDobra": []
       },
-      "invisiveis": [
-        "img \"Depois: sorriso após lentes de porcelana\"",
-        "img \"Antes: sorriso antes de lentes de porcel\"",
-        "img \"Depois: sorriso após limpeza e remoção d\"",
-        "img \"Antes: sorriso antes de limpeza e remoçã\""
-      ],
+      "invisiveis": [],
       "imagensQuebradas": [],
       "clsTotal": 0.002,
       "cabecalhoCobre": []
@@ -268,12 +231,7 @@
         "h1Visivel": true,
         "botoesAbaixoDaDobra": []
       },
-      "invisiveis": [
-        "img \"Depois: sorriso após lentes de porcelana\"",
-        "img \"Antes: sorriso antes de lentes de porcel\"",
-        "img \"Depois: sorriso após limpeza e remoção d\"",
-        "img \"Antes: sorriso antes de limpeza e remoçã\""
-      ],
+      "invisiveis": [],
       "imagensQuebradas": [],
       "clsTotal": 0.001,
       "cabecalhoCobre": []
