@@ -57,3 +57,7 @@ playwright-report/
 # Capturas do site original (terceiros): só locais
 .dev.vars
 .wrangler/
+
+# Pente fino: capturas ficam locais (o relatório .md/.json vai para o Git)
+docs/pente-fino/**/capturas/
+relatorios/pente-fino/

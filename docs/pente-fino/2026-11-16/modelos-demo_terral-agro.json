@@ -1,0 +1,240 @@
+{
+  "url": "https://syntropicstudio.com.br/modelos-demo/terral-agro/",
+  "data": "2026-11-16T21:26:18.769Z",
+  "meta": {
+    "titulo": "Terral Agropecuária | Rações, sementes e insumos em Passos-MG",
+    "canonical": "https://syntropicstudio.com.br/modelos-demo/terral-agro/",
+    "ogImagem": "https://syntropicstudio.com.br/modelos-demo/terral-agro/_astro/og-terral.m2.jpg",
+    "robots": "noindex, nofollow",
+    "whatsapp": [
+      "5535984038390"
+    ]
+  },
+  "range": [
+    "soja-720.m2.mp4: 206 ok",
+    "soja-720.m2.mp4: 206 ok",
+    "soja-vertical.m2.mp4: 206 ok",
+    "soja-1080.m2.mp4: 206 ok"
+  ],
+  "video": {
+    "reduzir movimento": "toca",
+    "loop": "volta ao início",
+    "pouca energia (autoplay bloqueado)": "toca"
+  },
+  "bloqueios": [],
+  "avisos": [
+    "[iPhone SE (320)] alvos de toque menores que 32px: a \"TerralAgropecuária\" 124×30"
+  ],
+  "aparelhos": [
+    {
+      "aparelho": "iPhone SE (320)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 320,
+        "larguraTela": 320,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "soja-vertical.m2.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": true,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0.008,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"TerralAgropecuária\" 124×30"
+      ]
+    },
+    {
+      "aparelho": "iPhone 13 (390)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 390,
+        "larguraTela": 390,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "soja-vertical.m2.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": true,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": []
+    },
+    {
+      "aparelho": "Pixel 7 (412)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 412,
+        "larguraTela": 412,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "soja-vertical.m2.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": true,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": []
+    },
+    {
+      "aparelho": "iPhone deitado",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 750,
+        "larguraTela": 750,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "soja-720.m2.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": true,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": []
+    },
+    {
+      "aparelho": "iPad Mini (768)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 768,
+        "larguraTela": 768,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "soja-vertical.m2.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": true,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": []
+    },
+    {
+      "aparelho": "Desktop 1366",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 1366,
+        "larguraTela": 1366,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "soja-720.m2.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": true,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": []
+    },
+    {
+      "aparelho": "Desktop 1920",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 1920,
+        "larguraTela": 1920,
+        "elementos": []
+      },
+      "videos": [
+        {
+          "src": "soja-1080.m2.mp4",
+          "tocando": true,
+          "muted": true,
+          "playsinline": true,
+          "loop": true,
+          "controlesNativos": false
+        }
+      ],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": []
+    }
+  ]
+}

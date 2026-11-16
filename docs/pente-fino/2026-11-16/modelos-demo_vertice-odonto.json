@@ -1,0 +1,282 @@
+{
+  "url": "https://syntropicstudio.com.br/modelos-demo/vertice-odonto/",
+  "data": "2026-11-16T21:29:01.613Z",
+  "meta": {
+    "titulo": "Vértice Odontologia | Dentista em Passos-MG: implantes, lentes e ortodontia",
+    "canonical": "https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/",
+    "ogImagem": null,
+    "robots": "noindex, nofollow",
+    "whatsapp": [
+      "5535984038390"
+    ]
+  },
+  "range": [],
+  "video": null,
+  "bloqueios": [
+    "canonical aponta para outro domínio: https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/",
+    "og:url aponta para outro domínio: https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/",
+    "dados estruturados (JSON-LD) com domínio de rascunho: https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/#negocio, https://vertice-odontologia.pages.dev/modelos-demo/vertice-odonto/",
+    "sem og:image: o link chega sem foto no WhatsApp/Instagram",
+    "[iPhone SE (320)] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
+    "[iPhone 13 (390)] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
+    "[Pixel 7 (412)] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
+    "[iPhone deitado] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
+    "[iPad Mini (768)] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
+    "[Desktop 1366] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\"",
+    "[Desktop 1920] conteúdo que ficou invisível depois de rolar: img \"Depois: sorriso após lentes de porcelana\", img \"Antes: sorriso antes de lentes de porcel\", img \"Depois: sorriso após limpeza e remoção d\", img \"Antes: sorriso antes de limpeza e remoçã\""
+  ],
+  "avisos": [
+    "sem apple-touch-icon (ícone ao salvar na tela inicial do iPhone)",
+    "[iPhone SE (320)] elementos passam da tela (escondidos pelo overflow): header.site-header (até 364px), div.container (até 364px), div.bar (até 352px), div.acoes (até 346px), button.menu-btn (até 346px), span.menu-lines (até 327px)",
+    "[iPhone SE (320)] botões da abertura abaixo da dobra: Agendar avaliação(abre o Whats, Atendimento de urgência(abre o",
+    "[iPhone SE (320)] alvos de toque menores que 32px: a \"terça, manhã: livre. Pedi\" 34×30, a \"sexta, manhã: livre. Pedi\" 34×30, a \"sábado, manhã: livre. Ped\" 34×30, a \"segunda, tarde: livre. Pe\" 34×30, a \"quinta, tarde: livre. Ped\" 34×30, a \"terça, noite: livre. Pedi\" 34×30, a \"quarta, noite: livre. Ped\" 34×30, button \"Convencional\" 98×30",
+    "[iPhone 13 (390)] botões da abertura abaixo da dobra: Agendar avaliação(abre o Whats, Atendimento de urgência(abre o",
+    "[iPhone 13 (390)] alvos de toque menores que 32px: a \"terça, manhã: livre. Pedi\" 35×30, a \"sexta, manhã: livre. Pedi\" 35×30, a \"sábado, manhã: livre. Ped\" 35×30, a \"segunda, tarde: livre. Pe\" 35×30, a \"quinta, tarde: livre. Ped\" 35×30, a \"terça, noite: livre. Pedi\" 35×30, a \"quarta, noite: livre. Ped\" 35×30, button \"Convencional\" 98×30",
+    "[Pixel 7 (412)] alvos de toque menores que 32px: a \"terça, manhã: livre. Pedi\" 39×30, a \"sexta, manhã: livre. Pedi\" 39×30, a \"sábado, manhã: livre. Ped\" 39×30, a \"segunda, tarde: livre. Pe\" 39×30, a \"quinta, tarde: livre. Ped\" 39×30, a \"terça, noite: livre. Pedi\" 39×30, a \"quarta, noite: livre. Ped\" 39×30, button \"Convencional\" 98×30",
+    "[iPhone deitado] alvos de toque menores que 32px: a \"terça, manhã: livre. Pedi\" 95×30, a \"sexta, manhã: livre. Pedi\" 95×30, a \"sábado, manhã: livre. Ped\" 95×30, a \"segunda, tarde: livre. Pe\" 95×30, a \"quinta, tarde: livre. Ped\" 95×30, a \"terça, noite: livre. Pedi\" 95×30, a \"quarta, noite: livre. Ped\" 95×30, button \"Convencional\" 98×30",
+    "[iPad Mini (768)] alvos de toque menores que 32px: a \"terça, manhã: livre. Pedi\" 90×30, a \"sexta, manhã: livre. Pedi\" 90×30, a \"sábado, manhã: livre. Ped\" 90×30, a \"segunda, tarde: livre. Pe\" 90×30, a \"quinta, tarde: livre. Ped\" 90×30, a \"terça, noite: livre. Pedi\" 90×30, a \"quarta, noite: livre. Ped\" 90×30, button \"Convencional\" 98×30"
+  ],
+  "aparelhos": [
+    {
+      "aparelho": "iPhone SE (320)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 364,
+        "larguraTela": 364,
+        "elementos": [
+          "header.site-header (até 364px)",
+          "div.container (até 364px)",
+          "div.bar (até 352px)",
+          "div.acoes (até 346px)",
+          "button.menu-btn (até 346px)",
+          "span.menu-lines (até 327px)"
+        ]
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": [
+          "Agendar avaliação(abre o Whats",
+          "Atendimento de urgência(abre o"
+        ]
+      },
+      "invisiveis": [
+        "img \"Depois: sorriso após lentes de porcelana\"",
+        "img \"Antes: sorriso antes de lentes de porcel\"",
+        "img \"Depois: sorriso após limpeza e remoção d\"",
+        "img \"Antes: sorriso antes de limpeza e remoçã\""
+      ],
+      "imagensQuebradas": [],
+      "clsTotal": 0.005,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"terça, manhã: livre. Pedi\" 34×30",
+        "a \"sexta, manhã: livre. Pedi\" 34×30",
+        "a \"sábado, manhã: livre. Ped\" 34×30",
+        "a \"segunda, tarde: livre. Pe\" 34×30",
+        "a \"quinta, tarde: livre. Ped\" 34×30",
+        "a \"terça, noite: livre. Pedi\" 34×30",
+        "a \"quarta, noite: livre. Ped\" 34×30",
+        "button \"Convencional\" 98×30"
+      ]
+    },
+    {
+      "aparelho": "iPhone 13 (390)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 390,
+        "larguraTela": 390,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": [
+          "Agendar avaliação(abre o Whats",
+          "Atendimento de urgência(abre o"
+        ]
+      },
+      "invisiveis": [
+        "img \"Depois: sorriso após lentes de porcelana\"",
+        "img \"Antes: sorriso antes de lentes de porcel\"",
+        "img \"Depois: sorriso após limpeza e remoção d\"",
+        "img \"Antes: sorriso antes de limpeza e remoçã\""
+      ],
+      "imagensQuebradas": [],
+      "clsTotal": 0.004,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"terça, manhã: livre. Pedi\" 35×30",
+        "a \"sexta, manhã: livre. Pedi\" 35×30",
+        "a \"sábado, manhã: livre. Ped\" 35×30",
+        "a \"segunda, tarde: livre. Pe\" 35×30",
+        "a \"quinta, tarde: livre. Ped\" 35×30",
+        "a \"terça, noite: livre. Pedi\" 35×30",
+        "a \"quarta, noite: livre. Ped\" 35×30",
+        "button \"Convencional\" 98×30"
+      ]
+    },
+    {
+      "aparelho": "Pixel 7 (412)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 412,
+        "larguraTela": 412,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [
+        "img \"Depois: sorriso após lentes de porcelana\"",
+        "img \"Antes: sorriso antes de lentes de porcel\"",
+        "img \"Depois: sorriso após limpeza e remoção d\"",
+        "img \"Antes: sorriso antes de limpeza e remoçã\""
+      ],
+      "imagensQuebradas": [],
+      "clsTotal": 0.004,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"terça, manhã: livre. Pedi\" 39×30",
+        "a \"sexta, manhã: livre. Pedi\" 39×30",
+        "a \"sábado, manhã: livre. Ped\" 39×30",
+        "a \"segunda, tarde: livre. Pe\" 39×30",
+        "a \"quinta, tarde: livre. Ped\" 39×30",
+        "a \"terça, noite: livre. Pedi\" 39×30",
+        "a \"quarta, noite: livre. Ped\" 39×30",
+        "button \"Convencional\" 98×30"
+      ]
+    },
+    {
+      "aparelho": "iPhone deitado",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 750,
+        "larguraTela": 750,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": [
+          "Agendar avaliação(abre o Whats",
+          "Atendimento de urgência(abre o"
+        ]
+      },
+      "invisiveis": [
+        "img \"Depois: sorriso após lentes de porcelana\"",
+        "img \"Antes: sorriso antes de lentes de porcel\"",
+        "img \"Depois: sorriso após limpeza e remoção d\"",
+        "img \"Antes: sorriso antes de limpeza e remoçã\""
+      ],
+      "imagensQuebradas": [],
+      "clsTotal": 0.002,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"terça, manhã: livre. Pedi\" 95×30",
+        "a \"sexta, manhã: livre. Pedi\" 95×30",
+        "a \"sábado, manhã: livre. Ped\" 95×30",
+        "a \"segunda, tarde: livre. Pe\" 95×30",
+        "a \"quinta, tarde: livre. Ped\" 95×30",
+        "a \"terça, noite: livre. Pedi\" 95×30",
+        "a \"quarta, noite: livre. Ped\" 95×30",
+        "button \"Convencional\" 98×30"
+      ]
+    },
+    {
+      "aparelho": "iPad Mini (768)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 768,
+        "larguraTela": 768,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [
+        "img \"Depois: sorriso após lentes de porcelana\"",
+        "img \"Antes: sorriso antes de lentes de porcel\"",
+        "img \"Depois: sorriso após limpeza e remoção d\"",
+        "img \"Antes: sorriso antes de limpeza e remoçã\""
+      ],
+      "imagensQuebradas": [],
+      "clsTotal": 0.005,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"terça, manhã: livre. Pedi\" 90×30",
+        "a \"sexta, manhã: livre. Pedi\" 90×30",
+        "a \"sábado, manhã: livre. Ped\" 90×30",
+        "a \"segunda, tarde: livre. Pe\" 90×30",
+        "a \"quinta, tarde: livre. Ped\" 90×30",
+        "a \"terça, noite: livre. Pedi\" 90×30",
+        "a \"quarta, noite: livre. Ped\" 90×30",
+        "button \"Convencional\" 98×30"
+      ]
+    },
+    {
+      "aparelho": "Desktop 1366",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 1366,
+        "larguraTela": 1366,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [
+        "img \"Depois: sorriso após lentes de porcelana\"",
+        "img \"Antes: sorriso antes de lentes de porcel\"",
+        "img \"Depois: sorriso após limpeza e remoção d\"",
+        "img \"Antes: sorriso antes de limpeza e remoçã\""
+      ],
+      "imagensQuebradas": [],
+      "clsTotal": 0.002,
+      "cabecalhoCobre": []
+    },
+    {
+      "aparelho": "Desktop 1920",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 1920,
+        "larguraTela": 1920,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [
+        "img \"Depois: sorriso após lentes de porcelana\"",
+        "img \"Antes: sorriso antes de lentes de porcel\"",
+        "img \"Depois: sorriso após limpeza e remoção d\"",
+        "img \"Antes: sorriso antes de limpeza e remoçã\""
+      ],
+      "imagensQuebradas": [],
+      "clsTotal": 0.001,
+      "cabecalhoCobre": []
+    }
+  ]
+}
