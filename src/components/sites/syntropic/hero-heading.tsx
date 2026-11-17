@@ -5,7 +5,7 @@ import { hero } from "@/config/links";
 
 const palavras = `${hero.titulo} ${hero.apoio}`.split(" ");
 const totalLetras = palavras.join("").length;
-const CLAY = "#D97757";
+const CLAY = "#5865F2";
 
 /**
  * Abertura institucional: a frase fica presa na tela e cada letra ganha o laranja da marca conforme a rolagem.

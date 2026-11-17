@@ -1,0 +1,140 @@
+/* ───────── Marca v6 (17/11/2026): nova estética sobre a estrutura do site oficial ─────────
+   Só aparência: cores (paleta do app e do site da Discord), fontes (Archivo Expanded + Figtree), logo B-6 e barra do topo.
+   A estrutura, as páginas, os textos e o menu continuam os do site oficial. Carregado depois do globals.css. */
+@font-face { font-family: "Archivo"; src: url("/fonts/v6/archivo-vf.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/fonts/v6/figtree-vf.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  /* paleta v6 */
+  --v6-preto: #000000; --v6-flutuante: #111214; --v6-base: #1E1F22; --v6-sub: #232428; --v6-secao: #2B2D31; --v6-palco: #313338; --v6-elevado: #383A40; --v6-selecao: #404249;
+  --v6-blurple: #5865F2; --v6-blurple-esc: #4752C4; --v6-blurple-cla: #7289DA; --v6-mencao: #C9CDFB;
+  --v6-t1: #F2F3F5; --v6-t2: #B5BAC1; --v6-t3: #949BA4; --v6-t4: #80848E;
+
+  /* escala de cinza do site invertida para o tema escuro (fundo → preto, texto → quase branco) */
+  --color-gray-000: var(--v6-base);
+  --color-gray-050: var(--v6-preto);
+  --color-gray-100: var(--v6-flutuante);
+  --color-gray-150: var(--v6-base);
+  --color-gray-200: var(--v6-secao);
+  --color-gray-250: var(--v6-palco);
+  --color-gray-300: var(--v6-elevado);
+  --color-gray-400: var(--v6-t4);
+  --color-gray-500: var(--v6-t3);
+  --color-gray-600: var(--v6-t2);
+  --color-gray-700: var(--v6-t2);
+  --color-gray-750: #E3E5E8;
+  --color-gray-800: #EBEDEF;
+  --color-gray-850: var(--v6-t1);
+  --color-gray-950: var(--v6-t1);
+  --color-sky-interactive: var(--v6-mencao);
+
+  /* tokens da marca antiga apontando para a v6 */
+  --s-ivory: var(--v6-preto);
+  --s-dark: var(--v6-t1);
+  --s-clay: var(--v6-blurple);
+  --s-clay-700: var(--v6-mencao);
+  --s-soft-gray: var(--v6-secao);
+  --s-gray: var(--v6-t3);
+  --s-texto-2: var(--v6-t2);
+  --s-blue: var(--v6-blurple-cla);
+  --s-olive: var(--v6-blurple-esc);
+
+  /* fontes */
+  --font-syntropic-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-syntropic-mono: "Figtree", system-ui, sans-serif;
+  --s-fonte-texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --s-fonte-titulo: "Archivo", "Figtree", system-ui, sans-serif;
+  --font-syntropic-serif: "Archivo", "Figtree", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+
+html { background: var(--v6-preto); }
+body { background: var(--v6-preto); color: var(--v6-t1); font-family: var(--s-fonte-texto); }
+::selection { background: rgba(88, 101, 242, .45); color: var(--v6-t1); }
+.a-focus:focus-visible, a:focus-visible, button:focus-visible { outline-color: var(--v6-mencao); }
+
+/* títulos: Archivo Expanded 800 em caixa alta, como no site da Discord */
+.a-h1, .a-h2-display, .a-serif, .s-titulo-2, .s-hero, .s-hero-scroll, .s-pg-h1, .s-pg-frase, .s-pg-fecho, .s-pergunta, .s-servico-pergunta, .s-conviccao, .s-numeral, .s-canal-valor {
+  font-family: var(--s-fonte-titulo) !important;
+  font-weight: 800 !important;
+  font-stretch: 125%;
+  font-variation-settings: normal !important;
+  text-transform: uppercase;
+  letter-spacing: -0.02em !important;
+  line-height: 1.02 !important;
+}
+.a-h1 { font-size: calc(22px + 16 * var(--rl)); line-height: 1.06 !important; }
+.a-h2-display, .s-titulo-2 { font-size: clamp(28px, 1.4rem + 2.4vw, 52px) !important; }
+.s-pg-h1 { font-size: clamp(32px, 1.4rem + 3vw, 64px) !important; }
+.s-pg-frase, .s-hero-scroll { font-size: clamp(24px, .9rem + 2.8vw, 56px) !important; }
+.s-pg-fecho, .s-conviccao, .s-pergunta { font-size: clamp(26px, 1rem + 2vw, 48px) !important; }
+.s-servico-pergunta { font-size: clamp(32px, 1.2rem + 3.6vw, 76px) !important; }
+.s-hero { font-size: clamp(30px, 1.2rem + 3.4vw, 72px) !important; }
+/* apoios e itens que usavam a fonte de título num tamanho de leitura voltam para o texto (Figtree) */
+.s-pg-apoio, .s-servico-casos li { font-family: var(--s-fonte-texto) !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.4 !important; font-variation-settings: normal !important; }
+.a-h3, .a-h6, .s-titulo-4 { font-stretch: 100%; }
+.s-etiqueta { color: var(--v6-mencao); font-stretch: 100%; }
+
+/* botões: pílulas Blurple */
+.s-botao { background: var(--v6-blurple); color: #FFFFFF; font-stretch: 100%; transition: background-color .15s, transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s; }
+.s-botao:hover { background: var(--v6-blurple-esc); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(88, 101, 242, .45); }
+.s-botao:focus-visible { outline-color: var(--v6-mencao); }
+.a-pill { background: var(--v6-base); border-color: rgba(255,255,255,.08); color: var(--v6-t1); }
+.a-pill:hover { background: var(--v6-secao); color: var(--v6-t1); }
+button.a-pill:hover, .a-pill[aria-expanded="true"] { background: var(--v6-blurple); border-color: var(--v6-blurple); color: #FFFFFF; }
+button.a-pill.\!size-7:hover { background: var(--v6-secao); border-color: var(--v6-secao); color: var(--v6-t1); }
+.a-chip-open, .a-chip-open:hover { background: var(--v6-blurple); border-color: var(--v6-blurple); color: #FFFFFF; }
+
+/* ───────── barra do topo: pílula de vidro flutuante, igual em todas as páginas ───────── */
+.v6-topo-barra { position: sticky; top: 0; z-index: 40; height: 92px; background: transparent !important; pointer-events: none; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.v6-topo-barra > nav { pointer-events: auto; }
+.v6-topo-barra .a-header-dark { display: none !important; }
+.v6-topo-barra > nav.a-container {
+  position: relative; top: 14px; height: 64px; max-width: min(1240px, calc(100% - 24px)); margin-inline: auto;
+  padding-inline: 14px; border-radius: 999px;
+  background: rgba(17, 18, 20, .62); border: 1px solid rgba(255,255,255,.09);
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+  transition: background-color .3s, box-shadow .3s, height .3s, top .3s;
+}
+.v6-topo-barra[data-rolou] > nav.a-container { top: 10px; height: 58px; background: rgba(17, 18, 20, .86); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 12px 40px rgba(0,0,0,.45); }
+.v6-topo-barra[data-escondido] { transform: translateY(-110%); }
+.v6-topo-barra .a-pill { background: transparent; border-color: transparent; height: 36px; padding-inline: 14px; font-size: 14px; font-weight: 600; }
+.v6-topo-barra .a-pill:hover { background: rgba(255,255,255,.08); border-color: transparent; color: var(--v6-t1); }
+.v6-topo-barra button.a-pill[aria-expanded="true"] { background: var(--v6-blurple); color: #FFFFFF; }
+.v6-topo-barra button.a-pill.\!size-10, .v6-topo-barra button.a-pill.\!size-7 { width: 40px !important; height: 40px !important; background: rgba(255,255,255,.08); }
+@media (max-width: 767px) { .v6-topo-barra { height: 80px; } .v6-topo-barra > nav.a-container { top: 10px; height: 58px; max-width: calc(100% - 20px); padding-inline: 10px 8px; } }
+@media (prefers-reduced-motion: reduce) { .v6-topo-barra, .v6-topo-barra > nav.a-container { transition: none; } }
+
+/* painéis dos menus do topo e menu em tela cheia: superfícies escuras da paleta */
+.s-painel { background: var(--v6-flutuante) !important; border-color: rgba(255,255,255,.08) !important; box-shadow: 0 16px 48px rgba(0,0,0,.5) !important; }
+.s-painel-link:hover { background: var(--v6-secao); }
+
+/* logo B-6 no topo */
+.v6-logo { display: inline-flex; align-items: center; gap: 9px; color: var(--v6-t1); line-height: 1; }
+.v6-logo-selo { width: 30px; height: 30px; color: var(--v6-blurple); flex: none; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.v6-logo:hover .v6-logo-selo, a:hover > * > .v6-logo .v6-logo-selo { transform: rotate(-14deg) scale(1.06); }
+.v6-logo-nome { font: 800 19px/1 "Archivo", var(--s-fonte-texto); font-stretch: 125%; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; max-width: 140px; transition: max-width .35s cubic-bezier(.65,0,.35,1), opacity .2s; }
+.v6-logo.is-mark .v6-logo-nome { max-width: 0; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .v6-logo-nome, .v6-logo-selo { transition: none; } }
+
+/* ───────── blocos escuros do site (rodapé, seção "Sintropia", menu em tela cheia): degradê Blurple, como no site da Discord ───────── */
+.theme-slate {
+  --color-gray-050: #FFFFFF;
+  --color-gray-400: var(--v6-mencao);
+  --color-gray-500: var(--v6-mencao);
+  --color-gray-600: var(--v6-mencao);
+  --color-gray-700: rgba(255, 255, 255, .18);
+  --color-gray-800: rgba(17, 18, 20, .35);
+  --color-gray-950: var(--v6-preto);
+  color-scheme: dark;
+}
+footer.theme-slate { background: linear-gradient(180deg, var(--v6-preto) 0%, var(--v6-flutuante) 18%, var(--v6-blurple-esc) 72%, var(--v6-blurple) 100%) !important; color: var(--v6-mencao) !important; }
+footer.theme-slate h3 { color: #FFFFFF !important; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; font-size: 13px !important; }
+footer.theme-slate .v6-logo-selo { color: #FFFFFF; }
+footer.theme-slate a:hover { color: #FFFFFF; }
+.s-sintropia.theme-slate { background: linear-gradient(180deg, var(--v6-preto) 0%, #23286B 35%, var(--v6-blurple-esc) 100%); }
+.s-rod-link { color: var(--v6-mencao); }
+.s-rod-link:hover { color: #FFFFFF; }
+div.theme-slate.a-menu-in { background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(88, 101, 242, .35), transparent 70%), var(--v6-preto) !important; }

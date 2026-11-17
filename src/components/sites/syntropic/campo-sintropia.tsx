@@ -53,7 +53,7 @@ export function CampoSintropia({ alvo, progresso, cor = "#FAF9F5", colunas = 15,
       const raio = Math.max(1.2, lado / 260) * escala;
       pontos.forEach((pt) => {
         const [x, y] = pos(pt);
-        ctx.fillStyle = pt.clay ? "#D97757" : cor;
+        ctx.fillStyle = pt.clay ? "#5865F2" : cor;
         ctx.beginPath(); ctx.arc(x, y, pt.clay ? raio * 1.7 : raio, 0, Math.PI * 2); ctx.fill();
       });
       const marca = Math.round(atual * 20);

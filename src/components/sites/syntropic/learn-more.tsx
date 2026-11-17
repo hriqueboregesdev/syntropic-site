@@ -17,7 +17,7 @@ export function LearnMore() {
   const go = (i: number) => setSlide(Math.max(0, Math.min(last, i)));
 
   return (
-    <section data-acento="#D97757" className="mt-8 overflow-x-clip bg-[var(--color-gray-050)] pb-12 xl:pb-24">
+    <section data-acento="#5865F2" className="mt-8 overflow-x-clip bg-[var(--color-gray-050)] pb-12 xl:pb-24">
       <div className="a-container">
         <h2 className="a-meta flex items-center border-y border-[var(--color-gray-250)] py-4 font-bold">Como pensamos</h2>
         <ul

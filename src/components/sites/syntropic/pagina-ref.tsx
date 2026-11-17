@@ -171,7 +171,7 @@ function MockPagina() {
   return (
     <div className="s-mock-cel">
       <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-[var(--color-gray-300)]" />
-      <div className="aspect-[16/10] shrink-0 rounded-[6px] bg-[linear-gradient(135deg,#E8C9B4,#D97757)]" />
+      <div className="aspect-[16/10] shrink-0 rounded-[6px] bg-[linear-gradient(135deg,#7289DA,#5865F2)]" />
       <p className="mt-2 a-serif text-[13px] font-medium leading-tight whitespace-nowrap text-[var(--s-dark)]">Padaria Aurora</p>
       <p className="text-[9px] leading-snug text-[var(--color-gray-600)]">Pães de fermentação natural, todo dia desde as 7h.</p>
       <div className="mt-2 grid grid-cols-3 gap-1">
@@ -187,7 +187,7 @@ function MockGoogle() {
   return (
     <div className="s-mock-cartao">
       <div className="grid grid-cols-3 gap-1">
-        <span className="col-span-2 row-span-2 aspect-[4/3] rounded-[4px] bg-[linear-gradient(135deg,#E8C9B4,#D97757)]" />
+        <span className="col-span-2 row-span-2 aspect-[4/3] rounded-[4px] bg-[linear-gradient(135deg,#7289DA,#5865F2)]" />
         <span className="rounded-[4px] bg-[#C9D2B8]" /><span className="rounded-[4px] bg-[#C8D7E6]" />
       </div>
       <p className="mt-3 text-[14px] font-semibold leading-tight text-[var(--s-dark)]">Padaria Aurora</p>

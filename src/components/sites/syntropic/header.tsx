@@ -55,6 +55,8 @@ const readBucket = (): Bucket => (window.matchMedia(mqNav).matches ? "nav" : win
 export function Header({ recolher = true }: { recolher?: boolean } = {}) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [escondido, setEscondido] = useState(false);
+  const ultimoY = useRef(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [faixa, setFaixa] = useState<[number, number] | null>(null);
   const bucket = useSyncExternalStore(subscribeMq, readBucket, () => "nav" as Bucket);
@@ -65,7 +67,10 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
   useEffect(() => {
     // footer escuro passando sob o header: a parte sobreposta fica escura (clip-path), como a camada [data-clip-path-nav] do original
     const onScroll = () => {
-      setScrolled(window.scrollY > 60);
+      const y = window.scrollY;
+      setScrolled(y > 60);
+      /* a barra some ao descer e volta ao subir (v6, 17/11/2026) */
+      if (Math.abs(y - ultimoY.current) > 6) { setEscondido(y > ultimoY.current && y > 240); ultimoY.current = y; }
       /* seção escura passando sob o topo: a parte sobreposta do topo fica escura e o símbolo inverte junto */
       let nova: [number, number] | null = null;
       document.querySelectorAll("[data-escuro]").forEach((el) => {
@@ -130,7 +135,7 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
   );
 
   return (
-    <header ref={ref} className="sticky top-0 z-40 h-[84px] bg-[var(--color-gray-050)]">
+    <header ref={ref} className="v6-topo-barra sticky top-0 z-40 h-[84px]" data-rolou={scrolled || undefined} data-escondido={(escondido && !menuOpen && !openId) || undefined}>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Pular para o conteúdo</a>
       {bar(false)}
       {faixa !== null && (

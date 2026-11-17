@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./v6-tema.css";
 import { ViewTransition } from "react";
 
 export const metadata: Metadata = {
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "./" },
   title: "Syntropic Studio",
-  // Ícone oficial da marca v4 (Selo): SVG para navegadores atuais, ICO (16/32/48/64) para os demais. Arquivos em public/.
+  // Ícone da marca v6 (selo B-6, 17/11/2026): SVG para navegadores atuais, ICO (16/32/48/64) para os demais. Arquivos em public/.
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64", type: "image/x-icon" }, { url: "/favicon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
@@ -33,7 +34,7 @@ const dadosEstruturados = {
   email: "contato@syntropicstudio.com.br",
   sameAs: ["https://instagram.com/syntropicstudio", "https://www.tiktok.com/@syntropic.studio"],
   knowsLanguage: ["pt-BR", "en", "es"],
-  slogan: "Damos ordem ao que é complexo.",
+  slogan: "Ordem que cresce.",
   knowsAbout: ["Criação de sites", "Lojas virtuais", "Sistemas sob medida", "Desenvolvimento de SaaS", "CRM personalizado", "Identidade visual", "Design de produto", "Integração com WhatsApp e pagamentos", "Otimização para buscadores"],
   hasOfferCatalog: { "@type": "OfferCatalog", name: "Serviços", itemListElement: ["Criação de sites e lojas virtuais", "Sistemas e portais sob medida", "SaaS e CRM", "Identidade visual e posicionamento", "Integrações"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, areaServed: "BR" } })) },
 };
@@ -44,7 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="pt-BR"
       className="h-full antialiased"
     >
-      <head><link rel="preload" href="/fonts/syntropic/sora-syntropic-800.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/syntropic/v5-editorial/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/syntropic/v5-editorial/instrument-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
+      <head><link rel="preload" href="/fonts/v6/archivo-vf.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/v6/figtree-vf.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><meta name="theme-color" content="#000000" /></head>
       <body className="min-h-full">
         {/* Sem JavaScript: as entradas ligadas à rolagem ficam desligadas e o conteúdo aparece direto. Com JavaScript nada muda. */}
         <noscript><style>{`.s-peca, .s-palco-texto, .s-revela, main .a-card, .s-pergunta { animation: none !important; }`}</style></noscript>
