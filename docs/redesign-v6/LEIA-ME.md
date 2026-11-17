@@ -13,3 +13,5 @@
 | Badge "Design, Tecnologia & Sistemas Sintrópicos" | Assinatura "Ordem que cresce." |
 
 - Estado: **teste local**. Nada vai ao site no ar sem o processo de pente fino e o ok do Henrique.
+
+**Para continuar o trabalho:** leia [`PASSAGEM-PARA-O-PROXIMO-AGENTE.md`](PASSAGEM-PARA-O-PROXIMO-AGENTE.md) (estado, mapa do código, como mostrar prévias ao Henrique, o que ele não gosta e pendências).

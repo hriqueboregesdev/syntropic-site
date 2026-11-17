@@ -22,6 +22,8 @@ export interface SiteLinkDef {
   desc?: string;
   /** imagem mostrada no painel do menu quando o link está em foco */
   img?: string;
+  /** ícone próprio da marca v6 mostrado no painel do menu */
+  icone?: string;
 }
 
 /** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
@@ -97,29 +99,34 @@ export const linkEmail = link("pg-email", "E-mail", "mailto:contato@syntropicstu
 export const linkInstagram = link("pg-instagram", "Instagram", "https://instagram.com/syntropicstudio");
 export const linkTiktok = link("pg-tiktok", "TikTok", "https://www.tiktok.com/@syntropic.studio");
 
+/* Menu v6 (17/11/2026): serviço único (site + Google), com ícones da marca. Telas dos modelos só na home e em /modelos (pedido do Henrique). */
+const ic = (l: SiteLinkDef, desc: string, icone: string, img?: string): SiteLinkDef => ({ ...l, desc, icone, img });
 const navGroupsRaw: NavGroup[] = [
   {
-    id: "servicos", label: "Serviços", align: "left", side: "left",
-    intro: "Construímos a forma como empresas aparecem, operam e crescem.", imagem: `${TP}/palco-25.webp`,
-    items: [...servicos, ctx(link("sv-modelos", "Modelos", "/modelos"), "Aberturas criadas pelo estúdio."), ctx(link("sv-todos", "Ver todas as frentes", "/servicos"), "O que cada uma entrega.")],
+    id: "servicos", label: "Serviço", align: "left", side: "left",
+    intro: "Site completo e Google configurado, num serviço só.",
+    items: [
+      ic(link("sv-site", "O site", "/servicos#site"), "Páginas, textos e o que vai em cada uma.", "servico"),
+      ic(link("sv-google", "Google", "/servicos#google"), "Perfil da Empresa completo e verificado.", "pino"),
+      ic(link("sv-assistencia", "Assistência mensal", "/servicos#assistencia"), "Opcional, depois da entrega.", "ferramenta"),
+      ic(link("sv-ramos", "Para quem é", "/servicos#ramos"), "Do comércio do bairro à startup.", "sacola"),
+    ],
   },
   {
-    id: "como-trabalhamos", label: "Como trabalhamos", align: "left", side: "left",
-    intro: "Do primeiro diagnóstico ao produto em uso, sem etapa escondida.", imagem: `${TP}/palco-26.webp`,
+    id: "como-trabalhamos", label: "Como funciona", align: "left", side: "left",
+    intro: "Do primeiro contato ao site no ar.",
     items: [
-      ctx(link("ct-processo", "O processo", "/como-trabalhamos"), "Três etapas, cada uma com aprovação."),
-      ctx(link("ct-diagnostico", "Diagnóstico grátis", "/diagnostico"), "Cinco perguntas para saber por onde começar.", `${TP}/palco-27.webp`),
-      ctx(link("ct-perguntas", "Perguntas frequentes", "/como-trabalhamos#perguntas"), "Prazo, valor e atendimento.", `${TP}/palco-30.webp`),
+      ic(link("ct-processo", "O processo", "/como-trabalhamos"), "Diagnóstico, briefing, criação, revisão e publicação.", "como-funciona"),
+      ic(link("ct-perguntas", "Perguntas frequentes", "/como-trabalhamos#perguntas"), "Prazo, valor e atendimento.", "pergunta"),
     ],
   },
   {
     id: "contato", label: "Contato", align: "right", side: "right",
-    intro: "Uma conversa direta, com quem vai cuidar do projeto.", imagem: `${TP}/orquidea-2.webp`,
+    intro: "Fale direto com quem vai cuidar do seu projeto.",
     items: [
-      ctx(link("co-whatsapp", "WhatsApp", WA), WHATSAPP),
-      ctx(link("co-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), "contato@syntropicstudio.com.br"),
-      ctx(link("co-instagram", "Instagram", "https://instagram.com/syntropicstudio"), "@syntropicstudio"),
-      ctx(link("co-contato", "Todos os canais", "/contato"), "Atendimento em todo o Brasil."),
+      ic(link("co-whatsapp", "Conversa direta", WA), "Fale direto com quem faz", "contato"),
+      ic(link("co-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), "contato@syntropicstudio.com.br", "envelope"),
+      ic(link("co-contato", "Todos os canais", "/contato"), "Instagram, TikTok e atendimento.", "sobre"),
     ],
   },
 ];
@@ -135,8 +142,8 @@ export const idiomas = [
 
 /* ───────── home ───────── */
 export const hero = {
-  titulo: "Design e tecnologia com propósito.",
-  apoio: "A Syntropic Studio é uma startup brasileira que constrói o produto inteiro: estratégia, marca, interface e código.",
+  titulo: "Sua empresa, encontrada e escolhida.",
+  apoio: "Criamos sites e organizamos a presença no Google de empresas que querem ser encontradas por quem procura e escolhidas por quem compara.",
 };
 
 export const sintropia = {

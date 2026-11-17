@@ -3,10 +3,13 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SiteLink } from "./site-link";
-import { ChevronDown, External, Menu } from "./icons";
+import { ChevronDown, External } from "./icons";
 import { MenuOverlay } from "./menu-overlay";
+import { IconeV6, type IconeNome } from "./icones-v6";
 import { SyntropicName, type SyntropicNameMode } from "./syntropic-name";
-import { home, navGroups, newsLink, type NavGroup } from "@/config/links";
+import { home, linkContato, navGroups, newsLink, type NavGroup, type SiteLinkDef } from "@/config/links";
+
+const linkModelosNav: SiteLinkDef = { id: "nav-modelos", label: "Modelos", original: "/modelos", local: "/modelos", kind: "interno", status: "implementada" };
 
 function NavMenu({ group, open, onToggle, onClose, onHover, decorative }: { group: NavGroup; open: boolean; onToggle: () => void; onClose: () => void; onHover: (dentro: boolean) => void; decorative?: boolean }) {
   const panelId = `nav-panel-${group.id}`;
@@ -20,21 +23,24 @@ function NavMenu({ group, open, onToggle, onClose, onHover, decorative }: { grou
         <ChevronDown className={`-ml-1 -mr-[3px] size-5 transition-transform duration-150 ${open ? "rotate-180" : ""}`} />
       </button>
       {open && !decorative && (
-        <div id={panelId} className={`s-painel absolute top-[36px] z-50 grid grid-cols-[minmax(0,1fr)_220px] gap-2 rounded-2xl border border-[var(--color-gray-250)] bg-[var(--s-ivory)] p-2 shadow-[0_12px_40px_rgba(20,20,19,0.10)] ${duasColunas ? "w-[760px]" : "w-[600px]"} ${group.align === "right" ? "right-[-8px] origin-top-right" : "left-[-8px]"}`} onPointerLeave={() => setFoco(undefined)}>
+        <div id={panelId} className={`s-painel absolute top-[36px] z-50 grid ${imagem ? "grid-cols-[minmax(0,1fr)_220px]" : "grid-cols-1"} gap-2 rounded-2xl border border-[var(--color-gray-250)] bg-[var(--s-ivory)] p-2 shadow-[0_12px_40px_rgba(20,20,19,0.10)] ${imagem ? (duasColunas ? "w-[760px]" : "w-[600px]") : (duasColunas ? "w-[560px]" : "w-[400px]")} ${group.align === "right" ? "right-[-8px] origin-top-right" : "left-[-8px]"}`} onPointerLeave={() => setFoco(undefined)}>
           <div className="p-2">
             {group.intro && <p className="max-w-[34em] px-3 pb-3 pt-2 text-[20px] font-medium leading-[1.25] [font-family:var(--s-fonte-titulo)] text-[var(--s-dark)]">{group.intro}</p>}
             <ul className={`grid gap-0.5 ${duasColunas ? "grid-cols-2" : ""}`}>
               {group.items.map((item) => (
                 <li key={item.id}>
-                  <SiteLink to={item} onClick={onClose} className="s-painel-link" onPointerEnter={() => setFoco(item.img)} onFocus={() => setFoco(item.img)}>
+                  <SiteLink to={item} onClick={onClose} className="s-painel-link v6-painel-link" onPointerEnter={() => setFoco(item.img)} onFocus={() => setFoco(item.img)}>
+                    {item.icone && <span className="v6-painel-icone"><IconeV6 nome={item.icone as IconeNome} className="v6-painel-icone-svg" /></span>}
+                    <span className="min-w-0">
                     <span className="flex items-center gap-1.5 text-[15px] font-semibold leading-5 text-[var(--s-dark)]">{item.label}{item.kind === "externo" && <External />}</span>
                     {item.desc && <span className="mt-0.5 block text-[13px] leading-[18px] text-[var(--s-texto-2)]">{item.desc}</span>}
+                    </span>
                   </SiteLink>
                 </li>
               ))}
             </ul>
           </div>
-          {imagem && <div className="relative min-h-[240px] overflow-hidden rounded-xl bg-[var(--s-soft-gray)]"><Image key={imagem} src={imagem} alt="" fill sizes="220px" className="s-peca-troca object-cover" /></div>}
+          {imagem && <div className="relative min-h-[240px] overflow-hidden rounded-xl bg-[var(--s-soft-gray)]"><Image key={imagem} src={imagem} alt="" fill sizes="220px" className="s-peca-troca object-cover object-top" /></div>}
         </div>
       )}
     </div>
@@ -70,7 +76,8 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
       const y = window.scrollY;
       setScrolled(y > 60);
       /* a barra some ao descer e volta ao subir (v6, 17/11/2026) */
-      if (Math.abs(y - ultimoY.current) > 6) { setEscondido(y > ultimoY.current && y > 240); ultimoY.current = y; }
+      /* a barra só existe na abertura (hero): fora dela fica escondida, ao descer ou ao subir (17/11/2026) */
+      setEscondido(y > Math.max(240, window.innerHeight * 0.6)); ultimoY.current = y;
       /* seção escura passando sob o topo: a parte sobreposta do topo fica escura e o símbolo inverte junto */
       let nova: [number, number] | null = null;
       document.querySelectorAll("[data-escuro]").forEach((el) => {
@@ -111,25 +118,25 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
     setOpenId((cur) => (cur === id ? null : id));
   };
   const left = navGroups.filter((g) => g.side === "left");
-  const right = navGroups.filter((g) => g.side === "right");
   /* seletor de idioma sai até existirem as versões EN e ES (antes levava a uma página "Em breve") */
   const logoMode: SyntropicNameMode = recolher && bucket === "nav" && scrolled ? "mark" : "full";
 
   const bar = (dark: boolean) => (
     <nav className="a-container relative flex h-full items-center justify-between" aria-label={dark ? undefined : "Principal"}>
-      <div className="hidden items-center gap-2 nav:flex">
-        <SiteLink to={newsLink} tabIndex={dark ? -1 : undefined} className="a-pill">{newsLink.label}</SiteLink>
-        {left.map((g) => (<NavMenu key={g.id} group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} onHover={(d) => { if (!dark) hover(g.id, d); }} />))}
-      </div>
-      <SiteLink to={home} tabIndex={dark ? -1 : undefined} aria-label="Syntropic Studio, início" data-logo="syntropic" className="max-lg:-my-2 max-lg:py-2 nav:absolute nav:left-1/2 nav:top-1/2 nav:-translate-x-1/2 nav:-translate-y-1/2">
+      <SiteLink to={home} tabIndex={dark ? -1 : undefined} aria-label="Syntropic Studio, início" data-logo="syntropic" className="max-lg:-my-2 max-lg:py-2">
         {/* as duas variantes saem no HTML e o CSS escolhe: antes da hidratação o nome completo não estoura 360 px */}
         {/* celular/tablet: nome inteiro à esquerda que recolhe em "S/" ao rolar, como no computador */}
         <span className="flex h-10 items-center lg:hidden"><SyntropicName mode={recolher && scrolled ? "mark" : "full"} esquerda dark={dark} /></span>
         <span className="hidden h-6 items-center lg:flex"><SyntropicName mode={logoMode} dark={dark} /></span>
       </SiteLink>
+      <div className="v6-nav-links hidden items-center gap-1 nav:flex">
+        {left.map((g) => (<NavMenu key={g.id} group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} onHover={(d) => { if (!dark) hover(g.id, d); }} />))}
+        <SiteLink to={linkModelosNav} tabIndex={dark ? -1 : undefined} className="a-pill">Modelos</SiteLink>
+        <SiteLink to={newsLink} tabIndex={dark ? -1 : undefined} className="a-pill">{newsLink.label}</SiteLink>
+        <SiteLink to={linkContato} tabIndex={dark ? -1 : undefined} className="a-pill">Contato</SiteLink>
+      </div>
       <div className="flex items-center gap-2">
-        {right.map((g) => (<div key={g.id} className="hidden nav:block"><NavMenu group={g} decorative={dark} open={openId === g.id} onToggle={() => toggle(g.id)} onClose={() => setOpenId(null)} onHover={(d) => { if (!dark) hover(g.id, d); }} /></div>))}
-        <button ref={dark ? undefined : menuBtnRef} type="button" tabIndex={dark ? -1 : undefined} aria-label="Abrir menu" aria-expanded={menuOpen} aria-haspopup="dialog" className="a-pill !size-10 !justify-center !p-0 sm:!size-7" onClick={() => { setOpenId(null); setMenuOpen(true); }}><Menu className="size-5" /></button>
+        <button ref={dark ? undefined : menuBtnRef} type="button" tabIndex={dark ? -1 : undefined} aria-label="Abrir menu" aria-expanded={menuOpen} aria-haspopup="dialog" className="a-pill v6-menu-botao !size-10 !justify-center !p-0 nav:!hidden" onClick={() => { setOpenId(null); setMenuOpen(true); }}><span className="v6-barras" aria-hidden="true"><i /><i /><i /></span></button>
       </div>
     </nav>
   );
@@ -137,6 +144,7 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
   return (
     <header ref={ref} className="v6-topo-barra sticky top-0 z-40 h-[84px]" data-rolou={scrolled || undefined} data-escondido={(escondido && !menuOpen && !openId) || undefined}>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Pular para o conteúdo</a>
+      {openId && <div className="v6-veu" aria-hidden="true" onPointerDown={() => setOpenId(null)} />}
       {bar(false)}
       {faixa !== null && (
         <div aria-hidden className="a-header-dark absolute inset-0 bg-[var(--color-gray-950)]" style={{ clipPath: `inset(${faixa[0]}px 0 ${faixa[1]}px 0)` }}>{bar(true)}</div>

@@ -1,8 +1,6 @@
 import { Header } from "@/components/sites/syntropic/header";
 import { HeroHeading } from "@/components/sites/syntropic/hero-heading";
-import { PublicBenefit } from "@/components/sites/syntropic/public-benefit";
-import { Announcements } from "@/components/sites/syntropic/announcements";
-import { LearnMore } from "@/components/sites/syntropic/learn-more";
+import { HomeVendas } from "@/components/sites/syntropic/home-vendas";
 import { Footer } from "@/components/sites/syntropic/footer";
 
 export default function Home() {
@@ -11,9 +9,7 @@ export default function Home() {
       <Header />
       <main id="main-content">
         <HeroHeading />
-        <PublicBenefit />
-        <Announcements />
-        <LearnMore />
+        <HomeVendas />
       </main>
       <Footer />
     </>

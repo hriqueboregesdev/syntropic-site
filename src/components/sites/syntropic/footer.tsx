@@ -1,12 +1,13 @@
 import { SiteLink } from "./site-link";
 import { External, Instagram, TikTok, WhatsApp } from "./icons";
 import { SyntropicName } from "./syntropic-name";
+import { NOME_D, NOME_VIEWBOX } from "./nome-gigante";
 import { footerGroups, footerMission, home, linkInstagram, linkTiktok, linkWhatsApp } from "@/config/links";
 
 const redes = [
   { link: linkInstagram, nome: "Instagram", Icone: Instagram },
   { link: linkTiktok, nome: "TikTok", Icone: TikTok },
-  { link: linkWhatsApp, nome: "WhatsApp", Icone: WhatsApp },
+  { link: linkWhatsApp, nome: "Conversar com a Syntropic", Icone: WhatsApp },
 ];
 
 export function Footer() {
@@ -42,6 +43,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
+        <svg viewBox={NOME_VIEWBOX} className="v6-nome-gigante" aria-hidden="true" focusable="false"><path fill="currentColor" d={NOME_D} /></svg>
       </div>
     </footer>
   );
