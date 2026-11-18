@@ -119,19 +119,20 @@ body:has(.v6-hero-palco) footer.theme-slate {
 .dt-perfil-info .barra { height: 8px; width: 74%; border-radius: 99px; background: #E3E5E8; }
 .dt-perfil-info .barra.curta { width: 46%; }
 
-/* ícones da Syntropic flutuando no fundo, com desfoque de profundidade */
+/* ícones da Syntropic no fundo: todos desfocados por igual, sempre atrás do conteúdo e só em espaço vazio */
 .dt-flutua {
-  position: absolute; z-index: 0; display: grid; place-items: center; aspect-ratio: 1; border-radius: 30%; pointer-events: none;
+  position: absolute; z-index: -1; display: grid; place-items: center; aspect-ratio: 1; border-radius: 30%; pointer-events: none;
   background: linear-gradient(160deg, var(--v6-blurple-cla), var(--v6-blurple)); color: #FFFFFF;
   box-shadow: 0 24px 50px rgba(5,6,30,.45), inset 0 1px 0 rgba(255,255,255,.35);
-  animation: v6-flutua 7s ease-in-out infinite;
+  filter: blur(2.5px); opacity: .7; animation: v6-flutua 8s ease-in-out infinite;
 }
 .dt-flutua-svg { width: 56%; height: 56%; }
-.dt-f1 { right: 12%; top: -330px; width: 150px; rotate: -12deg; filter: blur(2px); opacity: .9; }
-.dt-f2 { right: -30px; top: -56px; width: 80px; rotate: 12deg; background: #FFFFFF; color: var(--v6-blurple); filter: blur(.6px); animation-delay: -3s; }
 .v6-secao:has(.v6-tempo) > .a-container, .v6-secao-fim > .a-container { position: relative; }
-.dt-f3 { right: 6%; top: -10px; width: 96px; rotate: 16deg; filter: blur(2px); opacity: .85; animation-delay: -1.5s; }
-.dt-f4 { left: 8%; top: 30%; width: 84px; rotate: -10deg; filter: blur(2.5px); opacity: .8; animation-delay: -4s; }
+.dt-f1 { right: 12%; top: -330px; width: 140px; rotate: -12deg; }                         /* molécula: ao lado do título "O serviço" */
+.dt-f2 { left: 3%; top: -40px; width: 84px; rotate: 10deg; animation-delay: -2s; }         /* camadas: à esquerda de "Como funciona" */
+.dt-f3 { right: 6%; top: -10px; width: 100px; rotate: 16deg; animation-delay: -1.5s; }      /* engrenagem: à direita de "Como funciona" */
+.dt-f4 { left: 7%; top: 26%; width: 88px; rotate: -10deg; animation-delay: -4s; }          /* código: à esquerda da chamada final */
+.dt-f5 { right: 8%; top: 48%; width: 76px; rotate: 12deg; animation-delay: -6s; }          /* lâmpada: à direita da chamada final */
 
 /* botões em retângulo arredondado */
 body .v6-hero-btn, body .v6-botao { border-radius: 12px; }
@@ -150,9 +151,10 @@ body .v6-hero-btn, body .v6-botao { border-radius: 12px; }
   .dt-perfil { width: calc(100% - 28px); margin: 14px; }
   .dt-mostra-texto { padding: 6px 14px 0; }
   .dt-f1 { display: none; }
-  .dt-f2 { right: -8px; top: -46px; width: 60px; }
-  .dt-f3 { right: 2%; top: -40px; width: 60px; }
-  .dt-f4 { left: 2%; top: 4%; width: 58px; }
+  .dt-f2 { display: none; }
+  .dt-f3 { right: 2%; top: -50px; width: 60px; }
+  .dt-f4 { left: 1%; top: 2%; width: 56px; }
+  .dt-f5 { right: 1%; top: 30%; width: 52px; }
 }
 @media (max-width: 380px) { .dt-perfil-botoes span { font-size: 10px; } .dt-perfil-botoes i { width: 32px; height: 32px; } }
 
