@@ -55,47 +55,6 @@ function useRevelar() {
   }, []);
 }
 
-/**
- * Ícones que "caem" conforme a rolagem e param no lugar (no jeito do site da Discord). Cada um tem a posição final,
- * a rotação de partida e o atraso; o movimento acompanha a rolagem, sem loop. Parado com prefers-reduced-motion.
- */
-const quedas: { icone: IconeNome; x: number; y: number; t: number; rot: number; atraso: number; claro?: boolean }[] = [
-  { icone: "celular", x: 8, y: 54, t: 92, rot: -24, atraso: 0 },
-  { icone: "raio", x: 34, y: 18, t: 72, rot: 30, atraso: .08, claro: true },
-  { icone: "cadeado", x: 52, y: 62, t: 86, rot: -18, atraso: .16 },
-  { icone: "antena", x: 78, y: 10, t: 96, rot: 22, atraso: .05 },
-  { icone: "pino", x: 82, y: 60, t: 74, rot: -30, atraso: .22, claro: true },
-  { icone: "ligado", x: 22, y: 6, t: 64, rot: 16, atraso: .3 },
-];
-function Cascata() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.style.setProperty("--queda", "1"); return; }
-    let raf = 0;
-    const mede = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect(), vh = window.innerHeight;
-      const p = Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.75)));
-      el.style.setProperty("--queda", p.toFixed(3));
-    };
-    const pede = () => { if (!raf) raf = requestAnimationFrame(mede); };
-    mede();
-    window.addEventListener("scroll", pede, { passive: true });
-    window.addEventListener("resize", pede);
-    return () => { window.removeEventListener("scroll", pede); window.removeEventListener("resize", pede); cancelAnimationFrame(raf); };
-  }, []);
-  return (
-    <div ref={ref} className="v6-cascata" aria-hidden="true">
-      {quedas.map((q) => (
-        <span key={q.icone} className={`v6-cai ${q.claro ? "claro" : ""}`} style={{ left: `${q.x}%`, top: `${q.y}%`, width: q.t, height: q.t, ["--rot" as string]: `${q.rot}deg`, ["--atraso" as string]: q.atraso }}>
-          <IconeV6 nome={q.icone} className="v6-cai-svg" />
-        </span>
-      ))}
-    </div>
-  );
-}
-
 function LinhaDoTempo() {
   const ref = useRef<HTMLOListElement>(null);
   useEffect(() => {
@@ -137,7 +96,6 @@ export function HomeVendas() {
       <section className="v6-secao" aria-labelledby="v6-entrega">
         <div className="a-container">
           <div className="v6-entrega-cabeca">
-          <Cascata />
           <div data-revela>
             <p className="v6-rotulo">O serviço</p>
             <h2 id="v6-entrega" className="v6-titulo">Os dois lugares onde o cliente decide.</h2>

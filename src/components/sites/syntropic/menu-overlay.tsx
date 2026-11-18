@@ -13,7 +13,7 @@ import { home, waComTexto, type SiteLinkDef } from "@/config/links";
 const L = (id: string, label: string, url: string): SiteLinkDef => ({ id, label, original: url, local: url, kind: /^https?:|^mailto:/.test(url) ? "externo" : "interno", status: "implementada" });
 const links: { link: SiteLinkDef; desc: string; icone: IconeNome }[] = [
   { link: { ...home, label: "Início" }, desc: "Página principal", icone: "casa" },
-  { link: L("mn-servico", "Serviço", "/negocios-locais"), desc: "Site e Google para o seu negócio", icone: "servico" },
+  { link: L("mn-servico", "Serviço", "/servicos"), desc: "Site e Google para o seu negócio", icone: "servico" },
   { link: L("mn-modelos", "Modelos", "/modelos"), desc: "Um projeto para cada ramo", icone: "modelos" },
   { link: L("mn-como", "Como funciona", "/como-trabalhamos"), desc: "Do primeiro contato ao site no ar", icone: "como-funciona" },
   { link: L("mn-sobre", "Sobre", "/sobre"), desc: "Quem é a Syntropic", icone: "sobre" },

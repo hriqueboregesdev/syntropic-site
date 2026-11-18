@@ -4,8 +4,8 @@ import { IconeV6 } from "./icones-v6";
 
 /**
  * Abertura da home (v6, 17/11/2026), no jeito do topo do site da Discord: texto à esquerda, desenho à direita, dois botões.
- * O desenho é feito com as peças da marca, no mesmo traço dos ícones: uma janela de site, o pino do Google e o balão
- * de conversa, que contam o serviço sem palavras. Nada de telas de modelos aqui.
+ * O desenho é feito com as peças da marca, no mesmo traço dos ícones: uma janela de site, o clique (escolhida), o aviso
+ * de cliente chegando e as barras de crescimento. Ícones exclusivos da abertura (18/11/2026). Nada de telas de modelos aqui.
  */
 const comecar: SiteLinkDef = (() => { const u = waComTexto("Olá! Vim pelo site da Syntropic e quero começar o site da minha empresa."); return { id: "hero-comecar", label: "Começar meu projeto", original: u, local: u, kind: "externo", status: "implementada" }; })();
 const servico: SiteLinkDef = { id: "hero-servico", label: "Conhecer o serviço", original: "/servicos", local: "/servicos", kind: "interno", status: "implementada" };
@@ -33,9 +33,10 @@ export function HeroHeading() {
               <div className="v6-arte-cards"><span /><span /><span /></div>
             </div>
           </div>
-          <span className="v6-arte-peca v6-arte-pino"><IconeV6 nome="pino" className="v6-arte-svg" /></span>
-          <span className="v6-arte-peca v6-arte-balao"><IconeV6 nome="contato" className="v6-arte-svg" /></span>
-          <span className="v6-arte-peca v6-arte-estrela"><IconeV6 nome="depoimentos" className="v6-arte-svg" /></span>
+          {/* 18/11/2026: ícones só da abertura, que não se repetem na home (pedido do Henrique) */}
+          <span className="v6-arte-peca v6-arte-clique"><IconeV6 nome="clique" className="v6-arte-svg" /></span>
+          <span className="v6-arte-peca v6-arte-aviso"><IconeV6 nome="aviso" className="v6-arte-svg" /></span>
+          <span className="v6-arte-peca v6-arte-cresce"><IconeV6 nome="crescimento" className="v6-arte-svg" /></span>
         </div>
       </div>
     </section>
