@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./v6-tema.css";
+import "./v6-teste-discord.css"; /* TESTE 18/11/2026: ideias tiradas do site da Discord, a aprovar */
 import { ViewTransition } from "react";
 
 export const metadata: Metadata = {

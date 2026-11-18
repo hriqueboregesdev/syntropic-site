@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { SiteLink } from "./site-link";
 import { IconeV6, type IconeNome } from "./icones-v6";
+import { SeloEstatico } from "./syntropic-name";
 import { waComTexto, type SiteLinkDef } from "@/config/links";
 
 /**
@@ -55,6 +56,52 @@ function useRevelar() {
   }, []);
 }
 
+/* TESTE 18/11/2026: telas desenhadas (não são modelos) para as vitrines */
+function TelaSite() {
+  return (
+    <div className="dt-celular">
+      <span className="dt-celular-ilha" />
+      <div className="dt-celular-tela">
+        <div className="dt-site-topo"><i /><b /></div>
+        <div className="dt-site-hero"><span /><span className="curta" /><em /></div>
+        <div className="dt-site-cards"><span /><span /></div>
+        <div className="dt-site-linhas"><span /><span /><span className="curta" /></div>
+      </div>
+    </div>
+  );
+}
+function TelaGoogle() {
+  return (
+    <div className="dt-perfil">
+      <div className="dt-perfil-mapa"><i className="dt-perfil-marca" /></div>
+      <div className="dt-perfil-corpo">
+        <span className="dt-perfil-nome" />
+        <div className="dt-perfil-nota"><b>4,9</b><span>★★★★★</span><i /></div>
+        <span className="dt-perfil-linha" />
+        <div className="dt-perfil-botoes">
+          <span><i />Ligar</span><span><i />Rota</span><span><i />Site</span>
+        </div>
+        <div className="dt-perfil-fotos"><span /><span /><span /></div>
+      </div>
+    </div>
+  );
+}
+
+/* TESTE 18/11/2026: faixa de palavras correndo com o selo entre elas (no jeito da faixa da Discord) */
+const palavras = ["Site", "Google", "Domínio", "Conversa"];
+function Faixa() {
+  const grupo = (oculto: boolean) => (
+    <div className="dt-faixa-grupo" aria-hidden={oculto || undefined}>
+      {[...palavras, ...palavras].map((p, i) => (<span key={i} className="dt-faixa-item"><SeloEstatico className="dt-faixa-selo" />{p}</span>))}
+    </div>
+  );
+  return (
+    <div className="dt-faixa" role="presentation">
+      <div className="dt-faixa-trilho">{grupo(false)}{grupo(true)}</div>
+    </div>
+  );
+}
+
 function LinhaDoTempo() {
   const ref = useRef<HTMLOListElement>(null);
   useEffect(() => {
@@ -102,21 +149,26 @@ export function HomeVendas() {
             <p className="v6-apoio">Antes de entrar em contato, o cliente pesquisa no Google e visita o seu site. Cuidamos dos dois, do primeiro desenho à publicação.</p>
           </div>
           </div>
-          <div className="v6-grade-2">
+          {/* TESTE 18/11/2026: vitrines grandes no jeito da home da Discord (moldura de vidro, tela + texto, lados alternados) */}
+          <div className="dt-mostras">
             {entregas.map((e, i) => (
-              <article key={e.rotulo} className="v6-card v6-card-luz" data-revela style={{ transitionDelay: `${i * 90}ms` }}
-                onPointerMove={(ev) => { const r = ev.currentTarget.getBoundingClientRect(); ev.currentTarget.style.setProperty("--mx", `${ev.clientX - r.left}px`); ev.currentTarget.style.setProperty("--my", `${ev.clientY - r.top}px`); }}>
-                <div className="v6-card-topo">
-                  <span className="v6-card-icone"><IconeV6 nome={e.icone} className="v6-card-icone-svg" /></span>
-                  <span className="v6-card-rotulo">{e.rotulo}</span>
+              <article key={e.rotulo} className={`dt-mostra ${i % 2 ? "inverte" : ""}`} data-revela>
+                <div className="dt-mostra-midia" aria-hidden="true">{i === 0 ? <TelaSite /> : <TelaGoogle />}</div>
+                <div className="dt-mostra-texto">
+                  <div className="v6-card-topo">
+                    <span className="v6-card-icone"><IconeV6 nome={e.icone} className="v6-card-icone-svg" /></span>
+                    <span className="v6-card-rotulo">{e.rotulo}</span>
+                  </div>
+                  <h3 className="dt-mostra-titulo">{e.titulo}</h3>
+                  <p className="v6-card-texto">{e.texto}</p>
                 </div>
-                <h3 className="v6-card-titulo">{e.titulo}</h3>
-                <p className="v6-card-texto">{e.texto}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
+
+      <Faixa />
 
       <section className="v6-secao" aria-labelledby="v6-como">
         <div className="a-container">
@@ -146,7 +198,7 @@ export function HomeVendas() {
 
       <section className="v6-secao v6-secao-fim" aria-labelledby="v6-chamada">
         <div className="a-container">
-          <div className="v6-chamada" data-revela>
+          <div className="v6-chamada dt-chamada" data-revela>
             <span className="v6-chamada-orbita" aria-hidden="true"><IconeV6 nome="contato" className="v6-chamada-icone" /></span>
             <h2 id="v6-chamada" className="v6-titulo v6-chamada-titulo">Quer ver como o seu negócio aparece hoje?</h2>
             <p className="v6-chamada-texto">Mande o nome da sua empresa e receba um diagnóstico do que o seu cliente encontra hoje. Sem compromisso.</p>
