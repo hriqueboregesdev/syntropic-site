@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { SiteLink } from "./site-link";
 import { IconeV6, type IconeNome } from "./icones-v6";
-import { SeloEstatico } from "./syntropic-name";
 import { waComTexto, type SiteLinkDef } from "@/config/links";
 
 /**
@@ -57,49 +56,85 @@ function useRevelar() {
 }
 
 /* TESTE 18/11/2026: telas desenhadas (não são modelos) para as vitrines */
-function TelaSite() {
-  return (
-    <div className="dt-celular">
-      <span className="dt-celular-ilha" />
-      <div className="dt-celular-tela">
-        <div className="dt-site-topo"><i /><b /></div>
-        <div className="dt-site-hero"><span /><span className="curta" /><em /></div>
-        <div className="dt-site-cards"><span /><span /></div>
-        <div className="dt-site-linhas"><span /><span /><span className="curta" /></div>
-      </div>
-    </div>
-  );
+
+/** progresso da rolagem (0 quando o bloco entra por baixo, 1 quando sai por cima) em --p, sem loop */
+function useProgressoRolagem<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.style.setProperty("--p", ".5"); return; }
+    let raf = 0;
+    const mede = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect(), vh = window.innerHeight;
+      el.style.setProperty("--p", Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height))).toFixed(3));
+    };
+    const pede = () => { if (!raf) raf = requestAnimationFrame(mede); };
+    mede();
+    window.addEventListener("scroll", pede, { passive: true });
+    window.addEventListener("resize", pede);
+    return () => { window.removeEventListener("scroll", pede); window.removeEventListener("resize", pede); cancelAnimationFrame(raf); };
+  }, []);
+  return ref;
 }
-function TelaGoogle() {
+
+/** celular com um site: endireita conforme a página rola e o site dentro dele rola junto, como alguém navegando */
+function TelaSite() {
+  const ref = useProgressoRolagem<HTMLDivElement>();
   return (
-    <div className="dt-perfil">
-      <div className="dt-perfil-mapa"><i className="dt-perfil-marca" /></div>
-      <div className="dt-perfil-corpo">
-        <span className="dt-perfil-nome" />
-        <div className="dt-perfil-nota"><b>4,9</b><span>★★★★★</span><i /></div>
-        <span className="dt-perfil-linha" />
-        <div className="dt-perfil-botoes">
-          <span><i />Ligar</span><span><i />Rota</span><span><i />Site</span>
+    <div ref={ref} className="dt-celular-palco" data-progresso>
+      <div className="dt-celular">
+        <span className="dt-celular-ilha" />
+        <div className="dt-celular-tela">
+          <div className="dt-site">
+            <div className="dt-site-topo"><i /><b /></div>
+            <div className="dt-site-hero"><span /><span className="curta" /><em /></div>
+            <div className="dt-site-cards"><span /><span /></div>
+            <div className="dt-site-linhas"><span /><span /><span className="curta" /></div>
+            <div className="dt-site-foto" />
+            <div className="dt-site-linhas"><span /><span className="curta" /></div>
+            <div className="dt-site-cards tres"><span /><span /><span /></div>
+            <div className="dt-site-chamada"><span /><em /></div>
+          </div>
         </div>
-        <div className="dt-perfil-fotos"><span /><span /><span /></div>
       </div>
     </div>
   );
 }
 
-/* TESTE 18/11/2026: faixa de palavras correndo com o selo entre elas (no jeito da faixa da Discord) */
-const palavras = ["Site", "Google", "Domínio", "Conversa"];
-function Faixa() {
-  const grupo = (oculto: boolean) => (
-    <div className="dt-faixa-grupo" aria-hidden={oculto || undefined}>
-      {[...palavras, ...palavras].map((p, i) => (<span key={i} className="dt-faixa-item"><SeloEstatico className="dt-faixa-selo" />{p}</span>))}
-    </div>
-  );
+/** Perfil da Empresa desenhado no formato do Google, com os traços e as cores da Syntropic (empresa fictícia) */
+const botoesPerfil: { icone: IconeNome; rotulo: string }[] = [
+  { icone: "telefone", rotulo: "Ligar" }, { icone: "rota", rotulo: "Rotas" }, { icone: "globo", rotulo: "Site" },
+  { icone: "salvar", rotulo: "Salvar" }, { icone: "compartilhar", rotulo: "Compartilhar" },
+];
+function TelaGoogle() {
   return (
-    <div className="dt-faixa" role="presentation">
-      <div className="dt-faixa-trilho">{grupo(false)}{grupo(true)}</div>
+    <div className="dt-perfil">
+      <div className="dt-perfil-fotos"><span className="grande" /><span /><span /></div>
+      <div className="dt-perfil-corpo">
+        <strong className="dt-perfil-nome">Sua Empresa</strong>
+        <div className="dt-perfil-nota">
+          <b>4,9</b>
+          <span className="dt-estrelas">{[0, 1, 2, 3, 4].map((n) => (<i key={n} style={{ ["--n" as string]: n }} />))}</span>
+          <small>(128)</small>
+        </div>
+        <p className="dt-perfil-categoria">Loja de materiais · Passos, MG</p>
+        <div className="dt-perfil-botoes">
+          {botoesPerfil.map((b) => (<span key={b.rotulo}><i><IconeV6 nome={b.icone} className="dt-perfil-ic" /></i>{b.rotulo}</span>))}
+        </div>
+        <ul className="dt-perfil-info">
+          <li><IconeV6 nome="pino" className="dt-perfil-info-ic" /><span className="barra" /></li>
+          <li><IconeV6 nome="relogio" className="dt-perfil-info-ic" /><span><em>Aberto</em> · Fecha às 18:00</span></li>
+          <li><IconeV6 nome="telefone" className="dt-perfil-info-ic" /><span className="barra curta" /></li>
+        </ul>
+      </div>
     </div>
   );
+}
+
+/** TESTE 18/11/2026: ícones da Syntropic flutuando no fundo, com desfoque de profundidade (no lugar dos quadrados) */
+function Flutua({ icone, className }: { icone: IconeNome; className: string }) {
+  return <span className={`dt-flutua ${className}`} aria-hidden="true"><IconeV6 nome={icone} className="dt-flutua-svg" /></span>;
 }
 
 function LinhaDoTempo() {
@@ -151,6 +186,8 @@ export function HomeVendas() {
           </div>
           {/* TESTE 18/11/2026: vitrines grandes no jeito da home da Discord (moldura de vidro, tela + texto, lados alternados) */}
           <div className="dt-mostras">
+            <Flutua icone="molecula" className="dt-f1" />
+            <Flutua icone="caneta" className="dt-f2" />
             {entregas.map((e, i) => (
               <article key={e.rotulo} className={`dt-mostra ${i % 2 ? "inverte" : ""}`} data-revela>
                 <div className="dt-mostra-midia" aria-hidden="true">{i === 0 ? <TelaSite /> : <TelaGoogle />}</div>
@@ -168,14 +205,13 @@ export function HomeVendas() {
         </div>
       </section>
 
-      <Faixa />
-
       <section className="v6-secao" aria-labelledby="v6-como">
         <div className="a-container">
           <div className="v6-centro" data-revela>
             <p className="v6-rotulo">Como funciona</p>
             <h2 id="v6-como" className="v6-titulo">Do primeiro contato ao site no ar.</h2>
           </div>
+          <Flutua icone="engrenagem" className="dt-f3" />
           <LinhaDoTempo />
         </div>
       </section>
@@ -198,6 +234,7 @@ export function HomeVendas() {
 
       <section className="v6-secao v6-secao-fim" aria-labelledby="v6-chamada">
         <div className="a-container">
+          <Flutua icone="codigo" className="dt-f4" />
           <div className="v6-chamada dt-chamada" data-revela>
             <span className="v6-chamada-orbita" aria-hidden="true"><IconeV6 nome="contato" className="v6-chamada-icone" /></span>
             <h2 id="v6-chamada" className="v6-titulo v6-chamada-titulo">Quer ver como o seu negócio aparece hoje?</h2>

@@ -28,11 +28,6 @@ function desenha(desloc: (ang: number) => number) {
 }
 const ORIGINAL = desenha(() => 0);
 
-/** Selo parado (sem animação), para usos decorativos como a faixa de palavras da home (teste 18/11/2026). */
-export function SeloEstatico({ className }: { className?: string }) {
-  return <svg viewBox="0 0 100 100" className={className} aria-hidden="true" focusable="false"><path d={ORIGINAL} fill="currentColor" fillRule="evenodd" /></svg>;
-}
-
 function SeloVivo() {
   const path = useRef<SVGPathElement>(null);
   const alvo = useRef(0);

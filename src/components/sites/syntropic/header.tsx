@@ -76,8 +76,8 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
       const y = window.scrollY;
       setScrolled(y > 60);
       /* a barra some ao descer e volta ao subir (v6, 17/11/2026) */
-      /* a barra só existe na abertura (hero): fora dela fica escondida, ao descer ou ao subir (17/11/2026) */
-      setEscondido(y > Math.max(240, window.innerHeight * 0.6)); ultimoY.current = y;
+      /* a barra só aparece no topo da abertura: some no primeiro movimento para baixo e volta ao subir até o topo (18/11/2026) */
+      setEscondido(y > 8); ultimoY.current = y;
       /* seção escura passando sob o topo: a parte sobreposta do topo fica escura e o símbolo inverte junto */
       let nova: [number, number] | null = null;
       document.querySelectorAll("[data-escuro]").forEach((el) => {
