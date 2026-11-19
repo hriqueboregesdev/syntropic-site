@@ -1,27 +1,31 @@
 # Syntropic Studio
 
-> Startup brasileira de tecnologia e inovação, de Passos (MG). Cuida do site, do Google e do WhatsApp de negócios locais e prestadores de serviço, para que sejam encontrados e atendam bem. Atende todo o Brasil a distância, em português.
+> Startup brasileira de tecnologia e inovação, de Passos (MG). Cuida do site, do Perfil no Google e do WhatsApp Business de empresas e prestadores de serviço, para que sejam encontrados e atendam bem. Atende todo o Brasil a distância.
 
 ## O que faz
-- Site completo: página inicial, uma página por serviço, sobre, perguntas frequentes e contato, com botão de WhatsApp em todas as páginas
-- Perfil da Empresa no Google criado ou corrigido: categoria, horário, fotos, descrição e botão de mensagem
-- WhatsApp Business configurado: perfil, horário, boas-vindas, ausência, respostas prontas, catálogo, agenda e etiquetas
-- Revisão de sites existentes para aparecer no Google e nas respostas de assistentes de IA
-- Assistência mensal opcional: hospedagem, manutenção, pequenas alterações e suporte
+- Site completo: página inicial, uma página por serviço, sobre, perguntas frequentes e contato, com botão de WhatsApp em todas as páginas, domínio e certificado de segurança
+- Perfil da Empresa no Google criado ou revisado: categoria, serviços, horários, fotos e endereço ou área de atendimento
+- WhatsApp Business configurado: perfil comercial, boas-vindas, ausência, respostas prontas, etiquetas e catálogo com até 30 produtos ou serviços
+- Assistência mensal opcional para o site: hospedagem, renovações, atualizações e suporte
 
-## Pacotes
-- Essencial: site completo e Perfil da Empresa no Google, R$ 1.490, pagamento único
-- Completo: tudo do Essencial, WhatsApp Business configurado e 30 dias de ajustes, R$ 2.490, pagamento único
-- Assistência mensal (opcional): R$ 149 por mês
-- Prazo: até 7 dias úteis depois do pagamento inicial e do envio dos materiais. Tudo fica em nome do cliente.
-- Valores em reais, válidos para contratos assinados até 31/12/2026.
+## Preços (pagamento único, em reais)
+- Site: R$ 1.190
+- Perfil no Google: R$ 490
+- WhatsApp Business: R$ 1.390
+- Pacote Essencial (Site + Perfil no Google): R$ 1.490
+- Pacote Completo (Site + Perfil no Google + WhatsApp Business): R$ 2.690
+- Assistência mensal (opcional, com o site): R$ 149 por mês
+- O prazo e o valor ficam no contrato, antes de começar. Tudo fica em nome do cliente.
+
+## Em breve
+- Atendimento no WhatsApp com inteligência artificial (em piloto), ligação perdida que vira conversa, avaliações e retorno, preparação para a busca com IA e sinal por Pix no agendamento.
 
 ## Páginas
-- [Começar o briefing](https://syntropicstudio.com.br/briefing)
-- [Serviços](https://syntropicstudio.com.br/servicos)
-- [Como trabalhamos](https://syntropicstudio.com.br/como-trabalhamos)
+- [Serviço e preços](https://syntropicstudio.com.br/servicos)
+- [Como funciona](https://syntropicstudio.com.br/como-trabalhamos)
 - [Modelos](https://syntropicstudio.com.br/modelos)
 - [Sobre](https://syntropicstudio.com.br/sobre)
 - [Contato](https://syntropicstudio.com.br/contato)
+- [Começar (monte o seu plano e responda o briefing)](https://syntropicstudio.com.br/briefing)
 
 Contato: contato@syntropicstudio.com.br · WhatsApp +55 35 98403-8390

@@ -58,7 +58,7 @@ export const CONFIG = {
   // Condição de lançamento (decisão do fundador, 13/11/2026): só o Essencial, para os 5 primeiros clientes.
   lancamento: { pacote: 'essencial', valor: 990, vagas: 5 },
   // Prazo padrão do contrato quando o link não traz outro (dias úteis, contados do pagamento e do recebimento dos materiais).
-  prazoPadrao: 7,
+  prazoPadrao: 15, // 15 dias úteis (decisão do Henrique, 19/11/2026)
 };
 
 /** Serviços válidos, na ordem do catálogo e sem repetição. */
@@ -471,7 +471,8 @@ export function gerarContratoMd(cli, termos, opts = {}) {
     ? `${k()}.2. O pagamento será feito à vista, por Pix, na data da assinatura deste contrato.`
     : `${k()}.2. O pagamento será feito por Pix, em duas parcelas: entrada de **${valorFmt(ent)}**, na data da assinatura deste contrato, e saldo de **${valorFmt(v.total - ent)}**, antes da ${tem('site') ? 'publicação do site' : 'entrega final dos serviços'}.`);
   s.push(`${k()}.3. O atraso no pagamento sujeitará a CONTRATANTE a multa de 2% (dois por cento) sobre o valor em atraso e juros de mora de 1% (um por cento) ao mês, calculados dia a dia (art. 406 do Código Civil e art. 52, § 1º, do Código de Defesa do Consumidor), podendo a CONTRATADA suspender a execução dos serviços até a regularização, mediante aviso prévio.`);
-  s.push(`${k()}.4. O valor ajustado não inclui despesas com serviços de terceiros que exijam contratação em nome da CONTRATANTE${tem('site') ? ', como o registro de domínio, quando houver,' : ','} as quais serão previamente informadas.`);
+  s.push(`${k()}.4. A CONTRATADA fornecerá recibo de cada pagamento recebido.`);
+  s.push(`${k()}.5. O valor ajustado não inclui despesas com serviços de terceiros que exijam contratação em nome da CONTRATANTE${tem('site') ? ', como o registro de domínio, quando houver,' : ','} as quais serão previamente informadas.`);
 
   s.push(cl('DAS OBRIGAÇÕES DA CONTRATADA'));
   s.push(`${k()}.1. Constituem obrigações da CONTRATADA:`);
@@ -521,11 +522,15 @@ export function gerarContratoMd(cli, termos, opts = {}) {
     s.push(termos.mensal
       ? `${k()}.1. Fica contratada assistência mensal no valor de **${valorFmt(cfg.mensalidadePadrao)}**, com vencimento todo dia 5 (cinco), por Pix, compreendendo hospedagem, renovação de domínio e certificado, pequenas alterações de conteúdo${tem('google') ? ', atualização do Perfil no Google junto com o site' : ''} e suporte. A assistência poderá ser cancelada pela CONTRATANTE a qualquer tempo, mediante aviso com 30 (trinta) dias de antecedência, sem multa, e não é condição para que o site permaneça no ar.`
       : `${k()}.1. A assistência mensal não foi contratada nesta data e poderá sê-lo posteriormente, mediante aditivo por escrito.`);
+    if (termos.mensal) s.push(`${k()}.2. O valor da assistência poderá ser reajustado uma vez a cada 12 (doze) meses, pela variação do IPCA/IBGE do período, com aviso prévio de 30 (trinta) dias.`);
+    if (termos.mensal) s.push(`${k()}.3. Cancelada a assistência, a CONTRATADA entregará à CONTRATANTE, em até 10 (dez) dias úteis, os arquivos do site e as orientações para transferir a hospedagem.`);
   }
 
   s.push(cl('DA PROTEÇÃO DE DADOS PESSOAIS'));
   s.push(`${k()}.1. As partes comprometem-se a cumprir a Lei nº 13.709/2018 (LGPD). A CONTRATADA tratará os dados pessoais recebidos somente para a execução deste contrato, adotará medidas de segurança adequadas e não os compartilhará com terceiros, salvo quando necessário à prestação dos serviços ou por obrigação legal.`);
-  s.push(`${k()}.2. Os registros da assinatura eletrônica (nome, documento, data, hora, endereço IP e imagem da assinatura) são guardados unicamente como prova da celebração deste contrato.`);
+  s.push(`${k()}.2. Quando a execução dos serviços envolver dados pessoais de clientes da CONTRATANTE${tem('whatsapp') ? ', como no WhatsApp Business,' : ''} a CONTRATADA atuará como operadora, seguindo as instruções da CONTRATANTE, que é a controladora desses dados (arts. 5º, VI e VII, e 39 da LGPD).`);
+  s.push(`${k()}.3. Os acessos (logins e senhas) fornecidos pela CONTRATANTE serão usados apenas para a execução dos serviços. Ao final dos trabalhos, a CONTRATANTE poderá alterá-los a qualquer momento.`);
+  s.push(`${k()}.4. Os registros da assinatura eletrônica (nome, documento, data, hora, endereço IP e imagem da assinatura) são guardados unicamente como prova da celebração deste contrato. Pedidos sobre dados pessoais podem ser feitos pelo e-mail ${cfg.contratada.email}.`);
 
   s.push(cl('DOS RESULTADOS'));
   s.push(`${k()}.1. A CONTRATADA obriga-se pela execução dos serviços descritos no objeto, não garantindo volume de vendas, número de clientes ou posição em mecanismos de busca, que dependem de fatores alheios ao seu controle. Esta cláusula não afasta a responsabilidade por dolo ou culpa grave nem os direitos assegurados ao consumidor pela legislação.`);
@@ -535,8 +540,17 @@ export function gerarContratoMd(cli, termos, opts = {}) {
   s.push(`${k()}.2. Se a contratação ocorrer fora do estabelecimento da CONTRATADA, inclusive por meio eletrônico, a CONTRATANTE pessoa física poderá desistir do contrato no prazo de 7 (sete) dias a contar da assinatura, com devolução integral dos valores pagos (art. 49 do Código de Defesa do Consumidor).`);
   s.push(`${k()}.3. Nenhuma das partes responderá por atrasos decorrentes de caso fortuito ou força maior (art. 393 do Código Civil), bem como por instabilidades de serviços de terceiros, como Google, Meta e provedores de hospedagem.`);
 
+  s.push(cl('DA VIGÊNCIA'));
+  s.push(`${k()}.1. Este contrato vigora a partir da assinatura até a conclusão e o aceite dos serviços contratados${termos.mensal ? ' e, quanto à assistência mensal, por prazo indeterminado, até o seu cancelamento' : ''}.`);
+
   s.push(cl('DAS COMUNICAÇÕES'));
   s.push(`${k()}.1. São canais oficiais de comunicação entre as partes os contatos indicados na qualificação acima. As mensagens trocadas por esses canais valem como notificação.`);
+
+  s.push(cl('DAS DISPOSIÇÕES GERAIS'));
+  s.push(`${k()}.1. A tolerância de uma das partes quanto ao descumprimento de qualquer cláusula não implica renúncia ou novação.`);
+  s.push(`${k()}.2. Se alguma cláusula for considerada inválida, as demais permanecem válidas.`);
+  s.push(`${k()}.3. Nenhuma das partes poderá ceder ou transferir este contrato a terceiros sem a concordância, por escrito, da outra.`);
+  s.push(`${k()}.4. Este contrato representa todo o acordo entre as partes sobre o seu objeto e só poderá ser alterado por aditivo escrito, inclusive eletrônico.`);
 
   s.push(cl('DA ASSINATURA E DAS VIAS'));
   s.push(`${k()}.1. Este contrato é firmado em 2 (duas) vias de igual teor e forma, podendo ser assinado de próprio punho ou eletronicamente.`);

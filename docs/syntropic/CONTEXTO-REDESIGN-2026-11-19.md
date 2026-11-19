@@ -69,7 +69,7 @@ Registro para qualquer agente (Claude 01, 02, 03, Hermes) ou pessoa que pegar o 
   - Os não escolhidos entram como "não integram".
   - Há cláusulas que só aparecem quando cabem: plataformas de terceiros (Google/Meta), assistência mensal (só com site) e assistente virtual (só com `ia=1` no link).
   - O **valor é sempre recalculado no servidor**: o navegador manda só a lista de serviços.
-- **Condições que só vêm no link enviado pela Syntropic:** `lancamento=1` (só no Essencial), `prazo=`, `entrada=` e `ia=1`. Prazo padrão: 7 dias úteis (`CONFIG.prazoPadrao`).
+- **Condições que só vêm no link enviado pela Syntropic:** `lancamento=1` (só no Essencial), `prazo=`, `entrada=` e `ia=1`. Prazo padrão: **15 dias úteis** (`CONFIG.prazoPadrao`, decisão do Henrique em 19/11/2026).
 - **.md do briefing:** traz só as seções dos serviços escolhidos e "Instruções para a equipe", uma por serviço (o site em Claude Code e os checklists de Google e WhatsApp).
 - **Testes:**
   - `npm test`: 34 testes do núcleo, com todas as combinações de serviço, pagamento e pessoa física ou jurídica, e 3 do Worker com KV em memória.
@@ -136,7 +136,7 @@ Origem: `syntropic-studio/contexto/prospeccao-passos/tendencias-ia-2026-11-13.md
 ## 6. O que falta para o site novo ir ao ar
 
 1. **Ok do Henrique** nas prévias mais recentes: Serviço com Preços e Em breve; briefing novo.
-2. **Revisão do contrato por advogado:** o contrato é minuta, e o prazo padrão é de 7 dias úteis.
+2. **Revisão do contrato por advogado:** o contrato foi montado pela lei brasileira (Código Civil, CDC, LGPD, MP 2.200-2/2001), com prazo padrão de 15 dias úteis. O advogado do Henrique vai revisar e mandar as correções.
 3. **Cloudflare:** confirmar os segredos e bindings do Worker em produção (`DOC_CONTRATADA`, KV `DOCS`, e-mail) e fazer o deploy (`wrangler deploy`) **só com o ok dele**.
 4. **Teste num iPhone e num Android de verdade**, e a prévia do link colado no WhatsApp (foto, título, descrição).
-5. **Opcional:** limpar o código do site antigo que não aparece mais em nenhuma página (`public-benefit.tsx`, `pagina.tsx`, `pagina-ref.tsx`, `painel-carrossel.tsx`, `campo-sintropia.tsx`, `servicos-v6.tsx` e outros). Não pesa para quem visita, mas confunde quem mexe no projeto.
+5. **Feito em 19/11:** os componentes do site antigo que nenhuma página usava foram apagados. A busca do Google e as redes também foram revisadas: título da aba, descrições, dados estruturados (só os serviços atuais, com preço), `llms.txt`, manifesto, imagem de compartilhamento e logotipo na v6.
