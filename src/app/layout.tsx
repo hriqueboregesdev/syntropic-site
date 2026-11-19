@@ -18,12 +18,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
   // Título da aba: só o nome da empresa, em todas as páginas (pedido do Henrique, 19/11/2026)
   title: "Syntropic Studio",
-  // Ícone da marca v6 (selo B-6, 17/11/2026): SVG para navegadores atuais, ICO (16/32/48/64) para os demais. Arquivos em public/.
+  // Ícone da marca v6 (selo B-6, 17/11/2026): SVG para navegadores atuais, ICO (16/32/48) para os demais. Arquivos em public/.
+  // ?v=6 no endereço: navegadores guardam o ícone antigo (laranja) por muito tempo; o endereço novo força buscar o selo azul.
   icons: {
-    icon: [{ url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" }, { url: "/favicon.svg", type: "image/svg+xml" }, { url: "/android-192.png", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: [{ url: "/favicon.ico?v=6", sizes: "16x16 32x32 48x48", type: "image/x-icon" }, { url: "/favicon.svg?v=6", type: "image/svg+xml" }, { url: "/android-192.png?v=6", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png?v=6", sizes: "180x180", type: "image/png" }],
   },
-  manifest: "/site.webmanifest",
+  manifest: "/site.webmanifest?v=6",
   keywords: ["criação de sites", "site profissional para empresas", "Perfil da Empresa no Google", "Google Meu Negócio", "configuração do WhatsApp Business", "catálogo no WhatsApp", "startup de tecnologia e inovação", "Passos MG"],
   description:
     "Site completo, Perfil no Google e WhatsApp Business para a sua empresa ser encontrada e chamada. Valor fechado, tudo no seu nome, para todo o Brasil.",
