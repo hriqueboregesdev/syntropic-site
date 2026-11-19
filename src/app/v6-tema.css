@@ -124,7 +124,7 @@ button.a-pill.\!size-7:hover { background: var(--v6-secao); border-color: var(--
 .v6-logo { display: inline-flex; align-items: center; gap: 9px; color: var(--v6-t1); line-height: 1; }
 .v6-logo-selo { width: 30px; height: 30px; color: var(--v6-blurple); flex: none; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
 .v6-logo:hover .v6-logo-selo { transform: scale(1.06); }
-.v6-logo-nome { font-weight: 800; font-size: 19px; line-height: 1; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; max-width: 140px; transition: max-width .35s cubic-bezier(.65,0,.35,1), opacity .2s; }
+.v6-logo-nome { font-weight: 800; font-size: 19px; line-height: 1; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; max-width: 140px; padding-block: .12em .26em; margin-block: -.12em -.26em; /* espaço para a perna do y e do p não ser cortada */ transition: max-width .35s cubic-bezier(.65,0,.35,1), opacity .2s; }
 .v6-logo.is-mark .v6-logo-nome { max-width: 0; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .v6-logo-nome, .v6-logo-selo { transition: none; } }
 
@@ -216,7 +216,8 @@ div.theme-slate.a-menu-in { background: radial-gradient(ellipse 80% 60% at 50% 0
 .v6-tempo { --progresso: 0; position: relative; list-style: none; margin: clamp(40px, 5vw, 72px) auto 0; padding: 0; max-width: 1040px; display: grid; gap: clamp(20px, 3vw, 36px); }
 .v6-tempo::before, .v6-tempo::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; border-radius: 3px; }
 .v6-tempo::before { background: var(--v6-elevado); }
-.v6-tempo::after { background: linear-gradient(180deg, var(--v6-blurple-cla), var(--v6-blurple)); transform-origin: top; transform: scaleY(var(--progresso)); box-shadow: 0 0 18px rgba(88,101,242,.6); }
+/* sem box-shadow: o brilho era esticado junto com o scaleY e virava um borrão no iPhone (pedido do Henrique, 19/11/2026) */
+.v6-tempo::after { background: linear-gradient(180deg, var(--v6-blurple-cla), var(--v6-blurple)); transform-origin: top; transform: scaleY(var(--progresso)); }
 .v6-tempo-item { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 110px); align-items: center; }
 .v6-tempo-ponto { position: absolute; z-index: 1; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--v6-elevado); border: 3px solid var(--v6-base); transition: background-color .4s, box-shadow .4s; }
 .v6-tempo-item.is-in .v6-tempo-ponto { background: var(--v6-blurple); box-shadow: 0 0 0 6px rgba(88,101,242,.22); }

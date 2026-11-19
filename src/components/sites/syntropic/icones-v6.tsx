@@ -34,7 +34,7 @@ const ICONES = {
   "foguete": "<mask id=\"v6m-fog\"><rect width=\"100\" height=\"100\" fill=\"#fff\"/><path d=\"M48 40A8 8 0 1 0 64 40A8 8 0 1 0 48 40Z\" fill=\"#000\"/></mask><g mask=\"url(#v6m-fog)\"><path d=\"M84 12 C60 10 40 22 30 46 L52 68 C76 58 88 38 84 12 Z\"/></g><path d=\"M30 46 L16 46 L28 30 L44 30 Z\"/><path d=\"M52 68 L52 82 L68 70 L68 54 Z\"/><path d=\"M26 62 C16 64 12 76 10 88 C22 86 34 82 36 72 Z\"/>",
   "ligado": "<mask id=\"v6m-www\"><rect width=\"100\" height=\"100\" fill=\"#fff\"/><path d=\"M17.5 26A4.5 4.5 0 1 0 26.5 26A4.5 4.5 0 1 0 17.5 26ZM29.5 26A4.5 4.5 0 1 0 38.5 26A4.5 4.5 0 1 0 29.5 26ZM41.5 26A4.5 4.5 0 1 0 50.5 26A4.5 4.5 0 1 0 41.5 26ZM60 22H82A4 4 0 0 1 86 26V26A4 4 0 0 1 82 30H60A4 4 0 0 1 56 26V26A4 4 0 0 1 60 22Z\" fill=\"#000\"/><path d=\"M10 36H90A2 2 0 0 1 92 38V38A2 2 0 0 1 90 40H10A2 2 0 0 1 8 38V38A2 2 0 0 1 10 36Z\" fill=\"#000\"/><path d=\"M18 52 L22 70 L26.5 57 L31 70 L35 52 M41.5 52 L45.5 70 L50.0 57 L54.5 70 L58.5 52 M65 52 L69 70 L73.5 57 L78 70 L82 52\" fill=\"none\" stroke=\"#000\" stroke-width=\"5.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></mask><path d=\"M22 12H78A16 16 0 0 1 94 28V72A16 16 0 0 1 78 88H22A16 16 0 0 1 6 72V28A16 16 0 0 1 22 12Z\" mask=\"url(#v6m-www)\"/>",
   /* ícones da abertura da home (18/11/2026): clique (escolhida), aviso (cliente chegando) e crescimento */
-  "clique": "<path d=\"M36 28 L36 84 L50 71 L60 90 L71 85 L61 66 L79 65 Z\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M23 30 H13 M26 19 L19 12 M38 16 V6\" fill=\"none\" stroke-width=\"7\" stroke-linecap=\"round\"/>",
+  "clique": "<path d=\"M40 34 L40 86 L52.5 74.5 L61.5 92.5 L71.5 87.5 L62.5 70 L79 69 Z\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M40 20 V10 M29 25 L22 18 M25 35 H15\" fill=\"none\" stroke-width=\"7\" stroke-linecap=\"round\"/>",
   "aviso": "<mask id=\"v6m-avi\"><rect width=\"100\" height=\"100\" fill=\"#fff\"/><path d=\"M56 26A16 16 0 1 0 88 26A16 16 0 1 0 56 26Z\" fill=\"#000\"/></mask><g mask=\"url(#v6m-avi)\"><path d=\"M50 16 C35 16 27 28 27 43 V58 L18 69 C15 73 18 77 23 77 H77 C82 77 85 73 82 69 L73 58 V43 C73 28 65 16 50 16 Z\"/><path d=\"M40 82 H60 A10 10 0 0 1 40 82 Z\"/></g><path d=\"M62 26A10 10 0 1 0 82 26A10 10 0 1 0 62 26Z\"/>",
   "crescimento": "<path d=\"M21 60H27A7 7 0 0 1 34 67V81A7 7 0 0 1 27 88H21A7 7 0 0 1 14 81V67A7 7 0 0 1 21 60ZM47 42H53A7 7 0 0 1 60 49V81A7 7 0 0 1 53 88H47A7 7 0 0 1 40 81V49A7 7 0 0 1 47 42ZM73 18H79A7 7 0 0 1 86 25V81A7 7 0 0 1 79 88H73A7 7 0 0 1 66 81V25A7 7 0 0 1 73 18Z\"/>",
   /* fundo da home e perfil do Google desenhado (18/11/2026) */
@@ -74,7 +74,7 @@ export function IconeV6({ nome, className }: { nome: IconeNome; className?: stri
           <feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </defs>
-      <g fill="currentColor" stroke="currentColor" strokeWidth={0} filter={nome === "whatsapp" ? undefined : `url(#${id})`} dangerouslySetInnerHTML={{ __html: desenho }} />
+      <g fill="currentColor" stroke="currentColor" strokeWidth={0} filter={nome === "whatsapp" || nome === "clique" ? undefined : `url(#${id})`} dangerouslySetInnerHTML={{ __html: desenho }} />
     </svg>
   );
 }
