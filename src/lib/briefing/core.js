@@ -134,6 +134,14 @@ export function mascaraDoc(v) {
     .replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d{1,2})$/, '$1-$2');
 }
 
+/** CPF com o meio à mostra (padrão de publicação da LGPD): ***.123.456-**. CNPJ é público e vai inteiro. */
+export function mascaraParcial(v) {
+  const c = soDigitos(v);
+  if (c.length === 11) return `***.${c.slice(3, 6)}.${c.slice(6, 9)}-**`;
+  if (c.length === 14) return mascaraDoc(c);
+  return v ? '[documento]' : '';
+}
+
 export function mascaraTelefone(v) {
   let c = soDigitos(v);
   if (c.startsWith('55') && c.length > 11) c = c.slice(2);
@@ -335,7 +343,28 @@ export function termosDoLink(params, cfg = CONFIG) {
   const prazo = Math.min(60, Math.max(3, Number(g('prazo')) || cfg.prazoPadrao));
   const mensal = g('mensal') === '1' && servicos.includes('site'); // a assistência acompanha o site
   const lancamento = g('lancamento') === '1' && pacoteDaEscolha(servicos, cfg)?.id === cfg.lancamento.pacote;
-  return { servicos, pagamento, entrada, prazo, mensal, ia: g('ia') === '1', lancamento };
+  const sig = /^[\w-]{10,64}$/.test(g('sig')) ? g('sig') : '';
+  return { servicos, pagamento, entrada, prazo, mensal, ia: g('ia') === '1', lancamento, sig };
+}
+
+/**
+ * Condições especiais (lançamento, prazo, entrada e assistente) só valem com a assinatura (sig) que a Syntropic gera
+ * com o segredo LINK_SECRET do Worker (scripts/link-condicao.mjs). Sem ela, quem editasse o endereço ganharia desconto.
+ * A assinatura cobre também os serviços: se o cliente trocar o plano, as condições do link deixam de valer.
+ */
+export function temCondicaoEspecial(t, cfg = CONFIG) {
+  return !!t && !!(t.lancamento || t.ia || t.prazo !== cfg.prazoPadrao || t.entrada !== 50);
+}
+export function semCondicaoEspecial(t, cfg = CONFIG) {
+  return t && { ...t, lancamento: false, ia: false, prazo: cfg.prazoPadrao, entrada: 50, sig: '' };
+}
+export function textoDaCondicao(t) {
+  return ['v1', [...t.servicos].sort().join(','), t.lancamento ? 1 : 0, t.prazo, t.entrada, t.ia ? 1 : 0].join('|');
+}
+export async function assinarCondicao(t, segredo) {
+  const chave = await crypto.subtle.importKey('raw', new TextEncoder().encode(segredo), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', chave, new TextEncoder().encode(textoDaCondicao(t))));
+  return btoa(String.fromCharCode(...mac)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '').slice(0, 22);
 }
 
 /** Os termos de volta em endereço (para levar a escolha de uma página a outra sem perder nada). */
@@ -346,6 +375,7 @@ export function termosParaLink(t) {
   if (t.prazo && t.prazo !== CONFIG.prazoPadrao) p.set('prazo', String(t.prazo));
   if (t.lancamento) p.set('lancamento', '1');
   if (t.ia) p.set('ia', '1');
+  if (t.sig) p.set('sig', t.sig);
   return p.toString();
 }
 

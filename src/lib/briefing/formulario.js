@@ -1,6 +1,6 @@
 import { CONFIG, valorDoPlano, gerarBriefingMd, limpaBriefing, mdParaHtml, linkWhatsApp, dataHoraBR, dataPorExtenso, moeda,
   termosDoLink, termosParaLink, normalizaServicos, contaCatalogo, limpaCliente, validarCliente, gerarContratoMd, sha256Hex,
-  soDigitos, mascaraTelefone } from './core.js';
+  soDigitos, mascaraTelefone, temCondicaoEspecial } from './core.js';
 import { $, $$, api, LS, baixar, aviso, ligarMascaras, marcarErro, validarCampoBasico, criarAssinatura } from './ui.js';
 
 /**
@@ -19,6 +19,11 @@ const reais = (n) => `R$ ${moeda(n).replace(/,00$/, '')}`;
 const f = $('#f');
 if (!f || f.dataset.iniciado) return; f.dataset.iniciado = '1';
 const doLink = new URLSearchParams(location.search);
+// Condições especiais (lançamento, prazo, entrada, assistente) só valem no plano para o qual o link foi assinado.
+const ESPECIAIS = ['lancamento', 'prazo', 'entrada', 'ia', 'sig'];
+const condLink = () => { const t = termosDoLink(doLink); return temCondicaoEspecial(t) ? t : null; };
+const mesmoPlano = (servicos) => !!condLink() && condLink().servicos.join(',') === servicos.join(',');
+const tiraEspeciais = (p) => { for (const k of ESPECIAIS) p.delete(k); };
 let docContratada = CONFIG.contratada.tipo === 'pj' ? '[CNPJ DA CONTRATADA]' : '[CPF DA CONTRATADA]';
 let pad = null, hashModelo = '';
 let passos = [], TOTAL = 0, atual = 1;
@@ -34,6 +39,7 @@ function termosAtuais() {
   p.delete('pacote');
   p.set('servicos', servicos.join(','));
   p.set('pagamento', f.elements.pagamento.value);
+  if (!mesmoPlano(servicos)) tiraEspeciais(p);
   if (f.elements.mensal.checked && servicos.includes('site')) p.set('mensal', '1'); else p.delete('mensal');
   return termosDoLink(p);
 }
@@ -54,12 +60,16 @@ function mostrarPlano() {
   $('#bloco-pagamento').hidden = !servicos.length || sem;
   const tot = $('#plano-total');
   if (!servicos.length) { tot.innerHTML = sem ? '<p>Você vai responder só o briefing. O contrato vem depois da conversa.</p>' : '<p>Marque pelo menos um serviço, ou "Ainda não decidi".</p>'; return; }
-  const v = valorDoPlano({ servicos, lancamento: doLink.get('lancamento') === '1' });
+  const cond = mesmoPlano(servicos) ? condLink() : null;
+  const v = valorDoPlano({ servicos, lancamento: !!cond?.lancamento });
   const pac = v.lancamento ? `Condição de lançamento (tabela: ${reais(v.tabela)})` : v.pacote ? `Pacote ${v.pacote.nome}: você economiza ${reais(v.economia)}` : '';
   tot.innerHTML = `<div class="plano-linha"><span>Total</span><strong>${reais(v.total)}</strong></div>${pac ? `<p class="plano-pac">${pac}</p>` : ''}<p class="peq">Pagamento único${f.elements.mensal.checked ? `, mais ${reais(CONFIG.mensalidadePadrao)} por mês de assistência` : ''}.${sem ? ' Como você marcou "Ainda não decidi", o contrato vem depois da conversa.' : ''}</p>`;
-  const metade = Math.round(v.total * (Number(doLink.get('entrada')) || 50)) / 100;
-  $('#pg-entrada').textContent = `${reais(metade)} na assinatura e ${reais(v.total - metade)} antes da entrega.`;
+  const metade = Math.round(v.total * (cond?.entrada || 50)) / 100;
+  $('#pg-entrada').textContent = `${reais(metade)} na assinatura e ${reais(v.total - metade)} ${quandoSaldo(servicos)}.`;
 }
+
+/** Mesmo texto do contrato: o saldo vence antes da publicação do site (ou da entrega final, sem site). */
+const quandoSaldo = (servicos) => (servicos.includes('site') ? 'antes da publicação do site' : 'antes da entrega final');
 
 // ---------- passos ativos ----------
 function montarPassos() {
@@ -194,7 +204,7 @@ function mostrarPacote(termos) {
   const titulo = v.pacote ? `Pacote ${v.pacote.nome}` : nomes;
   const lanc = v.lancamento ? `<p class="peq">Condição de lançamento para os ${CONFIG.lancamento.vagas} primeiros clientes (tabela: ${reais(v.tabela)}).</p>` : '';
   $('#pacote').innerHTML = `<p class="etiqueta">Seu plano</p><h3>${titulo} <button type="button" class="troca-pacote" id="troca-plano">trocar</button></h3>${v.pacote ? `<p class="peq suave">${nomes}</p>` : ''}<p class="preco">${reais(v.total)}</p>${lanc}
-    <p class="peq suave">${termos.pagamento === 'vista' ? 'À vista, por Pix, na assinatura.' : `Entrada de R$ ${moeda(ent)} na assinatura e R$ ${moeda(v.total - ent)} antes da entrega, por Pix.`}
+    <p class="peq suave">${termos.pagamento === 'vista' ? 'À vista, por Pix, na assinatura.' : `Entrada de R$ ${moeda(ent)} na assinatura e R$ ${moeda(v.total - ent)} ${quandoSaldo(v.servicos)}, por Pix.`}
     Entrega em até ${termos.prazo} dias úteis depois do pagamento e do envio dos materiais.${termos.mensal ? ` Assistência mensal de R$ ${moeda(CONFIG.mensalidadePadrao)}.` : ''}</p>`;
   $('#troca-plano').onclick = () => irPara(1);
 }
@@ -353,6 +363,16 @@ $('#bloco-ass').hidden = f.elements.modo.value === 'papel';
 mostrarPlano();
 montarPassos();
 if (!LS.get(K_INICIO)) LS.set(K_INICIO, Date.now());
+// link com condição especial: o servidor confere a assinatura; se não valer, a página volta aos valores de tabela
+if (condLink()) {
+  api(`/api/briefing/condicao?${doLink.toString()}`).then((r) => {
+    if (r.ok && r.valida) return;
+    tiraEspeciais(doLink);
+    history.replaceState(null, '', `${location.pathname}?${doLink.toString()}`);
+    mostrarPlano(); montarPassos(); irPara(atual, false);
+    aviso($('#envio-aviso'), 'atencao', '<p>As condições especiais deste link não puderam ser confirmadas, então valem os preços de tabela. Se você recebeu o link da Syntropic, peça um novo pelo WhatsApp.</p>');
+  });
+}
 api('/api/briefing/config').then((r) => { if (r.ok) docContratada = r.docContratada; if (passos[atual - 1]?.dataset.nome === 'Contrato') montarContrato(); });
 const enviado = LS.get(K_ENVIADO);
 if (enviado && enviado.md && !LS.get(K)) mostrarPronto(enviado);

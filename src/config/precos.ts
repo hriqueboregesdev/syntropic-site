@@ -49,7 +49,7 @@ export const ASSISTENCIA = {
 };
 
 /** Catálogo acima de 30 itens e projetos fora do padrão são combinados na proposta. */
-export const NOTA_PRECOS = "Valores para pagamento único, à vista ou em duas partes: metade na assinatura e metade antes de publicar. Catálogos acima de 30 itens e projetos fora do padrão são combinados na proposta.";
+export const NOTA_PRECOS = "Valores para pagamento único, à vista ou em duas partes: metade na assinatura e metade antes da publicação do site (ou da entrega final, quando não há site). Catálogos acima de 30 itens e projetos fora do padrão são combinados na proposta.";
 
 export const reais = (n: number) => `R$ ${n.toLocaleString("pt-BR")}`;
 

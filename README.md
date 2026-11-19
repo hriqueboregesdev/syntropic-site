@@ -14,3 +14,7 @@ Prévias de branches usam `npx wrangler preview` e o bloco `previews` de `wrangl
 Elas exibem o site e os modelos sem KV, e-mail ou WhatsApp de produção. O modo
 `PREVIEW_MODE=true` desativa a API de briefing e contrato nas prévias (HTTP 503),
 para que nenhum envio de teste alcance dados ou destinatários reais.
+
+Links de briefing com condição especial (lançamento, prazo, entrada, assistente) precisam de assinatura:
+`LINK_SECRET=... node scripts/link-condicao.mjs servicos=site,google lancamento=1` (o mesmo segredo do Worker).
+Se ligar o aviso por WhatsApp (`CALLMEBOT_APIKEY`), cite o serviço na Política de privacidade (`src/config/legal.ts`).

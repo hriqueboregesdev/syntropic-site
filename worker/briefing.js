@@ -3,7 +3,8 @@
 import { EmailMessage } from 'cloudflare:email';
 import {
   limpaBriefing, gerarBriefingMd, termosDoLink, limpaCliente, validarCliente, gerarContratoMd,
-  numeroContrato, sha256Hex, soDigitos, dataHoraBR, dataPorExtenso, telefoneValido, mascaraDoc,
+  numeroContrato, sha256Hex, soDigitos, dataHoraBR, dataPorExtenso, telefoneValido, mascaraDoc, mascaraParcial,
+  temCondicaoEspecial, assinarCondicao, CONFIG,
 } from '../src/lib/briefing/core.js';
 
 const JSON_H = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
@@ -28,7 +29,15 @@ async function limitar(env, chave, max, seg) {
 }
 const iguais = (a, b) => { if (a.length !== b.length) return false; let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; };
 const slug = (s) => String(s || 'cliente').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'cliente';
+// O documento completo só entra na via final (aberta com o token do contrato). Na prévia pública vai mascarado.
 const docContratada = (env) => (env.DOC_CONTRATADA ? mascaraDoc(env.DOC_CONTRATADA) : '[CPF DA CONTRATADA]');
+const docContratadaPublico = (env) => (env.DOC_CONTRATADA ? mascaraParcial(env.DOC_CONTRATADA) : '[CPF DA CONTRATADA]');
+/** A assinatura do link confere? Sem LINK_SECRET, nenhuma condição especial vale. */
+async function condicaoValida(env, termos) {
+  if (!temCondicaoEspecial(termos)) return true;
+  if (!env.LINK_SECRET || !termos.sig) return false;
+  return iguais(termos.sig, await assinarCondicao(termos, env.LINK_SECRET));
+}
 const base = (req, env) => (env.SITE_URL || new URL(req.url).origin).replace(/\/$/, '');
 
 // ---------- entrega para o Henrique ----------
@@ -116,12 +125,15 @@ async function enviar(req, env, ctx) {
     const termos = typeof corpo.termos === 'string' ? termosDoLink(new URLSearchParams(corpo.termos)) : null;
     let contrato = null;
 
+    if (termos && !(await condicaoValida(env, termos))) {
+      return erro('Este link de condição especial não é válido ou foi alterado. Peça um link novo pelo WhatsApp.', 403);
+    }
     if (termos) {
       const cliente = limpaCliente(corpo.cliente || {});
       const erros = validarCliente(cliente);
       if (Object.keys(erros).length) return erro('Confira os dados do contrato.', 422, { erros });
       const modo = corpo.modo === 'papel' ? 'papel' : 'eletronica';
-      const modelo = gerarContratoMd(cliente, termos, { docContratada: docContratada(env) });
+      const modelo = gerarContratoMd(cliente, termos, { docContratada: docContratadaPublico(env) });
       const hashModelo = await sha256Hex(modelo);
       if (corpo.hash !== hashModelo) return erro('O texto do contrato mudou desde que a página foi aberta. Recarregue a página e confira de novo.', 409);
       let assinatura = null;
@@ -138,7 +150,7 @@ async function enviar(req, env, ctx) {
       await env.DOCS.put(`numero:${ano}-${seq}`, '1');
       const numero = numeroContrato(ano, seq);
       const md = gerarContratoMd(cliente, termos, { numero, data: dataPorExtenso(criado), docContratada: docContratada(env) });
-      contrato = { id: rid(9), token: rid(18), numero, criado, cliente, termos, modo, md, hash: await sha256Hex(md), hash_modelo: hashModelo,
+      contrato = { id: rid(9), token: rid(18), token_contratada: rid(18), numero, criado, cliente, termos, modo, md, hash: await sha256Hex(md), hash_modelo: hashModelo,
         briefing: id, assinaturas: { contratante: assinatura, contratada: null } };
       await env.DOCS.put(`contrato:${contrato.id}`, JSON.stringify(contrato), { metadata: { numero, cliente: cliente.c_nome, criado } });
     }
@@ -148,12 +160,12 @@ async function enviar(req, env, ctx) {
       { metadata: { protocolo, empresa: dados.empresa, criado } });
 
     const b = base(req, env);
-    const viaLink = (lado) => `${b}/briefing/via?id=${contrato.id}&t=${contrato.token}&lado=${lado}`;
+    const viaLink = (lado) => `${b}/briefing/via?id=${contrato.id}&t=${contrato.token}&lado=${lado}${lado === 'contratada' ? `&k=${contrato.token_contratada}` : ''}`;
     const linhasContrato = contrato ? [
       '', `CONTRATO nº ${contrato.numero} (${statusContrato(contrato)})`,
       `Contratante: ${contrato.cliente.c_nome}, ${mascaraDoc(contrato.cliente.c_doc)}`,
       contrato.modo === 'eletronica' ? `Assinado eletronicamente em ${dataHoraBR(criado)}, IP ${ip(req)}.` : 'O cliente escolheu assinar no papel.',
-      `Sua via (para assinar): ${viaLink('contratada')}`, `Via do cliente: ${viaLink('cliente')}`,
+      `Sua via (abra para assinar pelo site; não envie este link ao cliente): ${viaLink('contratada')}`, `Via do cliente: ${viaLink('cliente')}`,
       `Duas vias para imprimir: ${viaLink('ambas')}&papel=1`,
     ] : ['', 'Sem contrato: o cliente ainda não decidiu o plano (serviços de interesse no briefing).'];
     const texto = [`Novo briefing: ${dados.empresa}`, `Protocolo ${protocolo}`, `Responsável: ${dados.resp_nome} · WhatsApp ${dados.whats}`, ...linhasContrato, '', 'O briefing (.md) está anexado.'].join('\n');
@@ -170,18 +182,48 @@ async function enviar(req, env, ctx) {
   }
 }
 
+// A Syntropic assina a via dela pelo link que só chega no e-mail da equipe (token_contratada).
+async function assinarContratada(req, env, ctx, id) {
+  if (!(await limitar(env, `assinar:${ip(req)}`, 10, 3600))) return erro('Muitas tentativas. Tente de novo em 1 hora.', 429);
+  const corpo = await lerJson(req);
+  const c = await env.DOCS.get(`contrato:${id}`, 'json');
+  if (!c || !c.token_contratada || !iguais(String(corpo.t || ''), c.token) || !iguais(String(corpo.k || ''), c.token_contratada)) return erro('Contrato não encontrado ou link inválido.', 404);
+  if (c.modo !== 'eletronica') return erro('Este contrato é para assinar no papel.', 409);
+  if (c.assinaturas.contratada) return erro('A via da contratada já está assinada.', 409);
+  if (corpo.aceite !== true) return erro('Marque que confere e concorda com o contrato.');
+  const em = agora();
+  c.assinaturas.contratada = { nome: CONFIG.contratada.nome, doc: soDigitos(env.DOC_CONTRATADA || ''), imagem: validaImagem(corpo.imagem),
+    metodo: corpo.metodo === 'foto' ? 'foto' : 'desenho', em, ip: ip(req), cidade: req.cf?.city || '',
+    agente: (req.headers.get('user-agent') || '').slice(0, 300), hash_modelo: c.hash };
+  await env.DOCS.put(`contrato:${c.id}`, JSON.stringify(c), { metadata: { numero: c.numero, cliente: c.cliente.c_nome, criado: c.criado } });
+  const via = `${base(req, env)}/briefing/via?id=${c.id}&t=${c.token}&lado=cliente`;
+  await entregar(env, ctx, {
+    assunto: `Contrato nº ${c.numero} assinado pelas duas partes`, anexos: [],
+    texto: `Contrato nº ${c.numero} (${c.cliente.c_nome}) assinado pelas duas partes em ${dataHoraBR(em)}.\nVia do cliente: ${via}`,
+    whats: `Contrato nº ${c.numero} assinado pelas duas partes.`,
+  });
+  return json({ ok: true, contrato: publico(c) });
+}
+
 async function api(req, env, ctx, url) {
   const p = url.pathname.replace(/\/+$/, '');
   // a configuração não usa o armazenamento: responde mesmo sem KV (prévia local, pente fino)
-  if (p === '/api/briefing/config' && req.method === 'GET') return json({ ok: true, docContratada: docContratada(env) });
+  if (p === '/api/briefing/config' && req.method === 'GET') return json({ ok: true, docContratada: docContratadaPublico(env) });
+  // o formulário pergunta se as condições especiais do link valem antes de mostrá-las
+  if (p === '/api/briefing/condicao' && req.method === 'GET') {
+    const t = termosDoLink(url.searchParams);
+    return json({ ok: true, valida: !t || await condicaoValida(env, t) });
+  }
   if (!env.DOCS) return erro('Armazenamento (KV) não configurado.', 500);
   let m;
   if (p === '/api/briefing/enviar' && req.method === 'POST') return enviar(req, env, ctx);
   if ((m = /^\/api\/briefing\/contrato\/([\w-]{6,40})$/.exec(p)) && req.method === 'GET') {
     const c = await env.DOCS.get(`contrato:${m[1]}`, 'json');
     if (!c || !iguais(url.searchParams.get('t') || '', c.token)) return erro('Contrato não encontrado ou link inválido.', 404);
-    return json({ ok: true, contrato: publico(c) });
+    const daContratada = !!c.token_contratada && iguais(url.searchParams.get('k') || '', c.token_contratada);
+    return json({ ok: true, contrato: publico(c), pode_assinar_contratada: daContratada && c.modo === 'eletronica' && !c.assinaturas.contratada });
   }
+  if ((m = /^\/api\/briefing\/contrato\/([\w-]{6,40})\/assinar$/.exec(p)) && req.method === 'POST') return assinarContratada(req, env, ctx, m[1]);
   if ((m = /^\/api\/briefing\/verificar\/([\w-]{6,40})$/.exec(p)) && req.method === 'GET') {
     const c = await env.DOCS.get(`contrato:${m[1]}`, 'json');
     if (!c) return erro('Não encontrado.', 404);

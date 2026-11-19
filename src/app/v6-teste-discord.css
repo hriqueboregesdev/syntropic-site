@@ -160,7 +160,7 @@ body .v6-hero-btn, body .v6-botao { border-radius: 12px; }
   .dt-f4 { left: 1%; top: 2%; width: 56px; }
   .dt-f5 { right: 1%; top: 30%; width: 52px; }
 }
-@media (max-width: 380px) { .dt-perfil-botoes span { font-size: 10px; } .dt-perfil-botoes i { width: 32px; height: 32px; } }
+@media (max-width: 440px) { .dt-perfil-botoes span { font-size: 10px; letter-spacing: -0.01em; } .dt-perfil-botoes i { width: 32px; height: 32px; } }
 
 @media (prefers-reduced-motion: reduce) {
   body:has(.v6-hero-palco)::before, .dt-flutua { animation: none; }

@@ -69,7 +69,7 @@ const etapas: { icone: IconeNome; nome: string; titulo: string; texto: string; v
   { icone: "documento", nome: "Briefing", titulo: "O que estava espalhado ganha ordem.", texto: "Um questionário curto, que dá para responder pelo celular, reúne serviços, horários, contatos e fotos. Cada informação ganha o seu lugar.", voce: "Responde e envia as fotos", nos: "Organizamos tudo", desenho: DesenhoBriefing },
   { icone: "servico", nome: "Criação", titulo: "Desenhamos o site com a cara da sua marca.", texto: "O que o cliente precisa ver primeiro vem primeiro. Escrevemos os textos, montamos as páginas e deixamos tudo pronto para o celular.", voce: "Acompanha", nos: "Desenhamos e escrevemos", desenho: DesenhoSite },
   { icone: "revisao", nome: "Revisão", titulo: "Você vê antes de todo mundo.", texto: "Você abre o site, marca o que quer mudar e nós ajustamos. Só seguimos quando estiver do jeito combinado.", voce: "Marca o que mudar", nos: "Ajustamos e mostramos", desenho: DesenhoRevisao },
-  { icone: "publicar", nome: "Publicação", titulo: "Pronto para quem procura encontrar você.", texto: "Publicamos o site no endereço da sua empresa e ligamos ao seu perfil no Google. Quem procura acha, entende o que você faz e chama.", voce: "Recebe os clientes", nos: "Publicamos e ligamos ao Google", desenho: DesenhoGoogle },
+  { icone: "publicar", nome: "No ar", titulo: "Pronto para quem procura encontrar você.", texto: "Publicamos o site no endereço da sua empresa e ligamos ao seu perfil no Google. Quem procura acha, entende o que você faz e chama.", voce: "Recebe os clientes", nos: "Publicamos e ligamos ao Google", desenho: DesenhoGoogle },
 ];
 
 const perguntas = [

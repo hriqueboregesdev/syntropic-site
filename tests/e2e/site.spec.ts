@@ -86,10 +86,13 @@ test.describe("cores e cabeçalho", () => {
     await expect(veu).toHaveCount(0);
   });
 
-  test("título da aba é só o nome da empresa", async ({ page }) => {
+  test("título da aba: nome da página e da empresa, todos diferentes", async ({ page }) => {
+    const vistos = new Set<string>();
     for (const rota of PAGINAS) {
       await page.goto(rota, { waitUntil: "domcontentloaded" });
-      await expect(page, rota).toHaveTitle("Syntropic Studio");
+      const titulo = await page.title();
+      expect(titulo, rota).toMatch(/Syntropic Studio/);
+      if (!rota.startsWith("/briefing")) { expect(vistos.has(titulo), `${rota}: ${titulo}`).toBe(false); vistos.add(titulo); }
     }
   });
 });
