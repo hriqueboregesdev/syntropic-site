@@ -17,9 +17,9 @@ const links: { link: SiteLinkDef; desc: string; icone: IconeNome }[] = [
   { link: L("mn-modelos", "Modelos", "/modelos"), desc: "Um projeto para cada ramo", icone: "modelos" },
   { link: L("mn-como", "Como funciona", "/como-trabalhamos"), desc: "Do primeiro contato ao site no ar", icone: "como-funciona" },
   { link: L("mn-sobre", "Sobre", "/sobre"), desc: "Quem é a Syntropic", icone: "sobre" },
-  { link: L("mn-contato", "Contato", "/contato"), desc: "Conversa direta e e-mail", icone: "envelope" },
+  { link: L("mn-contato", "Contato", "/contato"), desc: "WhatsApp e e-mail", icone: "envelope" },
 ];
-const wa = L("mn-wa", "Pedir diagnóstico gratuito", waComTexto("Olá! Quero saber o que o meu cliente encontra hoje quando procura o meu negócio."));
+const wa = L("mn-wa", "Pedir orçamento", waComTexto("Olá! Quero um orçamento para o site da minha empresa."));
 
 export function MenuOverlay({ onClose }: { onClose: () => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -76,6 +76,7 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
         <div className="a-container v6-menu-grade">
           <nav aria-label="Menu do site">
             <p className="v6-menu-rotulo">Navegue</p>
+            <div data-destaque><span className="v6-destaque" aria-hidden="true" />
             <ul className="v6-menu-links">
               {links.map((l, i) => (
                 <li key={l.link.id} style={{ animationDelay: `${80 + i * 55}ms` }}>
@@ -86,13 +87,13 @@ export function MenuOverlay({ onClose }: { onClose: () => void }) {
                   </SiteLink>
                 </li>
               ))}
-            </ul>
+            </ul></div>
           </nav>
           <aside className="v6-menu-lado">
             <div className="v6-menu-oferta">
               <p className="v6-menu-frase">Ordem que cresce.</p>
-              <p className="v6-menu-sub">Conte o que a sua empresa faz e receba um diagnóstico, sem compromisso.</p>
-              <SiteLink to={wa} onClick={onClose} className="v6-menu-cta"><IconeV6 nome="contato" className="v6-menu-cta-ic" />{wa.label}</SiteLink>
+              <p className="v6-menu-sub">Conte o que a sua empresa faz e receba uma proposta clara, sem compromisso.</p>
+              <SiteLink to={wa} onClick={onClose} className="v6-menu-cta"><IconeV6 nome="whatsapp" className="v6-menu-cta-ic" />{wa.label}</SiteLink>
             </div>
           </aside>
         </div>

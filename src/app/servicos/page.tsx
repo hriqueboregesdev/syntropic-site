@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/sites/syntropic/header";
 import { Footer } from "@/components/sites/syntropic/footer";
-import { ServicosV6 } from "@/components/sites/syntropic/servicos-v6";
+import { ServicosNitro } from "@/components/sites/syntropic/servicos-nitro";
 
-export const metadata: Metadata = { title: "Serviço · Syntropic Studio", description: "Site completo e Perfil da Empresa no Google para a sua empresa, com domínio, publicação e revisão incluídos." };
+export const metadata: Metadata = { title: "Serviço · Syntropic Studio", description: "Site, perfil no Google, domínio e publicação para a sua empresa, com assistência mensal opcional." };
 
-/** Serviço único (v6, 17/11/2026): site completo + Google, com assistência mensal opcional. Rascunho a aprovar. */
+/** Serviço único: página refeita do zero no teste de 18/11/2026 (referência: página Nitro da Discord). Rascunho a aprovar. */
 export default function Servicos() {
   return (
     <>
       <Header />
-      <main id="main-content"><ServicosV6 /></main>
+      <main id="main-content"><ServicosNitro /></main>
       <Footer />
     </>
   );

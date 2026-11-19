@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run build",
     "test:e2e": "playwright test",
-    "preview": "node scripts/servir-out.mjs"
+    "preview": "node --import ./scripts/stub-cloudflare.mjs scripts/servir-out.mjs",
+    "test": "node --test tests/briefing/core.test.mjs && node --import ./scripts/stub-cloudflare.mjs --test tests/briefing/worker.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",

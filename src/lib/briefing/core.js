@@ -1,34 +1,94 @@
-// Syntropic Studio · núcleo compartilhado (navegador + Worker + testes)
-// Lógica dos geradores originais preservada; correções marcadas com "CORRIGIDO".
+// Syntropic Studio · núcleo do briefing e do contrato (navegador + Worker + testes).
+// Refeito em 19/11/2026 (pedido do Henrique): o cliente escolhe serviços avulsos ou um pacote, e o briefing, o contrato e
+// o .md saem completos para cada serviço escolhido. As utilidades (validação de CPF/CNPJ, máscaras, valores por extenso,
+// markdown seguro, SHA-256) são as mesmas dos geradores originais, já testadas.
 
+/**
+ * Catálogo: a fonte única dos preços (a página de Serviço lê daqui por src/config/precos.ts).
+ * - Os itens de cada serviço são a redação do contrato (objeto); os textos de venda ficam em src/config/precos.ts.
+ * - Pacotes: aplicados sozinhos quando a escolha é exatamente o conjunto deles.
+ * - A condição de lançamento (R$ 990) só entra pelo link que a Syntropic envia (lancamento=1) e não aparece no site.
+ * - A CONTRATADA é quem responde legalmente pelo contrato hoje (pessoa física, enquanto o CNPJ não sai). Quando houver CNPJ,
+ *   troque `contratada` (tipo 'pj', razão social e CNPJ em DOC_CONTRATADA) e o contrato passa a sair no nome da empresa.
+ */
 export const CONFIG = {
   contratada: {
+    tipo: 'pf',
     nome: 'Henrique Borges',
     marca: 'Syntropic Studio',
     cidadeUF: 'Passos/MG',
     email: 'contato@syntropicstudio.com.br',
   },
+  servicos: {
+    site: {
+      nome: 'Site', valor: 1190,
+      itens: [
+        'criação de site completo, adaptado a celulares, com página inicial, uma página para cada serviço principal informado no briefing, página sobre, perguntas frequentes e contato',
+        'botão direto para o WhatsApp da CONTRATANTE em todas as páginas, com mensagem pronta',
+        'organização e revisão dos textos e das imagens fornecidos pela CONTRATANTE',
+        'configuração de domínio e de certificado de segurança (HTTPS)',
+        'publicação do site e entrega dos acessos',
+      ],
+    },
+    google: {
+      nome: 'Perfil no Google', valor: 490,
+      itens: [
+        'criação ou revisão do Perfil da Empresa no Google da CONTRATANTE',
+        'cadastro de categoria, serviços, horários, fotos e endereço ou área de atendimento, conforme as informações do briefing',
+        'ligação do perfil ao site e ao WhatsApp da CONTRATANTE, quando existirem',
+      ],
+    },
+    whatsapp: {
+      nome: 'WhatsApp Business', valor: 1390,
+      itens: [
+        'configuração do perfil comercial no aplicativo WhatsApp Business da CONTRATANTE',
+        'mensagens automáticas de boas-vindas e de ausência',
+        'respostas rápidas para as perguntas frequentes informadas no briefing',
+        'criação do catálogo com até 30 (trinta) produtos ou serviços, com os nomes, preços, descrições e fotos fornecidos pela CONTRATANTE',
+        'etiquetas para organizar os clientes',
+      ],
+    },
+  },
+  ordem: ['site', 'google', 'whatsapp'],
   pacotes: {
-    essencial: {
-      nome: 'Essencial', valor: 1490,
-      resumo: 'Site completo e Perfil da Empresa no Google',
-      itens: ['criação de site completo, adaptado a celulares, com página inicial, uma página para cada serviço principal informado no briefing, página sobre, perguntas frequentes e contato, e botão direto para o WhatsApp da CONTRATANTE em todas as páginas', 'organização dos textos e das imagens fornecidos', 'criação ou otimização do Perfil da Empresa no Google', 'configuração de domínio e certificado de segurança'],
-    },
-    completo: {
-      nome: 'Completo', valor: 2490,
-      resumo: 'Tudo do Essencial, mais WhatsApp Business configurado e 30 dias de ajustes',
-      itens: ['todos os serviços do pacote Essencial', 'configuração do WhatsApp Business (perfil, horário, mensagens de boas-vindas e de ausência)', 'respostas prontas para as perguntas frequentes', 'catálogo, agenda e etiquetas no WhatsApp', 'ajustes por 30 (trinta) dias após a entrega'],
-    },
+    essencial: { nome: 'Essencial', servicos: ['site', 'google'], valor: 1490 },
+    completo: { nome: 'Completo', servicos: ['site', 'google', 'whatsapp'], valor: 2690 },
   },
   mensalidadePadrao: 149,
   // Condição de lançamento (decisão do fundador, 13/11/2026): só o Essencial, para os 5 primeiros clientes.
-  // Entra no contrato quando o link do Henrique traz lancamento=1. Não inclui o WhatsApp Business configurado.
   lancamento: { pacote: 'essencial', valor: 990, vagas: 5 },
+  // Prazo padrão do contrato quando o link não traz outro (dias úteis, contados do pagamento e do recebimento dos materiais).
+  prazoPadrao: 7,
 };
 
-/** Valor do contrato: o de tabela, ou o da condição de lançamento quando o link a traz. */
-export const valorDoPacote = (termos, cfg = CONFIG) =>
-  termos.lancamento && termos.pacote === cfg.lancamento.pacote ? cfg.lancamento.valor : cfg.pacotes[termos.pacote].valor;
+/** Serviços válidos, na ordem do catálogo e sem repetição. */
+export function normalizaServicos(lista, cfg = CONFIG) {
+  const pedidos = Array.isArray(lista) ? lista : String(lista ?? '').split(',');
+  const limpos = pedidos.map((x) => String(x).trim().toLowerCase());
+  return cfg.ordem.filter((id) => limpos.includes(id));
+}
+
+/** Pacote que corresponde exatamente à escolha, se houver. */
+export function pacoteDaEscolha(servicos, cfg = CONFIG) {
+  for (const [id, p] of Object.entries(cfg.pacotes)) {
+    if (p.servicos.length === servicos.length && p.servicos.every((s) => servicos.includes(s))) return { id, ...p };
+  }
+  return null;
+}
+
+/** Valores do plano: soma dos avulsos, pacote (quando a escolha bate) e condição de lançamento (só pelo link). */
+export function valorDoPlano(termos, cfg = CONFIG) {
+  const servicos = normalizaServicos(termos.servicos, cfg);
+  const soma = servicos.reduce((t, id) => t + cfg.servicos[id].valor, 0);
+  const pacote = pacoteDaEscolha(servicos, cfg);
+  const tabela = pacote ? pacote.valor : soma;
+  const lancamento = !!termos.lancamento && pacote?.id === cfg.lancamento.pacote;
+  const total = lancamento ? cfg.lancamento.valor : tabela;
+  return { servicos, soma, pacote, tabela, total, lancamento, economia: soma - total };
+}
+
+/** Compatibilidade com o modelo anterior: valor do contrato a partir dos termos. */
+export const valorDoPacote = (termos, cfg = CONFIG) => valorDoPlano(termos, cfg).total;
 
 // ---------- utilidades ----------
 export const soDigitos = (s) => String(s ?? '').replace(/\D+/g, '');
@@ -131,88 +191,162 @@ export function mdParaHtml(md) {
 }
 
 // ---------- BRIEFING ----------
-export const CAMPOS_BRIEFING = [
-  'empresa','oquee','servicos','hero_servico','publico','diferenciais',
-  'whats','endereco','horario','redes','logo',
-  'frases','sobre_voce','depoimentos','precos','tom',
-  'foto_fachada','foto_equipe','foto_trabalhos','foto_estrutura','foto_nenhuma','cores','estilo','referencia',
-  'nao_fazer','extras','resp_nome','resp_email','lgpd',
-];
+// Campos por serviço: o formulário só mostra (e o .md só traz) as partes dos serviços escolhidos.
+export const CAMPOS_COMUNS = ['empresa', 'oquee', 'servicos', 'hero_servico', 'publico', 'diferenciais', 'whats', 'endereco', 'horario', 'redes', 'logo'];
+export const CAMPOS_SITE = ['frases', 'sobre_voce', 'depoimentos', 'precos', 'tom', 'foto_fachada', 'foto_equipe', 'foto_trabalhos', 'foto_estrutura', 'foto_nenhuma', 'cores', 'estilo', 'referencia'];
+export const CAMPOS_GOOGLE = ['g_perfil', 'g_link', 'g_categoria', 'g_atendimento', 'g_area', 'g_email'];
+export const CAMPOS_WHATSAPP = ['w_numero', 'w_app', 'w_boas_vindas', 'w_ausencia', 'w_faq', 'w_catalogo', 'w_etiquetas'];
+export const CAMPOS_FINAIS = ['nao_fazer', 'extras', 'resp_nome', 'resp_email', 'lgpd'];
+export const CAMPOS_BRIEFING = [...CAMPOS_COMUNS, ...CAMPOS_SITE, ...CAMPOS_GOOGLE, ...CAMPOS_WHATSAPP, ...CAMPOS_FINAIS];
 
-const FOTOS = { foto_fachada: 'fachada/loja', foto_equipe: 'equipe', foto_trabalhos: 'trabalhos prontos', foto_estrutura: 'estrutura interna' };
+const FOTOS = { foto_fachada: 'fachada, loja ou consultório', foto_equipe: 'equipe trabalhando', foto_trabalhos: 'trabalhos prontos ou antes e depois', foto_estrutura: 'estrutura interna ou equipamentos' };
+const LONGOS = new Set(['w_catalogo', 'w_faq', 'servicos', 'extras']);
 
-export function limpaBriefing(raw = {}) {
+export function limpaBriefing(raw = {}, servicosPlano = []) {
   const d = {};
   for (const k of CAMPOS_BRIEFING) {
     const v = raw[k];
     if (k.startsWith('foto_') || k === 'lgpd') d[k] = v === true || v === 'on' || v === 'true';
-    else d[k] = String(v ?? '').slice(0, 4000).trim();
+    else d[k] = String(v ?? '').slice(0, LONGOS.has(k) ? 8000 : 4000).trim();
   }
+  d.plano = normalizaServicos(raw.plano ?? servicosPlano);
   return d;
 }
+
+/** Quantos itens o catálogo informado tem (uma linha por item). */
+export const contaCatalogo = (txt) => String(txt ?? '').split('\n').map((x) => x.trim()).filter(Boolean).length;
 
 export function gerarBriefingMd(d, meta = {}) {
   const VAZIO = '(não informado)';
   const c = (n) => (d[n] ? d[n] : VAZIO);
-  const serv = (d.servicos || '').split('\n').filter((x) => x.trim()).map((x) => `  - ${x.trim()}`).join('\n') || `  - ${VAZIO}`;
-  const fotos = Object.keys(FOTOS).filter((k) => d[k]).map((k) => FOTOS[k]).join(', ') || 'nenhuma por enquanto (usar banco de imagens)';
-  const extras = (d.extras || '').trim() ? `\n## Extras do cliente\n${d.extras}\n` : '';
-  const naoItens = (d.nao_fazer || '').split('\n').map((x) => x.trim()).filter(Boolean);
-  const nao = naoItens.length ? `\n## NÃO FAZER (regra dura)\n${naoItens.map((x) => `- ${x.replace(/^-\s*/, '')}`).join('\n')}\n` : '';
+  const plano = normalizaServicos(d.plano?.length ? d.plano : meta.servicos || []);
+  const tem = (id) => plano.includes(id);
+  const lista = (txt, recuo = '  ') => (txt || '').split('\n').map((x) => x.trim()).filter(Boolean).map((x) => `${recuo}- ${x.replace(/^-\s*/, '')}`).join('\n') || `${recuo}- ${VAZIO}`;
+  const nomes = plano.map((id) => CONFIG.servicos[id].nome);
+  const pac = pacoteDaEscolha(plano);
+  const linhaPlano = plano.length ? `${nomes.join(', ')}${pac ? ` (pacote ${pac.nome})` : ''}` : 'ainda não escolhidos (conversar antes do contrato)';
   const protocolo = meta.protocolo ? `\n- Protocolo: ${meta.protocolo}` : '';
-  const contrato = meta.contrato ? `\n- Contrato: nº ${meta.contrato}` : '';
-  return `# Briefing do site: ${c('empresa')}
+  const contrato = meta.contrato ? `\n- Contrato: nº ${meta.contrato}` : '\n- Contrato: ainda não assinado';
+  const s = [];
+
+  s.push(`# Briefing: ${c('empresa')}
 
 - Enviado em: ${meta.data || dataHoraBR()}${protocolo}${contrato}
+- Serviços: ${linhaPlano}
 - Responsável: ${c('resp_nome')}${d.resp_email ? ` (${d.resp_email})` : ''}
 - Consentimento LGPD: ${d.lgpd ? 'sim, aceito no envio' : 'não registrado'}
 
-## Identidade
-- Empresa: ${c('empresa')}
+## A empresa
+- Nome: ${c('empresa')}
 - O que faz: ${c('oquee')}
-- Serviço principal (o site dá destaque a ele): ${c('hero_servico')}
+- Serviço ou produto que mais dá retorno: ${c('hero_servico')}
 - Serviços e produtos:
-${serv}
-- Público-alvo: ${c('publico')}
+${lista(d.servicos)}
+- Cliente ideal: ${c('publico')}
 - Diferenciais: ${c('diferenciais')}
 
 ## Contato
 - WhatsApp dos clientes: ${c('whats')}
 - Endereço: ${c('endereco')}
-- Horário: ${c('horario')}
+- Horário de funcionamento: ${c('horario')}
 - Redes: ${c('redes')}
-- Logo: ${c('logo')}
+- Logo: ${c('logo')}`);
 
-## Texto e tom
+  if (tem('site')) {
+    const fotos = Object.keys(FOTOS).filter((k) => d[k]).map((k) => FOTOS[k]).join(', ') || 'nenhuma por enquanto (usar banco de imagens, sem custo para o cliente)';
+    s.push(`## Site: textos e tom
 - Frases e slogans do cliente: ${c('frases')}
 - Apresentação pessoal: ${c('sobre_voce')}
 - Depoimentos: ${c('depoimentos')}
 - Preços no site: ${c('precos')}
 - Tom de escrita: ${c('tom')}
 
-## Visual e fotos
+## Site: visual e fotos
 - Fotos disponíveis: ${fotos}
 - Cores: ${c('cores')}
 - Estilo: ${c('estilo')}
-- Referência de site: ${c('referencia')}
-${nao}${extras}
-## Instruções para o Claude Code
-Gerar site completo (Astro, build estático) com: página inicial com chamada direta para o WhatsApp (link wa.me com mensagem pré-preenchida), uma página para cada serviço principal (cada uma com botão de WhatsApp), página sobre, perguntas frequentes e contato; na página inicial, os serviços com o principal em destaque, prova social (depoimentos ou nota do Google), apresentação pessoal, mapa e horário, rodapé com contato. Mobile-first, abre em menos de 1s, imagens otimizadas. Respeitar TOM, CORES, ESTILO e principalmente a seção NÃO FAZER. Onde o cliente deixou "${VAZIO}", criar com bom senso no tom definido e marcar [SUGESTÃO: REVISAR COM CLIENTE].
-`;
+- Referência de site: ${c('referencia')}`);
+  }
+
+  if (tem('google')) {
+    s.push(`## Perfil no Google
+- Situação do perfil: ${c('g_perfil')}
+- Link do perfil: ${c('g_link')}
+- Categoria principal: ${c('g_categoria')}
+- Atendimento: ${c('g_atendimento')}
+- Cidades ou bairros atendidos: ${c('g_area')}
+- Conta Google da empresa (e-mail): ${c('g_email')}`);
+  }
+
+  if (tem('whatsapp')) {
+    const n = contaCatalogo(d.w_catalogo);
+    s.push(`## WhatsApp Business
+- Número que será configurado: ${d.w_numero || d.whats || VAZIO}
+- Aplicativo usado hoje: ${c('w_app')}
+- Mensagem de boas-vindas: ${c('w_boas_vindas')}
+- Mensagem de ausência: ${c('w_ausencia')}
+- Perguntas frequentes e respostas:
+${lista(d.w_faq)}
+- Catálogo (${n} ${n === 1 ? 'item' : 'itens'}${n > 30 ? ', ACIMA DOS 30 DO CONTRATO: combinar o excedente' : ''}):
+${lista(d.w_catalogo)}
+- Etiquetas: ${c('w_etiquetas')}`);
+  }
+
+  const naoItens = (d.nao_fazer || '').split('\n').map((x) => x.trim()).filter(Boolean);
+  if (naoItens.length) s.push(`## NÃO FAZER (regra dura)\n${naoItens.map((x) => `- ${x.replace(/^-\s*/, '')}`).join('\n')}`);
+  if ((d.extras || '').trim()) s.push(`## Extras do cliente\n${d.extras}`);
+
+  // instruções para a equipe: uma por serviço escolhido
+  const inst = [];
+  if (tem('site')) inst.push(`### Site (Claude Code)
+Gerar site completo (build estático) com: página inicial com chamada direta para o WhatsApp (link wa.me com mensagem pronta), uma página para cada serviço principal (cada uma com botão de WhatsApp), página sobre, perguntas frequentes e contato; na página inicial, os serviços com o principal em destaque, prova social (depoimentos ou nota do Google), apresentação, mapa e horário, rodapé com contato. Feito primeiro para o celular, abrindo em menos de 1 s, com imagens otimizadas. Respeitar TOM, CORES, ESTILO e principalmente a seção NÃO FAZER. Onde o cliente deixou "${VAZIO}", criar com bom senso no tom definido e marcar [SUGESTÃO: REVISAR COM CLIENTE].`);
+  if (tem('google')) inst.push(`### Perfil no Google (equipe)
+1. Confirmar o acesso ao perfil (ou criá-lo com o e-mail da empresa) e iniciar a verificação, se faltar.
+2. Preencher categoria, serviços, horários, telefone/WhatsApp, site e endereço ou área de atendimento exatamente como no briefing.
+3. Subir as fotos recebidas (fachada, equipe, trabalhos). Nunca inventar avaliações nem pedir avaliação em troca de vantagem.
+4. Conferir que site, Google e WhatsApp dizem a mesma coisa (nome, horário, endereço, telefone).`);
+  if (tem('whatsapp')) inst.push(`### WhatsApp Business (equipe)
+1. Confirmar que o número usa o aplicativo WhatsApp Business (migrar do comum sem perder conversas, se preciso).
+2. Perfil comercial: nome, categoria, descrição, horário, endereço, e-mail e site.
+3. Boas-vindas, ausência e respostas rápidas com os textos do briefing (revisar a ortografia sem mudar o sentido).
+4. Catálogo: até 30 itens, com nome, preço, descrição e foto. Acima disso, combinar antes.
+5. Etiquetas e uma explicação curta de uso para o cliente. Nada de assistente de IA, a menos que esteja no contrato.`);
+  if (inst.length) s.push(`## Instruções para a equipe\n\n${inst.join('\n\n')}`);
+
+  return `${s.join('\n\n')}\n`;
 }
 
 // ---------- CONTRATO ----------
-// Termos comerciais chegam pelo link que o Henrique envia; o cliente preenche só a qualificação.
-export function termosDoLink(params) {
+/**
+ * Termos comerciais do contrato, lidos do endereço da página:
+ * - servicos=site,google,whatsapp (o que o cliente marcou; o valor é sempre recalculado aqui, nunca vem do navegador);
+ * - pagamento=vista|entrada e mensal=1 (escolhas do cliente);
+ * - entrada, prazo, lancamento=1 e ia=1 só vêm no link que a Syntropic envia.
+ * Links antigos com pacote=essencial|completo continuam valendo.
+ */
+export function termosDoLink(params, cfg = CONFIG) {
   const g = (k) => (params.get ? params.get(k) : params[k]) || '';
-  const pacote = ['essencial', 'completo'].includes(g('pacote')) ? g('pacote') : '';
-  if (!pacote) return null;
+  let servicos = normalizaServicos(g('servicos'), cfg);
+  if (!servicos.length && cfg.pacotes[g('pacote')]) servicos = [...cfg.pacotes[g('pacote')].servicos];
+  if (!servicos.length) return null;
   const pagamento = g('pagamento') === 'entrada' ? 'entrada' : 'vista';
   let entrada = Number(g('entrada')) || 50;
   if (!(entrada >= 10 && entrada <= 90)) entrada = 50;
-  const prazo = Math.min(60, Math.max(3, Number(g('prazo')) || 7)); // prazo público: até 7 dias úteis (13/11/2026)
-  const lancamento = g('lancamento') === '1' && pacote === CONFIG.lancamento.pacote;
-  return { pacote, pagamento, entrada, prazo, mensal: g('mensal') === '1', ia: g('ia') === '1', lancamento };
+  const prazo = Math.min(60, Math.max(3, Number(g('prazo')) || cfg.prazoPadrao));
+  const mensal = g('mensal') === '1' && servicos.includes('site'); // a assistência acompanha o site
+  const lancamento = g('lancamento') === '1' && pacoteDaEscolha(servicos, cfg)?.id === cfg.lancamento.pacote;
+  return { servicos, pagamento, entrada, prazo, mensal, ia: g('ia') === '1', lancamento };
+}
+
+/** Os termos de volta em endereço (para levar a escolha de uma página a outra sem perder nada). */
+export function termosParaLink(t) {
+  const p = new URLSearchParams({ servicos: t.servicos.join(','), pagamento: t.pagamento });
+  if (t.mensal) p.set('mensal', '1');
+  if (t.entrada && t.entrada !== 50) p.set('entrada', String(t.entrada));
+  if (t.prazo && t.prazo !== CONFIG.prazoPadrao) p.set('prazo', String(t.prazo));
+  if (t.lancamento) p.set('lancamento', '1');
+  if (t.ia) p.set('ia', '1');
+  return p.toString();
 }
 
 export const CAMPOS_CLIENTE = ['c_tipo', 'c_nome', 'c_doc', 'c_rep_nome', 'c_rep_cpf', 'c_end', 'c_cidade', 'c_email', 'c_whats', 'portfolio'];
@@ -272,109 +406,147 @@ export const reaisPorExtenso = (v) => {
 };
 const valorFmt = (v) => `R$ ${moeda(v)} (${reaisPorExtenso(v)})`;
 
+const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const EXCLUIDO = {
+  site: 'a criação de site',
+  google: 'a criação ou revisão do Perfil da Empresa no Google',
+  whatsapp: 'a configuração do WhatsApp Business (perfil, mensagens automáticas, respostas rápidas, catálogo e etiquetas)',
+};
+
 export function gerarContratoMd(cli, termos, opts = {}) {
   const cfg = opts.config || CONFIG;
   const numero = opts.numero || '{{NUMERO}}';
   const data = opts.data || '{{DATA}}';
-  const docContratada = opts.docContratada || '[CPF DA CONTRATADA]';
-  const pac = cfg.pacotes[termos.pacote];
-  const total = valorDoPacote(termos, cfg);
-  const ent = Math.round(total * termos.entrada) / 100;
+  const docContratada = opts.docContratada || (cfg.contratada.tipo === 'pj' ? '[CNPJ DA CONTRATADA]' : '[CPF DA CONTRATADA]');
+  const v = valorDoPlano(termos, cfg);
+  const tem = (id) => v.servicos.includes(id);
+  const ent = Math.round(v.total * termos.entrada) / 100;
   let n = 0;
   const cl = (t) => `## CLÁUSULA ${ORD[n++]}. ${t}`;
+  const k = () => n; // número da cláusula atual, para os itens (k.1, k.2...)
   const pj = cli.c_tipo === 'pj';
   const qualif = pj
     ? `**${cli.c_nome}**, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº ${mascaraDoc(cli.c_doc)}, com sede em ${cli.c_end}, ${cli.c_cidade}, neste ato representada por **${cli.c_rep_nome}**, CPF nº ${mascaraDoc(cli.c_rep_cpf)}`
     : `**${cli.c_nome}**, pessoa física, inscrita no CPF sob o nº ${mascaraDoc(cli.c_doc)}, residente em ${cli.c_end}, ${cli.c_cidade}`;
+  const qualifContratada = cfg.contratada.tipo === 'pj'
+    ? `**${cfg.contratada.nome}**, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº ${docContratada}, que atua sob a marca **${cfg.contratada.marca}**, com sede em ${cfg.contratada.cidadeUF}, e-mail ${cfg.contratada.email}`
+    : `**${cfg.contratada.nome}**, pessoa física, inscrita no CPF sob o nº ${docContratada}, responsável pela marca **${cfg.contratada.marca}**, com endereço profissional em ${cfg.contratada.cidadeUF}, e-mail ${cfg.contratada.email}`;
   const contato = [cli.c_email && `e-mail ${cli.c_email}`, `WhatsApp ${mascaraTelefone(cli.c_whats)}`].filter(Boolean).join(' e ');
   const s = [];
 
   s.push(`# Contrato de Prestação de Serviços Digitais`);
   s.push(`**Contrato nº ${numero}**`);
   s.push(`Pelo presente instrumento particular, as partes abaixo qualificadas:`);
-  s.push(`**CONTRATADA:** **${cfg.contratada.nome}**, pessoa física, inscrita no CPF sob o nº ${docContratada}, responsável pela marca **${cfg.contratada.marca}**, com endereço profissional em ${cfg.contratada.cidadeUF}, e-mail ${cfg.contratada.email}.`);
+  s.push(`**CONTRATADA:** ${qualifContratada}.`);
   s.push(`**CONTRATANTE:** ${qualif}, com ${contato}.`);
   s.push(`Têm entre si justo e contratado o presente Contrato de Prestação de Serviços, que se regerá pelos artigos 593 a 609 do Código Civil (Lei nº 10.406/2002), pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018), pelo Código de Defesa do Consumidor (Lei nº 8.078/1990), no que for aplicável, e pelas cláusulas a seguir.`);
 
+  // 1. objeto: um bloco por serviço escolhido
   s.push(cl('DO OBJETO'));
-  s.push(`1.1. O presente contrato tem por objeto a prestação, pela CONTRATADA, dos serviços do pacote **${pac.nome}**, que compreende: ${pac.itens.join('; ')}.`);
-  if (termos.ia) s.push(`1.2. O objeto inclui a configuração de assistente virtual para atendimento no WhatsApp, nos termos da Cláusula Oitava.`);
-  s.push(`${termos.ia ? '1.3' : '1.2'}. Não integram este contrato serviços não descritos nesta cláusula, como ${termos.pacote === 'essencial' ? 'a configuração do WhatsApp Business (perfil, mensagens automáticas, respostas prontas, catálogo, agenda e etiquetas), que integra somente o pacote Completo, ' : ''}loja virtual, páginas além das previstas no item 1.1, versões em outros idiomas, sistemas, aplicativos, tráfego pago ou produção de fotografias. Tais serviços, se solicitados, serão objeto de orçamento e aditivo próprios, firmados por escrito.`);
+  s.push(`${k()}.1. O presente contrato tem por objeto a prestação, pela CONTRATADA, dos serviços abaixo${v.pacote ? `, que compõem o pacote **${v.pacote.nome}**` : ''}:`);
+  v.servicos.forEach((id, i) => {
+    const sv = cfg.servicos[id];
+    s.push(`${ROMANOS[i]}. **${sv.nome}**: ${sv.itens.join('; ')}${i === v.servicos.length - 1 ? '.' : ';'}`);
+  });
+  let item = 2;
+  if (termos.ia) s.push(`${k()}.${item++}. O objeto inclui a configuração de assistente virtual para atendimento no WhatsApp, nos termos da cláusula própria deste contrato.`);
+  const fora = cfg.ordem.filter((id) => !tem(id)).map((id) => EXCLUIDO[id]);
+  fora.push('loja virtual', 'versões em outros idiomas', 'sistemas e aplicativos', 'tráfego pago', 'produção de fotografias');
+  if (tem('site')) fora.push('páginas além das previstas neste objeto');
+  if (tem('whatsapp')) fora.push('itens de catálogo além dos 30 (trinta) previstos');
+  if (!termos.ia) fora.push('assistente virtual ou atendimento automatizado por inteligência artificial');
+  s.push(`${k()}.${item}. Não integram este contrato serviços não descritos nesta cláusula, como ${fora.join(', ')}. Tais serviços, se solicitados, serão objeto de orçamento e aditivo próprios, firmados por escrito.`);
 
   s.push(cl('DO PRAZO DE EXECUÇÃO'));
-  s.push(`2.1. A CONTRATADA entregará os serviços em até ${termos.prazo} (${porExtenso(termos.prazo)}) dias úteis, contados a partir da data em que ocorrerem, cumulativamente, o pagamento previsto na Cláusula Terceira e o recebimento dos materiais necessários (textos, fotografias, logotipo e informações do briefing).`);
-  s.push(`2.2. O atraso da CONTRATANTE no envio de materiais, informações ou aprovações prorroga o prazo de entrega por igual período, sem qualquer ônus para a CONTRATADA.`);
+  s.push(`${k()}.1. A CONTRATADA entregará os serviços em até ${termos.prazo} (${porExtenso(termos.prazo)}) dias úteis, contados a partir da data em que ocorrerem, cumulativamente, o pagamento previsto na cláusula do preço e o recebimento dos materiais necessários (textos, fotografias, logotipo, informações do briefing${tem('whatsapp') ? ' e dados do catálogo' : ''}).`);
+  s.push(`${k()}.2. O atraso da CONTRATANTE no envio de materiais, informações, acessos ou aprovações prorroga o prazo de entrega por igual período, sem qualquer ônus para a CONTRATADA.`);
+  if (tem('google')) s.push(`${k()}.3. A verificação do Perfil da Empresa depende de procedimentos do Google (como código por correspondência, ligação ou vídeo) e do seu tempo de análise, que não integram o prazo deste contrato.`);
 
   s.push(cl('DO PREÇO E DA FORMA DE PAGAMENTO'));
-  s.push(`3.1. Pelos serviços contratados, a CONTRATANTE pagará à CONTRATADA o valor total e fixo de **${valorFmt(total)}**${termos.lancamento && termos.pacote === cfg.lancamento.pacote ? `, correspondente à condição de lançamento oferecida aos ${porExtenso(cfg.lancamento.vagas)} primeiros clientes (valor de tabela do pacote: R$ ${moeda(pac.valor)}). A condição não inclui a configuração do WhatsApp Business` : ''}.`);
+  const origem = v.lancamento
+    ? `, correspondente à condição de lançamento oferecida aos ${porExtenso(cfg.lancamento.vagas)} primeiros clientes (valor de tabela do pacote: R$ ${moeda(v.tabela)})`
+    : v.pacote ? `, correspondente ao pacote ${v.pacote.nome} (soma dos serviços avulsos: R$ ${moeda(v.soma)})` : '';
+  s.push(`${k()}.1. Pelos serviços contratados, a CONTRATANTE pagará à CONTRATADA o valor total e fixo de **${valorFmt(v.total)}**${origem}.`);
   s.push(termos.pagamento === 'vista'
-    ? `3.2. O pagamento será feito à vista, por Pix, na data da assinatura deste contrato.`
-    : `3.2. O pagamento será feito por Pix, em duas parcelas: entrada de **${valorFmt(ent)}**, na data da assinatura deste contrato, e saldo de **${valorFmt(total - ent)}**, antes da publicação do site.`);
-  s.push(`3.3. O atraso no pagamento sujeitará a CONTRATANTE a multa de 2% (dois por cento) sobre o valor em atraso e juros de mora de 1% (um por cento) ao mês, calculados dia a dia (art. 406 do Código Civil e art. 52, § 1º, do Código de Defesa do Consumidor), podendo a CONTRATADA suspender a execução dos serviços até a regularização, mediante aviso prévio.`);
-  s.push(`3.4. O valor ajustado não inclui despesas com serviços de terceiros que exijam contratação em nome da CONTRATANTE, como registro de domínio, quando houver, as quais serão previamente informadas.`);
+    ? `${k()}.2. O pagamento será feito à vista, por Pix, na data da assinatura deste contrato.`
+    : `${k()}.2. O pagamento será feito por Pix, em duas parcelas: entrada de **${valorFmt(ent)}**, na data da assinatura deste contrato, e saldo de **${valorFmt(v.total - ent)}**, antes da ${tem('site') ? 'publicação do site' : 'entrega final dos serviços'}.`);
+  s.push(`${k()}.3. O atraso no pagamento sujeitará a CONTRATANTE a multa de 2% (dois por cento) sobre o valor em atraso e juros de mora de 1% (um por cento) ao mês, calculados dia a dia (art. 406 do Código Civil e art. 52, § 1º, do Código de Defesa do Consumidor), podendo a CONTRATADA suspender a execução dos serviços até a regularização, mediante aviso prévio.`);
+  s.push(`${k()}.4. O valor ajustado não inclui despesas com serviços de terceiros que exijam contratação em nome da CONTRATANTE${tem('site') ? ', como o registro de domínio, quando houver,' : ','} as quais serão previamente informadas.`);
 
   s.push(cl('DAS OBRIGAÇÕES DA CONTRATADA'));
-  s.push(`4.1. Constituem obrigações da CONTRATADA:`);
+  s.push(`${k()}.1. Constituem obrigações da CONTRATADA:`);
   s.push(`I. executar os serviços com zelo, boa técnica e dentro do prazo ajustado;`);
   s.push(`II. manter a CONTRATANTE informada sobre o andamento dos trabalhos;`);
   s.push(`III. guardar sigilo sobre as informações comerciais e os dados recebidos, utilizando-os exclusivamente para a execução deste contrato;`);
-  s.push(`IV. registrar domínio, perfis e contas em nome da CONTRATANTE e entregar a ela as respectivas credenciais de acesso ao final dos trabalhos.`);
+  s.push(`IV. manter ${tem('site') ? 'domínio, perfis e contas' : 'perfis e contas'} em nome da CONTRATANTE e entregar a ela as respectivas credenciais de acesso ao final dos trabalhos.`);
 
   s.push(cl('DAS OBRIGAÇÕES DA CONTRATANTE'));
-  s.push(`5.1. Constituem obrigações da CONTRATANTE:`);
-  s.push(`I. efetuar os pagamentos nas datas ajustadas;`);
-  s.push(`II. fornecer os materiais e as aprovações solicitados em até 5 (cinco) dias úteis;`);
-  s.push(`III. garantir que detém os direitos sobre textos, imagens, marcas e demais conteúdos que fornecer, respondendo exclusivamente por eventual violação de direitos de terceiros;`);
-  s.push(`IV. responder pela veracidade das informações comerciais divulgadas, tais como preços, ofertas e horários.`);
+  s.push(`${k()}.1. Constituem obrigações da CONTRATANTE:`);
+  const obr = [
+    'efetuar os pagamentos nas datas ajustadas',
+    'fornecer os materiais, os acessos e as aprovações solicitados em até 5 (cinco) dias úteis',
+    'garantir que detém os direitos sobre textos, imagens, marcas e demais conteúdos que fornecer, respondendo exclusivamente por eventual violação de direitos de terceiros',
+    `responder pela veracidade das informações comerciais divulgadas, tais como preços, ofertas e horários${tem('whatsapp') ? ', inclusive as do catálogo' : ''}`,
+  ];
+  if (tem('google')) obr.push('acompanhar e concluir, quando solicitada pelo Google, a verificação do Perfil da Empresa');
+  if (tem('whatsapp')) obr.push('manter o número de WhatsApp ativo, com o aplicativo WhatsApp Business, e aceitar em seu nome os termos de uso da plataforma');
+  obr.forEach((o, i) => s.push(`${ROMANOS[i]}. ${o}${i === obr.length - 1 ? '.' : ';'}`));
 
   s.push(cl('DAS REVISÕES, DO ACEITE E DA GARANTIA'));
-  s.push(`6.1. Estão incluídas 2 (duas) rodadas de revisão de conteúdo e de ajustes visuais.`);
-  s.push(`6.2. Considera-se aceita a entrega se a CONTRATANTE não apresentar manifestação em até 5 (cinco) dias úteis após o recebimento do link de demonstração.`);
-  s.push(`6.3. A CONTRATADA garante a correção de falhas técnicas pelo prazo de 30 (trinta) dias após a publicação, sem prejuízo da garantia legal prevista no art. 26 do Código de Defesa do Consumidor. A garantia não abrange alterações feitas por terceiros, mudanças de escopo ou conteúdos novos.`);
+  s.push(`${k()}.1. Estão incluídas 2 (duas) rodadas de revisão de conteúdo e de ajustes${tem('site') ? ' visuais' : ''}.`);
+  s.push(`${k()}.2. Considera-se aceita a entrega se a CONTRATANTE não apresentar manifestação em até 5 (cinco) dias úteis após o recebimento ${tem('site') ? 'do link de demonstração' : 'da comunicação de entrega'}.`);
+  s.push(`${k()}.3. A CONTRATADA garante a correção de falhas técnicas pelo prazo de 30 (trinta) dias após a entrega, sem prejuízo da garantia legal prevista no art. 26 do Código de Defesa do Consumidor. A garantia não abrange alterações feitas por terceiros, mudanças de escopo ou conteúdos novos.`);
 
   s.push(cl('DA PROPRIEDADE INTELECTUAL'));
-  s.push(`7.1. Quitado integralmente o preço, transferem-se à CONTRATANTE os direitos patrimoniais sobre os materiais criados exclusivamente para este projeto, nos termos da Lei nº 9.610/1998. Ferramentas, bibliotecas, componentes de terceiros e modelos genéricos permanecem regidos por suas licenças próprias.`);
+  s.push(`${k()}.1. Quitado integralmente o preço, transferem-se à CONTRATANTE os direitos patrimoniais sobre os materiais criados exclusivamente para este projeto, nos termos da Lei nº 9.610/1998. Ferramentas, bibliotecas, componentes de terceiros e modelos genéricos permanecem regidos por suas licenças próprias.`);
   s.push(cli.portfolio
-    ? `7.2. A CONTRATANTE autoriza a CONTRATADA a divulgar o projeto em seu portfólio e redes sociais, com menção ao nome da CONTRATANTE.`
-    : `7.2. A CONTRATADA não divulgará o projeto publicamente sem autorização prévia e por escrito da CONTRATANTE.`);
+    ? `${k()}.2. A CONTRATANTE autoriza a CONTRATADA a divulgar o projeto em seu portfólio e redes sociais, com menção ao nome da CONTRATANTE.`
+    : `${k()}.2. A CONTRATADA não divulgará o projeto publicamente sem autorização prévia e por escrito da CONTRATANTE.`);
+
+  if (tem('google') || tem('whatsapp')) {
+    const plats = [tem('google') && 'o Google', tem('whatsapp') && 'a Meta (WhatsApp)'].filter(Boolean).join(' e ');
+    s.push(cl('DAS PLATAFORMAS DE TERCEIROS'));
+    s.push(`${k()}.1. ${plats.charAt(0).toUpperCase() + plats.slice(1)} ${tem('google') && tem('whatsapp') ? 'são plataformas' : 'é plataforma'} de terceiros, com regras, prazos e cobranças próprios. Perfis e contas ficam em nome da CONTRATANTE, que aceita os respectivos termos de uso.`);
+    s.push(`${k()}.2. A CONTRATADA não responde por suspensões, mudanças de regras, recusa de verificação, instabilidades ou cobranças dessas plataformas, nem pela posição do perfil nas buscas, e não cria nem solicita avaliações falsas ou em troca de vantagens.`);
+  }
 
   if (termos.ia) {
     s.push(cl('DO ASSISTENTE VIRTUAL'));
-    s.push(`8.1. O assistente virtual é ferramenta de apoio à equipe da CONTRATANTE e não substitui o atendimento humano. A CONTRATANTE, ou pessoa por ela indicada, acompanhará as conversas e poderá assumir o atendimento a qualquer momento.`);
-    s.push(`8.2. O assistente não negocia preços, não celebra contratos e não toma decisões comerciais, que permanecem de responsabilidade exclusiva da CONTRATANTE, assim como as informações que fornecer para o seu funcionamento.`);
+    s.push(`${k()}.1. O assistente virtual é ferramenta de apoio à equipe da CONTRATANTE e não substitui o atendimento humano. Ele se apresenta como assistente virtual, e a CONTRATANTE, ou pessoa por ela indicada, acompanhará as conversas e poderá assumir o atendimento a qualquer momento.`);
+    s.push(`${k()}.2. O assistente não negocia preços, não celebra contratos e não toma decisões comerciais, que permanecem de responsabilidade exclusiva da CONTRATANTE, assim como as informações que fornecer para o seu funcionamento.`);
   }
 
-  const cMensal = ORD[n];
-  s.push(cl('DA ASSISTÊNCIA MENSAL'));
-  s.push(termos.mensal
-    ? `${n}.1. Fica contratada assistência mensal no valor de **${valorFmt(cfg.mensalidadePadrao)}**, com vencimento todo dia 5 (cinco), por Pix, compreendendo hospedagem, manutenção, pequenas alterações de conteúdo e suporte. A assistência poderá ser cancelada pela CONTRATANTE a qualquer tempo, mediante aviso com 30 (trinta) dias de antecedência, sem multa, e não é condição para que o site permaneça no ar.`
-    : `${n}.1. A assistência mensal não foi contratada nesta data e poderá sê-lo posteriormente, mediante aditivo por escrito.`);
+  if (tem('site')) {
+    s.push(cl('DA ASSISTÊNCIA MENSAL'));
+    s.push(termos.mensal
+      ? `${k()}.1. Fica contratada assistência mensal no valor de **${valorFmt(cfg.mensalidadePadrao)}**, com vencimento todo dia 5 (cinco), por Pix, compreendendo hospedagem, renovação de domínio e certificado, pequenas alterações de conteúdo${tem('google') ? ', atualização do Perfil no Google junto com o site' : ''} e suporte. A assistência poderá ser cancelada pela CONTRATANTE a qualquer tempo, mediante aviso com 30 (trinta) dias de antecedência, sem multa, e não é condição para que o site permaneça no ar.`
+      : `${k()}.1. A assistência mensal não foi contratada nesta data e poderá sê-lo posteriormente, mediante aditivo por escrito.`);
+  }
 
   s.push(cl('DA PROTEÇÃO DE DADOS PESSOAIS'));
-  s.push(`${n}.1. As partes comprometem-se a cumprir a Lei nº 13.709/2018 (LGPD). A CONTRATADA tratará os dados pessoais recebidos somente para a execução deste contrato, adotará medidas de segurança adequadas e não os compartilhará com terceiros, salvo quando necessário à prestação dos serviços ou por obrigação legal.`);
-  s.push(`${n}.2. Os registros da assinatura eletrônica (nome, documento, data, hora, endereço IP e imagem da assinatura) são guardados unicamente como prova da celebração deste contrato.`);
+  s.push(`${k()}.1. As partes comprometem-se a cumprir a Lei nº 13.709/2018 (LGPD). A CONTRATADA tratará os dados pessoais recebidos somente para a execução deste contrato, adotará medidas de segurança adequadas e não os compartilhará com terceiros, salvo quando necessário à prestação dos serviços ou por obrigação legal.`);
+  s.push(`${k()}.2. Os registros da assinatura eletrônica (nome, documento, data, hora, endereço IP e imagem da assinatura) são guardados unicamente como prova da celebração deste contrato.`);
 
   s.push(cl('DOS RESULTADOS'));
-  s.push(`${n}.1. A CONTRATADA obriga-se pela execução dos serviços descritos no objeto, não garantindo volume de vendas, número de clientes ou posição em mecanismos de busca, que dependem de fatores alheios ao seu controle. Esta cláusula não afasta a responsabilidade por dolo ou culpa grave nem os direitos assegurados ao consumidor pela legislação.`);
+  s.push(`${k()}.1. A CONTRATADA obriga-se pela execução dos serviços descritos no objeto, não garantindo volume de vendas, número de clientes ou posição em mecanismos de busca, que dependem de fatores alheios ao seu controle. Esta cláusula não afasta a responsabilidade por dolo ou culpa grave nem os direitos assegurados ao consumidor pela legislação.`);
 
   s.push(cl('DA RESCISÃO E DO DIREITO DE ARREPENDIMENTO'));
-  s.push(`${n}.1. Qualquer das partes poderá rescindir este contrato mediante comunicação por escrito. Nesse caso, serão devidos os serviços efetivamente executados até a data da rescisão, de forma proporcional ao valor total, e restituídos, em até 10 (dez) dias úteis, os valores pagos por serviços não iniciados.`);
-  s.push(`${n}.2. Se a contratação ocorrer fora do estabelecimento da CONTRATADA, inclusive por meio eletrônico, a CONTRATANTE pessoa física poderá desistir do contrato no prazo de 7 (sete) dias a contar da assinatura, com devolução integral dos valores pagos (art. 49 do Código de Defesa do Consumidor).`);
-  s.push(`${n}.3. Nenhuma das partes responderá por atrasos decorrentes de caso fortuito ou força maior (art. 393 do Código Civil), bem como por instabilidades de serviços de terceiros, como Google, Meta e provedores de hospedagem.`);
+  s.push(`${k()}.1. Qualquer das partes poderá rescindir este contrato mediante comunicação por escrito. Nesse caso, serão devidos os serviços efetivamente executados até a data da rescisão, de forma proporcional ao valor total, e restituídos, em até 10 (dez) dias úteis, os valores pagos por serviços não iniciados.`);
+  s.push(`${k()}.2. Se a contratação ocorrer fora do estabelecimento da CONTRATADA, inclusive por meio eletrônico, a CONTRATANTE pessoa física poderá desistir do contrato no prazo de 7 (sete) dias a contar da assinatura, com devolução integral dos valores pagos (art. 49 do Código de Defesa do Consumidor).`);
+  s.push(`${k()}.3. Nenhuma das partes responderá por atrasos decorrentes de caso fortuito ou força maior (art. 393 do Código Civil), bem como por instabilidades de serviços de terceiros, como Google, Meta e provedores de hospedagem.`);
 
   s.push(cl('DAS COMUNICAÇÕES'));
-  s.push(`${n}.1. São canais oficiais de comunicação entre as partes os contatos indicados na qualificação acima. As mensagens trocadas por esses canais valem como notificação.`);
+  s.push(`${k()}.1. São canais oficiais de comunicação entre as partes os contatos indicados na qualificação acima. As mensagens trocadas por esses canais valem como notificação.`);
 
   s.push(cl('DA ASSINATURA E DAS VIAS'));
-  s.push(`${n}.1. Este contrato é firmado em 2 (duas) vias de igual teor e forma, podendo ser assinado de próprio punho ou eletronicamente.`);
-  s.push(`${n}.2. As partes reconhecem a validade da assinatura eletrônica realizada na página da ${cfg.contratada.marca}, que registra nome, documento, data, hora, endereço IP e o código de verificação do texto, nos termos do art. 10, § 2º, da Medida Provisória nº 2.200-2/2001 e do art. 107 do Código Civil. Qualquer alteração no texto modifica o código de verificação.`);
+  s.push(`${k()}.1. Este contrato é firmado em 2 (duas) vias de igual teor e forma, podendo ser assinado de próprio punho ou eletronicamente.`);
+  s.push(`${k()}.2. As partes reconhecem a validade da assinatura eletrônica realizada na página da ${cfg.contratada.marca}, que registra nome, documento, data, hora, endereço IP e o código de verificação do texto, nos termos do art. 10, § 2º, da Medida Provisória nº 2.200-2/2001 e do art. 107 do Código Civil. Qualquer alteração no texto modifica o código de verificação.`);
 
   s.push(cl('DO FORO'));
-  s.push(`${n}.1. Fica eleito o foro da comarca do domicílio da CONTRATANTE para dirimir quaisquer controvérsias oriundas deste contrato, com renúncia a qualquer outro, por mais privilegiado que seja.`);
+  s.push(`${k()}.1. Fica eleito o foro da comarca do domicílio da CONTRATANTE para dirimir quaisquer controvérsias oriundas deste contrato, com renúncia a qualquer outro, por mais privilegiado que seja.`);
 
   s.push(`E, por estarem assim justas e contratadas, as partes assinam o presente instrumento.`);
   s.push(`${cfg.contratada.cidadeUF.replace(/\/(\w+)$/, ' ($1)')}, ${data}.`);
-  void cMensal;
   return s.join('\n\n');
 }
 

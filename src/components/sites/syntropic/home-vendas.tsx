@@ -9,11 +9,11 @@ import { waComTexto, type SiteLinkDef } from "@/config/links";
  * Seções de venda da home (v6, 17/11/2026, revisão 2 a pedido do Henrique): textos de empresa premium, vitrine de modelos
  * com troca automática, linha do tempo animada no estilo da página "About" da Discord e entradas suaves ao rolar.
  * Substituem "Sintropia" (mosaico), "Onde atuamos" e "Como pensamos". Sem preço na página.
- * Fatos usados: serviço único site completo + Google; até 7 dias úteis; duas rodadas de ajustes (14/11/2026); a Syntropic
- * cuida de domínio, publicação e Google; assistência mensal; diagnóstico por conversa. A palavra "WhatsApp" não aparece no site (pedido de 17/11/2026); os links levam ao número. A vitrine de modelos saiu da home em 17/11/2026 (modelos desatualizados; novos virão).
+ * Fatos usados: serviço único site completo + Google; prazo combinado na proposta, sem prometer dias no site (Henrique, 19/11/2026); duas rodadas de ajustes (14/11/2026); a Syntropic
+ * cuida de domínio, publicação e Google; assistência mensal opcional; orçamento por conversa (o diagnóstico gratuito saiu do site em 18/11/2026). O WhatsApp aparece pelo nome quando combina e pelo símbolo nas cores da marca nos botões (decisão do Henrique, 19/11/2026, que substitui a de 17/11); os links levam ao número. A vitrine de modelos saiu da home em 17/11/2026 (modelos desatualizados; novos virão).
  */
-const WA_HOME = waComTexto("Olá! Quero saber o que o meu cliente encontra hoje quando procura o meu negócio.");
-const linkWa: SiteLinkDef = { id: "home-v6-wa", label: "Pedir diagnóstico gratuito", original: WA_HOME, local: WA_HOME, kind: "externo", status: "implementada" };
+const WA_HOME = waComTexto("Olá! Quero um orçamento para o site da minha empresa.");
+const linkWa: SiteLinkDef = { id: "home-v6-wa", label: "Pedir orçamento", original: WA_HOME, local: WA_HOME, kind: "externo", status: "implementada" };
 
 const entregas: { icone: IconeNome; rotulo: string; titulo: string; texto: string }[] = [
   {
@@ -28,15 +28,15 @@ const entregas: { icone: IconeNome; rotulo: string; titulo: string; texto: strin
 
 
 const passos: { rotulo: string; titulo: string; texto: string; icone: IconeNome }[] = [
-  { rotulo: "01", titulo: "Diagnóstico", texto: "Você manda o nome da empresa e a gente mostra o que o cliente encontra hoje quando procura por você.", icone: "busca" },
+  { rotulo: "01", titulo: "Conversa", texto: "Você conta o que a sua empresa faz e o que precisa. Combinamos o que entra no projeto, o prazo e o valor na proposta.", icone: "busca" },
   { rotulo: "02", titulo: "Briefing", texto: "Você responde algumas perguntas pelo celular e envia fotos e informações. É a única parte que depende de você.", icone: "documento" },
   { rotulo: "03", titulo: "Criação", texto: "Criamos o site, registramos o domínio e organizamos o seu perfil no Google.", icone: "servico" },
   { rotulo: "04", titulo: "Revisão", texto: "Você vê tudo antes de publicar e pede o que quiser mudar. Duas rodadas de ajustes estão incluídas.", icone: "revisao" },
-  { rotulo: "05", titulo: "No ar", texto: "Site publicado e Google configurado em até 7 dias úteis. Com a assistência mensal, seguimos cuidando de tudo.", icone: "ligado" },
+  { rotulo: "05", titulo: "No ar", texto: "Site publicado e Google configurado. Com a assistência mensal, seguimos cuidando de tudo.", icone: "ligado" },
 ];
 
 const incluido: { titulo: string; texto: string }[] = [
-  { titulo: "Prazo", texto: "Até 7 dias úteis, contados a partir do envio das fotos e informações." },
+  { titulo: "Prazo", texto: "Combinado na proposta, contado a partir do envio das fotos e informações." },
   { titulo: "Valor", texto: "Fechado na proposta. Você sabe o que está pagando antes de começar." },
   { titulo: "Ajustes", texto: "Duas rodadas de revisão antes de publicar." },
   { titulo: "Domínio e publicação", texto: "Registro do domínio e publicação do site por nossa conta." },
@@ -78,7 +78,7 @@ function useProgressoRolagem<T extends HTMLElement>() {
   return ref;
 }
 
-/** celular com um site: endireita conforme a página rola e o site dentro dele rola junto, como alguém navegando */
+/** celular com um site: o aparelho fica parado e o site dentro da tela rola junto com a página, como alguém navegando */
 function TelaSite() {
   const ref = useProgressoRolagem<HTMLDivElement>();
   return (
@@ -186,7 +186,7 @@ export function HomeVendas() {
           </div>
           {/* TESTE 18/11/2026: vitrines grandes no jeito da home da Discord (moldura de vidro, tela + texto, lados alternados) */}
           <div className="dt-mostras">
-            <Flutua icone="molecula" className="dt-f1" />
+            <Flutua icone="placa" className="dt-f1" />
             {entregas.map((e, i) => (
               <article key={e.rotulo} className={`dt-mostra ${i % 2 ? "inverte" : ""}`} data-revela>
                 <div className="dt-mostra-midia" aria-hidden="true">{i === 0 ? <TelaSite /> : <TelaGoogle />}</div>
@@ -237,9 +237,9 @@ export function HomeVendas() {
           <Flutua icone="codigo" className="dt-f4" />
           <Flutua icone="lampada" className="dt-f5" />
           <div className="v6-chamada dt-chamada" data-revela>
-            <span className="v6-chamada-orbita" aria-hidden="true"><IconeV6 nome="contato" className="v6-chamada-icone" /></span>
-            <h2 id="v6-chamada" className="v6-titulo v6-chamada-titulo">Quer ver como o seu negócio aparece hoje?</h2>
-            <p className="v6-chamada-texto">Mande o nome da sua empresa e receba um diagnóstico do que o seu cliente encontra hoje. Sem compromisso.</p>
+            <span className="v6-chamada-orbita" aria-hidden="true"><IconeV6 nome="whatsapp" className="v6-chamada-icone" /></span>
+            <h2 id="v6-chamada" className="v6-titulo v6-chamada-titulo">Vamos começar o site da sua empresa?</h2>
+            <p className="v6-chamada-texto">Conte o que a sua empresa faz. Mandamos uma proposta clara, com o que entra, o prazo e o valor, antes de começar.</p>
             <SiteLink to={linkWa} className="v6-botao v6-botao-branco v6-botao-g">{linkWa.label}</SiteLink>
           </div>
         </div>

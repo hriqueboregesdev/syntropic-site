@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SiteLink } from "./site-link";
 import { ChevronDown, External } from "./icons";
 import { MenuOverlay } from "./menu-overlay";
+import { ligaDestaqueMenu } from "./destaque-menu";
 import { IconeV6, type IconeNome } from "./icones-v6";
 import { SyntropicName, type SyntropicNameMode } from "./syntropic-name";
 import { home, linkContato, navGroups, newsLink, type NavGroup, type SiteLinkDef } from "@/config/links";
@@ -18,7 +19,7 @@ function NavMenu({ group, open, onToggle, onClose, onHover, decorative }: { grou
   const duasColunas = group.items.length > 4;
   return (
     <div className="relative" onPointerEnter={(e) => { if (e.pointerType === "mouse") onHover(true); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") onHover(false); }}>
-      <button type="button" className="a-pill" tabIndex={decorative ? -1 : undefined} aria-expanded={open} aria-controls={decorative ? undefined : panelId} onClick={onToggle}>
+      <button type="button" className="a-pill" tabIndex={decorative ? -1 : undefined} aria-expanded={open} aria-controls={!decorative && open ? panelId : undefined} onClick={onToggle}>
         {group.label}
         <ChevronDown className={`-ml-1 -mr-[3px] size-5 transition-transform duration-150 ${open ? "rotate-180" : ""}`} />
       </button>
@@ -26,6 +27,7 @@ function NavMenu({ group, open, onToggle, onClose, onHover, decorative }: { grou
         <div id={panelId} className={`s-painel absolute top-[36px] z-50 grid ${imagem ? "grid-cols-[minmax(0,1fr)_220px]" : "grid-cols-1"} gap-2 rounded-2xl border border-[var(--color-gray-250)] bg-[var(--s-ivory)] p-2 shadow-[0_12px_40px_rgba(20,20,19,0.10)] ${imagem ? (duasColunas ? "w-[760px]" : "w-[600px]") : (duasColunas ? "w-[560px]" : "w-[400px]")} ${group.align === "right" ? "right-[-8px] origin-top-right" : "left-[-8px]"}`} onPointerLeave={() => setFoco(undefined)}>
           <div className="p-2">
             {group.intro && <p className="max-w-[34em] px-3 pb-3 pt-2 text-[20px] font-medium leading-[1.25] [font-family:var(--s-fonte-titulo)] text-[var(--s-dark)]">{group.intro}</p>}
+            <div data-destaque><span className="v6-destaque" aria-hidden="true" />
             <ul className={`grid gap-0.5 ${duasColunas ? "grid-cols-2" : ""}`}>
               {group.items.map((item) => (
                 <li key={item.id}>
@@ -38,7 +40,7 @@ function NavMenu({ group, open, onToggle, onClose, onHover, decorative }: { grou
                   </SiteLink>
                 </li>
               ))}
-            </ul>
+            </ul></div>
           </div>
           {imagem && <div className="relative min-h-[240px] overflow-hidden rounded-xl bg-[var(--s-soft-gray)]"><Image key={imagem} src={imagem} alt="" fill sizes="220px" className="s-peca-troca object-cover object-top" /></div>}
         </div>
@@ -91,6 +93,9 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
     window.addEventListener("resize", onScroll);
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
+
+  /* destaque que acompanha o mouse nos menus (teste 18/11/2026) */
+  useEffect(() => ligaDestaqueMenu(), []);
 
   useEffect(() => {
     if (!openId) return;

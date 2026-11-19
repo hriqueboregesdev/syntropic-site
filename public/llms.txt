@@ -17,12 +17,10 @@
 - Valores em reais, válidos para contratos assinados até 31/12/2026.
 
 ## Páginas
-- [Negócios locais](https://syntropicstudio.com.br/negocios-locais)
 - [Começar o briefing](https://syntropicstudio.com.br/briefing)
 - [Serviços](https://syntropicstudio.com.br/servicos)
 - [Como trabalhamos](https://syntropicstudio.com.br/como-trabalhamos)
 - [Modelos](https://syntropicstudio.com.br/modelos)
-- [Diagnóstico](https://syntropicstudio.com.br/diagnostico)
 - [Sobre](https://syntropicstudio.com.br/sobre)
 - [Contato](https://syntropicstudio.com.br/contato)
 

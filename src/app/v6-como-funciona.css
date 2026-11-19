@@ -1,0 +1,165 @@
+/* ───────── Como funciona (teste 18/11/2026, refeito na linguagem do site novo) ─────────
+   Peças das páginas aprovadas (.sn-*, de Serviço). Fundo próprio desta aba: a página inteira em Blurple vivo, o inverso
+   das outras abas (escuras com céu). Painéis dos desenhos claros e chamada final branca. Mesma identidade: Blurple,
+   branco, Archivo, botões de 12 px e ícones da marca.
+   Regras do Henrique (18/11/2026): sem verde em lugar nenhum; ícones sempre brancos ou azuis; só cores da especificação
+   v6 (Blurple #5865F2, hover #4752C4, legado #7289DA, menção #C9CDFB, claros #FFFFFF #F2F3F5 #EBEDEF #E3E5E8,
+   escuros #060607 #23272A #4E5058 #111214). */
+html:has(.cf-pagina), body:has(.cf-pagina) { background: #4752C4; }
+body .cf-pagina {
+  --sn-violeta: #7289DA; --sn-lilas: #C9CDFB; --sn-t1: #FFFFFF; --sn-t2: #E3E5E8; --sn-t3: #C9CDFB; --sn-borda: rgba(255,255,255,.18);
+  background:
+    radial-gradient(60% 40% at 85% 22%, rgba(114,137,218,.55), transparent 70%),
+    radial-gradient(55% 35% at 10% 58%, rgba(114,137,218,.4), transparent 70%),
+    linear-gradient(180deg, #5865F2 0%, #5865F2 35%, #4F5CDB 70%, #4752C4 100%);
+}
+/* topo: o mesmo céu com estrelas das outras abas, só que claro */
+body .cf-pagina .sn-topo { background: radial-gradient(60% 70% at 50% 0%, rgba(255,255,255,.22), transparent 70%), transparent; }
+body .cf-pagina .sn-topo::after { display: none; }
+body .cf-pagina .sn-topo .sn-rotulo { color: #FFFFFF; opacity: .85; }
+body .cf-pagina .sn-h1 { text-shadow: 0 8px 40px rgba(17,18,20,.18); }
+/* sobre o Blurple, o botão principal vira branco (o Blurple não apareceria) */
+body .cf-pagina .sn-topo .sn-botao-blurple { background: #FFFFFF; color: #060607; box-shadow: 0 14px 34px rgba(17,18,20,.2); }
+body .cf-pagina .sn-topo .sn-botao-blurple:hover { background: #F2F3F5; }
+body .cf-pagina .sn-topo .sn-botao-blurple .sn-botao-ic { color: #5865F2; }
+body .cf-pagina .sn-papel { background: rgba(255,255,255,.16); color: #FFFFFF; }
+body .cf-pagina .sn-papel-ic { color: #FFFFFF; }
+
+/* mapa das etapas: cinco cartões, como os ramos de Serviço */
+.cf-secao-mapa { padding-top: 0; padding-bottom: clamp(24px, 4vw, 48px); }
+.cf-mapa { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.cf-mapa a { display: grid; justify-items: start; gap: 10px; height: 100%; padding: 18px; border-radius: 22px; background: rgba(17,18,20,.16); border: 1px solid rgba(255,255,255,.18); color: inherit; text-decoration: none; transition: background-color .25s, border-color .25s, box-shadow .25s; }
+.cf-mapa a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+body .cf-pagina .cf-mapa .sn-ramo-ic { background: #FFFFFF; }
+body .cf-pagina .cf-mapa .sn-ramo-svg { color: #5865F2; }
+.cf-mapa-num { font-weight: 800; font-size: 12px; line-height: 1; letter-spacing: .14em; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; color: #C9CDFB; }
+.cf-mapa strong { font-weight: 700; font-size: 17px; line-height: 1.2; font-family: var(--s-fonte-texto); color: #FFFFFF; }
+
+/* vitrines: cartão azul mais fundo; o painel do desenho fica claro, para os desenhos aparecerem sobre o Blurple */
+.cf-secao-etapas { padding-top: clamp(40px, 6vw, 80px); }
+body .cf-pagina .sn-vitrine, body .cf-pagina .sn-faq details { background: rgba(17,18,20,.16); border-color: rgba(255,255,255,.18); }
+body .cf-pagina .cf-vitrine .sn-vitrine-midia {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(88,101,242,.16) 1px, transparent 1.6px) 0 0 / 22px 22px,
+    radial-gradient(70% 70% at var(--luz-x, 20%) 0%, #FFFFFF, transparent 70%),
+    linear-gradient(160deg, #F2F3F5, #E3E5E8);
+}
+body .cf-pagina .cf-v2 .sn-vitrine-midia, body .cf-pagina .cf-v4 .sn-vitrine-midia { --luz-x: 80%; }
+.cf-papeis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 0; }
+.cf-papeis div { padding: 14px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #FFFFFF; box-shadow: 0 10px 24px rgba(17,18,20,.12); }
+.cf-papeis dt { margin-bottom: 6px; font-weight: 800; font-size: 11px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; color: #5865F2; }
+.cf-papeis dd { margin: 0; font-size: 15px; line-height: 1.4; color: #060607; }
+
+/* desenhos desta página: cartões brancos e planos, no traço das vitrines de Serviço */
+.cf-d { position: relative; width: min(86%, 420px); display: grid; gap: 12px; font-family: var(--s-fonte-texto); }
+.cf-cartao { display: grid; gap: 10px; padding: 18px; border-radius: 18px; background: #FFFFFF; color: #060607; box-shadow: 0 24px 50px rgba(71,82,196,.22); }
+.cf-cartao-topo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; color: #5865F2; }
+.cf-cartao-ic { width: 20px; height: 20px; color: #5865F2; }
+.cf-ok { flex: none; width: 18px; height: 18px; color: #5865F2; }
+.cf-linha { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #EBEDEF; font-size: 15px; font-weight: 600; }
+
+/* conversa */
+.cf-bolha { max-width: 82%; padding: 12px 16px; font-size: 15px; line-height: 1.35; box-shadow: 0 14px 30px rgba(71,82,196,.2); }
+.cf-bolha-cli { justify-self: start; border-radius: 18px 18px 18px 6px; background: #FFFFFF; color: #060607; }
+.cf-bolha-nos { justify-self: end; border-radius: 18px 18px 6px 18px; background: #5865F2; color: #FFFFFF; }
+.cf-proposta { margin-top: 6px; }
+
+/* briefing */
+.cf-campo { display: grid; grid-template-columns: 78px 1fr auto; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #EBEDEF; }
+.cf-campo em { font-style: normal; font-size: 13px; font-weight: 700; color: #4E5058; }
+.cf-campo b { height: 8px; border-radius: 99px; background: linear-gradient(90deg, #5865F2, #7289DA); }
+.cf-fotos { display: flex; gap: 6px; }
+.cf-fotos i { width: 30px; aspect-ratio: 1; border-radius: 8px; background: linear-gradient(150deg, #7289DA, #5865F2); }
+.cf-fotos i:nth-child(2) { background: linear-gradient(150deg, #C9CDFB, #7289DA); }
+.cf-fotos i:nth-child(3) { background: linear-gradient(150deg, #5865F2, #4752C4); }
+
+/* revisão: a página com as marcações */
+.cf-d-revisao { padding: 6% 0 10%; }
+.cf-pagina-mock { display: grid; align-content: start; gap: 14px; aspect-ratio: 16 / 11; padding: 5%; border-radius: 16px; background: #FFFFFF; border: 8px solid #111214; box-shadow: 0 30px 60px rgba(71,82,196,.28); }
+.cf-pino { position: absolute; z-index: 2; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #5865F2; box-shadow: 0 0 0 6px rgba(88,101,242,.25), 0 10px 20px rgba(71,82,196,.3); }
+.cf-pino-ic { width: 26px; height: 26px; color: #FFFFFF; }
+.cf-nota { position: absolute; z-index: 2; padding: 8px 12px; border-radius: 12px; background: #FFFFFF; color: #060607; box-shadow: 0 10px 24px rgba(71,82,196,.25); /* balão branco: nunca preto (19/11/2026) */ font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 12px 24px rgba(17,18,20,.25); }
+.cf-pino-1 { left: 56%; top: 22%; } .cf-nota-1 { left: 66%; top: 12%; }
+.cf-pino-2 { left: 12%; top: 66%; } .cf-nota-2 { left: 2%; top: 80%; }
+
+/* perguntas: o "+" branco sobre Blurple escuro */
+body .cf-pagina .sn-faq details[open] { border-color: rgba(255,255,255,.4); }
+body .cf-pagina .sn-mais { background: #4752C4; }
+body .cf-pagina .sn-mais::before, body .cf-pagina .sn-mais::after { background: #FFFFFF; }
+
+/* chamada final: bloco branco sobre o Blurple, botão em Blurple */
+body .cf-pagina .sn-fim { background: radial-gradient(70% 90% at 50% 0%, #FFFFFF, #F2F3F5); box-shadow: 0 40px 100px rgba(17,18,20,.22); }
+body .cf-pagina .sn-fim .sn-rotulo { color: #5865F2; opacity: 1; }
+body .cf-pagina .sn-fim-titulo { color: #060607; }
+body .cf-pagina .sn-fim-apoio { color: #4E5058; }
+body .cf-pagina .sn-fim .sn-botao-branco { background: #5865F2; color: #FFFFFF; }
+body .cf-pagina .sn-fim .sn-botao-branco:hover { background: #4752C4; color: #FFFFFF; box-shadow: 0 14px 34px rgba(88,101,242,.4); }
+body .cf-pagina .sn-fim .sn-botao-ic { color: #FFFFFF; }
+
+/* ───── vida nos cartões translúcidos: só cor (azul e branco), sem movimento ─────
+   Passar o mouse (ou focar pelo teclado) acende o cartão em branco com o conteúdo em Blurple; tocar/clicar escurece um
+   pouco o branco. Nada se mexe de lugar. No celular, o toque usa o estado de clique. */
+.cf-mapa strong, .cf-mapa-num, .cf-papeis dt, .cf-papeis dd, body .cf-pagina .sn-papel, body .cf-pagina .sn-papel-ic,
+body .cf-pagina .cf-mapa .sn-ramo-ic, body .cf-pagina .cf-mapa .sn-ramo-svg, body .cf-pagina .sn-faq summary, body .cf-pagina .sn-faq details p {
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.cf-papeis div { transition: background-color .25s, border-color .25s; }
+body .cf-pagina .sn-vitrine { transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.34,1.3,.64,1), background-color .3s, border-color .3s, box-shadow .3s; }
+
+/* 1. mapa das etapas */
+.cf-mapa a:focus-visible { background: #FFFFFF; border-color: #FFFFFF; }
+.cf-mapa a:focus-visible strong { color: #060607; }
+.cf-mapa a:focus-visible .cf-mapa-num { color: #5865F2; }
+body .cf-pagina .cf-mapa a:focus-visible .sn-ramo-ic { background: #5865F2; }
+body .cf-pagina .cf-mapa a:focus-visible .sn-ramo-svg { color: #FFFFFF; }
+.cf-mapa a:active { background: #E3E5E8; border-color: #E3E5E8; }
+.cf-mapa a:active strong { color: #060607; }
+.cf-mapa a:active .cf-mapa-num { color: #4752C4; }
+body .cf-pagina .cf-mapa a:active .sn-ramo-ic { background: #4752C4; }
+body .cf-pagina .cf-mapa a:active .sn-ramo-svg { color: #FFFFFF; }
+
+/* 2. perguntas: aberta fica branca, com texto escuro e o "+" em Blurple */
+body .cf-pagina .sn-faq details[open] { background: #FFFFFF; border-color: #FFFFFF; }
+body .cf-pagina .sn-faq details[open] summary { color: #060607; }
+body .cf-pagina .sn-faq details[open] p { color: #4E5058; }
+body .cf-pagina .sn-faq details[open] .sn-mais { background: #5865F2; }
+body .cf-pagina .sn-faq summary:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; border-radius: 20px; }
+body .cf-pagina .sn-faq details:not([open]):active { background: rgba(255,255,255,.22); }
+
+@media (hover: hover) {
+  .cf-mapa a:hover { background: #FFFFFF; border-color: #FFFFFF; box-shadow: 0 18px 40px rgba(17,18,20,.18); }
+  .cf-mapa a:hover strong { color: #060607; }
+  .cf-mapa a:hover .cf-mapa-num { color: #5865F2; }
+  body .cf-pagina .cf-mapa a:hover .sn-ramo-ic { background: #5865F2; }
+  body .cf-pagina .cf-mapa a:hover .sn-ramo-svg { color: #FFFFFF; }
+  .cf-mapa a:active { background: #E3E5E8; border-color: #E3E5E8; }
+
+  /* 3. vitrines: o cartão clareia e a etiqueta vira branca com texto Blurple */
+  body .cf-pagina .sn-vitrine:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.45); box-shadow: 0 24px 60px rgba(17,18,20,.16); }
+  body .cf-pagina .sn-vitrine:hover .sn-papel { background: #FFFFFF; color: #5865F2; }
+  body .cf-pagina .sn-vitrine:hover .sn-papel-ic { color: #5865F2; }
+
+  /* 4. "Você" e "Nós": cada quadrinho acende em branco */
+  .cf-papeis div:hover { background: #F2F3F5; border-color: #FFFFFF; }
+  .cf-papeis div:hover dt { color: #5865F2; }
+  .cf-papeis div:hover dd { color: #060607; }
+
+  /* 5. perguntas fechadas: clareiam ao passar o mouse */
+  body .cf-pagina .sn-faq details:not([open]):hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.45); }
+  body .cf-pagina .sn-faq details:not([open]):hover .sn-mais { background: #FFFFFF; }
+  body .cf-pagina .sn-faq details:not([open]):hover .sn-mais::before, body .cf-pagina .sn-faq details:not([open]):hover .sn-mais::after { background: #5865F2; }
+}
+
+@media (max-width: 1000px) {
+  .cf-mapa { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .cf-mapa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cf-mapa li:last-child { grid-column: 1 / -1; }
+  .cf-papeis { grid-template-columns: 1fr; }
+  .cf-d { width: 90%; }
+  .cf-nota-1 { left: auto; right: 0; }
+}
+
+/* desenhos que vêm de Serviço (notebook, celular e página): sem o roxo e o lilás de lá, só os azuis oficiais */
+body .cf-pagina .sn-d-grade span { background: #C9CDFB; }

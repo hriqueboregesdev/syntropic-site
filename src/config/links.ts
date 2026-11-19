@@ -27,7 +27,7 @@ export interface SiteLinkDef {
 }
 
 /** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
-export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos", "/privacidade", "/termos", "/diagnostico", "/acessibilidade", "/seguranca", "/negocios-locais"];
+export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos", "/privacidade", "/termos", "/acessibilidade", "/seguranca"];
 const implementada = (original: string) => ROTAS_IMPLEMENTADAS.includes(original.split("#")[0]);
 /** Links externos liberados: canais públicos do estúdio. */
 const externoLiberado = (original: string) => /^(https:\/\/(wa\.me|instagram\.com|www\.tiktok\.com)\/|mailto:contato@syntropicstudio\.com\.br)/.test(original);
@@ -92,7 +92,6 @@ export const servicos = [
   ctx(link("sv-conexoes", "Conexões", "/servicos#conexoes"), "Como as suas ferramentas conversam.", `${TP}/palco-17.webp`),
   ctx(link("sv-experiencia", "Experiência", "/servicos#experiencia"), "O que faz alguém lembrar de você.", `${TP}/palco-21.webp`),
 ];
-export const linkDiagnostico = link("pg-diagnostico", "Diagnóstico grátis", "/diagnostico");
 export const linkFrente = (id: string, nome: string) => link(`fr-${id}`, nome, `/servicos#${id}`);
 export const linkWhatsAppCom = (texto: string) => link("pg-wa-texto", "WhatsApp", waComTexto(texto));
 export const linkEmail = link("pg-email", "E-mail", "mailto:contato@syntropicstudio.com.br");
@@ -116,15 +115,15 @@ const navGroupsRaw: NavGroup[] = [
     id: "como-trabalhamos", label: "Como funciona", align: "left", side: "left",
     intro: "Do primeiro contato ao site no ar.",
     items: [
-      ic(link("ct-processo", "O processo", "/como-trabalhamos"), "Diagnóstico, briefing, criação, revisão e publicação.", "como-funciona"),
+      ic(link("ct-processo", "O processo", "/como-trabalhamos"), "Conversa, briefing, criação, revisão e publicação.", "como-funciona"),
       ic(link("ct-perguntas", "Perguntas frequentes", "/como-trabalhamos#perguntas"), "Prazo, valor e atendimento.", "pergunta"),
     ],
   },
   {
     id: "contato", label: "Contato", align: "right", side: "right",
-    intro: "Fale direto com quem vai cuidar do seu projeto.",
+    intro: "Fale direto com a equipe que vai cuidar do seu projeto.",
     items: [
-      ic(link("co-whatsapp", "Conversa direta", WA), "Fale direto com quem faz", "contato"),
+      ic(link("co-whatsapp", "WhatsApp", WA), "Fale direto com o estúdio", "whatsapp"),
       ic(link("co-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), "contato@syntropicstudio.com.br", "envelope"),
       ic(link("co-contato", "Todos os canais", "/contato"), "Instagram, TikTok e atendimento.", "sobre"),
     ],
@@ -152,7 +151,7 @@ export const sintropia = {
 };
 export const heroCta = link("sintropia-cta", "Conheça o estúdio", "/sobre");
 /** Segundo caminho no palco da home: porta de entrada para o negócio local (10/11/2026). */
-export const localCta = link("sintropia-local", "Tenho um negócio local", "/negocios-locais");
+export const localCta = link("sintropia-local", "Tenho um negócio local", "/servicos"); /* /negocios-locais foi apagada em 19/11/2026 */
 
 export interface Destaque { eyebrow: string; titulo: string; texto: string; link: SiteLinkDef; entregas: string[]; imagem: string; cta: string }
 export const destaquesFrase = "Construímos a forma como empresas aparecem, operam e crescem.";
@@ -197,12 +196,12 @@ export const learnMore: LearnCard[] = [
 
 /* ───────── footer e menu ───────── */
 export interface FooterGroup { id: string; label: string; items: SiteLinkDef[] }
+/* Rodapé refeito em 19/11/2026 (pedido do Henrique): mesmo visual, links das páginas novas, cada um levando à seção certa. */
 export const footerGroups: FooterGroup[] = [
-  { id: "servicos", label: "Serviços", items: [...servicos.map((s) => ({ ...s, id: `f-${s.id}` })), link("f-sv-todos", "Todas as frentes", "/servicos")] },
-  { id: "como-trabalhamos", label: "Como trabalhamos", items: [link("f-ct-processo", "O processo", "/como-trabalhamos"), link("f-ct-diag", "Diagnóstico grátis", "/diagnostico"), link("f-ct-projeto", "Projeto", "/como-trabalhamos#projeto"), link("f-ct-uso", "Em uso", "/como-trabalhamos#no-ar")] },
-  { id: "estudio", label: "Estúdio", items: [link("f-sobre", "Sobre o estúdio", "/sobre"), link("f-sintropia", "O que é sintropia", "/sobre#sintropia"), link("f-modelos", "Modelos", "/modelos")] },
-  { id: "compromissos", label: "Compromissos", items: [link("f-c-combinado", "O combinado", "/sobre#combinado"), link("f-c-produto", "Produto inteiro", "/sobre#produto-inteiro"), link("f-c-durar", "Feito para durar", "/sobre#feito-para-durar"), link("f-c-clareza", "Clareza antes de tudo", "/sobre#clareza")] },
-  { id: "ajuda", label: "Ajuda", items: [link("f-faq", "Perguntas frequentes", "/como-trabalhamos#perguntas"), link("f-contato", "Canais de contato", "/contato"), link("f-atendimento", "Atendimento", "/contato#atendimento")] },
+  { id: "servicos", label: "Serviço", items: [link("f-sv-pronto", "O que fica pronto", "/servicos#sn-recebe"), link("f-sv-assistencia", "Assistência mensal", "/servicos#assistencia"), link("f-sv-ramos", "Para cada ramo", "/servicos#ramos"), link("f-sv-faq", "Perguntas", "/servicos#sn-faq")] },
+  { id: "como-funciona", label: "Como funciona", items: [link("f-cf-etapas", "As cinco etapas", "/como-trabalhamos#cf-etapas"), link("f-cf-faq", "Perguntas frequentes", "/como-trabalhamos#cf-faq")] },
+  { id: "estudio", label: "Estúdio", items: [link("f-sobre", "Sobre", "/sobre"), link("f-sb-nome", "Por que Syntropic", "/sobre#sb-nome"), link("f-sb-combinado", "O combinado", "/sobre#sb-combinado"), link("f-modelos", "Modelos", "/modelos")] },
+  { id: "contato", label: "Contato", items: [link("f-ct-whatsapp", "WhatsApp", WA), link("f-ct-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), link("f-ct-monte", "Monte a sua mensagem", "/contato#ct-monte")] },
   { id: "termos", label: "Termos e políticas", items: [link("f-privacidade2", "Política de privacidade", "/privacidade"), link("f-termos2", "Termos de uso", "/termos"), link("f-acess", "Acessibilidade", "/acessibilidade"), link("f-seg", "Segurança", "/seguranca")] },
 ];
 
@@ -228,8 +227,7 @@ export const menuNews: MenuNewsItem[] = [
   { date: "Presença", title: "O que o cliente vê antes da primeira conversa", link: link("mn-presenca", "O que o cliente vê antes da primeira conversa", "/servicos#presenca"), image: `${MN}/klint-triangulo.jpg` },
   { date: "Operação", title: "Quando a planilha deixa de dar conta", link: link("mn-operacao", "Quando a planilha deixa de dar conta", "/servicos#operacao"), image: `${MN}/oficio-estrutura.jpg` },
   { date: "Crescimento", title: "O caminho entre a primeira venda e a renovação", link: link("mn-crescimento", "O caminho entre a primeira venda e a renovação", "/servicos#crescimento"), image: `${MN}/delta-infra.jpg` },
-  { date: "Processo", title: "Como funciona o diagnóstico grátis", link: link("mn-diagnostico", "Como funciona o diagnóstico grátis", "/diagnostico"), image: `${MN}/paris-minard.jpg` },
   { date: "Compromissos", title: "O combinado entre o estúdio e o cliente", link: link("mn-combinado", "O combinado entre o estúdio e o cliente", "/sobre#combinado"), image: `${MN}/conchas.jpg` },
   { date: "Modelos", title: "Aberturas criadas pelo estúdio", link: link("mn-modelos", "Aberturas criadas pelo estúdio", "/modelos"), image: `${MN}/kandinsky-preto.jpg` },
 ];
-export const menuActions = [link("menu-whatsapp", "Falar no WhatsApp", WA), link("menu-diagnostico", "Diagnóstico grátis", "/diagnostico"), link("menu-contato", "Contato", "/contato")];
+export const menuActions = [link("menu-whatsapp", "Falar no WhatsApp", WA), link("menu-contato", "Contato", "/contato")];

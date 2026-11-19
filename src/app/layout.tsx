@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./v6-tema.css";
 import "./v6-teste-discord.css"; /* TESTE 18/11/2026: ideias tiradas do site da Discord, a aprovar */
+import "./v6-servicos-nitro.css"; /* TESTE 18/11/2026: página de Serviço no jeito da página Nitro, a aprovar */
+import "./v6-modelos-nitro.css"; /* TESTE 18/11/2026: aba Modelos no mesmo jeito, a aprovar */
+import "./v6-como-funciona.css"; /* TESTE 18/11/2026: Como funciona refeita na linguagem do site novo, a aprovar */
+import "./v6-sobre.css"; /* TESTE 19/11/2026: aba Sobre refeita (página clara), a aprovar */
+import "./v6-contato.css"; /* TESTE 19/11/2026: aba Contato refeita (a página é a conversa), a aprovar */
+import "./v6-documentos.css"; /* 19/11/2026: páginas de documento e 404 no visual novo */
 import { ViewTransition } from "react";
 
 export const metadata: Metadata = {

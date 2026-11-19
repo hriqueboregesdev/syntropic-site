@@ -7,14 +7,14 @@ import { waComTexto, type SiteLinkDef } from "@/config/links";
 
 /**
  * /servicos (v6, 17/11/2026, rascunho a aprovar). Serviço único: site completo + Google, com assistência mensal opcional.
- * Cada item tem um texto para quem não é da área e uma linha "Por dentro" com o termo técnico. A palavra "WhatsApp" não
- * aparece no site (pedido do Henrique); os botões levam ao número com mensagem pronta. Sem preço na página.
+ * Cada item tem um texto para quem não é da área e uma linha "Por dentro" com o termo técnico. O WhatsApp aparece pelo nome
+ * quando combina e pelo símbolo nos botões (decisão de 19/11/2026); os botões levam ao número com mensagem pronta. Sem preço na página.
  * Fatos: até 7 dias úteis; duas rodadas de ajustes; domínio, publicação e Google por nossa conta; assistência opcional
  * (hospedagem, ajustes, suporte; sem ela, cada ajuste tem orçamento antes); atendimento em todo o Brasil.
  */
 const conversa = (texto: string): SiteLinkDef => { const u = waComTexto(texto); return { id: `sv6-${texto.length}`, label: "", original: u, local: u, kind: "externo", status: "implementada" }; };
 const ctaTopo = conversa("Olá! Vi a página de serviços da Syntropic e quero começar o site da minha empresa.");
-const ctaFim = conversa("Olá! Quero um diagnóstico gratuito do que o meu cliente encontra hoje quando procura a minha empresa.");
+const ctaFim = conversa("Olá! Quero um orçamento para o site da minha empresa.");
 const linkModelos: SiteLinkDef = { id: "sv6-modelos", label: "Ver modelos", original: "/modelos", local: "/modelos", kind: "interno", status: "implementada" };
 
 const numeros = [
@@ -28,7 +28,7 @@ const site: { icone: IconeNome; titulo: string; texto: string; tecnico: string }
   { icone: "celular", titulo: "Pensado primeiro para o celular", texto: "A maioria dos seus clientes vai abrir o site pelo telefone. Ele fica bonito e fácil de usar em qualquer tela.", tecnico: "Layout responsivo, desenhado a partir de 320 px, com alvos de toque confortáveis." },
   { icone: "raio", titulo: "Abre rápido", texto: "Ninguém espera página carregando. O site abre em poucos segundos, até em internet fraca.", tecnico: "Site estático em CDN, imagens otimizadas e fontes carregadas sob demanda." },
   { icone: "antena", titulo: "Pronto para ser encontrado", texto: "O Google entende o que você faz, onde você está e quando você abre.", tecnico: "Títulos e descrições por página, dados estruturados (schema.org), sitemap e robots configurados." },
-  { icone: "contato", titulo: "Conversa a um toque", texto: "Em qualquer página, o cliente toca em um botão e já começa a falar com a sua empresa, com uma mensagem pronta.", tecnico: "Link de conversa com mensagem pré-preenchida, visível em todas as páginas." },
+  { icone: "whatsapp", titulo: "Conversa a um toque", texto: "Em qualquer página, o cliente toca em um botão e já começa a falar com a sua empresa, com uma mensagem pronta.", tecnico: "Link de conversa com mensagem pré-preenchida, visível em todas as páginas." },
   { icone: "cadeado", titulo: "Seguro", texto: "Seu cliente vê o cadeado no navegador e confia em deixar o contato.", tecnico: "HTTPS com certificado renovado automaticamente." },
   { icone: "globo", titulo: "Endereço com o nome da sua empresa", texto: "Seu site com um endereço próprio, fácil de lembrar e de colocar no cartão e no Instagram.", tecnico: "Registro e configuração do domínio e do DNS." },
 ];
@@ -58,7 +58,7 @@ const ramos: { icone: IconeNome; titulo: string; exemplos: string }[] = [
   { icone: "saude", titulo: "Saúde e bem-estar", exemplos: "Clínicas, consultórios, estética, academias" },
   { icone: "sacola", titulo: "Comércio", exemplos: "Lojas, agropecuárias, materiais, moda" },
   { icone: "ferramenta", titulo: "Serviços", exemplos: "Oficinas, advocacia, contabilidade, reformas" },
-  { icone: "prato", titulo: "Alimentação", exemplos: "Restaurantes, hamburguerias, cafés, delivery" },
+  { icone: "hamburguer", titulo: "Alimentação", exemplos: "Restaurantes, hamburguerias, cafés, delivery" },
   { icone: "broto", titulo: "Agronegócio", exemplos: "Produtores, cooperativas, revendas" },
   { icone: "foguete", titulo: "Startups e empresas digitais", exemplos: "Produtos, plataformas e lançamentos" },
 ];
@@ -93,7 +93,7 @@ export function ServicosV6() {
           <h1 id="sv6-titulo" className="sv6-h1" data-revela>Do primeiro clique à primeira conversa.</h1>
           <p className="sv6-apoio" data-revela>Criamos o site da sua empresa e cuidamos da sua presença no Google para que cada pessoa que procura por você encontre o que precisa e chegue até uma conversa.</p>
           <div className="sv6-acoes" data-revela>
-            <SiteLink to={ctaTopo} className="v6-botao sv6-botao-blurple v6-botao-g"><IconeV6 nome="contato" className="sv6-botao-ic" />Começar meu projeto</SiteLink>
+            <SiteLink to={ctaTopo} className="v6-botao sv6-botao-blurple v6-botao-g"><IconeV6 nome="whatsapp" className="sv6-botao-ic" />Começar meu projeto</SiteLink>
             <SiteLink to={linkModelos} className="v6-botao v6-botao-claro v6-botao-g">Ver modelos</SiteLink>
           </div>
           <ul className="sv6-numeros">
@@ -203,15 +203,15 @@ export function ServicosV6() {
         <div className="a-container">
           <div className="sv6-fim" data-revela>
             <div className="sv6-fim-texto">
-              <p className="sv6-fim-rotulo">Diagnóstico gratuito</p>
+              <p className="sv6-fim-rotulo">Orçamento</p>
               <h2 id="sv6-fim" className="sv6-fim-titulo">Vamos ver o que o seu cliente encontra hoje?</h2>
               <p className="sv6-fim-apoio">Mande o nome da sua empresa. Mostramos o que aparece quando alguém procura por você e o que dá para melhorar, sem compromisso.</p>
               <div className="sv6-acoes">
-                <SiteLink to={ctaFim} className="v6-botao v6-botao-branco v6-botao-g"><IconeV6 nome="contato" className="sv6-botao-ic sv6-ic-blurple" />Pedir diagnóstico gratuito</SiteLink>
+                <SiteLink to={ctaFim} className="v6-botao v6-botao-branco v6-botao-g"><IconeV6 nome="whatsapp" className="sv6-botao-ic sv6-ic-blurple" />Pedir orçamento</SiteLink>
               </div>
             </div>
             <ul className="sv6-fim-lista">
-              <li><strong>Sem custo</strong><span>O diagnóstico é gratuito.</span></li>
+              <li><strong>Proposta clara</strong><span>O que entra, o prazo e o valor.</span></li>
               <li><strong>Sem compromisso</strong><span>Você decide depois de ver.</span></li>
               <li><strong>Todo o Brasil</strong><span>Atendimento a distância.</span></li>
             </ul>

@@ -1,0 +1,89 @@
+/* ───────── Páginas de documento e 404 (19/11/2026, visual novo) ─────────
+   Privacidade, Termos, Acessibilidade e Segurança: abertura com o céu escuro das abas e o texto numa folha branca, com o
+   índice ao lado. A 404 usa a mesma abertura. Só cores da especificação v6 (Blurple #5865F2, hover #4752C4, menção
+   #C9CDFB, claros #FFFFFF #F2F3F5 #E3E5E8, escuros #060607 #111214 #4E5058). */
+html:has(.dc-pagina), body:has(.dc-pagina) { background: #111214; }
+body .dc-pagina {
+  --sn-violeta: #7289DA; --sn-lilas: #C9CDFB; --sn-t1: #FFFFFF; --sn-t2: #C9CDFB;
+  background: radial-gradient(60% 30% at 50% 0%, rgba(88,101,242,.4), transparent 75%), #111214;
+}
+body .dc-pagina .sn-topo { background: transparent; padding-bottom: clamp(40px, 6vw, 72px); }
+body .dc-pagina .sn-topo::after { display: none; }
+.dc-h1 { overflow-wrap: break-word; font-size: clamp(30px, 1rem + 4vw, 72px); }
+.dc-data { margin: 22px 0 0; display: inline-flex; padding: 8px 14px; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-weight: 600; font-size: 14px; line-height: 1; color: #C9CDFB; }
+
+.dc-corpo { padding-bottom: clamp(48px, 7vw, 96px); }
+.dc-grade { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.dc-indice { position: sticky; top: 100px; padding: 22px; border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+.dc-indice-rotulo { margin: 0 0 12px; font-weight: 800; font-size: 12px; line-height: 1; letter-spacing: .12em; text-transform: uppercase; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; color: #C9CDFB; }
+.dc-indice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.dc-indice a { display: flex; gap: 12px; align-items: baseline; padding: 9px 10px; border-radius: 10px; font-size: 15px; line-height: 1.35; color: #FFFFFF; text-decoration: none; transition: background-color .2s, color .2s; }
+.dc-indice a span { flex: none; font-weight: 800; font-size: 12px; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; color: #949BA4; transition: color .2s; }
+.dc-indice a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
+.dc-folha { padding: clamp(24px, 4.5vw, 64px); border-radius: 32px; background: #FFFFFF; color: #060607; box-shadow: 0 40px 100px rgba(17,18,20,.4); }
+.dc-secao + .dc-secao { margin-top: 36px; padding-top: 36px; border-top: 1px solid #E3E5E8; }
+.dc-secao h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; font-weight: 800; font-size: clamp(19px, 1rem + .5vw, 24px); line-height: 1.2; font-family: var(--s-fonte-texto); color: #060607; }
+.dc-secao h2 span { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #F2F3F5; font-weight: 800; font-size: 13px; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; color: #5865F2; }
+.dc-secao p { margin: 0; max-width: 68ch; font-size: 16.5px; line-height: 1.7; color: #4E5058; overflow-wrap: break-word; }
+.dc-secao p + p { margin-top: 12px; }
+
+.dc-duvida-secao { padding-bottom: clamp(80px, 10vw, 140px); }
+.dc-duvida {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
+  padding: clamp(24px, 4vw, 48px); border-radius: 32px;
+  background: radial-gradient(60% 100% at 0% 0%, rgba(255,255,255,.22), transparent 70%), linear-gradient(160deg, #5865F2, #4752C4);
+  box-shadow: 0 30px 80px rgba(88,101,242,.3);
+}
+.dc-duvida-titulo { margin: 0 0 8px; font-weight: 800; font-size: clamp(22px, 1rem + 1.2vw, 34px); line-height: 1.05; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; text-transform: uppercase; color: #FFFFFF; }
+.dc-duvida p { margin: 0; font-size: 17px; line-height: 1.5; color: rgba(255,255,255,.92); }
+.dc-duvida-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+/* botões: sempre brancos com ícone azul; ao passar o mouse ou focar, ficam Blurple com texto e ícone brancos; ao clicar,
+   o Blurple escurece (pedido do Henrique, 19/11/2026: nada de botão só transparente) */
+body .dc-pagina .sn-botao-branco { background: #FFFFFF; color: #060607; transition: background-color .2s, color .2s, box-shadow .25s, transform .25s cubic-bezier(.34,1.56,.64,1); }
+body .dc-pagina .sn-botao-branco .sn-botao-ic { color: #5865F2; transition: color .2s; }
+body .dc-pagina .sn-botao-branco:is(:hover, :focus-visible) { background: #5865F2; color: #FFFFFF; box-shadow: 0 14px 34px rgba(17,18,20,.3); }
+body .dc-pagina .sn-botao-branco:is(:hover, :focus-visible) .sn-botao-ic { color: #FFFFFF; }
+body .dc-pagina .sn-botao-branco:active { background: #4752C4; color: #FFFFFF; }
+body .dc-pagina .sn-botao-branco:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+/* dentro do bloco Blurple, o Blurple do mouse não apareceria: lá o botão fica azul-claro (nunca preto, pedido do Henrique 19/11/2026) */
+body .dc-pagina .dc-duvida .sn-botao-branco:is(:hover, :focus-visible) { background: #C9CDFB; color: #060607; }
+body .dc-pagina .dc-duvida .sn-botao-branco:is(:hover, :focus-visible) .sn-botao-ic { color: #4752C4; }
+body .dc-pagina .dc-duvida .sn-botao-branco:active { background: #E3E5E8; color: #060607; }
+
+@media (hover: hover) {
+  .dc-indice a:hover { background: #FFFFFF; color: #060607; }
+  .dc-indice a:hover span { color: #5865F2; }
+}
+
+@media (max-width: 900px) {
+  .dc-grade { grid-template-columns: 1fr; }
+  .dc-indice { position: static; }
+  .dc-folha { border-radius: 26px; }
+}
+
+/* 404: a mesma abertura, com os caminhos para voltar */
+.dc-404 { min-height: 62vh; display: grid; align-content: center; }
+.dc-404 .sn-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+
+/* ───── /briefing (19/11/2026): entrada do briefing no visual novo, na mesma página escura dos documentos ───── */
+.bf-secao { padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(40px, 6vw, 80px); }
+.bf-fim { padding-bottom: clamp(80px, 10vw, 140px); }
+.bf-so { margin: 22px 0 0; font-size: 16px; color: #C9CDFB; }
+.bf-so a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 4px; }
+.bf-passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.bf-passos li, .bf-combinado li { padding: 24px; border-radius: 24px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+.bf-passos li { display: grid; gap: 8px; align-content: start; }
+.bf-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #FFFFFF; margin-bottom: 6px; }
+.bf-ic-svg { width: 26px; height: 26px; color: #5865F2; }
+.bf-num { font-weight: 800; font-size: 12px; letter-spacing: .14em; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; color: #C9CDFB; }
+.bf-passos strong, .bf-combinado strong { font-weight: 700; font-size: 18px; color: #FFFFFF; }
+.bf-passos p, .bf-combinado p { margin: 0; font-size: 15.5px; line-height: 1.55; color: #C9CDFB; }
+.bf-combinado { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.bf-combinado li { display: flex; gap: 16px; }
+.bf-combinado div { display: grid; gap: 6px; }
+.bf-check { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #5865F2; }
+.bf-check-svg { width: 18px; height: 18px; color: #FFFFFF; }
+/* o "monte o seu plano" usa as peças da página de Serviço; aqui o cartão marcado ganha o fundo escuro desta página */
+body .dc-pagina .sn-preco-servico, body .dc-pagina .sn-preco-pacote:not([aria-pressed="true"]) { --sn-sup1: rgba(255,255,255,.05); }
+@media (max-width: 860px) { .bf-passos, .bf-combinado { grid-template-columns: 1fr; } }

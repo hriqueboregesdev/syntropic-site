@@ -25,7 +25,7 @@ export default defineConfig({
   },
   // Os testes rodam no site exportado, servido pelo Worker como em produção (os demos em /modelos-demo/x/ e a página 404 só existem assim).
   webServer: {
-    command: "npm run build && node scripts/servir-out.mjs 3101",
+    command: "npm run build && node --import ./scripts/stub-cloudflare.mjs scripts/servir-out.mjs 3101",
     url: "http://localhost:3101",
     reuseExistingServer: true,
     timeout: 240_000,

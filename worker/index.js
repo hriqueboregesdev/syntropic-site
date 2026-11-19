@@ -21,6 +21,8 @@ const worker = {
       return Response.redirect(url.toString(), 301);
     }
     const caminho = url.pathname;
+    // Páginas apagadas (19/11/2026): quem tiver o link antigo vai para a página que a substitui.
+    if (caminho === "/negocios-locais" || caminho === "/negocios-locais/") return Response.redirect(`${url.origin}/servicos`, 301);
     if (caminho.startsWith("/api/briefing/")) {
       if (env.PREVIEW_MODE === "true") {
         return Response.json({ ok: false, erro: "Este formulário está disponível apenas no site oficial." }, {

@@ -18,7 +18,7 @@ export function HeroHeading() {
           <h1 id="v6-hero-titulo" className="v6-hero-h1">{hero.titulo}</h1>
           <p className="v6-hero-sub">{hero.apoio}</p>
           <div className="v6-hero-acoes">
-            <SiteLink to={comecar} className="v6-hero-btn v6-hero-btn-branco"><IconeV6 nome="contato" className="v6-hero-btn-ic" />{comecar.label}</SiteLink>
+            <SiteLink to={comecar} className="v6-hero-btn v6-hero-btn-branco"><IconeV6 nome="whatsapp" className="v6-hero-btn-ic" />{comecar.label}</SiteLink>
             <SiteLink to={servico} className="v6-hero-btn v6-hero-btn-blurple">{servico.label}</SiteLink>
           </div>
         </div>
