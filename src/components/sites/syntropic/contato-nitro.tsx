@@ -23,6 +23,7 @@ const precisa = [
   { v: "site-novo", t: "Site novo" },
   { v: "melhorar", t: "Melhorar o site atual" },
   { v: "google", t: "Aparecer no Google" },
+  { v: "whatsapp", t: "WhatsApp Business" },
   { v: "outra", t: "Outra coisa" },
 ];
 const ramos = [

@@ -28,6 +28,7 @@ Registro para qualquer agente (Claude 01, 02, 03, Hermes) ou pessoa que pegar o 
 - **Nunca passar a ideia de que a empresa é uma pessoa só.** Falar em "equipe", "a gente", "estúdio".
   - O único lugar em que aparece um nome é a qualificação do contrato, por exigência legal, enquanto não há CNPJ.
 - **Não prometer prazo em dias no site.** O prazo fica no contrato.
+- **Título da aba:** desde 19/11/2026 (pós-lançamento) cada página tem o seu ("Serviço e preços · Syntropic Studio"); o início continua "Syntropic Studio". Antes todas eram iguais, o que atrapalhava no Google.
 - **WhatsApp:** desde 19/11/2026 o nome pode aparecer quando combina, e o símbolo do WhatsApp (nas cores da marca) entra no lugar do balão de fala em todos os botões que abrem a conversa. A regra antiga "a palavra WhatsApp não aparece" foi substituída.
 - **Preços:** desde 19/11/2026 ficam no site, na página de Serviço. A condição de lançamento (R$ 990 para os 5 primeiros) **não** vai ao site: só no PDF de apresentação.
 - "Corrigir não é mudar": num pedido de correção, texto, layout e dados ficam como estão.
@@ -69,7 +70,13 @@ Registro para qualquer agente (Claude 01, 02, 03, Hermes) ou pessoa que pegar o 
   - Os não escolhidos entram como "não integram".
   - Há cláusulas que só aparecem quando cabem: plataformas de terceiros (Google/Meta), assistência mensal (só com site) e assistente virtual (só com `ia=1` no link).
   - O **valor é sempre recalculado no servidor**: o navegador manda só a lista de serviços.
-- **Condições que só vêm no link enviado pela Syntropic:** `lancamento=1` (só no Essencial), `prazo=`, `entrada=` e `ia=1`. Prazo padrão: **15 dias úteis** (`CONFIG.prazoPadrao`, decisão do Henrique em 19/11/2026).
+- **Condições que só vêm no link enviado pela Syntropic:** `lancamento=1` (só no Essencial), `prazo=`, `entrada=` e `ia=1`.
+  - **Desde 19/11/2026 (revisão pós-lançamento) elas só valem com assinatura (`sig=`).** Gere o link com
+    `LINK_SECRET=... node scripts/link-condicao.mjs servicos=site,google lancamento=1`. O segredo `LINK_SECRET` está no Worker
+    (Cloudflare) e precisa ser o mesmo do comando. Sem assinatura válida, o site mostra os preços de tabela e o servidor recusa o envio.
+    Se o cliente trocar os serviços, as condições do link deixam de valer.
+- **CPF da contratada:** a prévia do contrato e `/api/briefing/config` mostram só `***.XXX.XXX-**`. O número completo entra apenas na via final, aberta pelo link com token.
+- **Assinatura da Syntropic pelo site:** o e-mail de cada contrato novo traz "Sua via" com um token só da equipe (`k=`). Abrindo esse link, aparece o quadro para assinar como contratada; depois é só mandar a via ao cliente pelo botão do WhatsApp. Não encaminhe esse link ao cliente. Prazo padrão: **15 dias úteis** (`CONFIG.prazoPadrao`, decisão do Henrique em 19/11/2026).
 - **.md do briefing:** traz só as seções dos serviços escolhidos e "Instruções para a equipe", uma por serviço (o site em Claude Code e os checklists de Google e WhatsApp).
 - **Testes:**
   - `npm test`: 34 testes do núcleo, com todas as combinações de serviço, pagamento e pessoa física ou jurídica, e 3 do Worker com KV em memória.

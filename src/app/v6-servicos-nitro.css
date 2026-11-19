@@ -558,3 +558,12 @@ body:has(.sn-pagina) footer.theme-slate { background: linear-gradient(180deg, tr
 
 /* telas bem estreitas (320 px, pente fino 19/11/2026): menos espaço acima do título para o texto subir para a primeira tela */
 @media (max-width: 359px) { .sn-topo { padding-top: calc(84px + 40px); } }
+
+/* celular: ramos em duas colunas, com o ícone em cima (a página ficava longa demais) */
+@media (max-width: 560px) {
+  .sn-ramos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sn-ramos li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 18px; }
+  .sn-ramo-ic { width: 40px; height: 40px; border-radius: 12px; }
+  .sn-ramos strong { font-size: 15px; }
+  .sn-ramos div > span { font-size: 12.5px; }
+}

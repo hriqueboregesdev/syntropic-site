@@ -8,6 +8,7 @@ const PRECISA: Record<string, string> = {
   "site-novo": "quero um site novo",
   "melhorar": "quero melhorar o site que já tenho",
   "google": "quero aparecer melhor no Google",
+  "whatsapp": "quero organizar o WhatsApp Business da empresa",
   "outra": "quero conversar sobre um projeto",
 };
 const RAMO: Record<string, string> = {

@@ -1,11 +1,11 @@
 import { CONFIG, mdParaHtml, escapeHtml, dataHoraBR, mascaraDoc, linkWhatsApp } from './core.js';
-import { $, api, aviso } from './ui.js';
+import { $, api, aviso, criarAssinatura } from './ui.js';
 
 // Lidos a cada abertura da via (a navegação interna reaproveita o módulo, então nada fica fixo na importação).
-let q, id, t, lado, papel, ios;
+let q, id, t, k, lado, papel, ios;
 function lerLink() {
   q = new URLSearchParams(location.search);
-  id = q.get('id') || ''; t = q.get('t') || '';
+  id = q.get('id') || ''; t = q.get('t') || ''; k = q.get('k') || '';
   lado = ['cliente', 'contratada', 'ambas'].includes(q.get('lado')) ? q.get('lado') : 'cliente';
   papel = q.get('papel') === '1';
   ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -46,12 +46,14 @@ export function iniciarVia() {
   const ac = new AbortController();
   (async () => {
   if (!id || !t) { $('#carregando').hidden = true; aviso($('#falha'), 'atencao', '<p>Abra a sua via pelo link que você recebeu ao assinar o contrato.</p><p>Não encontrou? Fale conosco pelo WhatsApp que a gente reenvia.</p>'); return; }
-  const r = await api(`/api/briefing/contrato/${encodeURIComponent(id)}?t=${encodeURIComponent(t)}`);
+  const r = await api(`/api/briefing/contrato/${encodeURIComponent(id)}?t=${encodeURIComponent(t)}${k ? `&k=${encodeURIComponent(k)}` : ''}`);
   $('#carregando').hidden = true;
   if (!r.ok) { aviso($('#falha'), 'erro', `<p>${escapeHtml(r.erro || 'Não deu para abrir o contrato.')}</p><p>Confira o link ou fale conosco pelo WhatsApp.</p>`); return; }
-  const c = r.contrato;
+  let c = r.contrato;
   const vias = lado === 'ambas' ? ['Via do contratante', 'Via da contratada'] : [lado === 'cliente' ? 'Via do contratante' : 'Via da contratada'];
-  $('#folhas').innerHTML = vias.map((v) => folha(c, v)).join('');
+  const desenhar = () => { $('#folhas').innerHTML = vias.map((v) => folha(c, v)).join(''); };
+  desenhar();
+  if (r.pode_assinar_contratada && lado === 'contratada' && !papel) ligarAssinatura();
   const nomeVia = lado === 'ambas' ? 'duas vias' : lado === 'cliente' ? 'via do contratante' : 'via da contratada';
   // a aba fica "Syntropic Studio"; o nome do PDF (que vem do título) usa o número do contrato só na hora de imprimir
   const tituloPdf = `Contrato ${c.numero.replace('/', '-')} ${c.contratante.nome} (${nomeVia})`;
@@ -62,8 +64,29 @@ export function iniciarVia() {
     ? 'No iPhone: toque em "Baixar PDF ou imprimir". Na tela que abrir, toque em Compartilhar e depois em "Salvar em Arquivos".'
     : 'Para salvar em PDF: toque em "Baixar PDF ou imprimir" e escolha "Salvar como PDF" no destino.';
   $('#b-print').onclick = () => window.print();
-  $('#b-zap').href = linkWhatsApp('', `Contrato nº ${c.numero} (${nomeVia}):\n${location.href.replace(/&imprimir=1/, '')}`);
+  // o link compartilhado nunca leva o token de assinatura da contratada (k)
+  const compartilhar = new URL(location.href); compartilhar.searchParams.delete('k'); compartilhar.searchParams.delete('imprimir');
+  $('#b-zap').href = linkWhatsApp('', `Contrato nº ${c.numero} (${nomeVia}):\n${compartilhar.toString()}`);
   if (q.get('imprimir') === '1') setTimeout(() => window.print(), 600);
+
+  // a Syntropic assina a via dela pelo link do e-mail da equipe (k = token da contratada)
+  function ligarAssinatura() {
+    const sec = $('#assinar-contratada'); sec.hidden = false;
+    const pad = criarAssinatura($('#pad-contratada'));
+    $('#b-assinar').onclick = async () => {
+      const av = $('#ass-aviso');
+      if (!pad.temAssinatura()) return aviso(av, 'erro', '<p>Faça a assinatura no quadro (ou envie a foto) antes.</p>');
+      if (!$('#aceite-contratada').checked) return aviso(av, 'erro', '<p>Marque que conferiu e concorda com o contrato.</p>');
+      const b = $('#b-assinar'); b.disabled = true; b.textContent = 'Assinando…';
+      const s = await api(`/api/briefing/contrato/${encodeURIComponent(id)}/assinar`, { metodo: 'POST', corpo: { t, k, imagem: pad.imagem(), metodo: pad.metodo, aceite: true } });
+      b.disabled = false; b.textContent = 'Assinar como contratada';
+      if (!s.ok) return aviso(av, 'erro', `<p>${escapeHtml(s.erro || 'Não deu para assinar. Tente de novo.')}</p>`);
+      c = s.contrato; desenhar();
+      const viaCliente = `${location.origin}/briefing/via?id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}&lado=cliente`;
+      const zap = linkWhatsApp(`55${String(c.contratante.whats || '').replace(/\D/g, '').replace(/^55/, '')}`, `Olá! O contrato nº ${c.numero} com a Syntropic Studio está assinado pelas duas partes. Sua via:\n${viaCliente}`);
+      sec.innerHTML = `<p class="etiqueta">Pronto</p><h2>Contrato assinado pelas duas partes</h2><p class="peq suave">Agora envie a via ao cliente.</p><a class="btn" href="${zap}" target="_blank" rel="noopener">Enviar a via ao cliente pelo WhatsApp</a>`;
+    };
+  }
 })();
   return () => { ac.abort(); document.title = 'Syntropic Studio'; };
 }

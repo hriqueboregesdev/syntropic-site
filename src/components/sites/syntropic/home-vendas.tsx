@@ -39,7 +39,7 @@ const incluido: { titulo: string; texto: string }[] = [
   { titulo: "Prazo", texto: "Combinado na proposta, contado a partir do envio das fotos e informações." },
   { titulo: "Valor", texto: "Fechado na proposta. Você sabe o que está pagando antes de começar." },
   { titulo: "Ajustes", texto: "Duas rodadas de revisão antes de publicar." },
-  { titulo: "Domínio e publicação", texto: "Registro do domínio e publicação do site por nossa conta." },
+  { titulo: "Domínio e publicação", texto: "Cuidamos do registro do domínio, no nome da sua empresa, e da publicação do site. A taxa anual do domínio é da sua empresa, e avisamos antes." },
   { titulo: "Depois do ar", texto: "Assistência mensal opcional: hospedagem, atualizações, ajustes e suporte." },
 ];
 
@@ -182,7 +182,7 @@ export function HomeVendas() {
           <div data-revela>
             <p className="v6-rotulo">O serviço</p>
             <h2 id="v6-entrega" className="v6-titulo">Os dois lugares onde o cliente decide.</h2>
-            <p className="v6-apoio">Antes de entrar em contato, o cliente pesquisa no Google e visita o seu site. Cuidamos dos dois, do primeiro desenho à publicação.</p>
+            <p className="v6-apoio">Antes de entrar em contato, o cliente pesquisa no Google e visita o seu site. Cuidamos dos dois, do primeiro desenho à publicação. E, se quiser, deixamos o WhatsApp Business pronto para atender quem chamar.</p>
           </div>
           </div>
           {/* TESTE 18/11/2026: vitrines grandes no jeito da home da Discord (moldura de vidro, tela + texto, lados alternados) */}

@@ -142,7 +142,7 @@ export const idiomas = [
 /* ───────── home ───────── */
 export const hero = {
   titulo: "Sua empresa, encontrada e escolhida.",
-  apoio: "Criamos sites e organizamos a presença no Google de empresas que querem ser encontradas por quem procura e escolhidas por quem compara.",
+  apoio: "Criamos sites e organizamos a presença no Google e no WhatsApp de empresas que querem ser encontradas por quem procura e escolhidas por quem compara.",
 };
 
 export const sintropia = {

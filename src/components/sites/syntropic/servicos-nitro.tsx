@@ -17,7 +17,7 @@ import { waComTexto, type SiteLinkDef } from "@/config/links";
  */
 const conversa = (id: string, texto: string): SiteLinkDef => { const u = waComTexto(texto); return { id, label: "", original: u, local: u, kind: "externo", status: "implementada" }; };
 const ctaOrcamento = conversa("sn-orcamento", "Olá! Quero um orçamento para o site da minha empresa.");
-const ctaLista = conversa("sn-lista", "Olá! Quero entrar na lista dos novos serviços da Syntropic e ser avisado quando abrir.");
+const ctaLista = conversa("sn-lista", "Olá! Quero entrar na lista dos novos serviços da Syntropic e receber o aviso quando abrir.");
 
 /* Em breve (19/11/2026): serviços que já funcionam em pequenos negócios lá fora, vindos do radar de tendências
    (syntropic-studio, contexto/prospeccao-passos/tendencias-ia-2026-11-13.md) e da página "Em breve" da apresentação.

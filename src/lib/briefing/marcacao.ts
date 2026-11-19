@@ -31,7 +31,7 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
         <fieldset><legend>Como prefere pagar?</legend>
           <div class="opcoes">
             <label class="opcao"><input type="radio" name="pagamento" value="vista" checked><span>À vista, por Pix<small id="pg-vista">Na assinatura do contrato.</small></span></label>
-            <label class="opcao"><input type="radio" name="pagamento" value="entrada"><span>Entrada e saldo<small id="pg-entrada">Metade na assinatura e metade antes da entrega.</small></span></label>
+            <label class="opcao"><input type="radio" name="pagamento" value="entrada"><span>Entrada e saldo<small id="pg-entrada">Metade na assinatura e metade antes da publicação do site.</small></span></label>
           </div>
         </fieldset>
         <label class="opcao" id="op-mensal"><input type="checkbox" name="mensal"><span><span class="op-topo">Assistência mensal <b data-preco="mensal"></b></span><small id="mensal-txt">Hospedagem, renovações, atualizações e suporte da equipe. Cancela quando quiser; o site continua seu.</small></span></label>
@@ -272,6 +272,15 @@ export const HTML_VIA = `<main id="main-content" class="b-app b-largo">
     <a class="btn contorno" id="b-zap" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
   </div>
   <p class="peq suave nao-imprimir barra-acoes" id="dica-pdf" hidden></p>
+  <section class="painel nao-imprimir barra-acoes" id="assinar-contratada" hidden>
+    <p class="etiqueta">Só para a Syntropic</p>
+    <h2>Assinar a via da contratada</h2>
+    <p class="peq suave">Confira o contrato abaixo antes de assinar. Ficam registrados data, hora e endereço IP.</p>
+    <div class="campo" id="pad-contratada"></div>
+    <label class="opcao campo"><input type="checkbox" id="aceite-contratada"><span>Conferi o contrato e concordo com todas as cláusulas, em nome da contratada.</span></label>
+    <div id="ass-aviso" hidden></div>
+    <button type="button" class="btn" id="b-assinar">Assinar como contratada</button>
+  </section>
   <div id="folhas"></div>
 </main>`;
 export const HTML_VERIFICAR = `<main id="main-content" class="b-app">
