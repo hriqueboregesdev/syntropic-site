@@ -586,3 +586,12 @@ div.theme-slate.a-menu-in { background: radial-gradient(ellipse 80% 60% at 50% 0
 @media (max-width: 68.6875rem) { .v6-topo-barra > nav.a-container > :last-child { margin-left: auto; } }
 .v6-topo-barra .v6-menu-botao, .v6-menu-fechar { border-radius: 14px !important; background: rgba(255,255,255,.1) !important; }
 .v6-topo-barra .v6-menu-botao:hover, .v6-menu-fechar:hover { background: rgba(255,255,255,.18) !important; }
+
+/* Telas bem estreitas (iPhone SE de 1ª geração, 320 px; pente fino 19/11/2026): botões da abertura sem quebrar linha e
+   subindo para a primeira tela, e a estrela da esquerda sai de cima do título. */
+@media (max-width: 359px) {
+  .v6-hero-palco { padding-block: 96px 56px; }
+  .v6-hero-acoes { margin-top: 24px; }
+  .v6-hero-btn { min-height: 52px; padding: 14px 18px; font-size: 16px; white-space: nowrap; }
+  .sn-brilho.a { display: none; }
+}

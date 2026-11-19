@@ -171,11 +171,12 @@ async function enviar(req, env, ctx) {
 }
 
 async function api(req, env, ctx, url) {
-  if (!env.DOCS) return erro('Armazenamento (KV) não configurado.', 500);
   const p = url.pathname.replace(/\/+$/, '');
+  // a configuração não usa o armazenamento: responde mesmo sem KV (prévia local, pente fino)
+  if (p === '/api/briefing/config' && req.method === 'GET') return json({ ok: true, docContratada: docContratada(env) });
+  if (!env.DOCS) return erro('Armazenamento (KV) não configurado.', 500);
   let m;
   if (p === '/api/briefing/enviar' && req.method === 'POST') return enviar(req, env, ctx);
-  if (p === '/api/briefing/config' && req.method === 'GET') return json({ ok: true, docContratada: docContratada(env) });
   if ((m = /^\/api\/briefing\/contrato\/([\w-]{6,40})$/.exec(p)) && req.method === 'GET') {
     const c = await env.DOCS.get(`contrato:${m[1]}`, 'json');
     if (!c || !iguais(url.searchParams.get('t') || '', c.token)) return erro('Contrato não encontrado ou link inválido.', 404);

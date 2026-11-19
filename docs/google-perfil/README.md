@@ -3,6 +3,26 @@
 Guia para configurar o Perfil da Empresa no Google. Versão para o celular, com botões de copiar: https://claude.ai/artifact/P6orrdjgUUweJAhx7fp4L3
 Fotos prontas nesta pasta, em `fotos/`.
 
+## O que fazer, nesta ordem
+
+
+Cerca de 30 minutos no celular. Cada item abaixo tem o texto pronto mais para baixo na página.
+
+- Pesquise **Syntropic Studio** no Google, logado na conta dona do perfil, e toque em **Editar perfil**.
+- Troque a **categoria** para Designer de sites e adicione as duas categorias extras.
+- Cole a **descrição** nova.
+- Confira **telefone** e **site**, cole o link de orçamento e ative o chat do WhatsApp.
+- Decida o **endereço**: se clientes não vão até lá, oculte o endereço e adicione as áreas atendidas.
+- Preencha o **horário**.
+- Cadastre os **6 serviços** com preço e descrição.
+- Envie o **logo**, a **capa** e as 4 fotos do site.
+- Responda a avaliação de 5 estrelas que já existe.
+- Publique a primeira **postagem**; as outras duas, nas semanas seguintes.
+- No computador, peça a nova leitura do site no **Search Console**, como explicado na próxima seção.
+- Depois de cada entrega, mande o link de avaliação ao cliente.
+
+O Google pode levar alguns dias para revisar as mudanças. Se ele pedir uma nova verificação (vídeo ou código), é normal depois de trocar a categoria ou o endereço.
+
 ## O logo e o texto antigos no Google
 
 

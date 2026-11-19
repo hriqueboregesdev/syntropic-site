@@ -52,14 +52,14 @@ export function ModelosNitro() {
               <span className="smo-brilho" aria-hidden="true" />
               <div className="smo-note">
                 <div className="smo-note-tela">
-                  <Image src={`${MOD}/caixa-quente-capa.jpg`} alt="Abertura do site da Caixa Quente Smash no computador: o smash numa caixa azul, céu aberto e os títulos Smash feito na chapa e Chega quente na sua porta." width={1920} height={1200}  sizes="(max-width: 900px) 92vw, 760px" />
+                  <Image src={`${MOD}/caixa-quente-capa-1280.jpg`} alt="Abertura do site da Caixa Quente Smash no computador: o smash numa caixa azul, céu aberto e os títulos Smash feito na chapa e Chega quente na sua porta." width={1280} height={800}  sizes="(max-width: 900px) 92vw, 760px" />
                 </div>
                 <div className="smo-note-base" />
               </div>
               <div className="smo-cel">
                 <span className="smo-cel-ilha" aria-hidden="true" />
                 <div className="smo-cel-tela">
-                  <Image src={`${MOD}/caixa-quente-celular-tela.jpg`} alt="O mesmo site no celular, com desenho próprio para a tela pequena." width={780} height={1688}  sizes="(max-width: 560px) 34vw, 220px" />
+                  <Image src={`${MOD}/caixa-quente-celular-tela-480.jpg`} alt="O mesmo site no celular, com desenho próprio para a tela pequena." width={480} height={1039}  sizes="(max-width: 560px) 34vw, 220px" />
                 </div>
               </div>
             </div>
@@ -91,7 +91,7 @@ export function ModelosNitro() {
           <ul className="smo-colecao">
             <li className="smo-item smo-item-pronto" data-revela>
               <SiteLink to={linkModelo} className="smo-item-link">
-                <span className="smo-item-capa"><Image src={`${MOD}/caixa-quente-capa.jpg`} alt="" width={1920} height={1200} sizes="(max-width: 560px) 92vw, 300px" /></span>
+                <span className="smo-item-capa"><Image src={`${MOD}/caixa-quente-capa-1280.jpg`} alt="" width={1280} height={800} sizes="(max-width: 560px) 92vw, 300px" /></span>
                 <span className="smo-item-corpo">
                   <span className="smo-selo smo-selo-pronto">Disponível</span>
                   <strong>Caixa Quente Smash</strong>
