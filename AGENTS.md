@@ -13,7 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Nenhum site, página ou modelo de `/modelos-demo/` vai a cliente, ao ar ou para aprovação sem o processo de **[docs/PENTE-FINO.md](docs/PENTE-FINO.md)**:
 `node scripts/pente-fino.mjs <url> --saida docs/pente-fino/AAAA-MM-DD`, zerar os bloqueios, fazer a lista manual e registrar o relatório no GitHub.
 Corrigir não é mudar: num pedido de correção, texto, layout e dados de modelo ficam como estão. Prévia que o Henrique abra no celular antes de publicar; publicar só com o ok dele.
-Último relatório: [docs/pente-fino/2026-11-19/README.md](docs/pente-fino/2026-11-19/README.md) (site novo). Contexto do redesenho, decisões do Henrique e o que falta para ir ao ar: [docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md](docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md).
+Último relatório: [docs/pente-fino/2026-11-19-varredura/README.md](docs/pente-fino/2026-11-19-varredura/README.md) (varredura completa no celular). Contexto do redesenho, decisões do Henrique e o que falta para ir ao ar: [docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md](docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md).
 
 # Website Reverse-Engineer Template
 
