@@ -63,6 +63,37 @@ test.describe("botões", () => {
   });
 });
 
+test.describe("cores e cabeçalho", () => {
+  test("nenhum verde no site (regra do Henrique)", async ({ page }) => {
+    for (const rota of PAGINAS) {
+      await page.goto(rota, { waitUntil: "networkidle" });
+      const verdes = await page.evaluate(() => [...document.querySelectorAll("body *")].flatMap((el) => {
+        const s = getComputedStyle(el);
+        return [s.color, s.backgroundColor].filter((c) => { const [r, g, b, a = 1] = (c.match(/[\d.]+/g) ?? []).map(Number); return a > 0.3 && g > r + 40 && g > b + 25; }).map((c) => `${el.tagName}.${el.className} ${c}`);
+      }));
+      expect(verdes, rota).toEqual([]);
+    }
+  });
+
+  test("abrir um menu do cabeçalho desfoca a página e clicar fora fecha", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.locator("button.a-pill", { hasText: "Serviço" }).click();
+    const veu = page.locator("body > .v6-veu");
+    await expect(veu).toHaveCount(1);
+    expect(await veu.evaluate((el) => getComputedStyle(el).backdropFilter)).toContain("blur");
+    await page.mouse.click(640, 700);
+    await expect(veu).toHaveCount(0);
+  });
+
+  test("título da aba é só o nome da empresa", async ({ page }) => {
+    for (const rota of PAGINAS) {
+      await page.goto(rota, { waitUntil: "domcontentloaded" });
+      await expect(page, rota).toHaveTitle("Syntropic Studio");
+    }
+  });
+});
+
 test.describe("preços e plano", () => {
   test("monte o seu plano: pacotes, avulsos, assistência só com site e links prontos", async ({ page }) => {
     await page.goto("/servicos#precos", { waitUntil: "networkidle" });

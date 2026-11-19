@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { SiteLink } from "./site-link";
 import { ChevronDown, External } from "./icons";
 import { MenuOverlay } from "./menu-overlay";
@@ -149,7 +150,8 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
   return (
     <header ref={ref} className="v6-topo-barra sticky top-0 z-40 h-[84px]" data-rolou={scrolled || undefined} data-escondido={(escondido && !menuOpen && !openId) || undefined}>
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Pular para o conteúdo</a>
-      {openId && <div className="v6-veu" aria-hidden="true" onPointerDown={() => setOpenId(null)} />}
+      {/* véu com desfoque atrás do painel: vai direto no <body>, fora do cabeçalho, para o desfoque alcançar a página toda */}
+      {openId && typeof document !== "undefined" && createPortal(<div className="v6-veu" aria-hidden="true" onPointerDown={() => setOpenId(null)} />, document.body)}
       {bar(false)}
       {faixa !== null && (
         <div aria-hidden className="a-header-dark absolute inset-0 bg-[var(--color-gray-950)]" style={{ clipPath: `inset(${faixa[0]}px 0 ${faixa[1]}px 0)` }}>{bar(true)}</div>

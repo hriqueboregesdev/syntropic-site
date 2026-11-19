@@ -7,10 +7,10 @@ import { PlanoMontavel } from "@/components/sites/syntropic/servicos-nitro";
 import { briefing as b, linkSoBriefing } from "@/config/briefing";
 
 export const metadata: Metadata = {
-  title: "Começar · Syntropic Studio",
+  title: "Syntropic Studio",
   description: b.apoio,
   robots: { index: false, follow: false },
-  openGraph: { title: b.titulo, description: "Site, Perfil no Google e WhatsApp Business em seu nome e com valor fechado. Monte o seu plano e comece pelo briefing.", url: "/briefing", images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }] },
+  openGraph: { title: "Syntropic Studio", description: "Site, Perfil no Google e WhatsApp Business em seu nome e com valor fechado. Monte o seu plano e comece pelo briefing.", url: "/briefing", images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }] },
   alternates: { canonical: "/briefing" },
 };
 
