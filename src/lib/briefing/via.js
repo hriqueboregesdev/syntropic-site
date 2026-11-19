@@ -1,4 +1,4 @@
-import { mdParaHtml, escapeHtml, dataHoraBR, mascaraDoc, linkWhatsApp } from './core.js';
+import { CONFIG, mdParaHtml, escapeHtml, dataHoraBR, mascaraDoc, linkWhatsApp } from './core.js';
 import { $, api, aviso } from './ui.js';
 
 // Lidos a cada abertura da via (a navegação interna reaproveita o módulo, então nada fica fixo na importação).
@@ -28,7 +28,7 @@ function folha(c, qual) {
     <div class="doc">${mdParaHtml(c.md)}</div>
     <div class="assinaturas">
       ${bloco('CONTRATANTE', nomeCli, extraCli, s.contratante)}
-      ${bloco('CONTRATADA', 'Henrique Borges', 'Syntropic Studio', s.contratada)}
+      ${bloco('CONTRATADA', CONFIG.contratada.nome, CONFIG.contratada.marca, s.contratada)}
     </div>
     <div class="testemunhas">
       <div class="bloco-ass"><div class="img"></div><div class="quem">Testemunha 1<br>Nome e CPF:</div></div>

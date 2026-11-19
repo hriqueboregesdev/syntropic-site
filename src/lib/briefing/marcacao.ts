@@ -1,11 +1,12 @@
-// Marcação gerada a partir das páginas testadas do briefing (syntropic-studio/ferramentas/documentos).
-// A lógica que usa estes ids fica em src/lib/briefing/*.js.
+// Marcação do briefing (refeita em 19/11/2026: plano por serviço e passos que aparecem conforme o que o cliente escolhe).
+// A lógica que usa estes ids fica em src/lib/briefing/formulario.js. Os preços são preenchidos pelo script a partir de
+// src/lib/briefing/core.js (CONFIG), a mesma fonte do contrato.
 export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
-  <div id="intro">
-    <p class="etiqueta">Briefing do site</p>
+  <div id="intro" class="b-intro">
+    <p class="etiqueta">Briefing</p>
     <h1>Conte sobre o seu negócio.</h1>
     <p class="lead">Escreva do seu jeito, sem se preocupar em ficar bonito: essa parte é com a gente. Pode pular o que não souber.</p>
-    <div class="escuro clay"><b>Quanto do seu tempo isso leva</b><p id="intro-tempo">Uns 10 minutos pelo celular. Fotos e logo você manda depois, pelo WhatsApp.</p></div>
+    <div class="destaque"><b>Quanto do seu tempo isso leva</b><p id="intro-tempo">Uns 10 a 15 minutos pelo celular. Fica salvo enquanto você preenche: pode parar e continuar depois. Fotos e logo você manda depois, pelo WhatsApp.</p></div>
   </div>
 
   <div class="progresso" id="progresso" aria-live="polite">
@@ -14,23 +15,47 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
   </div>
 
   <form id="f" novalidate autocomplete="on">
-    <!-- 1 -->
-    <section class="painel" data-passo data-nome="Sobre a empresa" aria-labelledby="t1">
+    <!-- plano: o que o cliente quer contratar -->
+    <section class="painel" data-passo data-nome="Seu plano" aria-labelledby="t0">
+      <h2 id="t0">Seu plano</h2>
+      <p class="suave peq">Marque o que você quer. O valor aparece na hora e é o mesmo que vai para o contrato.</p>
+      <fieldset><legend class="sr">Serviços</legend>
+        <div class="opcoes">
+          <label class="opcao opcao-plano"><input type="checkbox" name="plano" value="site"><span><span class="op-topo">Site <b data-preco="site"></b></span><small>O site completo da sua empresa, rápido no celular, com domínio e botão de WhatsApp.</small></span></label>
+          <label class="opcao opcao-plano"><input type="checkbox" name="plano" value="google"><span><span class="op-topo">Perfil no Google <b data-preco="google"></b></span><small>O Perfil da Empresa criado ou arrumado, com fotos, horários e serviços.</small></span></label>
+          <label class="opcao opcao-plano"><input type="checkbox" name="plano" value="whatsapp"><span><span class="op-topo">WhatsApp Business <b data-preco="whatsapp"></b></span><small>Perfil, boas-vindas, ausência, respostas prontas, etiquetas e catálogo com até 30 itens.</small></span></label>
+        </div>
+      </fieldset>
+      <div class="plano-total" id="plano-total" aria-live="polite"></div>
+      <div id="bloco-pagamento">
+        <fieldset><legend>Como prefere pagar?</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="pagamento" value="vista" checked><span>À vista, por Pix<small id="pg-vista">Na assinatura do contrato.</small></span></label>
+            <label class="opcao"><input type="radio" name="pagamento" value="entrada"><span>Entrada e saldo<small id="pg-entrada">Metade na assinatura e metade antes da entrega.</small></span></label>
+          </div>
+        </fieldset>
+        <label class="opcao" id="op-mensal"><input type="checkbox" name="mensal"><span><span class="op-topo">Assistência mensal <b data-preco="mensal"></b></span><small id="mensal-txt">Hospedagem, renovações, atualizações e suporte da equipe. Cancela quando quiser; o site continua seu.</small></span></label>
+      </div>
+      <label class="opcao"><input type="checkbox" name="sem_contrato"><span>Ainda não decidi<small>Responda só o briefing. A gente conversa e manda o contrato depois.</small></span></label>
+    </section>
+
+    <!-- sobre a empresa (todos) -->
+    <section class="painel" data-passo data-nome="Sobre a empresa" aria-labelledby="t1" hidden>
       <h2 id="t1">Sobre a empresa</h2>
       <p class="suave peq">O básico para a gente entender o que você faz.</p>
-      <div class="campo"><label for="empresa">Nome da empresa <span class="obrig" aria-hidden="true">*</span></label><span class="dica" id="d-empresa">Do jeito que deve aparecer no site.</span><input id="empresa" name="empresa" required aria-describedby="d-empresa" autocomplete="organization"></div>
+      <div class="campo"><label for="empresa">Nome da empresa <span class="obrig" aria-hidden="true">*</span></label><span class="dica" id="d-empresa">Do jeito que deve aparecer para os clientes.</span><input id="empresa" name="empresa" required aria-describedby="d-empresa" autocomplete="organization"></div>
       <div class="campo"><label for="oquee">O que a empresa faz, em uma frase <span class="obrig" aria-hidden="true">*</span></label><span class="dica" id="d-oquee">Exemplo: clínica odontológica especializada em implantes.</span><input id="oquee" name="oquee" required aria-describedby="d-oquee"></div>
       <div class="campo"><label for="servicos">Seus principais serviços ou produtos</label><span class="dica" id="d-servicos">De 3 a 5, um por linha, do mais importante para o menos.</span><textarea id="servicos" name="servicos" aria-describedby="d-servicos"></textarea></div>
-      <div class="campo"><label for="hero_servico">Qual serviço dá mais retorno para você?</label><span class="dica" id="d-hero">O site vai dar destaque a ele.</span><input id="hero_servico" name="hero_servico" aria-describedby="d-hero"></div>
+      <div class="campo"><label for="hero_servico">Qual serviço ou produto dá mais retorno para você?</label><span class="dica" id="d-hero">Ele ganha destaque.</span><input id="hero_servico" name="hero_servico" aria-describedby="d-hero"></div>
       <div class="campo"><label for="publico">Quem é o seu cliente ideal?</label><span class="dica" id="d-publico">Idade, cidade ou bairro, e o que ele procura quando chega até você.</span><textarea id="publico" name="publico" aria-describedby="d-publico"></textarea></div>
       <div class="campo"><label for="diferenciais">Por que escolhem você e não o concorrente?</label><span class="dica" id="d-dif">Exemplo: atendimento no mesmo dia, 20 anos de mercado, garantia.</span><textarea id="diferenciais" name="diferenciais" aria-describedby="d-dif"></textarea></div>
     </section>
 
-    <!-- 2 -->
+    <!-- contato (todos) -->
     <section class="painel" data-passo data-nome="Contato" aria-labelledby="t2" hidden>
       <h2 id="t2">Contato</h2>
-      <p class="suave peq">Como os clientes vão falar com você pelo site.</p>
-      <div class="campo"><label for="whats">WhatsApp que vai receber os clientes <span class="obrig" aria-hidden="true">*</span></label><span class="dica" id="d-whats">Com DDD.</span><input id="whats" name="whats" type="tel" inputmode="tel" data-mascara="tel" required placeholder="(35) 99999-9999" aria-describedby="d-whats" autocomplete="tel-national"></div>
+      <p class="suave peq">Como os clientes falam com você.</p>
+      <div class="campo"><label for="whats">WhatsApp que recebe os clientes <span class="obrig" aria-hidden="true">*</span></label><span class="dica" id="d-whats">Com DDD.</span><input id="whats" name="whats" type="tel" inputmode="tel" data-mascara="tel" required placeholder="(35) 99999-9999" aria-describedby="d-whats" autocomplete="tel-national"></div>
       <div class="campo"><label for="endereco">Endereço do negócio</label><span class="dica" id="d-end">Só se você atende no local.</span><input id="endereco" name="endereco" aria-describedby="d-end" autocomplete="street-address"></div>
       <div class="campo"><label for="horario">Horário de funcionamento</label><span class="dica" id="d-hor">Exemplo: segunda a sexta das 8h às 18h, sábado das 8h às 12h.</span><input id="horario" name="horario" aria-describedby="d-hor"></div>
       <div class="campo"><label for="redes">Instagram e outras redes</label><span class="dica" id="d-redes">Pode colar o @ ou o link.</span><input id="redes" name="redes" aria-describedby="d-redes" autocapitalize="off"></div>
@@ -44,13 +69,13 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
       </fieldset>
     </section>
 
-    <!-- 3 -->
-    <section class="painel" data-passo data-nome="Textos" aria-labelledby="t3" hidden>
-      <h2 id="t3">Textos e jeito de falar</h2>
+    <!-- site: textos -->
+    <section class="painel" data-passo data-servico="site" data-nome="Site: textos" aria-labelledby="t3" hidden>
+      <h2 id="t3">Site: textos e jeito de falar</h2>
       <p class="suave peq">Se não tiver nada pronto, deixe em branco que a gente escreve.</p>
       <div class="campo"><label for="frases">Frases ou slogan que você já usa</label><textarea id="frases" name="frases"></textarea></div>
-      <div class="campo"><label for="sobre_voce">Quer aparecer no site? Como você se apresenta?</label><span class="dica" id="d-sobre">Exemplo: "Sou o Dr. João, dentista há 15 anos em Passos."</span><textarea id="sobre_voce" name="sobre_voce" aria-describedby="d-sobre"></textarea></div>
-      <div class="campo"><label for="depoimentos">Elogios de clientes</label><span class="dica" id="d-dep">Cole o nome e o que a pessoa disse. Print do WhatsApp ou avaliação do Google também vale, pode mandar depois.</span><textarea id="depoimentos" name="depoimentos" aria-describedby="d-dep"></textarea></div>
+      <div class="campo"><label for="sobre_voce">Quer aparecer no site? Como você se apresenta?</label><span class="dica" id="d-sobre">Exemplo: "Somos a Clínica Sorriso, em Passos há 15 anos."</span><textarea id="sobre_voce" name="sobre_voce" aria-describedby="d-sobre"></textarea></div>
+      <div class="campo"><label for="depoimentos">Elogios de clientes</label><span class="dica" id="d-dep">Cole o nome e o que a pessoa disse. Print do WhatsApp ou avaliação do Google também vale; pode mandar depois.</span><textarea id="depoimentos" name="depoimentos" aria-describedby="d-dep"></textarea></div>
       <fieldset><legend>Quer mostrar preços no site?</legend>
         <div class="opcoes">
           <label class="opcao"><input type="radio" name="precos" value="não, prefiro que chame no WhatsApp" checked><span>Não, prefiro que chamem no WhatsApp</span></label>
@@ -69,16 +94,16 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
       </fieldset>
     </section>
 
-    <!-- 4 -->
-    <section class="painel" data-passo data-nome="Fotos e visual" aria-labelledby="t4" hidden>
-      <h2 id="t4">Fotos e visual</h2>
+    <!-- site: visual -->
+    <section class="painel" data-passo data-servico="site" data-nome="Site: fotos e visual" aria-labelledby="t4" hidden>
+      <h2 id="t4">Site: fotos e visual</h2>
       <fieldset><legend>Quais fotos você tem e pode enviar?</legend><span class="dica">Marque tudo o que tiver. As fotos você manda depois pelo WhatsApp.</span>
         <div class="opcoes">
           <label class="opcao"><input type="checkbox" name="foto_fachada"><span>Fachada, loja ou consultório</span></label>
-          <label class="opcao"><input type="checkbox" name="foto_equipe"><span>Equipe ou você trabalhando</span></label>
+          <label class="opcao"><input type="checkbox" name="foto_equipe"><span>Equipe trabalhando</span></label>
           <label class="opcao"><input type="checkbox" name="foto_trabalhos"><span>Trabalhos prontos ou antes e depois</span></label>
           <label class="opcao"><input type="checkbox" name="foto_estrutura"><span>Estrutura interna ou equipamentos</span></label>
-          <label class="opcao"><input type="checkbox" name="foto_nenhuma"><span>Nenhuma por enquanto<small>A gente usa fotos profissionais de banco de imagens, sem custo para você.</small></span></label>
+          <label class="opcao"><input type="checkbox" name="foto_nenhuma"><span>Nenhuma por enquanto<small>Usamos fotos profissionais de banco de imagens, sem custo para você.</small></span></label>
         </div>
       </fieldset>
       <div class="campo"><label for="cores">Cores que você quer no site</label><span class="dica" id="d-cores">Exemplo: azul e branco, ou "a cor do meu logo".</span><input id="cores" name="cores" aria-describedby="d-cores"></div>
@@ -94,17 +119,61 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
       <div class="campo"><label for="referencia">Algum site que você acha bonito?</label><span class="dica" id="d-ref">Pode ser de concorrente ou de qualquer negócio. Cole o link ou o nome.</span><input id="referencia" name="referencia" aria-describedby="d-ref" autocapitalize="off"></div>
     </section>
 
-    <!-- 5 -->
-    <section class="painel" data-passo data-nome="O que não fazer" aria-labelledby="t5" hidden>
-      <h2 id="t5">O que não pode ter no site</h2>
+    <!-- google -->
+    <section class="painel" data-passo data-servico="google" data-nome="Perfil no Google" aria-labelledby="t5" hidden>
+      <h2 id="t5">Perfil no Google</h2>
+      <p class="suave peq">Para o seu negócio aparecer certinho na busca e no mapa.</p>
+      <fieldset><legend>Sua empresa já tem perfil no Google?</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="g_perfil" value="tem e o cliente consegue acessar"><span>Tem, e eu consigo acessar</span></label>
+          <label class="opcao"><input type="radio" name="g_perfil" value="tem, mas o cliente não consegue acessar"><span>Tem, mas não sei acessar</span></label>
+          <label class="opcao"><input type="radio" name="g_perfil" value="não tem"><span>Não tem</span></label>
+          <label class="opcao"><input type="radio" name="g_perfil" value="não sabe" checked><span>Não sei</span></label>
+        </div>
+      </fieldset>
+      <div class="campo"><label for="g_link">Link do perfil</label><span class="dica" id="d-glink">Se tiver: abra o seu negócio no Google Maps, toque em Compartilhar e cole aqui.</span><input id="g_link" name="g_link" aria-describedby="d-glink" autocapitalize="off"></div>
+      <div class="campo"><label for="g_categoria">Que tipo de negócio é?</label><span class="dica" id="d-gcat">Exemplo: dentista, restaurante, salão de beleza, oficina mecânica.</span><input id="g_categoria" name="g_categoria" aria-describedby="d-gcat"></div>
+      <fieldset><legend>Como você atende?</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="g_atendimento" value="os clientes vão até o local" checked><span>Os clientes vêm até mim</span></label>
+          <label class="opcao"><input type="radio" name="g_atendimento" value="vai até os clientes"><span>Eu vou até os clientes</span></label>
+          <label class="opcao"><input type="radio" name="g_atendimento" value="os dois"><span>Os dois</span></label>
+        </div>
+      </fieldset>
+      <div class="campo"><label for="g_area">Cidades ou bairros que você atende</label><span class="dica" id="d-garea">Exemplo: Passos, São Sebastião do Paraíso e região.</span><input id="g_area" name="g_area" aria-describedby="d-garea"></div>
+      <div class="campo"><label for="g_email">E-mail do Google da empresa</label><span class="dica" id="d-gmail">Se tiver um Gmail da empresa. Senha nunca: a gente combina o acesso com segurança.</span><input id="g_email" name="g_email" type="email" inputmode="email" aria-describedby="d-gmail" autocapitalize="off"></div>
+    </section>
+
+    <!-- whatsapp -->
+    <section class="painel" data-passo data-servico="whatsapp" data-nome="WhatsApp Business" aria-labelledby="t6" hidden>
+      <h2 id="t6">WhatsApp Business</h2>
+      <p class="suave peq">Para o seu WhatsApp atender bem desde a primeira mensagem. Deixe em branco o que preferir que a gente escreva.</p>
+      <div class="campo"><label for="w_numero">Número que vamos configurar</label><span class="dica" id="d-wnum">Se for o mesmo que recebe os clientes, pode deixar em branco.</span><input id="w_numero" name="w_numero" type="tel" inputmode="tel" data-mascara="tel" aria-describedby="d-wnum" autocomplete="tel-national"></div>
+      <fieldset><legend>Qual aplicativo você usa hoje nesse número?</legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="w_app" value="já usa o WhatsApp Business"><span>Já uso o WhatsApp Business</span></label>
+          <label class="opcao"><input type="radio" name="w_app" value="usa o WhatsApp comum"><span>Uso o WhatsApp comum</span></label>
+          <label class="opcao"><input type="radio" name="w_app" value="não sabe" checked><span>Não sei</span></label>
+        </div>
+      </fieldset>
+      <div class="campo"><label for="w_boas_vindas">Mensagem de boas-vindas</label><span class="dica" id="d-wbv">A primeira mensagem que o cliente recebe.</span><textarea id="w_boas_vindas" name="w_boas_vindas" aria-describedby="d-wbv"></textarea></div>
+      <div class="campo"><label for="w_ausencia">Mensagem fora do horário</label><span class="dica" id="d-waus">O que o cliente recebe quando você não está atendendo.</span><textarea id="w_ausencia" name="w_ausencia" aria-describedby="d-waus"></textarea></div>
+      <div class="campo"><label for="w_faq">Perguntas que sempre chegam, com a resposta</label><span class="dica" id="d-wfaq">Uma por linha. Exemplo: "Aceita cartão? Sim, débito e crédito."</span><textarea id="w_faq" name="w_faq" aria-describedby="d-wfaq"></textarea></div>
+      <div class="campo"><label for="w_catalogo">Catálogo: produtos ou serviços</label><span class="dica" id="d-wcat">Um por linha: nome, preço e uma descrição curta. Até 30 itens. As fotos você manda depois.</span><textarea id="w_catalogo" name="w_catalogo" class="alto" aria-describedby="d-wcat" placeholder="Limpeza de pele, R$ 150, 1 hora, inclui hidratação"></textarea><span class="contador" id="w-contador" aria-live="polite"></span></div>
+      <div class="campo"><label for="w_etiquetas">Etiquetas para organizar os clientes</label><span class="dica" id="d-weti">Exemplo: novo cliente, orçamento enviado, pago, retorno.</span><input id="w_etiquetas" name="w_etiquetas" aria-describedby="d-weti"></div>
+    </section>
+
+    <!-- o que não fazer (todos) -->
+    <section class="painel" data-passo data-nome="O que não fazer" aria-labelledby="t7" hidden>
+      <h2 id="t7">O que não pode ter</h2>
       <p class="suave peq">Esta parte é importante: o que você escrever aqui a gente trata como regra.</p>
       <div class="campo"><label for="nao_fazer">O que você não quer de jeito nenhum?</label><span class="dica" id="d-nao">Um por linha. Exemplo: nada de vermelho; não mostrar preço.</span><textarea id="nao_fazer" name="nao_fazer" aria-describedby="d-nao"></textarea></div>
       <div class="campo"><label for="extras">Algo mais que a gente precisa saber?</label><textarea id="extras" name="extras"></textarea></div>
     </section>
 
-    <!-- 6: dados (com contrato) ou envio (sem contrato) -->
-    <section class="painel" data-passo data-nome="Seus dados" aria-labelledby="t6" hidden>
-      <h2 id="t6">Seus dados</h2>
+    <!-- dados (com contrato) ou resumo (sem contrato) -->
+    <section class="painel" data-passo data-nome="Seus dados" aria-labelledby="t8" hidden>
+      <h2 id="t8">Seus dados</h2>
       <p class="suave peq" data-so-contrato>Usados no contrato. Confira com calma: é o documento oficial.</p>
       <div class="linha2">
         <div class="campo"><label for="resp_nome">Seu nome <span class="obrig" aria-hidden="true">*</span></label><input id="resp_nome" name="resp_nome" required autocomplete="name"></div>
@@ -129,7 +198,7 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
           <div class="campo"><label for="c_cidade">Cidade e estado <span class="obrig" aria-hidden="true">*</span></label><input id="c_cidade" name="c_cidade" data-req-contrato placeholder="Passos/MG" autocomplete="address-level2"></div>
           <div class="campo"><label for="c_whats">WhatsApp para o contrato <span class="obrig" aria-hidden="true">*</span></label><input id="c_whats" name="c_whats" type="tel" inputmode="tel" data-mascara="tel" data-req-contrato autocomplete="tel-national"></div>
         </div>
-        <label class="opcao"><input type="checkbox" name="portfolio" checked><span>Autorizo mostrar o meu site no portfólio da Syntropic<small>Você pode mudar de ideia depois.</small></span></label>
+        <label class="opcao"><input type="checkbox" name="portfolio" checked><span>Autorizo mostrar o meu projeto no portfólio da Syntropic<small>Você pode mudar de ideia depois.</small></span></label>
       </div>
 
       <div data-sem-contrato>
@@ -139,9 +208,9 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
       </div>
     </section>
 
-    <!-- 7: contrato (só com link de contrato) -->
-    <section class="painel" data-passo data-nome="Contrato" data-so-contrato aria-labelledby="t7" hidden>
-      <h2 id="t7">Seu contrato</h2>
+    <!-- contrato -->
+    <section class="painel" data-passo data-nome="Contrato" data-so-contrato aria-labelledby="t9" hidden>
+      <h2 id="t9">Seu contrato</h2>
       <div class="resumo-pacote" id="pacote"></div>
       <div class="doc rolagem" id="contrato" tabindex="0" aria-label="Texto do contrato"></div>
       <fieldset class="mt"><legend>Como você prefere assinar?</legend>

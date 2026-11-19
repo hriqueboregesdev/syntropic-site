@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/sites/syntropic/header";
 import { Footer } from "@/components/sites/syntropic/footer";
-import { Abertura } from "@/components/sites/syntropic/pagina";
-import { DocumentoRef } from "@/components/sites/syntropic/pagina-ref";
-import { privacidade } from "@/config/legal";
+import { DocumentoNitro } from "@/components/sites/syntropic/documento-nitro";
+import { privacidade as doc } from "@/config/legal";
 
-export const metadata: Metadata = { title: "Syntropic Studio", description: privacidade.apoio };
+export const metadata: Metadata = { title: "Privacidade · Syntropic Studio", description: doc.apoio };
 
+/** Documento no visual novo (19/11/2026). */
 export default function Pagina() {
   return (
     <>
       <Header />
-      <main id="main-content">
-        <Abertura titulo={privacidade.titulo} apoio={privacidade.apoio} />
-        <DocumentoRef atualizado={privacidade.atualizado} secoes={privacidade.secoes} />
-      </main>
+      <main id="main-content"><DocumentoNitro doc={doc} rotulo="Documento" /></main>
       <Footer />
     </>
   );

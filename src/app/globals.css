@@ -294,7 +294,7 @@ button.a-pill.\!size-7:hover { background: var(--color-gray-200); border-color: 
 .s-passos li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding-block: 16px; border-top: 1px solid var(--s-soft-gray); }
 .s-passos li:last-child { border-bottom: 1px solid var(--s-soft-gray); }
 .s-botao { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: var(--s-clay); color: var(--s-dark); font-weight: 680; font-stretch: 96%; font-size: 16px; letter-spacing: -.01em; transition: background-color .15s ease-out; }
-.s-botao:hover { background: #E08A6E; }
+.s-botao:hover { background: #4752C4; }
 .s-botao:focus-visible { outline: 2px solid var(--s-dark); outline-offset: 3px; }
 .s-nota { margin: 20px 0 0; font-size: 14px; line-height: 1.5; color: var(--s-texto-2); max-width: 52ch; }
 /* Arte: matriz 1:1 inteira, contain, sobre Ivory (igual ao fundo do PNG) — sem crop, filtro, blend ou sombra */
@@ -388,7 +388,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* ───────── recursos nativos do navegador ───────── */
 .s-hero-palco { view-timeline: --hero block; }
 .s-letra { color: var(--s-dark); transition: color .15s linear; }
-@keyframes s-letra-cor { to { color: #D97757; } }
+@keyframes s-letra-cor { to { color: #5865F2; } }
 @keyframes s-revela { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -396,7 +396,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
     .s-revela, main .a-card, .s-pergunta:not(.s-sintropia .s-pergunta) { animation: s-revela linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
   }
 }
-@media (prefers-reduced-motion: reduce) { .s-letra { color: #D97757; } }
+@media (prefers-reduced-motion: reduce) { .s-letra { color: #5865F2; } }
 
 /* transição entre páginas: o topo fica parado e o conteúdo troca com um fade curto */
 header { view-transition-name: topo; }

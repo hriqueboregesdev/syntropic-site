@@ -1,41 +1,27 @@
-import type { Item } from "./paginas";
 import type { SiteLinkDef } from "./links";
 
 /**
- * Briefing e contrato (/briefing). Textos da apresentação comercial aprovada (apresentacao-syntropic-studio.pdf,
- * 11/11/2026) e do playbook. Valores: Essencial R$ 1.490, Completo R$ 2.490, assistência R$ 149/mês.
+ * Briefing e contrato (/briefing), refeitos em 19/11/2026: o cliente monta o plano (serviços avulsos ou pacote), responde
+ * o briefing do que escolheu e assina o contrato no fim. Valores em src/lib/briefing/core.js (CONFIG).
+ * Sem prometer prazo em dias na página, sem citar uma pessoa (decisões do Henrique).
  */
 const interno = (id: string, label: string, caminho: string): SiteLinkDef => ({ id, label, kind: "interno", original: caminho, local: caminho, status: "implementada" });
-export const linkEscolha = interno("briefing-escolha", "Escolher meu pacote", "/briefing#escolha");
+export const linkEscolha = interno("briefing-escolha", "Montar meu plano", "/briefing#plano");
 export const linkBriefing = interno("briefing", "Começar meu projeto", "/briefing");
+export const linkSoBriefing = interno("briefing-so", "Responder só o briefing", "/briefing/preencher");
 
 export const briefing = {
-  titulo: "Seu negócio no Google e no WhatsApp em 7 dias úteis.",
-  apoio: "Escolha o pacote, responda umas perguntas e assine pelo celular. O resto é com a gente.",
-  cta: "Escolher meu pacote",
-  escolha: {
-    rotulo: "Preços",
-    titulo: "Escolha o seu pacote.",
-    texto: "Valor fechado, pagamento único. Os dois têm site e Google. O Completo também deixa o seu WhatsApp pronto para atender.",
-    validade: "Valores em reais, válidos para contratos assinados até 31/12/2026. Fora dos pacotes e orçados à parte: loja virtual, outros idiomas, sistemas e agendamento online. A configuração do WhatsApp Business é só do Completo.",
-  },
-  passos: {
-    rotulo: "Como funciona",
-    itens: [
-      { titulo: "Você conta", texto: "Responde as perguntas pelo celular, no seu tempo, e assina o contrato no fim." },
-      { titulo: "A gente faz", texto: "Escrevemos, montamos e configuramos. Você recebe no WhatsApp para olhar e aprovar." },
-      { titulo: "No ar", texto: "Publicamos, entregamos as senhas e mostramos como mudar o básico." },
-    ] as Item[],
-  },
-  combinado: {
-    titulo: "O que fica combinado.",
-    texto: "Por escrito, no contrato, antes de começar.",
-    itens: [
-      { titulo: "Valor e prazo no contrato", texto: "O que está incluído, quanto custa e quando fica pronto. É isso que vale." },
-      { titulo: "Tudo no seu nome", texto: "Site, domínio, Google e WhatsApp são seus. As senhas ficam com você." },
-      { titulo: "Uma pessoa cuida de tudo", texto: "Quem conversa com você é quem faz. Sem fila e sem repetir a história." },
-      { titulo: "Sem promessa vazia", texto: "Não prometemos primeiro lugar no Google, não inventamos avaliações e nada vai ao ar sem o seu ok." },
-    ] as Item[],
-  },
-  fechamento: { titulo: "Leva uns 15 minutos pelo celular, já com o contrato.", apoio: "Fica salvo enquanto você preenche: pode parar e continuar depois.", cta: "Escolher meu pacote" },
+  titulo: "Monte o seu plano e conte sobre a sua empresa.",
+  apoio: "Escolha os serviços, responda umas perguntas pelo celular e assine o contrato no fim. O resto é com a gente.",
+  passos: [
+    { icone: "documento", titulo: "Você conta", texto: "Responde as perguntas do que escolheu, no seu tempo. Fica salvo enquanto você preenche." },
+    { icone: "servico", titulo: "A gente faz", texto: "Escrevemos, montamos e configuramos. Você recebe no WhatsApp para olhar e aprovar." },
+    { icone: "publicar", titulo: "Entregue", texto: "Publicamos, entregamos os acessos e mostramos como mudar o básico." },
+  ],
+  combinado: [
+    { titulo: "Valor e prazo no contrato", texto: "O que está incluído, quanto custa e quando fica pronto. É isso que vale." },
+    { titulo: "Tudo no seu nome", texto: "Site, domínio, Google e WhatsApp são seus. Os acessos ficam com você." },
+    { titulo: "Uma equipe que conhece o seu projeto", texto: "Do primeiro contato à entrega, você sabe com quem falar." },
+    { titulo: "Sem promessa vazia", texto: "Não prometemos primeiro lugar no Google, não inventamos avaliações e nada vai ao ar sem o seu ok." },
+  ],
 };

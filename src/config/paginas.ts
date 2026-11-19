@@ -60,7 +60,7 @@ export const servicos = {
     { id: "presenca", nome: "Presença", pergunta: "Como a sua empresa é vista?", texto: "Antes de qualquer conversa, alguém já formou uma opinião sobre você. Trabalhamos para que essa primeira impressão diga a verdade sobre o seu negócio e faça a pessoa querer continuar.", imagem: `${G}/lente-farol.jpg`, legenda: "Corte de uma lente de farol, feita para ser vista de muito longe.",
       quando: ["A empresa cresceu e a imagem ficou para trás", "Quem chega não entende o que vocês fazem", "O cliente compara só pelo preço"],
       entrega: ["Posicionamento e narrativa", "Identidade visual completa", "Experiência digital de marca", "Vendas online", "Presença forte nas buscas"],
-      mais: { texto: "Tem um negócio local? Veja por onde começamos.", href: "/negocios-locais" } },
+      },
     { id: "operacao", nome: "Operação", pergunta: "Como o trabalho acontece por dentro?", texto: "Toda empresa tem um jeito próprio de funcionar, e quase sempre ele está espalhado em planilhas e conversas. Transformamos esse jeito em uma ferramenta que a equipe gosta de usar.", imagem: `${G}/memoria-nucleo.jpg`, legenda: "Memória de núcleo trançada à mão. Cada fio no lugar certo.",
       quando: ["A rotina depende de planilhas e mensagens", "A informação mora na cabeça de poucas pessoas", "Cada novo cliente aumenta o retrabalho"],
       entrega: ["Agendas e fluxos de atendimento", "Portais para clientes", "Perfis, permissões e aprovações", "Painéis e relatórios"] },
@@ -100,39 +100,25 @@ export const contato = {
   legenda: "Floresta virgem perto de Mangaratiba, por Rugendas, c. 1835.",
 };
 
-export const diagnostico = {
-  titulo: "Por onde a sua empresa deveria começar?",
-  apoio: "Cinco perguntas para descobrir qual frente faz mais diferença agora.",
-  aviso: "Leva menos de um minuto. As respostas ficam só no seu navegador.",
-  perguntas: [
-    { pergunta: "Onde a sua empresa mais perde hoje?", opcoes: [{ texto: "Quem chega não entende o que fazemos", frente: "presenca" }, { texto: "A equipe se perde na rotina", frente: "operacao" }, { texto: "Clientes compram uma vez e somem", frente: "crescimento" }] },
-    { pergunta: "O que mais toma o seu tempo?", opcoes: [{ texto: "Explicar de novo o que a empresa faz", frente: "presenca" }, { texto: "Passar informação entre planilhas e mensagens", frente: "operacao" }, { texto: "Correr atrás de quem não respondeu", frente: "crescimento" }] },
-    { pergunta: "Quando alguém procura a sua empresa na internet…", opcoes: [{ texto: "Encontra pouco, ou uma imagem antiga", frente: "presenca" }, { texto: "Encontra, mas o contato se perde depois", frente: "operacao" }, { texto: "Encontra, mas raramente vira cliente", frente: "crescimento" }] },
-    { pergunta: "Como você sabe se o mês foi bom?", opcoes: [{ texto: "É difícil dizer, ainda estamos nos posicionando", frente: "presenca" }, { texto: "Só no fim, depois de fechar as planilhas", frente: "operacao" }, { texto: "Pelo caixa, sem saber de onde veio", frente: "crescimento" }] },
-    { pergunta: "Se pudesse resolver uma coisa em 90 dias?", opcoes: [{ texto: "Ser reconhecida como referência", frente: "presenca" }, { texto: "Ter a operação rodando sem depender de uma pessoa", frente: "operacao" }, { texto: "Vender mais para quem já é cliente", frente: "crescimento" }] },
-  ],
-};
-
 export const comoTrabalhamos = {
-  titulo: "Do primeiro diagnóstico ao produto em uso.",
+  titulo: "Da primeira conversa ao produto em uso.",
   apoio: "Um processo curto, com cada etapa à vista. Você acompanha, aprova e sabe sempre o que vem depois.",
-  cta: "Fazer o diagnóstico grátis",
+  cta: "Pedir orçamento",
   passos: [
-    { id: "diagnostico", titulo: "Diagnóstico", texto: "Você conta como o negócio funciona hoje. Mostramos o que já funciona, o que atrapalha e o que vale fazer primeiro. É grátis e sem compromisso.", recebe: ["Leitura do momento da empresa", "Prioridades em ordem", "Proposta com valor e prazo"], imagem: `${G}/carta-portulano.jpg`, legenda: "Carta náutica de Guillaume Brouscon. Antes de agir, um mapa claro do terreno." },
+    { id: "conversa", titulo: "Conversa", texto: "Você conta como o negócio funciona hoje e o que precisa. Combinamos o que entra no projeto, o prazo e o valor.", recebe: ["Escopo combinado", "Proposta com valor e prazo"], imagem: `${G}/carta-portulano.jpg`, legenda: "Carta náutica de Guillaume Brouscon. Antes de agir, um mapa claro do terreno." },
     { id: "projeto", titulo: "Projeto", texto: "Estratégia, marca, interface e código avançam juntos. Você vê o trabalho tomando forma e aprova cada etapa antes de seguir.", recebe: ["Direção clara desde o início", "Protótipos para ver e testar", "Aprovação em cada etapa"], imagem: `${G}/oficio-maos.jpg`, legenda: "Prancha de Duhamel du Monceau, séc. XVIII. Cada parte feita já pensando na seguinte." },
     { id: "no-ar", titulo: "Em uso", texto: "O projeto chega rápido, funciona bem no celular e cresce com o negócio. Depois da entrega, você continua sabendo com quem falar.", recebe: ["Publicação acompanhada", "Orientação para a sua equipe", "Canal direto para ajustes"], imagem: `${G}/luzes-terra.jpg`, legenda: "Luzes da Terra à noite, NASA. O que foi construído, em uso." },
   ] as Passo[],
   perguntas: {
     titulo: "Perguntas frequentes",
     itens: [
-      { titulo: "O diagnóstico é pago?", texto: "Não. É grátis e sem compromisso." },
       { titulo: "Vocês atendem a minha cidade?", texto: "Sim. Atendemos todo o Brasil, a distância." },
       { titulo: "Quem cuida do meu projeto?", texto: "Um responsável do estúdio acompanha o seu projeto de ponta a ponta, do primeiro contato à entrega." },
       { titulo: "Em que idiomas posso ser atendido?", texto: "Português, inglês e espanhol." },
       { titulo: "Quanto custa?", texto: "Depende do projeto. O valor vem na proposta, antes de começar, junto com o que está incluído e o prazo." },
     ] as Item[],
   },
-  fechamento: { titulo: "Conte o nome da sua empresa. A gente mostra o que dá para melhorar.", cta: "Falar no WhatsApp" },
+  fechamento: { titulo: "Conte o que a sua empresa faz. Mandamos uma proposta clara.", cta: "Pedir orçamento" },
 };
 
 /**
@@ -213,48 +199,3 @@ export const modelos = {
   },
 };
 
-/**
- * /negocios-locais — porta de entrada para o comércio e os serviços da cidade (10/11/2026). Mesmas peças das páginas
- * internas; menu, topo da home e rodapé não mudam. Sem preço na página (decisão do fundador). Rascunho: aguarda aprovação.
- */
-export const negociosLocais = {
-  titulo: "Quem procura o seu negócio encontra o quê?",
-  apoio: "Site, Google e WhatsApp prontos para o seu cliente achar você e chamar. Valor fechado, no ar em até 7 dias úteis.",
-  cta: "Ver preços e começar",
-  rotuloEntregas: "O que entregamos",
-  frase: "Três perguntas que o seu cliente faz antes de entrar.",
-  notaEntregas: "Ilustrações com um negócio fictício.",
-  perguntasCliente: [
-    { id: "pagina", titulo: "Dá para entender o que vocês fazem?", texto: "Um site rápido, com seus serviços, fotos, horário, endereço e um botão para chamar no WhatsApp." },
-    { id: "google", titulo: "Vocês aparecem quando eu procuro?", texto: "Seu perfil no Google completo e certo: categoria, horário, fotos e link para o site." },
-    { id: "whatsapp", titulo: "Alguém vai me responder?", texto: "WhatsApp Business organizado, com respostas prontas e mensagem de ausência. Ninguém fica sem retorno." },
-  ] as Item[],
-  rotuloPassos: "Como funciona",
-  tituloPassos: "Três passos, da primeira conversa ao ar.",
-  passos: [
-    { titulo: "Você escolhe e conta", texto: "Escolhe o pacote e responde umas perguntas pelo celular. O contrato sai no fim." },
-    { titulo: "A gente faz", texto: "Você recebe tudo no WhatsApp, olha com calma e pede os ajustes." },
-    { titulo: "No ar", texto: "Site publicado, Google em ordem e WhatsApp pronto para atender." },
-  ] as Item[],
-  combinado: {
-    rotulo: "O combinado",
-    titulo: "O que fica combinado antes de começar.",
-    itens: [
-      { titulo: "Até 7 dias úteis", texto: "Contados a partir do envio das fotos e das informações." },
-      { titulo: "Valor fechado", texto: "Você sabe o que está incluído e quanto custa. Sem surpresa." },
-      { titulo: "Tudo no seu nome", texto: "Site, perfil no Google e WhatsApp são seus." },
-      { titulo: "Ajuda depois", texto: "Assistência mensal opcional para hospedagem, ajustes e suporte." },
-    ] as Item[],
-  },
-  perguntas: {
-    titulo: "Perguntas frequentes",
-    itens: [
-      { titulo: "Quanto custa?", texto: "Pagamento único: Essencial R$ 1.490 (site e Google) ou Completo R$ 2.490 (site, Google e WhatsApp configurado). Em Ver preços e começar você escolhe e recebe o contrato." },
-      { titulo: "Preciso entender de tecnologia?", texto: "Não. Você responde pelo celular, manda as fotos pelo WhatsApp e aprova o resultado." },
-      { titulo: "Já tenho Instagram. Preciso disso?", texto: "O Instagram fala com quem já segue você. O site e o Google recebem quem ainda não conhece o seu negócio." },
-      { titulo: "Vocês garantem o primeiro lugar no Google?", texto: "Não, ninguém pode garantir. Deixamos o site e o perfil completos e corretos, que é o que o Google leva em conta." },
-      { titulo: "E se eu quiser mudar algo depois?", texto: "Com a assistência mensal, pequenas mudanças de texto e foto estão incluídas. Sem ela, cada ajuste tem orçamento antes." },
-    ] as Item[],
-  },
-  fechamento: { titulo: "Mande o nome do seu negócio. A gente mostra o que o seu cliente encontra hoje.", apoio: "Sem compromisso. A resposta chega pelo WhatsApp.", cta: "Falar no WhatsApp" },
-};

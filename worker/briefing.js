@@ -155,7 +155,7 @@ async function enviar(req, env, ctx) {
       contrato.modo === 'eletronica' ? `Assinado eletronicamente em ${dataHoraBR(criado)}, IP ${ip(req)}.` : 'O cliente escolheu assinar no papel.',
       `Sua via (para assinar): ${viaLink('contratada')}`, `Via do cliente: ${viaLink('cliente')}`,
       `Duas vias para imprimir: ${viaLink('ambas')}&papel=1`,
-    ] : ['', 'Sem contrato (o link não tinha pacote).'];
+    ] : ['', 'Sem contrato: o cliente ainda não decidiu o plano (serviços de interesse no briefing).'];
     const texto = [`Novo briefing: ${dados.empresa}`, `Protocolo ${protocolo}`, `Responsável: ${dados.resp_nome} · WhatsApp ${dados.whats}`, ...linhasContrato, '', 'O briefing (.md) está anexado.'].join('\n');
     const anexos = [{ nome: `briefing-${slug(dados.empresa)}.md`, conteudo: md }];
     if (contrato) anexos.push({ nome: `contrato-${contrato.numero.replace('/', '-')}.md`, conteudo: contrato.md });

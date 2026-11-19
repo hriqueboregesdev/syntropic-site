@@ -1,179 +1,183 @@
-/* Briefing e contrato (/briefing). Só vale dentro de .b-app e .b-escolha: o resto do site não muda.
-   Tokens e linguagem do site: --s-*, --color-gray-*, s-diag-opcao, s-botao, s-pg-*. */
+/* Briefing e contrato (/briefing/*), refeitos no visual novo em 19/11/2026.
+   Página escura (#111214) com a luz Blurple no topo, como as páginas de documento; cada passo numa folha branca.
+   Opções em cinza-claro com borda Blurple quando marcadas; botão principal Blurple, o de contorno branco com texto Blurple.
+   Nada preto nos botões (pedido do Henrique) e nada verde. Só cores da especificação v6 (Blurple #5865F2, hover #4752C4,
+   menção #C9CDFB, claros #FFFFFF #F2F3F5 #EBEDEF #E3E5E8, escuros #060607 #111214 #4E5058 #80848E, perigo #F23F43,
+   atenção #F0B232). A impressão (vias em A4) continua em branco. */
 
-/* ---------- escolha do pacote ---------- */
-.b-pacote { position: relative; display: block; cursor: pointer; border-radius: 8px; background: var(--color-gray-150); color: var(--s-dark); padding: 24px; box-shadow: 0 0 0 0 transparent; transition: box-shadow .15s ease, background-color .15s ease; }
-.b-pacote:hover { background: var(--color-gray-200); }
-.b-pacote-escuro { background: var(--color-gray-850); color: var(--s-ivory); }
-.b-pacote-escuro:hover { background: var(--color-gray-800); }
-.b-pacote:has(input:checked) { box-shadow: 0 0 0 2px var(--s-clay); }
-.b-pacote:has(input:focus-visible) { outline: 2px solid var(--s-dark); outline-offset: 4px; }
-.b-pacote-desc { font-size: 16px; line-height: 1.5; color: var(--color-gray-600); }
-.b-pacote-escuro .b-pacote-desc { color: var(--color-gray-400); }
-.b-pacote-preco { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 48; font-size: clamp(40px, 1.8rem + 1.6vw, 56px); line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
-.b-pacote-itens li { padding-block: 9px; border-top: 1px solid var(--color-gray-250); font-size: 16px; line-height: 1.45; }
-.b-pacote-escuro .b-pacote-itens li { border-top-color: var(--color-gray-750); }
-.b-selo { font-weight: 680; font-stretch: 96%; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--s-dark); background: var(--s-clay); border-radius: 999px; padding: 5px 10px; }
-.b-marca { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--color-gray-400); flex: none; }
-.b-pacote:has(input:checked) .b-marca { border: 7px solid var(--s-clay); background: var(--s-ivory); }
-
-/* opções no molde do diagnóstico (s-diag-opcao), com o marcador à esquerda */
-.b-opcao { justify-content: flex-start; cursor: pointer; align-items: flex-start; }
-.b-opcao input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--s-dark); }
-.b-opcao:has(input:checked) { background: var(--s-soft-gray); box-shadow: inset 0 0 0 1.5px var(--s-dark); }
-.b-opcao:has(input:focus-visible) { outline: 2px solid var(--s-dark); outline-offset: 3px; }
-.b-opcao-sub { display: block; margin-top: 2px; font-size: 16px; font-weight: 400; line-height: 1.45; color: var(--color-gray-600); }
-
-/* barra fixa no celular com o pacote escolhido (some quando o botão principal aparece) */
-.b-barra { position: fixed; inset: auto 0 0; z-index: 40; display: flex; align-items: center; gap: 12px; padding: 12px var(--grid-margin, 20px) calc(12px + env(safe-area-inset-bottom)); background: var(--s-ivory); border-top: 1px solid var(--color-gray-250); transform: translateY(110%); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
-.b-barra[data-visivel] { transform: none; }
-.b-barra-txt { flex: 1; min-width: 0; font-size: 16px; line-height: 1.3; color: var(--color-gray-700); }
-.b-barra-txt strong { display: block; font-weight: 680; color: var(--s-dark); }
-.b-barra .s-botao { flex: none; }
-@media (prefers-reduced-motion: reduce) { .b-barra { transition: none; } }
-@media (min-width: 768px) { .b-barra { display: none; } }
+html:has(.b-app), body:has(.b-app) { background: #111214; }
+.b-fundo { background: radial-gradient(60% 420px at 50% 0%, rgba(88,101,242,.4), transparent 75%), #111214; }
 
 /* ---------- formulário em passos ---------- */
-.b-app { font-family: var(--s-fonte-texto); color: var(--s-dark); width: 100%; max-width: 760px; margin-inline: auto; padding: 40px var(--grid-margin, 20px) 24px; }
-.b-app.b-largo { max-width: 960px; }
+.b-app { font-family: var(--s-fonte-texto); color: #FFFFFF; width: 100%; max-width: 780px; margin-inline: auto; padding: 40px var(--grid-margin, 20px) 40px; }
+.b-app.b-largo { max-width: 980px; }
 @media (min-width: 768px) { .b-app { padding-top: 64px; } }
 .b-app [hidden] { display: none !important; }
 .b-app .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.b-app .etiqueta { font-weight: 680; font-stretch: 96%; font-size: 12px; line-height: 1.6; letter-spacing: .12em; text-transform: uppercase; color: var(--s-clay-700); margin: 0 0 12px; }
-.b-app h1 { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 60; font-size: clamp(40px, 2rem + 3vw, 72px); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; margin: 0 0 16px; }
-.b-app h2 { font-weight: 680; font-stretch: 96%; font-size: clamp(22px, 1.2rem + .6vw, 30px); line-height: 1.2; letter-spacing: -.015em; margin: 0 0 6px; }
-.b-app h3 { font-weight: 680; font-stretch: 96%; font-size: 18px; line-height: 1.3; margin: 0 0 6px; }
-.b-app .lead { font-family: var(--s-fonte-titulo); font-weight: 500; font-variation-settings: "opsz" 24; font-size: clamp(20px, 1.1rem + .5vw, 24px); line-height: 1.4; margin: 0 0 24px; max-width: 34ch; text-wrap: pretty; }
+.b-app .etiqueta { font-weight: 800; font-size: 12.5px; line-height: 1.6; letter-spacing: .14em; text-transform: uppercase; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; color: #C9CDFB; margin: 0 0 12px; }
+.b-app h1 { font-weight: 800; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; text-transform: uppercase; font-size: clamp(34px, 1rem + 4vw, 64px); line-height: 1; letter-spacing: -.02em; text-wrap: balance; margin: 0 0 18px; overflow-wrap: break-word; }
+.b-app h2 { font-weight: 800; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; text-transform: uppercase; font-size: clamp(22px, 1rem + 1vw, 30px); line-height: 1.05; margin: 0 0 8px; }
+.b-app h3 { font-weight: 700; font-size: 19px; line-height: 1.3; margin: 0 0 6px; }
+.b-app .lead { font-size: clamp(18px, 1rem + .4vw, 21px); line-height: 1.55; color: rgba(255,255,255,.9); margin: 0 0 24px; max-width: 46ch; text-wrap: pretty; }
 .b-app p { margin: 0 0 12px; }
-.b-app .suave { color: var(--s-texto-2); }
-.b-app .peq { font-size: 16px; line-height: 1.5; }
+.b-app .suave { color: #4E5058; }
+.b-app .peq { font-size: 15.5px; line-height: 1.5; }
 .b-app .dado { font-variant-numeric: tabular-nums lining-nums; font-weight: 600; overflow-wrap: anywhere; } /* o código SHA-256 (64 caracteres sem espaço) quebrava a tela no celular */
-.b-app a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.b-app a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .b-app .mt { margin-top: 18px; }
 
-.b-app .painel { background: var(--color-gray-150); border-radius: 8px; padding: 24px 20px; margin: 0 0 16px; }
-@media (min-width: 640px) { .b-app .painel { padding: 32px; } }
-.b-app .escuro { background: var(--color-gray-850); color: var(--s-ivory); border-radius: 8px; padding: 20px 22px; margin: 0 0 24px; }
-.b-app .escuro b { display: block; font-weight: 680; font-stretch: 96%; font-size: 16px; margin-bottom: 4px; }
-.b-app .escuro p { margin: 0; color: var(--color-gray-400); font-size: 16px; }
-.b-app .resumo-pacote { background: var(--s-ivory); border-radius: 8px; padding: 18px; margin: 0 0 20px; }
-.b-app .resumo-pacote .etiqueta { margin-bottom: 6px; }
-.b-app .resumo-pacote .preco { font-family: var(--s-fonte-titulo); font-weight: 500; font-size: 34px; line-height: 1.1; margin: 4px 0; font-variant-numeric: lining-nums; }
-.b-app .troca-pacote { font-size: 14px; font-weight: 500; margin-left: 6px; }
+/* introdução (no escuro) */
+.b-intro { margin-bottom: 8px; }
+.b-app .destaque { margin: 0 0 24px; padding: 18px 20px; border-radius: 20px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+.b-app .destaque b { display: block; font-weight: 700; font-size: 16px; margin-bottom: 4px; color: #FFFFFF; }
+.b-app .destaque p { margin: 0; font-size: 15.5px; color: #C9CDFB; }
+
+/* cada passo: uma folha branca */
+.b-app .painel { color-scheme: light; /* caixas e bolinhas claras, nunca pretas (o tema escuro do site as deixava pretas) */ background: #FFFFFF; color: #060607; border-radius: 28px; padding: 26px 20px; margin: 0 0 16px; box-shadow: 0 30px 80px rgba(17,18,20,.4); }
+@media (min-width: 640px) { .b-app .painel { padding: 40px; } }
+#pronto > .painel { margin-top: 16px; }
+.b-app .resumo-pacote { background: #F2F3F5; border-radius: 18px; padding: 18px 20px; margin: 0 0 20px; }
+.b-app .resumo-pacote .etiqueta { margin-bottom: 6px; color: #5865F2; }
+.b-app .resumo-pacote .preco { font-weight: 800; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; font-size: 32px; line-height: 1.1; margin: 4px 0 8px; font-variant-numeric: lining-nums; color: #060607; }
+.b-app .troca-pacote { margin-left: 6px; padding: 4px 10px; border: 0; border-radius: 8px; background: #FFFFFF; color: #5865F2; font: 700 13px var(--s-fonte-texto); cursor: pointer; }
+.b-app .troca-pacote:hover { background: #E3E5E8; }
+
+/* plano: total ao vivo */
+.b-app .plano-total { margin: 4px 0 22px; padding: 16px 18px; border-radius: 18px; color: #FFFFFF; background: radial-gradient(70% 100% at 0% 0%, rgba(255,255,255,.22), transparent 70%), linear-gradient(160deg, #5865F2, #4752C4); }
+.b-app .plano-total p { margin: 6px 0 0; font-size: 14.5px; color: rgba(255,255,255,.92); }
+.b-app .plano-linha { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.b-app .plano-linha span { font-weight: 700; }
+.b-app .plano-linha strong { font-weight: 800; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; font-size: 30px; line-height: 1; }
+.b-app .plano-pac { display: inline-block; padding: 5px 9px; border-radius: 8px; background: #FFFFFF; color: #4752C4 !important; font-weight: 700; }
+.b-app .op-topo { display: flex; justify-content: space-between; gap: 12px; }
+.b-app .op-topo b { flex: none; font-weight: 800; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; }
 
 .b-app .campo { margin: 0 0 22px; }
 .b-app .campo:last-child { margin-bottom: 0; }
-.b-app .rotulo, .b-app .campo > label:not(.opcao), .b-app legend { display: block; font-weight: 600; font-size: 17px; line-height: 1.35; margin: 0 0 6px; padding: 0; }
-.b-app .dica { display: block; font-size: 16px; line-height: 1.45; color: var(--s-texto-2); margin: -2px 0 8px; }
-.b-app .obrig { color: var(--s-clay-700); }
+.b-app .rotulo, .b-app .campo > label:not(.opcao), .b-app legend { display: block; font-weight: 700; font-size: 17px; line-height: 1.35; margin: 0 0 6px; padding: 0; color: #060607; }
+.b-app .dica { display: block; font-size: 15.5px; line-height: 1.45; color: #4E5058; margin: -2px 0 8px; }
+.b-app .obrig { color: #5865F2; }
 .b-app fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
 .b-app input:not([type=checkbox]):not([type=radio]):not([type=file]), .b-app textarea {
-  width: 100%; font: 400 17px/1.4 var(--s-fonte-texto); color: var(--s-dark); background: var(--color-gray-000); border: 1px solid var(--color-gray-300); border-radius: 8px; padding: 13px 14px; min-height: 52px; appearance: none; transition: border-color .15s ease;
+  width: 100%; font: 400 17px/1.4 var(--s-fonte-texto); color: #060607; background: #F2F3F5; border: 1.5px solid #E3E5E8; border-radius: 14px; padding: 13px 14px; min-height: 52px; appearance: none; transition: border-color .15s ease, background-color .15s ease;
 }
-.b-app input:hover, .b-app textarea:hover { border-color: var(--color-gray-500); }
+.b-app input:hover, .b-app textarea:hover { border-color: #C9CDFB; }
 .b-app textarea { min-height: 112px; resize: vertical; }
-.b-app input:focus, .b-app textarea:focus { outline: 2px solid var(--s-dark); outline-offset: 1px; border-color: var(--s-dark); }
-.b-app input[aria-invalid=true], .b-app textarea[aria-invalid=true] { border-color: #A33B3B; background: #FBEAEA; }
-.b-app .msg-erro { display: block; color: #A33B3B; font-size: 16px; font-weight: 600; margin-top: 6px; }
+.b-app textarea.alto { min-height: 200px; }
+.b-app input:focus, .b-app textarea:focus { outline: 3px solid rgba(88,101,242,.35); outline-offset: 1px; border-color: #5865F2; background: #FFFFFF; }
+.b-app input[aria-invalid=true], .b-app textarea[aria-invalid=true] { border-color: #F23F43; background: rgba(242,63,67,.08); }
+.b-app .msg-erro { display: block; color: #D83A3D; font-size: 15.5px; font-weight: 600; margin-top: 6px; }
+.b-app .contador { display: block; margin-top: 6px; font-size: 14px; font-weight: 600; color: #5865F2; }
+.b-app .contador.alerta { color: #B27A00; }
 .b-app .linha2 { display: grid; gap: 0 14px; grid-template-columns: 1fr; }
 .b-app .linha2 > .campo { margin-bottom: 22px; }
 @media (min-width: 560px) { .b-app .linha2 { grid-template-columns: 1fr 1fr; } }
 
-/* opção: o mesmo cartão do diagnóstico */
+/* opções */
 .b-app .opcoes { display: grid; gap: 8px; }
-.b-app .opcao { display: grid; grid-template-columns: 22px 1fr; column-gap: 14px; align-items: start; padding: 16px 20px; border-radius: 12px; background: var(--color-gray-000); cursor: pointer; font-size: 17px; font-weight: 500; line-height: 1.35; transition: background-color .15s ease, box-shadow .15s ease; }
-.b-app .painel .opcao { background: var(--color-gray-000); }
-.b-app .opcao:hover { background: var(--color-gray-100); }
-.b-app .opcao input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--s-dark); }
-.b-app .opcao:has(input:checked) { box-shadow: inset 0 0 0 1.5px var(--s-dark); }
-.b-app .opcao:has(input:focus-visible) { outline: 2px solid var(--s-dark); outline-offset: 3px; }
-.b-app .opcao small { display: block; font-size: 16px; font-weight: 400; color: var(--s-texto-2); margin-top: 2px; }
+.b-app .opcao { display: grid; grid-template-columns: 22px 1fr; column-gap: 14px; align-items: start; padding: 16px 18px; border-radius: 16px; background: #F2F3F5; border: 1.5px solid transparent; cursor: pointer; font-size: 17px; font-weight: 600; line-height: 1.35; color: #060607; transition: background-color .15s ease, border-color .15s ease; }
+.b-app .opcao:hover { background: #EBEDEF; }
+.b-app .opcao input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: #5865F2; }
+.b-app .opcao:has(input:checked) { border-color: #5865F2; background: rgba(88,101,242,.08); }
+.b-app .opcao:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.b-app .opcao:has(input:focus-visible) { outline: 3px solid rgba(88,101,242,.4); outline-offset: 2px; }
+.b-app .opcao small { display: block; font-size: 15px; font-weight: 400; color: #4E5058; margin-top: 3px; }
+.b-app .opcao a { color: #4752C4; }
+#consentimento .opcao, .navpassos ~ .opcao { background: rgba(255,255,255,.06); color: #FFFFFF; }
+#consentimento .opcao small { color: #C9CDFB; }
+#consentimento .opcao a { color: #FFFFFF; }
 
-/* botões: os mesmos do site, mais altos no formulário (público 40+, celular) */
-.b-app .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--s-dark); background: var(--s-dark); color: var(--s-ivory); font: 680 17px/1.2 var(--s-fonte-texto); font-stretch: 96%; letter-spacing: -.01em; text-decoration: none; cursor: pointer; text-align: center; transition: background-color .15s ease-out, color .15s ease-out; }
-.b-app .btn:hover { background: var(--color-gray-750); }
-.b-app .btn.acento { background: var(--s-clay); border-color: var(--s-clay); color: var(--s-dark); }
-.b-app .btn.acento:hover { background: #E08A6E; border-color: #E08A6E; }
-.b-app .btn.contorno { background: transparent; color: var(--s-dark); }
-.b-app .btn.contorno:hover { background: var(--s-dark); color: var(--s-ivory); }
-.b-app .btn.texto { background: none; border-color: transparent; color: var(--s-dark); text-decoration: underline; text-underline-offset: 4px; padding: 0 6px; min-height: 44px; font-weight: 500; }
+/* botões: Blurple principal; contorno branco com texto Blurple; nunca preto */
+.b-app .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 24px; border-radius: 12px; border: 1.5px solid #5865F2; background: #5865F2; color: #FFFFFF; font: 700 17px/1.2 var(--s-fonte-texto); text-decoration: none; cursor: pointer; text-align: center; transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out; }
+.b-app .btn:hover { background: #4752C4; border-color: #4752C4; }
+.b-app .btn:active { background: #3C45A5; border-color: #3C45A5; }
+/* "acento" (enviar / assinar) é o principal do último passo: o mesmo Blurple de "Continuar" */
+.b-app .btn.contorno { background: #FFFFFF; border-color: #C9CDFB; color: #4752C4; }
+.b-app .btn.contorno:hover { background: #E3E5E8; border-color: #E3E5E8; color: #060607; }
+.b-app .btn.texto { background: none; border-color: transparent; color: #C9CDFB; text-decoration: underline; text-underline-offset: 4px; padding: 0 6px; min-height: 44px; font-weight: 600; }
 .b-app .btn[disabled] { opacity: .5; cursor: progress; }
-.b-app .btn:focus-visible { outline: 2px solid var(--s-dark); outline-offset: 3px; }
+.b-app .btn:focus-visible { outline: 3px solid #C9CDFB; outline-offset: 3px; }
 .b-app .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
 .b-app .acoes > .btn { flex: 1 1 220px; }
 
 /* passos */
-.b-app .progresso { position: sticky; top: 84px; z-index: 5; background: var(--s-ivory); padding: 12px 0 16px; }
-.b-app .progresso .txt { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; color: var(--s-texto-2); margin-bottom: 8px; }
-.b-app .progresso .txt b { color: var(--s-dark); }
-.b-app .barra { height: 6px; background: var(--color-gray-250); border-radius: 99px; overflow: hidden; }
-.b-app .barra i { display: block; height: 100%; width: 0; background: var(--s-clay); border-radius: 99px; transition: width .3s ease; }
-.b-app .navpassos { position: sticky; bottom: 0; z-index: 5; background: var(--s-ivory); padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); display: flex; gap: 10px; }
+.b-app .progresso { position: sticky; top: 84px; z-index: 5; padding: 12px 16px 14px; margin: 0 0 14px; border-radius: 16px; background: rgba(17,18,20,.85); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.b-app .progresso .txt { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; color: #C9CDFB; margin-bottom: 8px; }
+.b-app .progresso .txt b { color: #FFFFFF; }
+.b-app .barra { height: 6px; background: rgba(255,255,255,.14); border-radius: 99px; overflow: hidden; }
+.b-app .barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7289DA, #5865F2); border-radius: 99px; transition: width .3s ease; }
+.b-app .navpassos { position: sticky; bottom: 0; z-index: 5; padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); display: flex; gap: 10px; background: linear-gradient(180deg, transparent, #111214 30%); }
 .b-app .navpassos .btn { flex: 1; }
 .b-app .navpassos .voltar { flex: 0 0 auto; }
-.b-app .salvo { font-size: 14px; color: #27664D; min-height: 20px; text-align: center; margin: 0; }
+.b-app .salvo { font-size: 14px; color: #C9CDFB; min-height: 20px; text-align: center; margin: 0; }
 .b-app input, .b-app textarea, .b-app .opcao { scroll-margin: 190px 0 130px; }
 
 /* avisos */
-.b-app .aviso { border-radius: 8px; padding: 14px 16px; margin: 0 0 16px; font-size: 16px; }
-.b-app .aviso.ok { background: #EAF5EE; color: #27664D; }
-.b-app .aviso.erro { background: #FBEAEA; color: #A33B3B; }
-.b-app .aviso.atencao { background: #FFF3D6; color: #6F4A0F; }
+.b-app .aviso { border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; font-size: 15.5px; }
+.b-app .aviso.ok { background: rgba(88,101,242,.14); color: #FFFFFF; }
+.b-app .aviso.erro { background: #FFFFFF; color: #D83A3D; box-shadow: inset 4px 0 0 #F23F43; }
+.b-app .aviso.atencao { background: #FFFFFF; color: #6B4A00; box-shadow: inset 4px 0 0 #F0B232; }
 .b-app .aviso p { margin: 0; } .b-app .aviso p + p { margin-top: 6px; }
+.b-app .aviso a { color: inherit; }
 
 /* documento renderizado (briefing e contrato) */
-.b-app .doc { background: var(--color-gray-000); border-radius: 8px; padding: 24px 20px; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
-@media (min-width: 640px) { .b-app .doc { padding: 36px 40px; } }
-.b-app .doc h1 { font-size: 26px; line-height: 1.2; margin: 0 0 18px; }
-.b-app .doc h2 { font-size: 14px; letter-spacing: .04em; margin: 24px 0 8px; }
+.b-app .doc { background: #F2F3F5; color: #060607; border-radius: 16px; padding: 22px 18px; font-size: 15.5px; line-height: 1.65; overflow-wrap: anywhere; }
+@media (min-width: 640px) { .b-app .doc { padding: 32px 36px; } }
+.b-app .doc h1 { font-family: var(--s-fonte-texto); text-transform: none; font-size: 24px; line-height: 1.2; letter-spacing: 0; margin: 0 0 18px; }
+.b-app .doc h2 { font-family: var(--s-fonte-texto); text-transform: none; font-size: 14px; letter-spacing: .04em; margin: 24px 0 8px; }
 .b-app .doc ul { margin: 0 0 10px; padding-left: 20px; list-style: disc; }
 .b-app .doc li.sub { margin-left: 16px; list-style: circle; }
 .b-app .rolagem { max-height: 62vh; overflow: auto; }
 
 /* assinatura */
-.b-app .abas { display: flex; gap: 4px; margin: 0 0 12px; background: var(--color-gray-000); padding: 4px; border-radius: 999px; }
-.b-app .abas button { flex: 1; font: 600 15px var(--s-fonte-texto); background: none; border: 0; border-radius: 999px; padding: 11px 10px; cursor: pointer; color: var(--s-texto-2); }
-.b-app .abas button[aria-selected=true] { background: var(--s-dark); color: var(--s-ivory); }
-.b-app .ass-area { background: var(--color-gray-000); border-radius: 8px; position: relative; touch-action: none; }
-.b-app .ass-area canvas { width: 100%; height: 200px; display: block; cursor: crosshair; border-radius: 8px; }
-.b-app .ass-area .dica-ass { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 14px; color: var(--color-gray-500); pointer-events: none; }
-.b-app .ass-previa { max-height: 110px; width: auto; margin: 10px 0; background: var(--color-gray-000); border-radius: 8px; padding: 6px; }
+.b-app .abas { display: flex; gap: 4px; margin: 0 0 12px; background: #F2F3F5; padding: 4px; border-radius: 14px; }
+.b-app .abas button { flex: 1; font: 600 15px var(--s-fonte-texto); background: none; border: 0; border-radius: 10px; padding: 11px 10px; cursor: pointer; color: #4E5058; }
+.b-app .abas button[aria-selected=true] { background: #5865F2; color: #FFFFFF; }
+.b-app .ass-area { background: #F2F3F5; border: 1.5px dashed #C9CDFB; border-radius: 16px; position: relative; touch-action: none; }
+.b-app .ass-area canvas { width: 100%; height: 200px; display: block; cursor: crosshair; border-radius: 16px; }
+.b-app .ass-area .dica-ass { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 14px; color: #80848E; pointer-events: none; }
+.b-app .ass-previa { max-height: 110px; width: auto; margin: 10px 0; background: #F2F3F5; border-radius: 12px; padding: 6px; }
 .b-app input[type=file] { font: 400 15px var(--s-fonte-texto); width: 100%; }
-.b-app input[type=file]::file-selector-button { font: 600 15px var(--s-fonte-texto); padding: 10px 18px; margin-right: 12px; border-radius: 999px; border: 1px solid var(--s-dark); background: transparent; color: var(--s-dark); cursor: pointer; }
+.b-app input[type=file]::file-selector-button { font: 600 15px var(--s-fonte-texto); padding: 10px 18px; margin-right: 12px; border-radius: 10px; border: 1.5px solid #5865F2; background: #FFFFFF; color: #4752C4; cursor: pointer; }
 
 /* via em A4 */
-.b-app .folha { background: var(--color-gray-000); border-radius: 8px; padding: 28px 22px; margin: 0 auto 24px; max-width: 210mm; }
+.b-app .folha { background: #FFFFFF; color: #060607; border-radius: 20px; padding: 28px 22px; margin: 0 auto 24px; max-width: 210mm; box-shadow: 0 30px 80px rgba(17,18,20,.4); }
 @media (min-width: 680px) { .b-app .folha { padding: 20mm; } }
 .b-app .folha .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 26px; }
-.b-app .folha .cab .marca { font-weight: 700; letter-spacing: .02em; text-transform: uppercase; font-size: 15px; }
-.b-app .folha .qual { font-weight: 680; font-size: 11.5px; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--s-clay-700); text-align: right; }
-.b-app .folha .doc { padding: 0; font-size: 13.5px; line-height: 1.6; }
+.b-app .folha .cab .marca { font-weight: 800; letter-spacing: .02em; text-transform: uppercase; font-size: 15px; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; }
+.b-app .folha .qual { font-weight: 700; font-size: 11.5px; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: #5865F2; text-align: right; }
+.b-app .folha .doc { padding: 0; background: none; font-size: 13.5px; line-height: 1.6; }
 .b-app .folha .doc p { text-align: justify; hyphens: auto; }
 /* tela estreita: justificado abria buracos entre as palavras; a impressão em A4 continua justificada */
 @media screen and (max-width: 600px) { .b-app .folha .doc p { text-align: left; } }
-.b-app .folha .doc h1 { font-size: 24px; text-align: center; margin-bottom: 6px; }
+.b-app .folha .doc h1 { font-size: 22px; text-align: center; margin-bottom: 6px; }
 .b-app .folha .doc h1 + p { text-align: center; margin-bottom: 22px; }
 .b-app .folha .doc h2 { font-size: 12.5px; margin-top: 18px; }
 .b-app .assinaturas { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 34px; break-inside: avoid; }
 @media (min-width: 560px) { .b-app .assinaturas { grid-template-columns: 1fr 1fr; } }
 .b-app .bloco-ass { break-inside: avoid; font-size: 12.5px; line-height: 1.5; }
-.b-app .bloco-ass .img { height: 80px; display: flex; align-items: flex-end; border-bottom: 1px solid var(--color-gray-500); padding: 6px 4px; }
+.b-app .bloco-ass .img { height: 80px; display: flex; align-items: flex-end; border-bottom: 1px solid #80848E; padding: 6px 4px; }
 .b-app .bloco-ass .img img { max-height: 68px; width: auto; }
 .b-app .bloco-ass .quem { margin-top: 8px; }
 .b-app .testemunhas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; break-inside: avoid; }
-.b-app .verif { margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--color-gray-250); font-size: 11px; line-height: 1.5; color: var(--s-texto-2); overflow-wrap: anywhere; break-inside: avoid; }
+.b-app .verif { margin-top: 26px; padding-top: 12px; border-top: 1px solid #E3E5E8; font-size: 11px; line-height: 1.5; color: #4E5058; overflow-wrap: anywhere; break-inside: avoid; }
 .b-app .barra-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 auto 20px; max-width: 210mm; }
 .b-app .barra-acoes .btn { flex: 1 1 200px; }
+.b-app #carregando, .b-app #dica-pdf { color: #C9CDFB; }
 
-@media (prefers-reduced-motion: reduce) { .b-app *, .b-pacote { transition: none !important; } }
+/* verificação de contrato */
+.b-app #res.painel h2 { color: #060607; }
+
+@media (prefers-reduced-motion: reduce) { .b-app * { transition: none !important; } }
 
 @page { size: A4; margin: 16mm 16mm 18mm; }
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { background: #fff !important; }
+  html, body { background: #fff !important; }
+  .b-fundo { background: #fff !important; }
   body header, body footer, .b-app .barra-acoes, .b-app .nao-imprimir { display: none !important; }
-  .b-app { padding: 0; max-width: none; }
-  .b-app .folha { padding: 0; margin: 0; max-width: none; border-radius: 0; }
+  .b-app { padding: 0; max-width: none; color: #000; }
+  .b-app .folha { padding: 0; margin: 0; max-width: none; border-radius: 0; box-shadow: none; }
   .b-app .folha + .folha { break-before: page; }
   .b-app .folha .doc { font-size: 10.5pt; }
   .b-app .folha .doc h2 { break-after: avoid; }

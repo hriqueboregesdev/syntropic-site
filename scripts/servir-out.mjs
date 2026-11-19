@@ -1,6 +1,7 @@
 // Serve a pasta out/ como o site publicado: passa cada pedido pelo Worker (worker/index.js) e imita os arquivos
 // estáticos do Cloudflare (html_handling "auto-trailing-slash" + not_found_handling "404-page").
-// Uso: npm run build && node scripts/servir-out.mjs [porta]   (padrão 3101)
+// Uso: npm run build && npm run preview   (ou: node --import ./scripts/stub-cloudflare.mjs scripts/servir-out.mjs [porta]; padrão 3101)
+// O --import troca o módulo "cloudflare:email" (que só existe na Cloudflare) por um falso, para o Worker abrir no Node.
 import { createServer } from "node:http";
 import { existsSync, statSync, readFileSync } from "node:fs";
 import { join, extname, normalize } from "node:path";

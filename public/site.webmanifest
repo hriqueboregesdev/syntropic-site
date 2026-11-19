@@ -1,12 +1,12 @@
 {
   "name": "Syntropic Studio",
   "short_name": "Syntropic",
-  "description": "Startup brasileira de tecnologia e inovação que constrói o produto inteiro: estratégia, marca, interface e código.",
+  "description": "Site completo, Perfil no Google e WhatsApp Business para a sua empresa ser encontrada e chamada. Valor fechado, tudo no seu nome, para todo o Brasil.",
   "lang": "pt-BR",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#FAF9F5",
-  "theme_color": "#D97757",
+  "background_color": "#000000",
+  "theme_color": "#5865F2",
   "icons": [
     { "src": "/android-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/android-512.png", "sizes": "512x512", "type": "image/png" }

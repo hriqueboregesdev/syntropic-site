@@ -1,31 +1,88 @@
-import { CONFIG, valorDoPacote, gerarBriefingMd, limpaBriefing, mdParaHtml, linkWhatsApp, dataHoraBR, dataPorExtenso, moeda,
-  termosDoLink, limpaCliente, validarCliente, gerarContratoMd, sha256Hex, soDigitos, mascaraTelefone } from './core.js';
+import { CONFIG, valorDoPlano, gerarBriefingMd, limpaBriefing, mdParaHtml, linkWhatsApp, dataHoraBR, dataPorExtenso, moeda,
+  termosDoLink, termosParaLink, normalizaServicos, contaCatalogo, limpaCliente, validarCliente, gerarContratoMd, sha256Hex,
+  soDigitos, mascaraTelefone } from './core.js';
 import { $, $$, api, LS, baixar, aviso, ligarMascaras, marcarErro, validarCampoBasico, criarAssinatura } from './ui.js';
 
+/**
+ * Briefing em passos (refeito em 19/11/2026). O primeiro passo é o plano: o cliente marca os serviços, e só aparecem os
+ * passos dos serviços escolhidos (site, Google, WhatsApp). Com plano marcado, o último passo é o contrato, gerado com os
+ * mesmos valores do site (src/lib/briefing/core.js). "Ainda não decidi" envia só o briefing.
+ * Rascunho salvo neste aparelho; a mesma chave de envio evita duplicar quando a resposta se perde no caminho.
+ */
 export function iniciarFormulario() {
-const WHATS_STUDIO = '5535984038390'; // WhatsApp Business do site
+const WHATS_STUDIO = '5535984038390'; // WhatsApp da Syntropic
 const K = 'briefing_syntropic', K_PASSO = 'briefing_syntropic_passo', K_ENVIADO = 'briefing_syntropic_enviado', K_INICIO = 'briefing_syntropic_inicio', K_CHAVE = 'briefing_syntropic_chave';
 const LIMITE_WHATS = 3500;
+const SEPARADOR = '## Instruções para a equipe';
+const reais = (n) => `R$ ${moeda(n).replace(/,00$/, '')}`;
 
 const f = $('#f');
-  if (!f || f.dataset.iniciado) return; f.dataset.iniciado = '1';
-const termos = termosDoLink(new URLSearchParams(location.search));
-let docContratada = '[CPF DA CONTRATADA]';
+if (!f || f.dataset.iniciado) return; f.dataset.iniciado = '1';
+const doLink = new URLSearchParams(location.search);
+let docContratada = CONFIG.contratada.tipo === 'pj' ? '[CNPJ DA CONTRATADA]' : '[CPF DA CONTRATADA]';
 let pad = null, hashModelo = '';
+let passos = [], TOTAL = 0, atual = 1;
+
+// ---------- plano e termos ----------
+const planoMarcado = () => normalizaServicos($$('input[name="plano"]', f).filter((c) => c.checked).map((c) => c.value));
+const semContrato = () => !!f.elements.sem_contrato?.checked;
+/** Termos do contrato a partir do que está marcado agora (prazo, entrada, lançamento e assistente vêm só do link). */
+function termosAtuais() {
+  const servicos = planoMarcado();
+  if (!servicos.length || semContrato()) return null;
+  const p = new URLSearchParams(doLink);
+  p.delete('pacote');
+  p.set('servicos', servicos.join(','));
+  p.set('pagamento', f.elements.pagamento.value);
+  if (f.elements.mensal.checked && servicos.includes('site')) p.set('mensal', '1'); else p.delete('mensal');
+  return termosDoLink(p);
+}
+
+function mostrarPlano() {
+  for (const el of $$('[data-preco]', f)) {
+    const id = el.dataset.preco;
+    el.textContent = id === 'mensal' ? `${reais(CONFIG.mensalidadePadrao)}/mês` : reais(CONFIG.servicos[id].valor);
+  }
+  const servicos = planoMarcado();
+  const temSite = servicos.includes('site');
+  f.elements.mensal.disabled = !temSite;
+  if (!temSite) f.elements.mensal.checked = false;
+  $('#mensal-txt').textContent = temSite
+    ? 'Hospedagem, renovações, atualizações e suporte da equipe. Cancela quando quiser; o site continua seu.'
+    : 'A assistência acompanha o site. Marque o site para incluí-la.';
+  const sem = semContrato();
+  $('#bloco-pagamento').hidden = !servicos.length || sem;
+  const tot = $('#plano-total');
+  if (!servicos.length) { tot.innerHTML = sem ? '<p>Você vai responder só o briefing. O contrato vem depois da conversa.</p>' : '<p>Marque pelo menos um serviço, ou "Ainda não decidi".</p>'; return; }
+  const v = valorDoPlano({ servicos, lancamento: doLink.get('lancamento') === '1' });
+  const pac = v.lancamento ? `Condição de lançamento (tabela: ${reais(v.tabela)})` : v.pacote ? `Pacote ${v.pacote.nome}: você economiza ${reais(v.economia)}` : '';
+  tot.innerHTML = `<div class="plano-linha"><span>Total</span><strong>${reais(v.total)}</strong></div>${pac ? `<p class="plano-pac">${pac}</p>` : ''}<p class="peq">Pagamento único${f.elements.mensal.checked ? `, mais ${reais(CONFIG.mensalidadePadrao)} por mês de assistência` : ''}.${sem ? ' Como você marcou "Ainda não decidi", o contrato vem depois da conversa.' : ''}</p>`;
+  const metade = Math.round(v.total * (Number(doLink.get('entrada')) || 50)) / 100;
+  $('#pg-entrada').textContent = `${reais(metade)} na assinatura e ${reais(v.total - metade)} antes da entrega.`;
+}
 
 // ---------- passos ativos ----------
-for (const el of $$('[data-so-contrato]')) if (!termos) el.hidden = true;
-for (const el of $$('[data-sem-contrato]')) if (termos) el.hidden = true;
-const passos = $$('[data-passo]', f).filter((s) => termos || !s.hasAttribute('data-so-contrato'));
-const TOTAL = passos.length;
-if (termos) $('#intro-tempo').textContent = 'Uns 15 minutos pelo celular, já com o contrato. Fotos e logo você manda depois, pelo WhatsApp.';
-let atual = 1;
+function montarPassos() {
+  const termos = termosAtuais();
+  const servicos = planoMarcado();
+  for (const el of $$('[data-so-contrato]')) if (!el.hasAttribute('data-passo')) el.hidden = !termos;
+  for (const el of $$('[data-sem-contrato]')) el.hidden = !!termos;
+  passos = $$('[data-passo]', f).filter((s) => {
+    if (s.hasAttribute('data-so-contrato') && !termos) return false;
+    const sv = s.dataset.servico;
+    return !sv || servicos.includes(sv);
+  });
+  TOTAL = passos.length;
+  $('#intro-tempo').textContent = termos
+    ? 'Uns 15 minutos pelo celular, já com o contrato. Fica salvo enquanto você preenche. Fotos e logo você manda depois, pelo WhatsApp.'
+    : 'Uns 10 minutos pelo celular. Fica salvo enquanto você preenche. Fotos e logo você manda depois, pelo WhatsApp.';
+}
 
 // ---------- coleta e rascunho ----------
 function coletar() {
-  const d = {};
+  const d = { plano: planoMarcado() };
   for (const el of f.elements) {
-    if (!el.name || el.name === 'site_url') continue;
+    if (!el.name || el.name === 'site_url' || el.name === 'plano') continue;
     if (el.type === 'radio') { if (el.checked) d[el.name] = el.value; }
     else if (el.type === 'checkbox') d[el.name] = el.checked;
     else d[el.name] = el.value;
@@ -33,8 +90,19 @@ function coletar() {
   return d;
 }
 function restaurar() {
-  const d = LS.get(K, {}) || {};
+  const d = LS.get(K, null);
+  if (!d) {
+    // sem rascunho: o plano vem do link (servicos=... ou pacote=...), da página de preços
+    const t = termosDoLink(doLink);
+    if (t) {
+      for (const c of $$('input[name="plano"]', f)) c.checked = t.servicos.includes(c.value);
+      if (t.pagamento) for (const r of f.elements.pagamento) r.checked = r.value === t.pagamento;
+      f.elements.mensal.checked = t.mensal;
+    }
+    return;
+  }
   for (const [k, v] of Object.entries(d)) {
+    if (k === 'plano') { for (const c of $$('input[name="plano"]', f)) c.checked = Array.isArray(v) && v.includes(c.value); continue; }
     const els = f.elements[k];
     if (!els || k === 'lgpd') continue;
     if (els instanceof RadioNodeList) { for (const r of els) r.checked = r.value === v; }
@@ -52,21 +120,29 @@ f.addEventListener('change', (e) => {
   const n = e.target.name;
   if (n === 'foto_nenhuma' && e.target.checked) for (const k of ['foto_fachada', 'foto_equipe', 'foto_trabalhos', 'foto_estrutura']) f.elements[k].checked = false;
   else if (/^foto_/.test(n) && e.target.checked) f.elements.foto_nenhuma.checked = false;
+  if (n === 'plano' && e.target.checked) f.elements.sem_contrato.checked = false;
+  if (['plano', 'sem_contrato', 'mensal', 'pagamento'].includes(n)) { mostrarPlano(); montarPassos(); irPara(atual, false); }
   if (n === 'c_tipo') ajustarTipo(true);
-  if (n === 'modo') $('#bloco-ass').hidden = f.elements.modo.value === 'papel';
+  if (n === 'modo') { $('#bloco-ass').hidden = f.elements.modo.value === 'papel'; irPara(atual, false); }
   if (e.target.getAttribute('aria-invalid')) marcarErro(e.target, '');
   salvar();
 });
 f.addEventListener('input', (e) => {
   // pessoa física: o nome do contratante acompanha o do responsável enquanto for igual a ele (ou estiver vazio)
-  if (e.target.name === 'resp_nome' && termos && f.elements.c_tipo.value === 'pf') {
+  if (e.target.name === 'resp_nome' && termosAtuais() && f.elements.c_tipo.value === 'pf') {
     const cn = f.elements.c_nome;
     if (!cn.value || cn.value === respAnterior) { cn.value = e.target.value; if (cn.getAttribute('aria-invalid')) marcarErro(cn, ''); }
   }
   if (e.target.name === 'resp_nome') respAnterior = e.target.value;
+  if (e.target.name === 'w_catalogo') contarCatalogo();
   clearTimeout(tSalvar); tSalvar = setTimeout(salvar, 800);
   if (e.target.getAttribute('aria-invalid')) marcarErro(e.target, validarCampoBasico(e.target));
 });
+function contarCatalogo() {
+  const n = contaCatalogo(f.elements.w_catalogo.value);
+  $('#w-contador').textContent = n ? `${n} ${n === 1 ? 'item' : 'itens'}${n > 30 ? ': passou dos 30 do plano. A gente combina o restante com você.' : ''}` : '';
+  $('#w-contador').classList.toggle('alerta', n > 30);
+}
 
 function ajustarTipo(trocou = false) {
   const pj = f.elements.c_tipo.value === 'pj';
@@ -82,8 +158,14 @@ function ajustarTipo(trocou = false) {
 // ---------- validação ----------
 function validarPasso(n) {
   const sec = passos[n - 1];
+  const termos = termosAtuais();
   let primeiro = null;
   const marcar = (el, msg) => { marcarErro(el, msg); if (msg && !primeiro) primeiro = el; };
+  if (sec.dataset.nome === 'Seu plano' && !planoMarcado().length && !semContrato()) {
+    aviso($('#envio-aviso'), 'erro', '<p>Marque pelo menos um serviço, ou "Ainda não decidi".</p>');
+    $('#envio-aviso').dataset.sobre = 'plano';
+    primeiro = $('input[name="plano"]', f);
+  }
   for (const el of $$('input:not([type=radio]):not([type=checkbox]), textarea', sec)) {
     if (el.name === 'site_url' || el.closest('[hidden]')) continue;
     marcar(el, validarCampoBasico(el));
@@ -106,15 +188,20 @@ function validarPasso(n) {
 }
 
 // ---------- contrato ----------
-const nomePacote = () => CONFIG.pacotes[termos.pacote];
-function mostrarPacote() {
-  const p = nomePacote(), v = valorDoPacote(termos), ent = Math.round(v * termos.entrada) / 100;
-  const lanc = v !== p.valor ? `<p class="peq">Condição de lançamento para os ${CONFIG.lancamento.vagas} primeiros clientes (tabela: R$ ${moeda(p.valor).replace(/,00$/, '')}). Não inclui o WhatsApp Business configurado.</p>` : '';
-  $('#pacote').innerHTML = `<p class="etiqueta">Seu pacote</p><h3>${p.nome} <a class="troca-pacote" href="/briefing${location.search}#escolha">trocar</a></h3><p class="preco">R$ ${moeda(v).replace(/,00$/, '')}</p>${lanc}
-    <p class="peq suave">${termos.pagamento === 'vista' ? 'À vista, por Pix, na assinatura.' : `Entrada de R$ ${moeda(ent)} na assinatura e R$ ${moeda(v - ent)} antes da publicação, por Pix.`}
-    Entrega em até ${termos.prazo} dias úteis.${termos.mensal ? ` Assistência mensal de R$ ${moeda(CONFIG.mensalidadePadrao)}.` : ''}</p>`;
+function mostrarPacote(termos) {
+  const v = valorDoPlano(termos), ent = Math.round(v.total * termos.entrada) / 100;
+  const nomes = v.servicos.map((id) => CONFIG.servicos[id].nome).join(', ');
+  const titulo = v.pacote ? `Pacote ${v.pacote.nome}` : nomes;
+  const lanc = v.lancamento ? `<p class="peq">Condição de lançamento para os ${CONFIG.lancamento.vagas} primeiros clientes (tabela: ${reais(v.tabela)}).</p>` : '';
+  $('#pacote').innerHTML = `<p class="etiqueta">Seu plano</p><h3>${titulo} <button type="button" class="troca-pacote" id="troca-plano">trocar</button></h3>${v.pacote ? `<p class="peq suave">${nomes}</p>` : ''}<p class="preco">${reais(v.total)}</p>${lanc}
+    <p class="peq suave">${termos.pagamento === 'vista' ? 'À vista, por Pix, na assinatura.' : `Entrada de R$ ${moeda(ent)} na assinatura e R$ ${moeda(v.total - ent)} antes da entrega, por Pix.`}
+    Entrega em até ${termos.prazo} dias úteis depois do pagamento e do envio dos materiais.${termos.mensal ? ` Assistência mensal de R$ ${moeda(CONFIG.mensalidadePadrao)}.` : ''}</p>`;
+  $('#troca-plano').onclick = () => irPara(1);
 }
 async function montarContrato() {
+  const termos = termosAtuais();
+  if (!termos) return;
+  mostrarPacote(termos);
   const cli = limpaCliente(coletar());
   const modelo = gerarContratoMd(cli, termos, { docContratada });
   hashModelo = await sha256Hex(modelo);
@@ -133,8 +220,10 @@ async function montarContrato() {
 // ---------- navegação ----------
 function irPara(n, foco = true) {
   atual = Math.min(Math.max(1, n), TOTAL);
-  passos.forEach((s, i) => { s.hidden = i !== atual - 1; });
+  const termos = termosAtuais();
+  for (const s of $$('[data-passo]', f)) s.hidden = true;
   const sec = passos[atual - 1];
+  sec.hidden = false;
   $('#p-num').textContent = atual; $('#p-tot').textContent = TOTAL; $('#p-nome').textContent = sec.dataset.nome;
   $('#p-barra').style.width = `${(atual / TOTAL) * 100}%`;
   $('[role=progressbar]').setAttribute('aria-valuenow', atual); $('[role=progressbar]').setAttribute('aria-valuemax', TOTAL);
@@ -145,11 +234,11 @@ function irPara(n, foco = true) {
   $('#consentimento').hidden = atual !== TOTAL;
   $('#intro').hidden = atual !== 1;
   if (sec.dataset.nome === 'Seus dados') {
-    if (!f.elements.c_nome.value && f.elements.c_tipo.value === 'pf') f.elements.c_nome.value = f.elements.resp_nome.value;
-    if (!f.elements.c_whats.value) f.elements.c_whats.value = mascaraTelefone(f.elements.whats.value);
-    if (!termos) $('#resumo').innerHTML = mdParaHtml(gerarBriefingMd(limpaBriefing(coletar())).split('## Instruções para o Claude Code')[0]);
+    if (termos && !f.elements.c_nome.value && f.elements.c_tipo.value === 'pf') f.elements.c_nome.value = f.elements.resp_nome.value;
+    if (termos && !f.elements.c_whats.value) f.elements.c_whats.value = mascaraTelefone(f.elements.whats.value);
+    if (!termos) $('#resumo').innerHTML = mdParaHtml(gerarBriefingMd(limpaBriefing(coletar())).split(SEPARADOR)[0]);
   }
-  if (sec.dataset.nome === 'Contrato') { mostrarPacote(); montarContrato(); }
+  if (sec.dataset.nome === 'Contrato') montarContrato();
   LS.set(K_PASSO, atual);
   if (foco) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -158,7 +247,6 @@ function irPara(n, foco = true) {
 }
 $('#avancar').addEventListener('click', () => { if (validarPasso(atual)) { salvar(); irPara(atual + 1); } });
 $('#voltar').addEventListener('click', () => irPara(atual - 1));
-f.addEventListener('change', (e) => { if (e.target.name === 'modo') irPara(atual, false); });
 f.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !['checkbox', 'radio'].includes(e.target.type) && atual < TOTAL) { e.preventDefault(); $('#avancar').click(); }
 });
@@ -167,6 +255,7 @@ f.addEventListener('keydown', (e) => {
 f.addEventListener('submit', async (e) => {
   e.preventDefault();
   for (let i = 1; i <= TOTAL; i++) if (!validarPasso(i)) { if (i !== atual) { irPara(i, false); validarPasso(i); } return; }
+  const termos = termosAtuais();
   const btn = $('#enviar'), rot = btn.textContent;
   btn.disabled = true; btn.textContent = 'Enviando…';
   const dados = limpaBriefing(coletar());
@@ -175,7 +264,7 @@ f.addEventListener('submit', async (e) => {
   if (!chave) { chave = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`; LS.set(K_CHAVE, chave); }
   const corpo = { dados, chave, site_url: f.elements.site_url.value, tempo_ms: Date.now() - LS.get(K_INICIO, Date.now()) };
   if (termos) {
-    Object.assign(corpo, { termos: location.search, cliente: limpaCliente(coletar()), modo: f.elements.modo.value, hash: hashModelo });
+    Object.assign(corpo, { termos: termosParaLink(termos), cliente: limpaCliente(coletar()), modo: f.elements.modo.value, hash: hashModelo });
     if (corpo.modo === 'eletronica') Object.assign(corpo, { imagem: pad.imagem(), metodo: pad.metodo, aceite: true });
   }
   const r = await api('/api/briefing/enviar', { metodo: 'POST', corpo });
@@ -211,8 +300,8 @@ f.addEventListener('submit', async (e) => {
 });
 
 function textoWhats(env) {
-  const cab = `Olá, Henrique! Preenchi o briefing do site de ${env.empresa || 'minha empresa'}${env.protocolo ? ` (protocolo ${env.protocolo})` : ''}.`;
-  const corpo = env.md.split('## Instruções para o Claude Code')[0].trim();
+  const cab = `Olá! Preenchi o briefing de ${env.empresa || 'minha empresa'}${env.protocolo ? ` (protocolo ${env.protocolo})` : ''}.`;
+  const corpo = env.md.split(SEPARADOR)[0].trim();
   if (env.servidor) return `${cab} Já chegou pelo site.`;
   return cab.length + corpo.length + 2 <= LIMITE_WHATS ? `${cab}\n\n${corpo}` : `${cab}\n\n${corpo.slice(0, LIMITE_WHATS - cab.length - 60)}\n\n(continua no arquivo que vou enviar)`;
 }
@@ -221,7 +310,7 @@ function mostrarPronto(env) {
   f.hidden = true; $('#progresso').hidden = true; $('#intro').hidden = true;
   const s = $('#pronto'); s.hidden = false;
   if (env.servidor) {
-    $('#pronto-txt').innerHTML = `Protocolo <span class="dado">${env.protocolo}</span>. O Henrique vai ler e falar com você pelo WhatsApp.`;
+    $('#pronto-txt').innerHTML = `Protocolo <span class="dado">${env.protocolo}</span>. A equipe vai ler e falar com você pelo WhatsApp.`;
     if (env.mudouDepois) aviso($('#pronto-aviso'), 'atencao', '<p>O seu primeiro envio já tinha chegado. O que você mudou depois dele não entrou: conte a mudança pelo WhatsApp.</p>');
   }
   else {
@@ -236,7 +325,7 @@ function mostrarPronto(env) {
       $('#pc-tit').textContent = 'Contrato para assinar no papel';
       $('#pc-txt').textContent = `Contrato nº ${c.numero}. Imprima as duas vias, assine as duas e mande a foto pelo WhatsApp. Uma via fica com você; a outra, com a Syntropic.`;
       $('#pc-pdf').textContent = 'Imprimir as duas vias'; $('#pc-pdf').href = `/briefing/via?${q}&lado=ambas&papel=1&imprimir=1`;
-      $('#pc-zap').textContent = 'Mandar a foto pelo WhatsApp'; $('#pc-zap').href = linkWhatsApp(WHATS_STUDIO, `Olá, Henrique! Segue a foto do contrato nº ${c.numero} assinado.`);
+      $('#pc-zap').textContent = 'Mandar a foto pelo WhatsApp'; $('#pc-zap').href = linkWhatsApp(WHATS_STUDIO, `Olá! Segue a foto do contrato nº ${c.numero} assinado.`);
     } else {
       $('#pc-txt').textContent = `Contrato nº ${c.numero}, assinado por você em ${dataHoraBR(c.assinaturas.contratante.em)}. A Syntropic confere, assina a via dela e envia para você pelo WhatsApp.`;
       $('#pc-pdf').href = `/briefing/via?${q}&lado=cliente&imprimir=1`;
@@ -245,7 +334,7 @@ function mostrarPronto(env) {
     }
   }
   $('#b-zap').href = linkWhatsApp(WHATS_STUDIO, textoWhats(env));
-  const nome = `briefing-${(env.empresa || 'site').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.md`;
+  const nome = `briefing-${(env.empresa || 'empresa').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.md`;
   $('#b-baixar').onclick = () => baixar(nome, env.md);
   s.focus(); window.scrollTo({ top: 0 });
 }
@@ -259,9 +348,12 @@ restaurar();
 respAnterior = f.elements.resp_nome.value;
 ligarMascaras(f);
 ajustarTipo();
+contarCatalogo();
 $('#bloco-ass').hidden = f.elements.modo.value === 'papel';
+mostrarPlano();
+montarPassos();
 if (!LS.get(K_INICIO)) LS.set(K_INICIO, Date.now());
-if (termos) api('/api/briefing/config').then((r) => { if (r.ok) docContratada = r.docContratada; if (passos[atual - 1].dataset.nome === 'Contrato') montarContrato(); });
+api('/api/briefing/config').then((r) => { if (r.ok) docContratada = r.docContratada; if (passos[atual - 1]?.dataset.nome === 'Contrato') montarContrato(); });
 const enviado = LS.get(K_ENVIADO);
 if (enviado && enviado.md && !LS.get(K)) mostrarPronto(enviado);
 else irPara(Number(LS.get(K_PASSO, 1)) || 1, false);

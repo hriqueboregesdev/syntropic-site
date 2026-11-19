@@ -22,10 +22,12 @@ export interface SiteLinkDef {
   desc?: string;
   /** imagem mostrada no painel do menu quando o link está em foco */
   img?: string;
+  /** ícone próprio da marca v6 mostrado no painel do menu */
+  icone?: string;
 }
 
 /** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
-export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos", "/privacidade", "/termos", "/diagnostico", "/acessibilidade", "/seguranca", "/negocios-locais"];
+export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos", "/privacidade", "/termos", "/acessibilidade", "/seguranca"];
 const implementada = (original: string) => ROTAS_IMPLEMENTADAS.includes(original.split("#")[0]);
 /** Links externos liberados: canais públicos do estúdio. */
 const externoLiberado = (original: string) => /^(https:\/\/(wa\.me|instagram\.com|www\.tiktok\.com)\/|mailto:contato@syntropicstudio\.com\.br)/.test(original);
@@ -90,36 +92,40 @@ export const servicos = [
   ctx(link("sv-conexoes", "Conexões", "/servicos#conexoes"), "Como as suas ferramentas conversam.", `${TP}/palco-17.webp`),
   ctx(link("sv-experiencia", "Experiência", "/servicos#experiencia"), "O que faz alguém lembrar de você.", `${TP}/palco-21.webp`),
 ];
-export const linkDiagnostico = link("pg-diagnostico", "Diagnóstico grátis", "/diagnostico");
 export const linkFrente = (id: string, nome: string) => link(`fr-${id}`, nome, `/servicos#${id}`);
 export const linkWhatsAppCom = (texto: string) => link("pg-wa-texto", "WhatsApp", waComTexto(texto));
 export const linkEmail = link("pg-email", "E-mail", "mailto:contato@syntropicstudio.com.br");
 export const linkInstagram = link("pg-instagram", "Instagram", "https://instagram.com/syntropicstudio");
 export const linkTiktok = link("pg-tiktok", "TikTok", "https://www.tiktok.com/@syntropic.studio");
 
+/* Menu v6 (17/11/2026): serviço único (site + Google), com ícones da marca. Telas dos modelos só na home e em /modelos (pedido do Henrique). */
+const ic = (l: SiteLinkDef, desc: string, icone: string, img?: string): SiteLinkDef => ({ ...l, desc, icone, img });
 const navGroupsRaw: NavGroup[] = [
   {
-    id: "servicos", label: "Serviços", align: "left", side: "left",
-    intro: "Construímos a forma como empresas aparecem, operam e crescem.", imagem: `${TP}/palco-25.webp`,
-    items: [...servicos, ctx(link("sv-modelos", "Modelos", "/modelos"), "Aberturas criadas pelo estúdio."), ctx(link("sv-todos", "Ver todas as frentes", "/servicos"), "O que cada uma entrega.")],
+    id: "servicos", label: "Serviço", align: "left", side: "left",
+    intro: "Site completo e Google configurado, num serviço só.",
+    items: [
+      ic(link("sv-site", "O site", "/servicos#site"), "Páginas, textos e o que vai em cada uma.", "servico"),
+      ic(link("sv-google", "Google", "/servicos#google"), "Perfil da Empresa completo e verificado.", "pino"),
+      ic(link("sv-assistencia", "Assistência mensal", "/servicos#assistencia"), "Opcional, depois da entrega.", "ferramenta"),
+      ic(link("sv-ramos", "Para quem é", "/servicos#ramos"), "Do comércio do bairro à startup.", "sacola"),
+    ],
   },
   {
-    id: "como-trabalhamos", label: "Como trabalhamos", align: "left", side: "left",
-    intro: "Do primeiro diagnóstico ao produto em uso, sem etapa escondida.", imagem: `${TP}/palco-26.webp`,
+    id: "como-trabalhamos", label: "Como funciona", align: "left", side: "left",
+    intro: "Do primeiro contato ao site no ar.",
     items: [
-      ctx(link("ct-processo", "O processo", "/como-trabalhamos"), "Três etapas, cada uma com aprovação."),
-      ctx(link("ct-diagnostico", "Diagnóstico grátis", "/diagnostico"), "Cinco perguntas para saber por onde começar.", `${TP}/palco-27.webp`),
-      ctx(link("ct-perguntas", "Perguntas frequentes", "/como-trabalhamos#perguntas"), "Prazo, valor e atendimento.", `${TP}/palco-30.webp`),
+      ic(link("ct-processo", "O processo", "/como-trabalhamos"), "Conversa, briefing, criação, revisão e publicação.", "como-funciona"),
+      ic(link("ct-perguntas", "Perguntas frequentes", "/como-trabalhamos#perguntas"), "Prazo, valor e atendimento.", "pergunta"),
     ],
   },
   {
     id: "contato", label: "Contato", align: "right", side: "right",
-    intro: "Uma conversa direta, com quem vai cuidar do projeto.", imagem: `${TP}/orquidea-2.webp`,
+    intro: "Fale direto com a equipe que vai cuidar do seu projeto.",
     items: [
-      ctx(link("co-whatsapp", "WhatsApp", WA), WHATSAPP),
-      ctx(link("co-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), "contato@syntropicstudio.com.br"),
-      ctx(link("co-instagram", "Instagram", "https://instagram.com/syntropicstudio"), "@syntropicstudio"),
-      ctx(link("co-contato", "Todos os canais", "/contato"), "Atendimento em todo o Brasil."),
+      ic(link("co-whatsapp", "WhatsApp", WA), "Fale direto com o estúdio", "whatsapp"),
+      ic(link("co-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), "contato@syntropicstudio.com.br", "envelope"),
+      ic(link("co-contato", "Todos os canais", "/contato"), "Instagram, TikTok e atendimento.", "sobre"),
     ],
   },
 ];
@@ -135,8 +141,8 @@ export const idiomas = [
 
 /* ───────── home ───────── */
 export const hero = {
-  titulo: "Design e tecnologia com propósito.",
-  apoio: "A Syntropic Studio é uma startup brasileira que constrói o produto inteiro: estratégia, marca, interface e código.",
+  titulo: "Sua empresa, encontrada e escolhida.",
+  apoio: "Criamos sites e organizamos a presença no Google de empresas que querem ser encontradas por quem procura e escolhidas por quem compara.",
 };
 
 export const sintropia = {
@@ -145,7 +151,7 @@ export const sintropia = {
 };
 export const heroCta = link("sintropia-cta", "Conheça o estúdio", "/sobre");
 /** Segundo caminho no palco da home: porta de entrada para o negócio local (10/11/2026). */
-export const localCta = link("sintropia-local", "Tenho um negócio local", "/negocios-locais");
+export const localCta = link("sintropia-local", "Tenho um negócio local", "/servicos"); /* /negocios-locais foi apagada em 19/11/2026 */
 
 export interface Destaque { eyebrow: string; titulo: string; texto: string; link: SiteLinkDef; entregas: string[]; imagem: string; cta: string }
 export const destaquesFrase = "Construímos a forma como empresas aparecem, operam e crescem.";
@@ -190,12 +196,12 @@ export const learnMore: LearnCard[] = [
 
 /* ───────── footer e menu ───────── */
 export interface FooterGroup { id: string; label: string; items: SiteLinkDef[] }
+/* Rodapé refeito em 19/11/2026 (pedido do Henrique): mesmo visual, links das páginas novas, cada um levando à seção certa. */
 export const footerGroups: FooterGroup[] = [
-  { id: "servicos", label: "Serviços", items: [...servicos.map((s) => ({ ...s, id: `f-${s.id}` })), link("f-sv-todos", "Todas as frentes", "/servicos")] },
-  { id: "como-trabalhamos", label: "Como trabalhamos", items: [link("f-ct-processo", "O processo", "/como-trabalhamos"), link("f-ct-diag", "Diagnóstico grátis", "/diagnostico"), link("f-ct-projeto", "Projeto", "/como-trabalhamos#projeto"), link("f-ct-uso", "Em uso", "/como-trabalhamos#no-ar")] },
-  { id: "estudio", label: "Estúdio", items: [link("f-sobre", "Sobre o estúdio", "/sobre"), link("f-sintropia", "O que é sintropia", "/sobre#sintropia"), link("f-modelos", "Modelos", "/modelos")] },
-  { id: "compromissos", label: "Compromissos", items: [link("f-c-combinado", "O combinado", "/sobre#combinado"), link("f-c-produto", "Produto inteiro", "/sobre#produto-inteiro"), link("f-c-durar", "Feito para durar", "/sobre#feito-para-durar"), link("f-c-clareza", "Clareza antes de tudo", "/sobre#clareza")] },
-  { id: "ajuda", label: "Ajuda", items: [link("f-faq", "Perguntas frequentes", "/como-trabalhamos#perguntas"), link("f-contato", "Canais de contato", "/contato"), link("f-atendimento", "Atendimento", "/contato#atendimento")] },
+  { id: "servicos", label: "Serviço", items: [link("f-sv-pronto", "O que fica pronto", "/servicos#sn-recebe"), link("f-sv-assistencia", "Assistência mensal", "/servicos#assistencia"), link("f-sv-ramos", "Para cada ramo", "/servicos#ramos"), link("f-sv-faq", "Perguntas", "/servicos#sn-faq")] },
+  { id: "como-funciona", label: "Como funciona", items: [link("f-cf-etapas", "As cinco etapas", "/como-trabalhamos#cf-etapas"), link("f-cf-faq", "Perguntas frequentes", "/como-trabalhamos#cf-faq")] },
+  { id: "estudio", label: "Estúdio", items: [link("f-sobre", "Sobre", "/sobre"), link("f-sb-nome", "Por que Syntropic", "/sobre#sb-nome"), link("f-sb-combinado", "O combinado", "/sobre#sb-combinado"), link("f-modelos", "Modelos", "/modelos")] },
+  { id: "contato", label: "Contato", items: [link("f-ct-whatsapp", "WhatsApp", WA), link("f-ct-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), link("f-ct-monte", "Monte a sua mensagem", "/contato#ct-monte")] },
   { id: "termos", label: "Termos e políticas", items: [link("f-privacidade2", "Política de privacidade", "/privacidade"), link("f-termos2", "Termos de uso", "/termos"), link("f-acess", "Acessibilidade", "/acessibilidade"), link("f-seg", "Segurança", "/seguranca")] },
 ];
 
@@ -221,8 +227,7 @@ export const menuNews: MenuNewsItem[] = [
   { date: "Presença", title: "O que o cliente vê antes da primeira conversa", link: link("mn-presenca", "O que o cliente vê antes da primeira conversa", "/servicos#presenca"), image: `${MN}/klint-triangulo.jpg` },
   { date: "Operação", title: "Quando a planilha deixa de dar conta", link: link("mn-operacao", "Quando a planilha deixa de dar conta", "/servicos#operacao"), image: `${MN}/oficio-estrutura.jpg` },
   { date: "Crescimento", title: "O caminho entre a primeira venda e a renovação", link: link("mn-crescimento", "O caminho entre a primeira venda e a renovação", "/servicos#crescimento"), image: `${MN}/delta-infra.jpg` },
-  { date: "Processo", title: "Como funciona o diagnóstico grátis", link: link("mn-diagnostico", "Como funciona o diagnóstico grátis", "/diagnostico"), image: `${MN}/paris-minard.jpg` },
   { date: "Compromissos", title: "O combinado entre o estúdio e o cliente", link: link("mn-combinado", "O combinado entre o estúdio e o cliente", "/sobre#combinado"), image: `${MN}/conchas.jpg` },
   { date: "Modelos", title: "Aberturas criadas pelo estúdio", link: link("mn-modelos", "Aberturas criadas pelo estúdio", "/modelos"), image: `${MN}/kandinsky-preto.jpg` },
 ];
-export const menuActions = [link("menu-whatsapp", "Falar no WhatsApp", WA), link("menu-diagnostico", "Diagnóstico grátis", "/diagnostico"), link("menu-contato", "Contato", "/contato")];
+export const menuActions = [link("menu-whatsapp", "Falar no WhatsApp", WA), link("menu-contato", "Contato", "/contato")];

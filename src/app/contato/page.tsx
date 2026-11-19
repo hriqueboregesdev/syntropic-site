@@ -1,26 +1,16 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/sites/syntropic/header";
 import { Footer } from "@/components/sites/syntropic/footer";
-import { Abertura } from "@/components/sites/syntropic/pagina";
-import { Fatos, FechamentoEscuro, Fileira, PainelDetalhe } from "@/components/sites/syntropic/pagina-ref";
-import { linkWhatsApp } from "@/config/links";
-import { contato } from "@/config/paginas";
+import { ContatoNitro } from "@/components/sites/syntropic/contato-nitro";
 
-export const metadata: Metadata = { title: "Syntropic Studio", description: contato.apoio };
+export const metadata: Metadata = { title: "Contato · Syntropic Studio", description: "Fale com a Syntropic pelo WhatsApp ou por e-mail. Monte a sua mensagem em poucos toques e receba uma resposta clara, sem compromisso." };
 
-/** Molde: página Company da referência. Canais em fileira, preparo da conversa em painel bege, fatos e faixa escura. */
+/** Teste 19/11/2026: a aba Contato refeita na linguagem do site novo (a página é a própria conversa), a aprovar. */
 export default function Contato() {
   return (
     <>
       <Header />
-      <main id="main-content">
-        <Abertura titulo={contato.titulo} apoio={contato.apoio} cta={contato.cta} ctaLink={linkWhatsApp} />
-        <Fileira rotulo={contato.rotulo} itens={contato.canais} />
-        <PainelDetalhe id="preparo" titulo={contato.preparo.titulo} imagem={contato.imagem} legenda={contato.legenda} ultimo
-          listas={[{ rotulo: "Vale contar", itens: contato.preparo.itens }]} />
-        <Fatos titulo="O estúdio" grupos={contato.fatos.map((f) => ({ id: f.id, rotulo: f.titulo, itens: [f.texto] }))} />
-      </main>
-      <FechamentoEscuro titulo="O caminho mais rápido é o WhatsApp." cta={contato.cta} ctaLink={linkWhatsApp} />
+      <main id="main-content"><ContatoNitro /></main>
       <Footer />
     </>
   );

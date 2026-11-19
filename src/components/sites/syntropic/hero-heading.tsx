@@ -1,47 +1,42 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import { hero } from "@/config/links";
-
-const palavras = `${hero.titulo} ${hero.apoio}`.split(" ");
-const totalLetras = palavras.join("").length;
-const CLAY = "#D97757";
+import { hero, waComTexto, type SiteLinkDef } from "@/config/links";
+import { SiteLink } from "./site-link";
+import { IconeV6 } from "./icones-v6";
 
 /**
- * Abertura institucional: a frase fica presa na tela e cada letra ganha o laranja da marca conforme a rolagem.
- * A animação roda no próprio navegador (CSS scroll-driven); onde isso não existe, um script faz o mesmo.
+ * Abertura da home (v6, 17/11/2026), no jeito do topo do site da Discord: texto à esquerda, desenho à direita, dois botões.
+ * O desenho é feito com as peças da marca, no mesmo traço dos ícones: uma janela de site, o clique (escolhida), o aviso
+ * de cliente chegando e as barras de crescimento. Ícones exclusivos da abertura (18/11/2026). Nada de telas de modelos aqui.
  */
-export function HeroHeading() {
-  const secao = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const s = secao.current;
-    if (!s || CSS.supports("animation-timeline", "view()") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const letras = [...s.querySelectorAll<HTMLElement>(".s-letra")];
-    let raf = 0;
-    const mede = () => {
-      raf = 0;
-      const r = s.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (84 - r.top) / Math.max(1, r.height - (window.innerHeight - 84))));
-      letras.forEach((el, i) => { el.style.color = i / letras.length < p ? CLAY : ""; });
-    };
-    const pede = () => { if (!raf) raf = requestAnimationFrame(mede); };
-    mede();
-    window.addEventListener("scroll", pede, { passive: true });
-    return () => { window.removeEventListener("scroll", pede); cancelAnimationFrame(raf); };
-  }, []);
+const comecar: SiteLinkDef = (() => { const u = waComTexto("Olá! Vim pelo site da Syntropic e quero começar o site da minha empresa."); return { id: "hero-comecar", label: "Começar meu projeto", original: u, local: u, kind: "externo", status: "implementada" }; })();
+const servico: SiteLinkDef = { id: "hero-servico", label: "Conhecer o serviço", original: "/servicos", local: "/servicos", kind: "interno", status: "implementada" };
 
-  let n = 0;
+export function HeroHeading() {
   return (
-    <section ref={secao} data-acento={CLAY} className="s-hero-palco h-[230svh] md:h-[260svh]">
-      <div className="sticky top-[84px] flex h-[calc(100svh-84px)] items-center">
-        <div className="a-container w-full">
-          <h1 className="s-hero-scroll max-w-[20em]" aria-label={`${hero.titulo} ${hero.apoio}`} style={{ "--n": totalLetras } as React.CSSProperties}>
-            {palavras.map((p, i) => (
-              <span key={i} aria-hidden>
-                <span className="inline-block whitespace-nowrap">{[...p].map((c, j) => <span key={j} className="s-letra" style={{ "--i": n++ } as React.CSSProperties}>{c}</span>)}</span>{i < palavras.length - 1 ? " " : ""}
-              </span>
-            ))}
-          </h1>
+    <section className="v6-hero-palco" aria-labelledby="v6-hero-titulo">
+      <div className="a-container v6-hero-grade">
+        <div className="v6-hero-texto">
+          <h1 id="v6-hero-titulo" className="v6-hero-h1">{hero.titulo}</h1>
+          <p className="v6-hero-sub">{hero.apoio}</p>
+          <div className="v6-hero-acoes">
+            <SiteLink to={comecar} className="v6-hero-btn v6-hero-btn-branco"><IconeV6 nome="whatsapp" className="v6-hero-btn-ic" />{comecar.label}</SiteLink>
+            <SiteLink to={servico} className="v6-hero-btn v6-hero-btn-blurple">{servico.label}</SiteLink>
+          </div>
+        </div>
+        <div className="v6-hero-arte" aria-hidden="true">
+          <div className="v6-arte-janela">
+            <div className="v6-arte-barra"><i /><i /><i /><span /></div>
+            <div className="v6-arte-corpo">
+              <span className="v6-arte-titulo" />
+              <span className="v6-arte-linha" />
+              <span className="v6-arte-linha curta" />
+              <span className="v6-arte-botao" />
+              <div className="v6-arte-cards"><span /><span /><span /></div>
+            </div>
+          </div>
+          {/* 18/11/2026: ícones só da abertura, que não se repetem na home (pedido do Henrique) */}
+          <span className="v6-arte-peca v6-arte-clique"><IconeV6 nome="clique" className="v6-arte-svg" /></span>
+          <span className="v6-arte-peca v6-arte-aviso"><IconeV6 nome="aviso" className="v6-arte-svg" /></span>
+          <span className="v6-arte-peca v6-arte-cresce"><IconeV6 nome="crescimento" className="v6-arte-svg" /></span>
         </div>
       </div>
     </section>
