@@ -242,14 +242,14 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
 
   <section id="pronto" hidden tabindex="-1" aria-labelledby="t-pronto">
     <p class="etiqueta">Recebido</p>
-    <h1 id="t-pronto">Obrigado! Recebemos tudo.</h1>
+    <h2 id="t-pronto" class="b-h1">Obrigado! Recebemos tudo.</h2>
     <p class="lead" id="pronto-txt"></p>
     <div id="pronto-aviso" hidden></div>
     <div class="painel" id="pronto-contrato" hidden>
       <h2 id="pc-tit">Sua via do contrato</h2>
       <p class="suave" id="pc-txt"></p>
       <div class="acoes">
-        <a class="btn" id="pc-pdf" href="#" target="_blank">Baixar minha via (PDF)</a>
+        <a class="btn" id="pc-pdf" href="#" target="_blank" rel="noopener">Baixar minha via (PDF)</a>
         <a class="btn contorno" id="pc-zap" href="#" target="_blank" rel="noopener">Guardar no meu WhatsApp</a>
       </div>
     </div>

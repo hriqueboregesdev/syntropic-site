@@ -6,7 +6,7 @@ import { IconeV6 } from "@/components/sites/syntropic/icones-v6";
 import { home, linkContato, linkServicos } from "@/config/links";
 
 // O Next.js já acrescenta <meta name="robots" content="noindex"> em toda resposta 404.
-export const metadata: Metadata = { title: "Página não encontrada · Syntropic Studio", description: "O endereço que você abriu não existe neste site.", alternates: { canonical: null }, openGraph: { type: "website", locale: "pt_BR", siteName: "Syntropic Studio" } };
+export const metadata: Metadata = { title: "Syntropic Studio", description: "O endereço que você abriu não existe neste site.", alternates: { canonical: null }, openGraph: { type: "website", locale: "pt_BR", siteName: "Syntropic Studio" } };
 
 /** Página 404 no visual novo (19/11/2026): a mesma abertura com céu escuro das abas e os caminhos para voltar. */
 export default function NaoEncontrada() {

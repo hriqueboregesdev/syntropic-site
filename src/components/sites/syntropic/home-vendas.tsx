@@ -95,6 +95,7 @@ function TelaSite() {
             <div className="dt-site-linhas"><span /><span className="curta" /></div>
             <div className="dt-site-cards tres"><span /><span /><span /></div>
             <div className="dt-site-chamada"><span /><em /></div>
+            <div className="dt-site-rodape"><i /><span /><span className="curta" /></div>
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { Footer } from "@/components/sites/syntropic/footer";
 import { DocumentoNitro } from "@/components/sites/syntropic/documento-nitro";
 import { termos as doc } from "@/config/legal";
 
-export const metadata: Metadata = { title: "Termos de uso · Syntropic Studio", description: doc.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: doc.apoio };
 
 /** Documento no visual novo (19/11/2026). */
 export default function Pagina() {

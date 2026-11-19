@@ -1,7 +1,7 @@
 /* ───────── Marca v6 (17/11/2026): nova estética sobre a estrutura do site oficial ─────────
    Só aparência: cores (paleta do app e do site da Discord), fontes (Archivo Expanded + Figtree), logo B-6 e barra do topo.
    A estrutura, as páginas, os textos e o menu continuam os do site oficial. Carregado depois do globals.css. */
-@font-face { font-family: "Archivo"; src: url("/fonts/v6/archivo-vf.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("/fonts/v6/archivo-vf.woff2") format("woff2"); font-weight: 100 900; font-stretch: 96% 125%; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("/fonts/v6/figtree-vf.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 
 :root {
@@ -103,7 +103,7 @@ button.a-pill.\!size-7:hover { background: var(--v6-secao); border-color: var(--
   position: relative; top: 14px; height: 64px; max-width: min(1240px, calc(100% - 24px)); margin-inline: auto;
   padding-inline: 14px; border-radius: 999px;
   background: rgba(43, 45, 49, .62); border: 1px solid rgba(255,255,255,.09);
-  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
   transition: background-color .3s, box-shadow .3s, height .3s, top .3s;
 }
@@ -484,7 +484,7 @@ div.theme-slate.a-menu-in { background: radial-gradient(ellipse 80% 60% at 50% 0
 .v6-barras.x i:nth-child(3) { top: 6px; width: 18px; transform: rotate(-45deg); }
 .v6-menu-botao { color: var(--v6-t1); }
 .v6-menu-espaco { height: 92px; flex: none; }
-.v6-menu-topo { position: fixed !important; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 64px; top: 14px; left: 12px; right: auto; width: calc(100% - 24px); padding-inline: 14px; border-radius: 999px; background: rgba(43,45,49,.62); border: 1px solid rgba(255,255,255,.09); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+.v6-menu-topo { position: fixed !important; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 64px; top: 14px; left: 12px; right: auto; width: calc(100% - 24px); padding-inline: 14px; border-radius: 999px; background: rgba(43,45,49,.62); border: 1px solid rgba(255,255,255,.09); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
 .v6-menu-fechar { width: 40px !important; height: 40px !important; border-radius: 999px; display: grid; place-items: center; background: rgba(255,255,255,.08); border: 1px solid transparent; transform: none !important; cursor: pointer; }
 .v6-menu-fechar:hover { background: rgba(255,255,255,.16); }
 .v6-menu.saindo { animation: v6-menu-sai .26s ease forwards; }
@@ -496,7 +496,7 @@ div.theme-slate.a-menu-in { background: radial-gradient(ellipse 80% 60% at 50% 0
 /* topo no jeito do site da Discord (17/11/2026): logo à esquerda, opções no meio, painel Blurple com a página escurecida atrás */
 .v6-topo-barra > nav.a-container { justify-content: flex-start; gap: 12px; }
 .v6-nav-links { margin-inline: auto; }
-.v6-veu { position: fixed; inset: 0; z-index: 0; pointer-events: auto; background: rgba(17,18,20,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: v6-veu .25s ease both; }
+.v6-veu { position: fixed; inset: 0; z-index: 39; /* logo abaixo do cabeçalho (40) */ pointer-events: auto; background: rgba(17,18,20,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: v6-veu .25s ease both; }
 @keyframes v6-veu { from { opacity: 0; } to { opacity: 1; } }
 .v6-topo-barra > nav { position: relative; z-index: 1; }
 .v6-topo-barra .s-painel { background: linear-gradient(160deg, var(--v6-blurple-cla), var(--v6-blurple) 45%, var(--v6-blurple-esc)) !important; border-color: rgba(255,255,255,.18) !important; border-radius: 24px !important; box-shadow: 0 30px 60px rgba(0,0,0,.45) !important; animation: v6-painel .28s cubic-bezier(.2,.8,.2,1) both; transform-origin: top left; }
@@ -551,7 +551,7 @@ div.theme-slate.a-menu-in { background: radial-gradient(ellipse 80% 60% at 50% 0
 
 /* barra do topo no jeito da Discord (17/11/2026): sem pílula e sem borda; ganha fundo só depois de rolar */
 .v6-topo-barra { height: 80px !important; }
-.v6-topo-barra > nav.a-container { top: 0 !important; height: 80px !important; max-width: 1280px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)) !important; transition: height .3s; }
+.v6-topo-barra > nav.a-container { top: 0 !important; height: 80px !important; max-width: 1280px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)) !important; transition: height .3s; }
 /* sem faixa cinza atrás da barra ao rolar (18/11/2026): ela só aparece no topo, transparente sobre o fundo */
 .v6-topo-barra[data-rolou] > nav.a-container { height: 68px !important; }
 .v6-topo-barra[data-rolou] { height: 68px !important; }
@@ -560,7 +560,7 @@ div.theme-slate.a-menu-in { background: radial-gradient(ellipse 80% 60% at 50% 0
 @media (min-width: 68.75rem) { .v6-topo-barra > nav > :first-child, .v6-topo-barra > nav > :last-child { flex: 1 1 0; } .v6-topo-barra > nav > :last-child { justify-content: flex-end; } }
 .v6-topo-barra button.a-pill[aria-expanded="true"] { background: var(--v6-blurple) !important; text-decoration: none; }
 .v6-topo-barra .v6-menu-botao:hover { text-decoration: none; background: rgba(255,255,255,.16) !important; }
-.v6-menu-topo { border: 0 !important; border-radius: 0 !important; background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }
+.v6-menu-topo { border: 0 !important; border-radius: 0 !important; background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
 @media (max-width: 767px) { .v6-topo-barra, .v6-topo-barra > nav.a-container, .v6-topo-barra[data-rolou], .v6-topo-barra[data-rolou] > nav.a-container { height: 64px !important; } }
 
 /* celular da vitrine no formato de um aparelho real: borda preta, faixa de status com ilha, tela abaixo */
@@ -586,3 +586,12 @@ div.theme-slate.a-menu-in { background: radial-gradient(ellipse 80% 60% at 50% 0
 @media (max-width: 68.6875rem) { .v6-topo-barra > nav.a-container > :last-child { margin-left: auto; } }
 .v6-topo-barra .v6-menu-botao, .v6-menu-fechar { border-radius: 14px !important; background: rgba(255,255,255,.1) !important; }
 .v6-topo-barra .v6-menu-botao:hover, .v6-menu-fechar:hover { background: rgba(255,255,255,.18) !important; }
+
+/* Telas bem estreitas (iPhone SE de 1ª geração, 320 px; pente fino 19/11/2026): botões da abertura sem quebrar linha e
+   subindo para a primeira tela, e a estrela da esquerda sai de cima do título. */
+@media (max-width: 359px) {
+  .v6-hero-palco { padding-block: 96px 56px; }
+  .v6-hero-acoes { margin-top: 24px; }
+  .v6-hero-btn { min-height: 52px; padding: 14px 18px; font-size: 16px; white-space: nowrap; }
+  .sn-brilho.a { display: none; }
+}

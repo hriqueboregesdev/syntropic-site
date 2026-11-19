@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./v6-tema.css";
 import "./v6-teste-discord.css"; /* TESTE 18/11/2026: ideias tiradas do site da Discord, a aprovar */
@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "pt_BR", siteName: "Syntropic Studio", url: "./" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "./" },
-  // Título da aba e do Google na página inicial; nas outras páginas, "<Página> · Syntropic Studio" (revisão de 19/11/2026)
-  title: "Syntropic Studio · Sites, Google e WhatsApp para empresas",
+  // Título da aba: só o nome da empresa, em todas as páginas (pedido do Henrique, 19/11/2026)
+  title: "Syntropic Studio",
   // Ícone da marca v6 (selo B-6, 17/11/2026): SVG para navegadores atuais, ICO (16/32/48/64) para os demais. Arquivos em public/.
   icons: {
-    icon: [{ url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64", type: "image/x-icon" }, { url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" }, { url: "/favicon.svg", type: "image/svg+xml" }, { url: "/android-192.png", sizes: "192x192", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/site.webmanifest",
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="pt-BR"
       className="h-full antialiased"
     >
-      <head><link rel="preload" href="/fonts/v6/archivo-vf.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/v6/figtree-vf.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><meta name="theme-color" content="#000000" /></head>
+      <head><link rel="preload" href="/fonts/v6/archivo-vf.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /><link rel="preload" href="/fonts/v6/figtree-vf.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
       <body className="min-h-full">
         {/* Sem JavaScript: as entradas ligadas à rolagem ficam desligadas e o conteúdo aparece direto. Com JavaScript nada muda. */}
         <noscript><style>{`.s-peca, .s-palco-texto, .s-revela, main .a-card, .s-pergunta { animation: none !important; }`}</style></noscript>
@@ -71,3 +71,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     </html>
   );
 }
+
+// cor da barra do navegador no celular nas páginas escuras (Contato, documentos, briefing, Sobre); as páginas azuis definem a sua
+export const viewport: Viewport = { themeColor: "#111214" };

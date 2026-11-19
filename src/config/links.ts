@@ -98,17 +98,17 @@ export const linkEmail = link("pg-email", "E-mail", "mailto:contato@syntropicstu
 export const linkInstagram = link("pg-instagram", "Instagram", "https://instagram.com/syntropicstudio");
 export const linkTiktok = link("pg-tiktok", "TikTok", "https://www.tiktok.com/@syntropic.studio");
 
-/* Menu v6 (17/11/2026): serviço único (site + Google), com ícones da marca. Telas dos modelos só na home e em /modelos (pedido do Henrique). */
+/* Menu v6 (17/11/2026; atualizado em 19/11/2026 com os três serviços, os preços e o Em breve). Telas dos modelos só na home e em /modelos (pedido do Henrique). */
 const ic = (l: SiteLinkDef, desc: string, icone: string, img?: string): SiteLinkDef => ({ ...l, desc, icone, img });
 const navGroupsRaw: NavGroup[] = [
   {
     id: "servicos", label: "Serviço", align: "left", side: "left",
-    intro: "Site completo e Google configurado, num serviço só.",
+    intro: "Site, Perfil no Google e WhatsApp Business, com preços abertos.",
     items: [
       ic(link("sv-site", "O site", "/servicos#site"), "Páginas, textos e o que vai em cada uma.", "servico"),
       ic(link("sv-google", "Google", "/servicos#google"), "Perfil da Empresa completo e verificado.", "pino"),
-      ic(link("sv-assistencia", "Assistência mensal", "/servicos#assistencia"), "Opcional, depois da entrega.", "ferramenta"),
-      ic(link("sv-ramos", "Para quem é", "/servicos#ramos"), "Do comércio do bairro à startup.", "sacola"),
+      ic(link("sv-precos", "Preços e planos", "/servicos#precos"), "Monte o seu plano e veja o total na hora.", "camadas"),
+      ic(link("sv-em-breve", "Em breve", "/servicos#em-breve"), "Os próximos serviços, com inteligência artificial.", "lampada"),
     ],
   },
   {

@@ -4,7 +4,7 @@ import { Footer } from "@/components/sites/syntropic/footer";
 import { DocumentoNitro } from "@/components/sites/syntropic/documento-nitro";
 import { privacidade as doc } from "@/config/legal";
 
-export const metadata: Metadata = { title: "Privacidade · Syntropic Studio", description: doc.apoio };
+export const metadata: Metadata = { title: "Syntropic Studio", description: doc.apoio };
 
 /** Documento no visual novo (19/11/2026). */
 export default function Pagina() {
