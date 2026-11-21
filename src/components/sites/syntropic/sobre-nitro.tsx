@@ -16,7 +16,7 @@ import { waComTexto, type SiteLinkDef } from "@/config/links";
  * pessoa; o WhatsApp aparece pelo nome quando combina e pelo símbolo nas cores da marca nos botões (decisão do Henrique, 19/11/2026, que substitui a de 17/11).
  */
 const conversa = (id: string, texto: string): SiteLinkDef => { const u = waComTexto(texto); return { id, label: "", original: u, local: u, kind: "externo", status: "implementada" }; };
-const ctaOrcamento = conversa("sb-orcamento", "Olá! Quero um orçamento para o site da minha empresa.");
+const ctaOrcamento = conversa("sb-orcamento", "Olá! Vim pelo site da Syntropic e quero começar o site da minha empresa.");
 
 /* ───── o campo: 7 × 7 pontos, cada um com a posição solta e a posição na grade ───── */
 const N = 7;
@@ -171,10 +171,10 @@ export function SobreNitro() {
       <section className="sn-secao sn-secao-fim" aria-labelledby="sb-fim">
         <div className="a-container">
           <div className="sn-fim" data-revela>
-            <p className="sn-rotulo">Orçamento</p>
+            <p className="sn-rotulo">Começar</p>
             <h2 id="sb-fim" className="sn-fim-titulo">Quer ver o que dá para melhorar na sua empresa?</h2>
             <p className="sn-fim-apoio">Uma conversa curta, sem compromisso, para entender o momento do seu negócio.</p>
-            <SiteLink to={ctaOrcamento} className="sn-botao sn-botao-branco sn-botao-g"><IconeV6 nome="whatsapp" className="sn-botao-ic" />Pedir orçamento</SiteLink>
+            <SiteLink to={ctaOrcamento} className="sn-botao sn-botao-branco sn-botao-g"><IconeV6 nome="whatsapp" className="sn-botao-ic" />Começar pelo WhatsApp</SiteLink>
           </div>
         </div>
       </section>

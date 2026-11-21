@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
  * Testes do site novo (19/11/2026). Substituem os do site antigo (home institucional, palco Sintropia, diagnóstico,
  * templates antigos), que testavam páginas e peças que não existem mais. Rodam no site exportado, servido pelo Worker.
  */
-const PAGINAS = ["/", "/servicos", "/modelos", "/como-trabalhamos", "/sobre", "/contato", "/briefing", "/privacidade", "/termos", "/acessibilidade", "/seguranca"];
+const PAGINAS = ["/", "/servicos", "/servicos/site", "/servicos/perfil-no-google", "/servicos/whatsapp-business", "/quanto-custa-um-site", "/criacao-de-sites-em-passos-mg", "/modelos", "/como-trabalhamos", "/sobre", "/contato", "/briefing", "/privacidade", "/termos", "/acessibilidade", "/seguranca"];
 
 async function semRolagemLateral(page: Page) {
   const r = await page.evaluate(() => ({ w: document.documentElement.scrollWidth, c: document.documentElement.clientWidth }));

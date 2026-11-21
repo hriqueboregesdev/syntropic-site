@@ -103,7 +103,7 @@ export const contato = {
 export const comoTrabalhamos = {
   titulo: "Da primeira conversa ao produto em uso.",
   apoio: "Um processo curto, com cada etapa à vista. Você acompanha, aprova e sabe sempre o que vem depois.",
-  cta: "Pedir orçamento",
+  cta: "Começar pelo WhatsApp",
   passos: [
     { id: "conversa", titulo: "Conversa", texto: "Você conta como o negócio funciona hoje e o que precisa. Combinamos o que entra no projeto, o prazo e o valor.", recebe: ["Escopo combinado", "Proposta com valor e prazo"], imagem: `${G}/carta-portulano.jpg`, legenda: "Carta náutica de Guillaume Brouscon. Antes de agir, um mapa claro do terreno." },
     { id: "projeto", titulo: "Projeto", texto: "Estratégia, marca, interface e código avançam juntos. Você vê o trabalho tomando forma e aprova cada etapa antes de seguir.", recebe: ["Direção clara desde o início", "Protótipos para ver e testar", "Aprovação em cada etapa"], imagem: `${G}/oficio-maos.jpg`, legenda: "Prancha de Duhamel du Monceau, séc. XVIII. Cada parte feita já pensando na seguinte." },
@@ -118,7 +118,7 @@ export const comoTrabalhamos = {
       { titulo: "Quanto custa?", texto: "Depende do projeto. O valor vem na proposta, antes de começar, junto com o que está incluído e o prazo." },
     ] as Item[],
   },
-  fechamento: { titulo: "Conte o que a sua empresa faz. Mandamos uma proposta clara.", cta: "Pedir orçamento" },
+  fechamento: { titulo: "Conte o que a sua empresa faz. Mandamos uma proposta clara.", cta: "Começar pelo WhatsApp" },
 };
 
 /**

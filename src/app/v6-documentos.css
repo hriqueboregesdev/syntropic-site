@@ -87,3 +87,21 @@ body .dc-pagina .dc-duvida .sn-botao-branco:active { background: #E3E5E8; color:
 /* o "monte o seu plano" usa as peças da página de Serviço; aqui o cartão marcado ganha o fundo escuro desta página */
 body .dc-pagina .sn-preco-servico, body .dc-pagina .sn-preco-pacote:not([aria-pressed="true"]) { --sn-sup1: rgba(255,255,255,.05); }
 @media (max-width: 860px) { .bf-passos, .bf-combinado { grid-template-columns: 1fr; } }
+
+/* Páginas de conteúdo (serviços, Passos e região, guia de preços), 21/11/2026: mesmo visual dos documentos */
+.cn-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.cn-lista { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
+.cn-lista li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; line-height: 1.55; color: #4E5058; }
+.cn-lista-ic { flex: none; width: 22px; height: 22px; margin-top: 1px; color: #5865F2; }
+.cn-faq { display: grid; gap: 10px; }
+.cn-faq details { border-radius: 16px; background: #F2F3F5; }
+.cn-faq summary { cursor: pointer; list-style: none; padding: 16px 48px 16px 18px; position: relative; font-weight: 700; font-size: 16.5px; line-height: 1.35; color: #060607; }
+.cn-faq summary::-webkit-details-marker { display: none; }
+.cn-faq summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #5865F2; color: #FFFFFF; font-weight: 700; }
+.cn-faq details[open] summary::after { content: "−"; }
+.cn-faq summary:focus-visible { outline: 2px solid #5865F2; outline-offset: 2px; border-radius: 16px; }
+.cn-faq details p { margin: 0; padding: 0 18px 18px; font-size: 16px; line-height: 1.65; color: #4E5058; }
+.cn-mais { padding-top: 0; }
+.cn-mais ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.cn-mais a { display: inline-flex; padding: 10px 16px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none; transition: background-color .2s, color .2s; }
+.cn-mais a:is(:hover, :focus-visible) { background: #5865F2; color: #FFFFFF; }

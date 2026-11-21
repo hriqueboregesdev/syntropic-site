@@ -7,6 +7,7 @@ import { ASSISTENCIA, NOTA_PRECOS, PACOTES, SERVICOS, calculaPlano, reais, type 
 import { SiteLink } from "./site-link";
 import { IconeV6, type IconeNome } from "./icones-v6";
 import { waComTexto, type SiteLinkDef } from "@/config/links";
+import { FaqLd } from "./faq-ld";
 
 /**
  * /servicos (teste 18/11/2026): página de Serviço refeita do zero no jeito da página Nitro da Discord, com a paleta
@@ -16,7 +17,7 @@ import { waComTexto, type SiteLinkDef } from "@/config/links";
  * Textos novos (18/11/2026, pedido do Henrique: nada copiado do site antigo), só com fatos decididos; desenhos únicos desta página.
  */
 const conversa = (id: string, texto: string): SiteLinkDef => { const u = waComTexto(texto); return { id, label: "", original: u, local: u, kind: "externo", status: "implementada" }; };
-const ctaOrcamento = conversa("sn-orcamento", "Olá! Quero um orçamento para o site da minha empresa.");
+const ctaOrcamento = conversa("sn-orcamento", "Olá! Vim pelo site da Syntropic e quero começar o site da minha empresa.");
 const ctaLista = conversa("sn-lista", "Olá! Quero entrar na lista dos novos serviços da Syntropic e receber o aviso quando abrir.");
 
 /* Em breve (19/11/2026): serviços que já funcionam em pequenos negócios lá fora, vindos do radar de tendências
@@ -311,6 +312,7 @@ export function ServicosNitro() {
   return (
     <div className="sn-pagina">
       {/* 1. abertura */}
+      <FaqLd perguntas={perguntas} />
       <section className="sn-topo" aria-labelledby="sn-titulo">
         <span className="sn-brilho a" aria-hidden="true" /><span className="sn-brilho b" aria-hidden="true" /><span className="sn-brilho c" aria-hidden="true" />
         <div className="a-container sn-topo-dentro">
@@ -318,7 +320,7 @@ export function ServicosNitro() {
           <h1 id="sn-titulo" className="sn-h1" data-revela>Tudo pronto para o cliente chegar até você.</h1>
           <p className="sn-apoio" data-revela>Criamos o site, configuramos o seu perfil no Google e cuidamos do domínio e da publicação. Você responde algumas perguntas, envia as fotos e aprova.</p>
           <div className="sn-acoes" data-revela>
-            <SiteLink to={ctaOrcamento} className="sn-botao sn-botao-blurple"><IconeV6 nome="whatsapp" className="sn-botao-ic sn-ic-branco" />Pedir orçamento</SiteLink>
+            <SiteLink to={ctaOrcamento} className="sn-botao sn-botao-blurple"><IconeV6 nome="whatsapp" className="sn-botao-ic sn-ic-branco" />Começar pelo WhatsApp</SiteLink>
           </div>
         </div>
       </section>
@@ -473,10 +475,10 @@ export function ServicosNitro() {
       <section className="sn-secao sn-secao-fim" aria-labelledby="sn-fim">
         <div className="a-container">
           <div className="sn-fim" data-revela>
-            <p className="sn-rotulo">Orçamento</p>
+            <p className="sn-rotulo">Começar</p>
             <h2 id="sn-fim" className="sn-fim-titulo">Vamos montar o site da sua empresa?</h2>
             <p className="sn-fim-apoio">Conte o que você faz e quem quer atender. Mandamos uma proposta com tudo o que entra, o prazo e o valor, antes de começar.</p>
-            <SiteLink to={ctaOrcamento} className="sn-botao sn-botao-branco sn-botao-g"><IconeV6 nome="whatsapp" className="sn-botao-ic" />Pedir orçamento</SiteLink>
+            <SiteLink to={ctaOrcamento} className="sn-botao sn-botao-branco sn-botao-g"><IconeV6 nome="whatsapp" className="sn-botao-ic" />Começar pelo WhatsApp</SiteLink>
           </div>
         </div>
       </section>

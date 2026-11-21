@@ -1,0 +1,94 @@
+{
+  "url": "http://localhost:3101/criacao-de-sites-em-passos-mg",
+  "data": "2026-11-21T03:02:14.572Z",
+  "meta": {
+    "titulo": "Criação de sites em Passos (MG) · Syntropic Studio",
+    "canonical": "https://syntropicstudio.com.br/criacao-de-sites-em-passos-mg",
+    "ogImagem": "https://syntropicstudio.com.br/opengraph-image.jpg",
+    "robots": null,
+    "whatsapp": [
+      "5535984038390"
+    ]
+  },
+  "range": [],
+  "video": null,
+  "bloqueios": [
+    "canonical aponta para outro domínio: https://syntropicstudio.com.br/criacao-de-sites-em-passos-mg",
+    "og:url aponta para outro domínio: https://syntropicstudio.com.br/criacao-de-sites-em-passos-mg"
+  ],
+  "avisos": [
+    "[iPhone 13 (390)] botões da abertura abaixo da dobra: Conversar no WhatsApp",
+    "[iPhone 13 (390)] alvos de toque menores que 32px: a \"Site\" 27×40",
+    "[Pixel 7 (412)] alvos de toque menores que 32px: a \"Site\" 27×40"
+  ],
+  "aparelhos": [
+    {
+      "aparelho": "iPhone 13 (390)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 390,
+        "larguraTela": 390,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": [
+          "Conversar no WhatsApp"
+        ]
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"Site\" 27×40"
+      ]
+    },
+    {
+      "aparelho": "Pixel 7 (412)",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 412,
+        "larguraTela": 412,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": [],
+      "toquePequeno": [
+        "a \"Site\" 27×40"
+      ]
+    },
+    {
+      "aparelho": "Desktop 1366",
+      "erros": [],
+      "estouro": {
+        "larguraPagina": 1351,
+        "larguraTela": 1366,
+        "elementos": []
+      },
+      "videos": [],
+      "clsCarregar": 0,
+      "primeiraDobra": {
+        "h1": true,
+        "h1Visivel": true,
+        "botoesAbaixoDaDobra": []
+      },
+      "invisiveis": [],
+      "imagensQuebradas": [],
+      "clsTotal": 0,
+      "cabecalhoCobre": []
+    }
+  ]
+}
