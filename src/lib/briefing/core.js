@@ -134,10 +134,10 @@ export function mascaraDoc(v) {
     .replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d{1,2})$/, '$1-$2');
 }
 
-/** CPF com o meio à mostra (padrão de publicação da LGPD): ***.123.456-**. CNPJ é público e vai inteiro. */
+/** CPF com o meio à mostra (padrão de publicação da LGPD): •••.123.456-••. Sem asterisco, que o texto do contrato lê como negrito. CNPJ é público e vai inteiro. */
 export function mascaraParcial(v) {
   const c = soDigitos(v);
-  if (c.length === 11) return `***.${c.slice(3, 6)}.${c.slice(6, 9)}-**`;
+  if (c.length === 11) return `•••.${c.slice(3, 6)}.${c.slice(6, 9)}-••`;
   if (c.length === 14) return mascaraDoc(c);
   return v ? '[documento]' : '';
 }

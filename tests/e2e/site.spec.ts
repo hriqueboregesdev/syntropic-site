@@ -164,3 +164,31 @@ test.describe("rodapé", () => {
     }
   });
 });
+
+test.describe("briefing no celular", () => {
+  test("o voltar do celular volta um passo, sem sair do formulário", async ({ page }) => {
+    await page.goto("/briefing/preencher?servicos=site", { waitUntil: "networkidle" });
+    await page.evaluate(() => localStorage.clear());
+    await page.reload({ waitUntil: "networkidle" });
+    await page.click("#avancar");
+    await page.fill("#empresa", "Empresa Teste");
+    await page.fill("#oquee", "Teste");
+    await page.click("#avancar");
+    await expect(page.locator("#p-num")).toHaveText("3");
+    await page.goBack();
+    await expect(page.locator("#p-num")).toHaveText("2");
+    await expect(page).toHaveURL(/\/briefing\/preencher/);
+    await page.click("#voltar");
+    await expect(page.locator("#p-num")).toHaveText("1");
+  });
+
+  test("em 360px os preços do plano cabem nos cartões", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto("/briefing/preencher?servicos=site", { waitUntil: "networkidle" });
+    const fora = await page.evaluate(() => [...document.querySelectorAll(".opcao .op-topo b")].filter((b) => {
+      const c = b.closest(".opcao")!.getBoundingClientRect(); const r = b.getBoundingClientRect();
+      return r.right > c.right + 0.5;
+    }).length);
+    expect(fora).toBe(0);
+  });
+});

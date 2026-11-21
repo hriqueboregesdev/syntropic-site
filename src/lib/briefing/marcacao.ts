@@ -212,6 +212,7 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
     <section class="painel" data-passo data-nome="Contrato" data-so-contrato aria-labelledby="t9" hidden>
       <h2 id="t9">Seu contrato</h2>
       <div class="resumo-pacote" id="pacote"></div>
+      <p class="peq suave dica-rolar">Role dentro do quadro para ler o contrato inteiro.</p>
       <div class="doc rolagem" id="contrato" tabindex="0" aria-label="Texto do contrato"></div>
       <fieldset class="mt"><legend>Como você prefere assinar?</legend>
         <div class="opcoes">
@@ -241,7 +242,7 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
   </form>
 
   <section id="pronto" hidden tabindex="-1" aria-labelledby="t-pronto">
-    <p class="etiqueta">Recebido</p>
+    <p class="etiqueta" id="pronto-etiqueta">Recebido</p>
     <h2 id="t-pronto" class="b-h1">Obrigado! Recebemos tudo.</h2>
     <p class="lead" id="pronto-txt"></p>
     <div id="pronto-aviso" hidden></div>
@@ -254,10 +255,10 @@ export const HTML_FORMULARIO = `<main id="main-content" class="b-app">
       </div>
     </div>
     <div class="painel">
-      <h2>Cópia do briefing</h2>
-      <p class="suave">Já chegou para a gente. Se quiser, guarde uma cópia.</p>
+      <h2 id="copia-tit">Cópia do briefing</h2>
+      <p class="suave" id="copia-txt">Já chegou para a gente. Se quiser, guarde uma cópia.</p>
       <div class="acoes">
-        <button type="button" class="btn contorno" id="b-baixar">Baixar arquivo</button>
+        <button type="button" class="btn contorno" id="b-baixar">Baixar uma cópia</button>
         <a class="btn contorno" id="b-zap" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
       </div>
     </div>

@@ -7,7 +7,7 @@ import { gerarContratoMd, limpaCliente, termosDoLink, termosParaLink, sha256Hex,
 
 const kv = () => { const m = new Map(); return { get: async (k, t) => { const v = m.get(k); return v == null ? null : t === 'json' ? JSON.parse(v) : v; }, put: async (k, v) => { m.set(k, v); }, delete: async (k) => { m.delete(k); }, m }; };
 const env = () => ({ DOCS: kv(), DOC_CONTRATADA: '12345678909', LINK_SECRET: 'segredo-de-teste' });
-const DOC_PUBLICO = '***.456.789-**';
+const DOC_PUBLICO = '•••.456.789-••';
 const ctx = { waitUntil: () => {} };
 const IMG = 'data:image/png;base64,iVBORw0KGgo=';
 const cliente = { c_tipo: 'pf', c_nome: 'Maria da Silva', c_doc: '529.982.247-25', c_end: 'Rua A, 100, Centro', c_cidade: 'Passos/MG', c_whats: '35999990000', portfolio: true };

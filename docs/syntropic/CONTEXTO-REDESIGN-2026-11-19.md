@@ -75,7 +75,7 @@ Registro para qualquer agente (Claude 01, 02, 03, Hermes) ou pessoa que pegar o 
     `LINK_SECRET=... node scripts/link-condicao.mjs servicos=site,google lancamento=1`. O segredo `LINK_SECRET` está no Worker
     (Cloudflare) e precisa ser o mesmo do comando. Sem assinatura válida, o site mostra os preços de tabela e o servidor recusa o envio.
     Se o cliente trocar os serviços, as condições do link deixam de valer.
-- **CPF da contratada:** a prévia do contrato e `/api/briefing/config` mostram só `***.XXX.XXX-**`. O número completo entra apenas na via final, aberta pelo link com token.
+- **CPF da contratada:** a prévia do contrato e `/api/briefing/config` mostram só `•••.XXX.XXX-••`. O número completo entra apenas na via final, aberta pelo link com token.
 - **Assinatura da Syntropic pelo site:** o e-mail de cada contrato novo traz "Sua via" com um token só da equipe (`k=`). Abrindo esse link, aparece o quadro para assinar como contratada; depois é só mandar a via ao cliente pelo botão do WhatsApp. Não encaminhe esse link ao cliente. Prazo padrão: **15 dias úteis** (`CONFIG.prazoPadrao`, decisão do Henrique em 19/11/2026).
 - **.md do briefing:** traz só as seções dos serviços escolhidos e "Instruções para a equipe", uma por serviço (o site em Claude Code e os checklists de Google e WhatsApp).
 - **Testes:**
