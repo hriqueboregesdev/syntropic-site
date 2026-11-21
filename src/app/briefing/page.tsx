@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/components/sites/syntropic/header";
 import { Footer } from "@/components/sites/syntropic/footer";
 import { SiteLink } from "@/components/sites/syntropic/site-link";
@@ -27,6 +28,10 @@ export default function Briefing() {
               <p className="sn-rotulo">Começar</p>
               <h1 id="bf-titulo" className="sn-h1">{b.titulo}</h1>
               <p className="sn-apoio">{b.apoio}</p>
+              <div className="cn-acoes">
+                <Link href="/briefing/preencher" className="sn-botao sn-botao-branco"><IconeV6 nome="documento" className="sn-botao-ic" />Começar o briefing</Link>
+                <a href="#plano" className="sn-botao sn-botao-branco"><IconeV6 nome="camadas" className="sn-botao-ic" />Ver os planos</a>
+              </div>
             </div>
           </section>
 

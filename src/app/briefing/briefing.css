@@ -39,8 +39,9 @@ html:has(.b-app), body:has(.b-app) { background: #111214; }
 .b-app .resumo-pacote { background: #F2F3F5; border-radius: 18px; padding: 18px 20px; margin: 0 0 20px; }
 .b-app .resumo-pacote .etiqueta { margin-bottom: 6px; color: #5865F2; }
 .b-app .resumo-pacote .preco { font-weight: 800; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; font-size: 32px; line-height: 1.1; margin: 4px 0 8px; font-variant-numeric: lining-nums; color: #060607; }
-.b-app .troca-pacote { margin-left: 6px; padding: 4px 10px; border: 0; border-radius: 8px; background: #FFFFFF; color: #5865F2; font: 700 13px var(--s-fonte-texto); cursor: pointer; }
-.b-app .troca-pacote:hover { background: #E3E5E8; }
+.b-app .troca-pacote { display: inline-flex; align-items: center; min-height: 40px; margin: 6px 0 0; padding: 8px 14px; border: 1.5px solid #C9CDFB; border-radius: 10px; background: #FFFFFF; color: #4752C4; font: 700 15px var(--s-fonte-texto); cursor: pointer; }
+.b-app .resumo-pacote h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.b-app .troca-pacote:hover { background: #5865F2; border-color: #5865F2; color: #FFFFFF; }
 
 /* plano: total ao vivo */
 .b-app .plano-total { margin: 4px 0 22px; padding: 16px 18px; border-radius: 18px; color: #FFFFFF; background: radial-gradient(70% 100% at 0% 0%, rgba(255,255,255,.22), transparent 70%), linear-gradient(160deg, #5865F2, #4752C4); }
@@ -49,8 +50,9 @@ html:has(.b-app), body:has(.b-app) { background: #111214; }
 .b-app .plano-linha span { font-weight: 700; }
 .b-app .plano-linha strong { font-weight: 800; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; font-size: 30px; line-height: 1; }
 .b-app .plano-pac { display: inline-block; padding: 5px 9px; border-radius: 8px; background: #FFFFFF; color: #4752C4 !important; font-weight: 700; }
-.b-app .op-topo { display: flex; justify-content: space-between; gap: 12px; }
-.b-app .op-topo b { flex: none; font-weight: 800; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; }
+.b-app .op-topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+.b-app .opcao > span { min-width: 0; }
+.b-app .op-topo b { flex: none; white-space: nowrap; font-weight: 800; font-family: "Archivo", var(--s-fonte-texto); font-stretch: 125%; }
 
 .b-app .campo { margin: 0 0 22px; }
 .b-app .campo:last-child { margin-bottom: 0; }
@@ -182,3 +184,8 @@ html:has(.b-app), body:has(.b-app) { background: #111214; }
   .b-app .folha .doc { font-size: 10.5pt; }
   .b-app .folha .doc h2 { break-after: avoid; }
 }
+.b-app .dica-rolar { margin: 10px 0 6px; }
+/* quando o topo do site se esconde ao rolar, a barra de progresso sobe junto (antes ficava a 84px, com o texto passando por cima) */
+.b-app .progresso { transition: top .25s ease; }
+body:has(header[data-escondido]) .b-app .progresso { top: 8px; }
+@media (prefers-reduced-motion: reduce) { .b-app .progresso { transition: none; } }

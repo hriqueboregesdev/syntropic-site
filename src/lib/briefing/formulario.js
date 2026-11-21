@@ -14,7 +14,7 @@ const WHATS_STUDIO = '5535984038390'; // WhatsApp da Syntropic
 const K = 'briefing_syntropic', K_PASSO = 'briefing_syntropic_passo', K_ENVIADO = 'briefing_syntropic_enviado', K_INICIO = 'briefing_syntropic_inicio', K_CHAVE = 'briefing_syntropic_chave';
 const LIMITE_WHATS = 3500;
 const SEPARADOR = '## Instruções para a equipe';
-const reais = (n) => `R$ ${moeda(n).replace(/,00$/, '')}`;
+const reais = (n) => `R$\u00a0${moeda(n).replace(/,00$/, '')}`;
 
 const f = $('#f');
 if (!f || f.dataset.iniciado) return; f.dataset.iniciado = '1';
@@ -26,7 +26,7 @@ const mesmoPlano = (servicos) => !!condLink() && condLink().servicos.join(',') =
 const tiraEspeciais = (p) => { for (const k of ESPECIAIS) p.delete(k); };
 let docContratada = CONFIG.contratada.tipo === 'pj' ? '[CNPJ DA CONTRATADA]' : '[CPF DA CONTRATADA]';
 let pad = null, hashModelo = '';
-let passos = [], TOTAL = 0, atual = 1;
+let passos = [], TOTAL = 0, atual = 1, empilhados = 0;
 
 // ---------- plano e termos ----------
 const planoMarcado = () => normalizaServicos($$('input[name="plano"]', f).filter((c) => c.checked).map((c) => c.value));
@@ -204,8 +204,8 @@ function mostrarPacote(termos) {
   const titulo = v.pacote ? `Pacote ${v.pacote.nome}` : nomes;
   const lanc = v.lancamento ? `<p class="peq">Condição de lançamento para os ${CONFIG.lancamento.vagas} primeiros clientes (tabela: ${reais(v.tabela)}).</p>` : '';
   $('#pacote').innerHTML = `<p class="etiqueta">Seu plano</p><h3>${titulo} <button type="button" class="troca-pacote" id="troca-plano">trocar</button></h3>${v.pacote ? `<p class="peq suave">${nomes}</p>` : ''}<p class="preco">${reais(v.total)}</p>${lanc}
-    <p class="peq suave">${termos.pagamento === 'vista' ? 'À vista, por Pix, na assinatura.' : `Entrada de R$ ${moeda(ent)} na assinatura e R$ ${moeda(v.total - ent)} ${quandoSaldo(v.servicos)}, por Pix.`}
-    Entrega em até ${termos.prazo} dias úteis depois do pagamento e do envio dos materiais.${termos.mensal ? ` Assistência mensal de R$ ${moeda(CONFIG.mensalidadePadrao)}.` : ''}</p>`;
+    <p class="peq suave">${termos.pagamento === 'vista' ? 'À vista, por Pix, na assinatura.' : `Entrada de R$\u00a0${moeda(ent)} na assinatura e R$\u00a0${moeda(v.total - ent)} ${quandoSaldo(v.servicos)}, por Pix.`}
+    Entrega em até ${termos.prazo} dias úteis depois do pagamento e do envio dos materiais.${termos.mensal ? ` Assistência mensal de R$\u00a0${moeda(CONFIG.mensalidadePadrao)}.` : ''}</p>`;
   $('#troca-plano').onclick = () => irPara(1);
 }
 async function montarContrato() {
@@ -250,13 +250,27 @@ function irPara(n, foco = true) {
   }
   if (sec.dataset.nome === 'Contrato') montarContrato();
   LS.set(K_PASSO, atual);
+  // cada passo entra no histórico: o "voltar" do celular volta um passo, em vez de sair do formulário
+  if (foco && history.state?.passo !== atual) { history.pushState({ passo: atual }, ''); empilhados++; }
+  else history.replaceState({ passo: atual }, '');
   if (foco) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const h = $('h2', sec); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
   }
 }
 $('#avancar').addEventListener('click', () => { if (validarPasso(atual)) { salvar(); irPara(atual + 1); } });
-$('#voltar').addEventListener('click', () => irPara(atual - 1));
+// "Voltar" da tela e "voltar" do celular fazem a mesma coisa: só usa o histórico para os passos que este formulário empilhou
+$('#voltar').addEventListener('click', () => {
+  if (empilhados > 0) history.back();
+  else { irPara(atual - 1, false); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+});
+window.addEventListener('popstate', (e) => {
+  if (f.hidden || !e.state?.passo) return;
+  if (empilhados > 0) empilhados--;
+  irPara(e.state.passo, false);
+  window.scrollTo({ top: 0 });
+  const h = $('h2', passos[atual - 1]); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+});
 f.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !['checkbox', 'radio'].includes(e.target.type) && atual < TOTAL) { e.preventDefault(); $('#avancar').click(); }
 });
@@ -319,6 +333,15 @@ function textoWhats(env) {
 function mostrarPronto(env) {
   f.hidden = true; $('#progresso').hidden = true; $('#intro').hidden = true;
   const s = $('#pronto'); s.hidden = false;
+  if (!env.servidor) {
+    // o envio não chegou: a tela não pode dizer "recebemos"; o passo que falta vem primeiro
+    $('#pronto-etiqueta').textContent = 'Falta um passo';
+    $('#t-pronto').textContent = 'Quase lá!';
+    $('#copia-tit').textContent = 'Envie o seu briefing';
+    $('#copia-txt').textContent = 'Toque em "Enviar pelo WhatsApp": a conversa abre com o briefing pronto. Se preferir, baixe uma cópia.';
+    $('#b-zap').classList.remove('contorno');
+    $('#b-zap').parentElement.prepend($('#b-zap'));
+  }
   if (env.servidor) {
     $('#pronto-txt').innerHTML = `Protocolo <span class="dado">${env.protocolo}</span>. A equipe vai ler e falar com você pelo WhatsApp.`;
     if (env.mudouDepois) aviso($('#pronto-aviso'), 'atencao', '<p>O seu primeiro envio já tinha chegado. O que você mudou depois dele não entrou: conte a mudança pelo WhatsApp.</p>');
@@ -345,7 +368,8 @@ function mostrarPronto(env) {
   }
   $('#b-zap').href = linkWhatsApp(WHATS_STUDIO, textoWhats(env));
   const nome = `briefing-${(env.empresa || 'empresa').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.md`;
-  $('#b-baixar').onclick = () => baixar(nome, env.md);
+  // a cópia do cliente leva só as respostas dele; as instruções internas da equipe ficam de fora
+  $('#b-baixar').onclick = () => baixar(nome, `${env.md.split(SEPARADOR)[0].trim()}\n`);
   s.focus(); window.scrollTo({ top: 0 });
 }
 $('#b-novo').addEventListener('click', () => {
