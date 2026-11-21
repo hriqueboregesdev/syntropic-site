@@ -19,7 +19,7 @@ const links: { link: SiteLinkDef; desc: string; icone: IconeNome }[] = [
   { link: L("mn-sobre", "Sobre", "/sobre"), desc: "Quem é a Syntropic", icone: "sobre" },
   { link: L("mn-contato", "Contato", "/contato"), desc: "WhatsApp e e-mail", icone: "envelope" },
 ];
-const wa = L("mn-wa", "Pedir orçamento", waComTexto("Olá! Quero um orçamento para o site da minha empresa."));
+const wa = L("mn-wa", "Começar pelo WhatsApp", waComTexto("Olá! Vim pelo site da Syntropic e quero começar o site da minha empresa."));
 
 export function MenuOverlay({ onClose }: { onClose: () => void }) {
   const rootRef = useRef<HTMLDivElement>(null);

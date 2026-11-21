@@ -27,7 +27,7 @@ export interface SiteLinkDef {
 }
 
 /** Rotas internas já construídas: o link vai direto para elas (com âncora, se houver). As demais seguem para /destino-pendente. */
-export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/contato", "/como-trabalhamos", "/modelos", "/privacidade", "/termos", "/acessibilidade", "/seguranca"];
+export const ROTAS_IMPLEMENTADAS = ["/", "/sobre", "/servicos", "/servicos/site", "/servicos/perfil-no-google", "/servicos/whatsapp-business", "/quanto-custa-um-site", "/criacao-de-sites-em-passos-mg", "/contato", "/como-trabalhamos", "/modelos", "/privacidade", "/termos", "/acessibilidade", "/seguranca"];
 const implementada = (original: string) => ROTAS_IMPLEMENTADAS.includes(original.split("#")[0]);
 /** Links externos liberados: canais públicos do estúdio. */
 const externoLiberado = (original: string) => /^(https:\/\/(wa\.me|instagram\.com|www\.tiktok\.com)\/|mailto:contato@syntropicstudio\.com\.br)/.test(original);
@@ -105,8 +105,9 @@ const navGroupsRaw: NavGroup[] = [
     id: "servicos", label: "Serviço", align: "left", side: "left",
     intro: "Site, Perfil no Google e WhatsApp Business, com preços abertos.",
     items: [
-      ic(link("sv-site", "O site", "/servicos#site"), "Páginas, textos e o que vai em cada uma.", "servico"),
-      ic(link("sv-google", "Google", "/servicos#google"), "Perfil da Empresa completo e verificado.", "pino"),
+      ic(link("sv-site", "O site", "/servicos/site"), "Páginas, textos e o que vai em cada uma.", "servico"),
+      ic(link("sv-google", "Google", "/servicos/perfil-no-google"), "Perfil da Empresa completo e verificado.", "pino"),
+      ic(link("sv-whatsapp", "WhatsApp Business", "/servicos/whatsapp-business"), "Perfil, respostas prontas e catálogo.", "whatsapp"),
       ic(link("sv-precos", "Preços e planos", "/servicos#precos"), "Monte o seu plano e veja o total na hora.", "camadas"),
       ic(link("sv-em-breve", "Em breve", "/servicos#em-breve"), "Os próximos serviços, com inteligência artificial.", "lampada"),
     ],
@@ -198,9 +199,9 @@ export const learnMore: LearnCard[] = [
 export interface FooterGroup { id: string; label: string; items: SiteLinkDef[] }
 /* Rodapé refeito em 19/11/2026 (pedido do Henrique): mesmo visual, links das páginas novas, cada um levando à seção certa. */
 export const footerGroups: FooterGroup[] = [
-  { id: "servicos", label: "Serviço", items: [link("f-sv-pronto", "O que fica pronto", "/servicos#sn-recebe"), link("f-sv-assistencia", "Assistência mensal", "/servicos#assistencia"), link("f-sv-ramos", "Para cada ramo", "/servicos#ramos"), link("f-sv-faq", "Perguntas", "/servicos#sn-faq")] },
+  { id: "servicos", label: "Serviço", items: [link("f-sv-site", "Site para empresas", "/servicos/site"), link("f-sv-google", "Perfil no Google", "/servicos/perfil-no-google"), link("f-sv-whatsapp", "WhatsApp Business", "/servicos/whatsapp-business"), link("f-sv-precos", "Quanto custa um site", "/quanto-custa-um-site"), link("f-sv-assistencia", "Assistência mensal", "/servicos#assistencia"), link("f-sv-faq", "Perguntas", "/servicos#sn-faq")] },
   { id: "como-funciona", label: "Como funciona", items: [link("f-cf-etapas", "As cinco etapas", "/como-trabalhamos#cf-etapas"), link("f-cf-faq", "Perguntas frequentes", "/como-trabalhamos#cf-faq")] },
-  { id: "estudio", label: "Estúdio", items: [link("f-sobre", "Sobre", "/sobre"), link("f-sb-nome", "Por que Syntropic", "/sobre#sb-nome"), link("f-sb-combinado", "O combinado", "/sobre#sb-combinado"), link("f-modelos", "Modelos", "/modelos")] },
+  { id: "estudio", label: "Estúdio", items: [link("f-sobre", "Sobre", "/sobre"), link("f-sb-nome", "Por que Syntropic", "/sobre#sb-nome"), link("f-sb-combinado", "O combinado", "/sobre#sb-combinado"), link("f-modelos", "Modelos", "/modelos"), link("f-passos", "Passos e região", "/criacao-de-sites-em-passos-mg")] },
   { id: "contato", label: "Contato", items: [link("f-ct-whatsapp", "WhatsApp", WA), link("f-ct-email", "E-mail", "mailto:contato@syntropicstudio.com.br"), link("f-ct-monte", "Monte a sua mensagem", "/contato#ct-monte")] },
   { id: "termos", label: "Termos e políticas", items: [link("f-privacidade2", "Política de privacidade", "/privacidade"), link("f-termos2", "Termos de uso", "/termos"), link("f-acess", "Acessibilidade", "/acessibilidade"), link("f-seg", "Segurança", "/seguranca")] },
 ];

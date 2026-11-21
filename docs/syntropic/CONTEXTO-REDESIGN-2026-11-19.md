@@ -147,3 +147,12 @@ Origem: `syntropic-studio/contexto/prospeccao-passos/tendencias-ia-2026-11-13.md
 3. **Cloudflare:** confirmar os segredos e bindings do Worker em produção (`DOC_CONTRATADA`, KV `DOCS`, e-mail) e fazer o deploy (`wrangler deploy`) **só com o ok dele**.
 4. **Teste num iPhone e num Android de verdade**, e a prévia do link colado no WhatsApp (foto, título, descrição).
 5. **Feito em 19/11:** os componentes do site antigo que nenhuma página usava foram apagados. A busca do Google e as redes também foram revisadas: título da aba, descrições, dados estruturados (só os serviços atuais, com preço), `llms.txt`, manifesto, imagem de compartilhamento e logotipo na v6.
+
+## 7. SEO, IA e conversão (21/11/2026)
+
+- **Páginas novas para a busca** (texto em `src/config/conteudo.ts`, visual das páginas de documento): `/servicos/site`, `/servicos/perfil-no-google`, `/servicos/whatsapp-business`, `/quanto-custa-um-site` e `/criacao-de-sites-em-passos-mg`. Preços e itens vêm de `precos.ts` e do `CONFIG`; mudou o preço lá, muda aqui.
+- **Dados estruturados:** FAQPage em Serviço, Como funciona e nas páginas novas; Service com preço em cada página de serviço; cidade (Passos, MG) no cadastro da empresa.
+- **Título do início:** "Syntropic Studio · Site, Google e WhatsApp para empresas".
+- **Botões:** "Pedir orçamento" virou "Começar pelo WhatsApp" (os preços estão no site).
+- **Medição de toques** (WhatsApp, e-mail, briefing), agregada, sem cookies e sem IP: `https://syntropicstudio.com.br/api/metricas?chave=<LINK_SECRET>&dias=30`. Teto de 400 toques contados por dia, para não gastar as gravações do KV que o briefing usa.
+- **Fica com o Henrique:** casos e depoimentos reais dos primeiros clientes, avaliações no Perfil do Google, CNPJ/MEI, a decisão sobre liberar os robôs de IA no `robots.txt` (painel da Cloudflare) e a presença fora do site (LinkedIn, associação comercial, diretórios).

@@ -4,6 +4,7 @@ import { SiteLink } from "./site-link";
 import { IconeV6, type IconeNome } from "./icones-v6";
 import { DesenhoGoogle, DesenhoSite, useRevelar } from "./servicos-nitro";
 import { waComTexto, type SiteLinkDef } from "@/config/links";
+import { FaqLd } from "./faq-ld";
 
 /**
  * /como-trabalhamos (teste 18/11/2026, refeito): "Como funciona" na mesma linguagem do site novo. Mesmas peças das páginas
@@ -14,7 +15,7 @@ import { waComTexto, type SiteLinkDef } from "@/config/links";
  * Sem prazo em dias, sem preço e sem citar uma pessoa; o WhatsApp aparece pelo nome quando combina e pelo símbolo nas cores da marca nos botões (decisão do Henrique, 19/11/2026, que substitui a de 17/11).
  */
 const conversa = (id: string, texto: string): SiteLinkDef => { const u = waComTexto(texto); return { id, label: "", original: u, local: u, kind: "externo", status: "implementada" }; };
-const ctaOrcamento = conversa("cf-orcamento", "Olá! Quero um orçamento para o site da minha empresa.");
+const ctaOrcamento = conversa("cf-orcamento", "Olá! Vim pelo site da Syntropic e quero começar o site da minha empresa.");
 
 /* ───── desenhos desta página, no mesmo traço plano das vitrines de Serviço ───── */
 
@@ -84,6 +85,7 @@ export function ComoFunciona() {
   return (
     <div className="sn-pagina cf-pagina">
       {/* 1. abertura */}
+      <FaqLd perguntas={perguntas} />
       <section className="sn-topo" aria-labelledby="cf-titulo">
         <span className="sn-brilho a" aria-hidden="true" /><span className="sn-brilho b" aria-hidden="true" /><span className="sn-brilho c" aria-hidden="true" />
         <div className="a-container sn-topo-dentro">
@@ -91,7 +93,7 @@ export function ComoFunciona() {
           <h1 id="cf-titulo" className="sn-h1" data-revela>Ordem que cresce, passo a passo.</h1>
           <p className="sn-apoio" data-revela>Você traz o que já tem. A gente organiza, desenha e publica, em cinco etapas claras, com você acompanhando cada uma.</p>
           <div className="sn-acoes" data-revela>
-            <SiteLink to={ctaOrcamento} className="sn-botao sn-botao-blurple"><IconeV6 nome="whatsapp" className="sn-botao-ic" />Pedir orçamento</SiteLink>
+            <SiteLink to={ctaOrcamento} className="sn-botao sn-botao-blurple"><IconeV6 nome="whatsapp" className="sn-botao-ic" />Começar pelo WhatsApp</SiteLink>
           </div>
         </div>
       </section>
@@ -156,10 +158,10 @@ export function ComoFunciona() {
       <section className="sn-secao sn-secao-fim" aria-labelledby="cf-fim">
         <div className="a-container">
           <div className="sn-fim" data-revela>
-            <p className="sn-rotulo">Orçamento</p>
+            <p className="sn-rotulo">Começar</p>
             <h2 id="cf-fim" className="sn-fim-titulo">Vamos dar o primeiro passo?</h2>
             <p className="sn-fim-apoio">Conte o que a sua empresa faz. Mandamos uma proposta clara, com o que entra, o prazo e o valor, antes de começar.</p>
-            <SiteLink to={ctaOrcamento} className="sn-botao sn-botao-branco sn-botao-g"><IconeV6 nome="whatsapp" className="sn-botao-ic" />Pedir orçamento</SiteLink>
+            <SiteLink to={ctaOrcamento} className="sn-botao sn-botao-branco sn-botao-g"><IconeV6 nome="whatsapp" className="sn-botao-ic" />Começar pelo WhatsApp</SiteLink>
           </div>
         </div>
       </section>

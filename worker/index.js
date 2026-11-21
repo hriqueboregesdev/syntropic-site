@@ -3,6 +3,7 @@
 import { briefingApi } from "./briefing.js";
 import { politicaDeConteudo } from "./csp.mjs";
 import { comRange } from "./range.mjs";
+import { registrarEvento, lerMetricas } from "./eventos.js";
 
 // Contato de segurança (RFC 9116). A data de validade precisa ser renovada uma vez por ano.
 const SECURITY_TXT = `Contact: mailto:contato@syntropicstudio.com.br
@@ -23,6 +24,11 @@ const worker = {
     const caminho = url.pathname;
     // Páginas apagadas (19/11/2026): quem tiver o link antigo vai para a página que a substitui.
     if (caminho === "/negocios-locais" || caminho === "/negocios-locais/") return Response.redirect(`${url.origin}/servicos`, 301);
+    if (caminho === "/api/evento" && request.method === "POST") {
+      if (env.PREVIEW_MODE === "true") return new Response(null, { status: 204 });
+      return registrarEvento(request, env);
+    }
+    if (caminho === "/api/metricas" && request.method === "GET") return lerMetricas(url, env);
     if (caminho.startsWith("/api/briefing/")) {
       if (env.PREVIEW_MODE === "true") {
         return Response.json({ ok: false, erro: "Este formulário está disponível apenas no site oficial." }, {

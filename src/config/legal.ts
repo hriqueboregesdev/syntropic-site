@@ -11,14 +11,14 @@ const CONTATO = "contato@syntropicstudio.com.br";
 export const privacidade: DocumentoLegal = {
   titulo: "Política de privacidade",
   apoio: "Quais dados tratamos quando você visita o site ou fala com a gente, por quê, por quanto tempo e quais são os seus direitos.",
-  atualizado: "19 de novembro de 2026",
+  atualizado: "21 de novembro de 2026",
   secoes: [
     { titulo: "Quem somos", paragrafos: [
       "Syntropic Studio, startup de tecnologia e inovação com sede em Passos, Minas Gerais, Brasil. Somos os controladores dos dados tratados neste site, nos termos da Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).",
       `Contato para assuntos de privacidade: ${CONTATO}.`,
     ] },
     { titulo: "O que coletamos e por quê", paragrafos: [
-      "Ao navegar: dados técnicos registrados pela hospedagem, como endereço IP, navegador, páginas acessadas, data e hora. Servem para manter o site no ar e seguro (legítimo interesse, art. 7º, IX). Medimos as visitas de forma agregada, sem cookies e sem identificar você.",
+      "Ao navegar: dados técnicos registrados pela hospedagem, como endereço IP, navegador, páginas acessadas, data e hora. Servem para manter o site no ar e seguro (legítimo interesse, art. 7º, IX). Medimos as visitas e os toques nos botões de contato (WhatsApp, e-mail e briefing) de forma agregada, sem cookies e sem identificar você.",
       "Ao falar com a gente pelo WhatsApp ou por e-mail: nome, número ou e-mail e o que você escrever. Servem para responder e preparar uma proposta (procedimentos preliminares a contrato, art. 7º, V).",
       "Ao preencher o briefing ou o contrato no site: as respostas do briefing, os seus dados de identificação e, se assinar pelo site, a imagem da assinatura, a data, a hora e o endereço IP. Servem para preparar e executar o projeto e para provar a assinatura (art. 7º, II e V).",
       "Se você virar cliente: dados de identificação e cobrança e as conversas do projeto, para executar o contrato e cumprir obrigações legais (art. 7º, II e V).",

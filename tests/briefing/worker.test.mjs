@@ -96,3 +96,15 @@ test('a Syntropic assina a via dela só com o token da contratada', async () => 
   assert.equal(ok.corpo.contrato.status, 'assinado pelas duas partes');
   assert.equal((await post(e, `/api/briefing/contrato/${id}/assinar`, { t: token, k, imagem: IMG, aceite: true })).status, 409);
 });
+
+test('medição agregada: conta toques válidos, ignora lixo e só mostra com a chave', async () => {
+  const { registrarEvento, lerMetricas } = await import('../../worker/eventos.js');
+  const e = env();
+  const ev = (corpo) => registrarEvento(new Request('https://syntropicstudio.com.br/api/evento', { method: 'POST', body: JSON.stringify(corpo) }), e);
+  await ev({ t: 'whatsapp', p: '/servicos' }); await ev({ t: 'whatsapp', p: '/servicos/' }); await ev({ t: 'briefing', p: '/' });
+  await ev({ t: 'hack', p: '/' }); await ev({ t: 'email', p: '<script>' });
+  const negado = await lerMetricas(new URL('https://x/api/metricas?chave=errada'), e);
+  assert.equal(negado.status, 403);
+  const r = await (await lerMetricas(new URL('https://x/api/metricas?chave=segredo-de-teste'), e)).json();
+  assert.deepEqual(r.total, [{ toque: 'whatsapp', pagina: '/servicos', vezes: 2 }, { toque: 'briefing', pagina: '/', vezes: 1 }]);
+});

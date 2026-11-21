@@ -12,8 +12,8 @@ import { waComTexto, type SiteLinkDef } from "@/config/links";
  * Fatos usados: serviço único site completo + Google; prazo combinado na proposta, sem prometer dias no site (Henrique, 19/11/2026); duas rodadas de ajustes (14/11/2026); a Syntropic
  * cuida de domínio, publicação e Google; assistência mensal opcional; orçamento por conversa (o diagnóstico gratuito saiu do site em 18/11/2026). O WhatsApp aparece pelo nome quando combina e pelo símbolo nas cores da marca nos botões (decisão do Henrique, 19/11/2026, que substitui a de 17/11); os links levam ao número. A vitrine de modelos saiu da home em 17/11/2026 (modelos desatualizados; novos virão).
  */
-const WA_HOME = waComTexto("Olá! Quero um orçamento para o site da minha empresa.");
-const linkWa: SiteLinkDef = { id: "home-v6-wa", label: "Pedir orçamento", original: WA_HOME, local: WA_HOME, kind: "externo", status: "implementada" };
+const WA_HOME = waComTexto("Olá! Vim pelo site da Syntropic e quero começar o site da minha empresa.");
+const linkWa: SiteLinkDef = { id: "home-v6-wa", label: "Começar pelo WhatsApp", original: WA_HOME, local: WA_HOME, kind: "externo", status: "implementada" };
 
 const entregas: { icone: IconeNome; rotulo: string; titulo: string; texto: string }[] = [
   {

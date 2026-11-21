@@ -10,13 +10,14 @@ import "./v6-contato.css"; /* TESTE 19/11/2026: aba Contato refeita (a página �
 import "./v6-documentos.css"; /* 19/11/2026: páginas de documento e 404 no visual novo */
 import { ViewTransition } from "react";
 import { CONFIG } from "@/lib/briefing/core.js";
+import { MedirCliques } from "@/components/sites/syntropic/medir-cliques";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://syntropicstudio.com.br"),
   openGraph: { type: "website", locale: "pt_BR", siteName: "Syntropic Studio", url: "./" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "./" },
-  // Título da aba: só o nome da empresa, em todas as páginas (pedido do Henrique, 19/11/2026)
+  // Título padrão; as páginas têm o seu próprio ("Serviço e preços · Syntropic Studio"). O início é definido em src/app/page.tsx.
   title: "Syntropic Studio",
   // Ícone da marca v6 (selo B-6, 17/11/2026): SVG para navegadores atuais, ICO (16/32/48) para os demais. Arquivos em public/.
   // ?v=6 no endereço: navegadores guardam o ícone antigo (laranja) por muito tempo; o endereço novo força buscar o selo azul.
@@ -40,6 +41,7 @@ const dadosEstruturados = {
   image: "https://syntropicstudio.com.br/logo-syntropic.png",
   description: "Startup brasileira de tecnologia e inovação. Site completo, Perfil no Google e WhatsApp Business para a sua empresa ser encontrada e chamada. Valor fechado, tudo no seu nome, para todo o Brasil.",
   areaServed: "BR",
+  address: { "@type": "PostalAddress", addressLocality: "Passos", addressRegion: "MG", addressCountry: "BR" },
   telephone: "+55-35-98403-8390",
   email: "contato@syntropicstudio.com.br",
   sameAs: ["https://instagram.com/syntropicstudio", "https://www.tiktok.com/@syntropic.studio"],
@@ -68,6 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <noscript><style>{`.s-peca, .s-palco-texto, .s-revela, main .a-card, .s-pergunta { animation: none !important; }`}</style></noscript>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([dadosEstruturados, { "@context": "https://schema.org", "@type": "WebSite", name: "Syntropic Studio", url: "https://syntropicstudio.com.br" }]) }} />
         <ViewTransition default="s-pagina"><div>{children}</div></ViewTransition>
+        <MedirCliques />
       </body>
     </html>
   );
