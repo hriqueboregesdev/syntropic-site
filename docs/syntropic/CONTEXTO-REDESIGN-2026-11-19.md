@@ -158,3 +158,15 @@ Origem: `syntropic-studio/contexto/prospeccao-passos/tendencias-ia-2026-11-13.md
 - **Botões:** "Pedir orçamento" virou "Começar pelo WhatsApp" (os preços estão no site).
 - **Medição de toques** (WhatsApp, e-mail, briefing), agregada, sem cookies e sem IP: `https://syntropicstudio.com.br/api/metricas?chave=<LINK_SECRET>&dias=30`. Teto de 400 toques contados por dia, para não gastar as gravações do KV que o briefing usa.
 - **Fica com o Henrique:** casos e depoimentos reais dos primeiros clientes, avaliações no Perfil do Google, CNPJ/MEI, a decisão sobre liberar os robôs de IA no `robots.txt` (painel da Cloudflare) e a presença fora do site (LinkedIn, associação comercial, diretórios).
+
+## 8. Limpeza técnica pendente (levantada em 23/11/2026)
+
+Tudo abaixo **está no site no ar**. Mexer muda o que o visitante recebe, então cada item precisa de prévia, pente fino e o ok do Henrique. Não remova às pressas.
+
+- **`src/app/globals.css`:** ainda declara as fontes antigas (Sora, Newsreader, Instrument Sans, o cifrão Source Serif). As fontes estão em `public/fonts/syntropic/` e saem no CSS final. A v6 usa só Archivo + Figtree (`public/fonts/v6/`). O navegador baixa a fonte só quando ela aparece na tela, mas o peso do CSS fica.
+- **`src/config/links.ts`:** guarda dados do menu antigo (imagens em `public/syntropic/editorial/`, 15 MB, e o mecanismo `/destino-pendente`). Nenhuma página leva mais para `/destino-pendente` (conferido no `out/` em 23/11), mas a rota existe, com `noindex` no `robots.ts`.
+- **`public/syntropic/ilustracao/`:** nenhuma página usa.
+- **Imagens editoriais** (`public/syntropic/editorial/`): a procedência está em `creditos.json`, que cita `scripts/derivar-editorial.mjs` e `scripts/tratar-editorial.mjs` (tratamento de cor da v4). Se as imagens saírem do site, os dois scripts e o `creditos.json` saem juntos.
+- **`src/app/v6-teste-discord.css`:** entrou no layout em 18/11 como "TESTE ... a aprovar" e foi publicado junto com o site novo em 19/11. Confirmar com o Henrique e tirar a palavra "teste" do nome.
+- **`src/components/ui/button.tsx`:** componente do template que nada importa.
+- **Os 6 modelos fora da vitrine** (Terral, Vértice, Arantes Leme, Acervo, Vira Folha, Casa Vell; cerca de 37 MB em `public/modelos-demo/`): continuam abrindo por link direto. Decisão do Henrique.

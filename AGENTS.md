@@ -23,63 +23,39 @@ Nenhum site, página ou modelo de `/modelos-demo/` vai a cliente, ao ar ou para 
 Corrigir não é mudar: num pedido de correção, texto, layout e dados de modelo ficam como estão. Prévia que o Henrique abra no celular antes de publicar; publicar só com o ok dele.
 Último relatório completo: [docs/pente-fino/2026-11-19-varredura/README.md](docs/pente-fino/2026-11-19-varredura/README.md) (varredura completa no celular); depois vieram `2026-11-21-seo` e `2026-11-21-briefing-mobile`. Contexto do redesenho, decisões do Henrique e o que falta para ir ao ar: [docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md](docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md).
 
-# Website Reverse-Engineer Template
+# O projeto
 
-## What This Is
-A reusable template for reverse-engineering any website into a clean, modern Next.js codebase using AI coding agents. The Next.js + shadcn/ui + Tailwind v4 base is pre-scaffolded — just run `/clone-website <url1> [<url2> ...]`.
+Site oficial da Syntropic Studio (syntropicstudio.com.br), na marca v6. **Não é um clone:** a base veio de um template de clonagem de sites (licença MIT em `LICENSE`), mas este repositório é o produto da empresa. A skill `clone-website` continua aqui só como ferramenta para estudar referências.
 
-## Tech Stack
-- **Framework:** Next.js 16 (App Router, React 19, TypeScript strict)
-- **UI:** shadcn/ui (Base UI primitives, Tailwind CSS v4, `cn()` utility)
-- **Icons:** Lucide React (default — will be replaced/supplemented by extracted SVGs)
-- **Styling:** Tailwind CSS v4 with oklch design tokens
-- **Deployment:** Cloudflare Workers (Worker `syntropic-studio`, ver `wrangler.jsonc`); a Vercel não é mais usada
+## Stack
+- **Framework:** Next.js 16 (App Router, React 19, TypeScript strict), exportado como estático (`output: "export"`, pasta `out/`).
+- **Estilo:** Tailwind CSS v4 e CSS por página (`src/app/v6-*.css`); tema v6 em `src/app/v6-tema.css`.
+- **Publicação:** Worker `syntropic-studio` na Cloudflare (`wrangler.jsonc`, `worker/`). O Worker serve `out/`, aplica CSP e cabeçalhos, e atende as APIs do briefing (`/api/briefing/*`, com KV) e da medição de toques (`/api/metricas`). A Vercel não é mais usada.
 
-## Commands
-- `npm run dev` — Start dev server
-- `npm run build` — Production build
-- `npm run lint` — ESLint check
-- `npm run typecheck` — TypeScript check
-- `npm run check` — Run lint + typecheck + build
+## Comandos
+- `npm run dev`: desenvolvimento (para a prévia em artefato, use `npx next dev -p 3100`).
+- `npm run check`: lint, tipos e build.
+- `npm test`: testes do briefing, do contrato e do Worker.
+- `npx playwright test --trace off`: testes de navegador no site exportado (o próprio Playwright faz o build e sobe o Worker local na porta 3101; no container da nuvem use `PW_CHROMIUM=/opt/pw-browsers/chromium`).
+- `npm run build && npm run preview`: site exportado servido pelo Worker local na porta 3101, como em produção.
+- `node scripts/pente-fino.mjs <url> --saida docs/pente-fino/AAAA-MM-DD`: pente fino obrigatório.
+- `LINK_SECRET=... node scripts/link-condicao.mjs servicos=site,google lancamento=1`: link de briefing com condição especial.
+- Publicar (só com o ok do Henrique): `npm run build && node scripts/preparar-publicacao.mjs && npx wrangler deploy`.
 
-## Code Style
-- TypeScript strict mode, no `any`
-- Named exports, PascalCase components, camelCase utils
-- Tailwind utilities or scoped CSS; avoid inline styles unless behavior needs dynamic values
-- 2-space indentation
-- Responsive: mobile-first
+## Onde está cada coisa
+| O quê | Onde |
+|---|---|
+| Páginas | `src/app/<rota>/page.tsx` |
+| Componentes da Syntropic | `src/components/sites/syntropic/` (`*-nitro.tsx` são as abas da v6; `icones-v6.tsx`, os ícones da marca) |
+| Textos, menu e rodapé | `src/config/links.ts`, `conteudo.ts`, `legal.ts`, `briefing.ts` |
+| **Preços (fonte única)** | `src/lib/briefing/core.js` (`CONFIG`); `src/config/precos.ts` lê de lá |
+| Briefing e contrato | `src/lib/briefing/*` e `worker/briefing.js` |
+| Modelos de demonstração | `public/modelos-demo/` (gerados no repositório `syntropic-templates`; procedência em `ASSETS.md` de lá) |
+| Prévia para o celular | `scripts/previa-artefato/` |
+| Testes | `tests/briefing/` (unidade) e `tests/e2e/` (navegador) |
+| Relatórios do pente fino | `docs/pente-fino/` |
 
-## Design Principles
-- **Pixel-perfect emulation** — match the target's spacing, colors, typography exactly
-- **No personal aesthetic changes during emulation phase** — match 1:1 first, customize later
-- **Real content** — use actual text and assets from the target site, not placeholders
-- **Beauty-first** — every pixel matters
-
-## Project Structure
-```
-src/
-  app/              # Next.js routes
-  components/       # React components
-    ui/             # shadcn/ui primitives
-    sites/<site>/   # Source-specific components, including extracted SVGs
-  lib/
-    utils.ts        # cn() utility (shadcn)
-  types/            # TypeScript interfaces
-  hooks/            # Custom React hooks
-public/
-  sites/<site>/     # Source-specific images, fonts, video, and other assets
-docs/
-  research/<site>/  # Page brief, asset map, and inspection evidence
-  design-references/ # Screenshots and visual references
-scripts/            # Asset download scripts
-.agents/
-  skills/
-    clone-website/  # Canonical cross-agent cloning workflow
-.claude/
-  commands/
-    clone-website.md # Thin Claude Code invocation bridge
-```
-
-## Agent Workflow
-- Edit `.agents/skills/clone-website/` for cloning-workflow changes. It is the canonical skill used by Codex, Cursor, and OpenCode.
-- Keep `.claude/commands/clone-website.md` as a thin Claude Code bridge to the canonical skill; do not duplicate the workflow there.
+## Estilo de código
+- TypeScript strict, sem `any`; exports nomeados; componentes em PascalCase, utilitários em camelCase; 2 espaços.
+- Celular primeiro. Nada de WebGL obrigatório (tem que rodar em Android e PC antigo). Respeitar `prefers-reduced-motion`.
+- Antes de mostrar qualquer mudança visível: skill `revisao-visual` e o pente fino.
