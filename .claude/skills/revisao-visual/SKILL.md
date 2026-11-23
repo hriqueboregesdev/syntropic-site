@@ -40,7 +40,7 @@ node scripts/pente-fino.mjs http://localhost:3101/<rota> --saida docs/pente-fino
 Abra as capturas, no mínimo em 390 px e 1280 px, e também 320 e 1920 quando a mudança mexe em layout.
 
 **Erros objetivos:**
-- rolagem horizontal (`scrollWidth - innerWidth <= 0`);
+- rolagem horizontal (é erro quando `scrollWidth - innerWidth > 0`);
 - texto cortado ou sobreposto;
 - botão abaixo da dobra sem motivo;
 - ☰ e ✕ desalinhados.
@@ -84,7 +84,9 @@ Teste no Playwright:
 Repita os passos 3 a 6 até zerar.
 
 ### 9. Prévia para o Henrique
+O `previa.sh` captura de `http://localhost:3100` e precisa do servidor de desenvolvimento rodando nessa porta. O `npm run preview` do passo 2 usa a 3101 e não serve para este passo.
 ```bash
+npx next dev -p 3100        # em outro terminal, ou em segundo plano
 CHROMIUM_PATH=/opt/pw-browsers/chromium bash scripts/previa-artefato/previa.sh <rota> <saida.html> "<título>"
 ```
 - Publique como página privada do claude.ai, no mesmo link quando for atualização.
