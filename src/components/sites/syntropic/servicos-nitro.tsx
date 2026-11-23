@@ -10,7 +10,7 @@ import { waComTexto, type SiteLinkDef } from "@/config/links";
 import { FaqLd } from "./faq-ld";
 
 /**
- * /servicos (teste 18/11/2026): página de Serviço refeita do zero no jeito da página Nitro da Discord, com a paleta
+ * /servicos (18/11/2026, publicado em 19/11/2026): página de Serviço refeita do zero no jeito da página Nitro da Discord, com a paleta
  * escolhida pelo Henrique (opção 2): fundo preto e degradê Blurple → violeta → lilás, o rosa só como um toque no fim.
  * Estrutura aprovada: abertura, o que você recebe (3 vitrines), tudo o que vem no site, criação × assistência,
  * como funciona (curto), para quem é, perguntas e chamada final. Sem preço. O WhatsApp aparece pelo nome quando combina e pelo símbolo nas cores da marca nos botões (decisão do Henrique, 19/11/2026, que substitui a de 17/11).

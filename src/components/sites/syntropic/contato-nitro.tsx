@@ -9,7 +9,7 @@ import { ligaMensagem, textoDaMensagem } from "./mensagem";
 import { WHATSAPP, linkEmail, linkInstagram, linkTiktok, waComTexto, type SiteLinkDef } from "@/config/links";
 
 /**
- * /contato (teste 19/11/2026): a aba Contato na linguagem do site novo. A página é a própria conversa: no centro, um painel
+ * /contato (19/11/2026, publicado em 19/11/2026): a aba Contato na linguagem do site novo. A página é a própria conversa: no centro, um painel
  * em que a pessoa monta a mensagem clicando em opções, vê o texto pronto num balão e abre a conversa com ele.
  * Fundo próprio desta aba: quase preto (#111214) com uma luz Blurple atrás do painel, como um holofote: a única coisa acesa
  * é a conversa. Só cores da especificação v6; sem verde; ícones sempre brancos ou azuis.

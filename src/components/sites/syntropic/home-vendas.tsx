@@ -55,7 +55,7 @@ function useRevelar() {
   }, []);
 }
 
-/* TESTE 18/11/2026: telas desenhadas (não são modelos) para as vitrines */
+/* 18/11/2026, publicado em 19/11/2026: telas desenhadas (não são modelos) para as vitrines */
 
 /** progresso da rolagem (0 quando o bloco entra por baixo, 1 quando sai por cima) em --p, sem loop */
 function useProgressoRolagem<T extends HTMLElement>() {
@@ -133,7 +133,7 @@ function TelaGoogle() {
   );
 }
 
-/** TESTE 18/11/2026: ícones da Syntropic flutuando no fundo, com desfoque de profundidade (no lugar dos quadrados) */
+/** 18/11/2026, publicado em 19/11/2026: ícones da Syntropic flutuando no fundo, com desfoque de profundidade (no lugar dos quadrados) */
 function Flutua({ icone, className }: { icone: IconeNome; className: string }) {
   return <span className={`dt-flutua ${className}`} aria-hidden="true"><IconeV6 nome={icone} className="dt-flutua-svg" /></span>;
 }
@@ -185,7 +185,7 @@ export function HomeVendas() {
             <p className="v6-apoio">Antes de entrar em contato, o cliente pesquisa no Google e visita o seu site. Cuidamos dos dois, do primeiro desenho à publicação. E, se quiser, deixamos o WhatsApp Business pronto para atender quem chamar.</p>
           </div>
           </div>
-          {/* TESTE 18/11/2026: vitrines grandes no jeito da home da Discord (moldura de vidro, tela + texto, lados alternados) */}
+          {/* 18/11/2026, publicado em 19/11/2026: vitrines grandes no jeito da home da Discord (moldura de vidro, tela + texto, lados alternados) */}
           <div className="dt-mostras">
             <Flutua icone="placa" className="dt-f1" />
             {entregas.map((e, i) => (

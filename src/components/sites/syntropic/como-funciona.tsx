@@ -7,7 +7,7 @@ import { waComTexto, type SiteLinkDef } from "@/config/links";
 import { FaqLd } from "./faq-ld";
 
 /**
- * /como-trabalhamos (teste 18/11/2026, refeito): "Como funciona" na mesma linguagem do site novo. Mesmas peças das páginas
+ * /como-trabalhamos (18/11/2026, publicado em 19/11/2026, refeito): "Como funciona" na mesma linguagem do site novo. Mesmas peças das páginas
  * aprovadas (abertura com céu em degradê e estrelas, vitrines em painel Blurple com desenhos, ícones da marca, cartões de
  * vidro, perguntas e chamada final). Fundo próprio desta aba (18/11/2026): a página inteira em Blurple vivo, o inverso das
  * outras (escuras com céu), com painéis claros e chamada final branca. Só cores da especificação v6; sem verde; ícones

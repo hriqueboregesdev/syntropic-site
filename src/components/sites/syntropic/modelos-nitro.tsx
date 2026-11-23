@@ -9,7 +9,7 @@ import { ligaPensando } from "./pensando";
 import { waComTexto, type SiteLinkDef } from "@/config/links";
 
 /**
- * /modelos (teste 18/11/2026): aba refeita no mesmo jeito da página de Serviço (referência Discord), com a mesma paleta
+ * /modelos (18/11/2026, publicado em 19/11/2026): aba refeita no mesmo jeito da página de Serviço (referência Discord), com a mesma paleta
  * (fundo preto, degradê Blurple → violeta → lilás). Pedido do Henrique: só o modelo Caixa Quente Smash, como está no site,
  * e a coleção com os próximos modelos "pensando" (outros ramos, na mesma linha). O modelo mantém as cores dele dentro da moldura.
  * 19/11/2026: entra o segundo modelo, a Fruvi (vitaminas em garrafa), com a mesma vitrine e um card "Disponível" na coleção.

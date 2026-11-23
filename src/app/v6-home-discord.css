@@ -1,4 +1,4 @@
-/* ───────── TESTE 18/11/2026: ideias do site da Discord aplicadas à home (a aprovar pelo Henrique) ─────────
+/* ───────── 18/11/2026, publicado em 19/11/2026: ideias do site da Discord aplicadas à home (aprovado pelo Henrique) ─────────
    Rodada 2 (18/11/2026, correções do Henrique): ícones da Syntropic flutuando no lugar dos quadrados desfocados, celular que
    endireita e rola o site junto com a página (sem balançar), perfil do Google fiel ao real com os nossos traços, sem a faixa
    de palavras, chamada final sem o círculo de luz e passagem suave para o rodapé.
@@ -168,7 +168,7 @@ body .v6-hero-btn, body .v6-botao { border-radius: 12px; }
   .dt-estrelas i { transition: none; }
 }
 
-/* ───────── menu (teste 18/11/2026): destaque que acompanha o mouse (B) + ícone vivo (C) ─────────
+/* ───────── menu (18/11/2026, publicado em 19/11/2026): destaque que acompanha o mouse (B) + ícone vivo (C) ─────────
    Correção 18/11 (vídeo do Henrique): a borda azul é do próprio cartão (contorno exato); a caixa que desliza só leva o fundo
    suave. Nenhum ícone gira: os movimentos são só para cima, para baixo ou de tamanho. Afundar ao tocar só no celular. */
 [data-destaque] { position: relative; }
