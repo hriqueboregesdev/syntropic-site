@@ -1,5 +1,13 @@
 # Passagem do redesign v6: tudo o que você precisa para continuar
 
+> **Atualização de 23/11/2026: leia isto antes.** Esta passagem é de 17/11, antes do site novo ir ao ar (19/11). Continua valendo pelo **jeito de trabalhar com o Henrique** (seções 1, 7 e 8) e pelo mapa geral do código. Os pontos abaixo **mudaram** e valem as decisões de 19 a 21/11 (`docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md` e `syntropic-studio/contexto/DECISOES.md`):
+> - **WhatsApp:** a palavra pode aparecer, e o símbolo do WhatsApp nas cores da marca vai em todo botão que abre a conversa. Botão principal: "Começar pelo WhatsApp".
+> - **Preços estão no site** (página de Serviço, "monte o seu plano"): Site R$ 1.190, Google R$ 490, WhatsApp Business R$ 1.390, Essencial R$ 1.490, Completo R$ 2.690, Assistência R$ 149/mês. O R$ 990 do lançamento só nos PDFs. Fonte única: `src/lib/briefing/core.js`.
+> - **Não é mais "um serviço só":** são três serviços avulsos e dois pacotes. Prazo padrão de 15 dias úteis, só no contrato.
+> - **Nenhum verde e botões nunca pretos.** Nunca passar a ideia de que a empresa é uma pessoa só.
+> - **Estado:** o redesign v6 **está no ar** desde 19/11 (PR #27). Todas as abas foram refeitas. A seção 5 ("não começado") e a 9 (pendências) estão superadas.
+> - Os arquivos `servicos-v6.tsx` e o branch `claude02/redesign-v6` citados aqui foram substituídos pelos `*-nitro.tsx` da `main`.
+
 Escrito pelo Claude 02 em 17/11/2026, no fim da sessão que criou a marca v6 e começou o redesign do site com o Henrique.
 Leia inteiro antes de mexer em qualquer arquivo. Ele existe para você trabalhar igual ou melhor do que eu trabalhei, sem repetir os meus erros.
 

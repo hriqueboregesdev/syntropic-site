@@ -1,5 +1,7 @@
 # Contexto do redesenho do site (18 e 19/11/2026)
 
+> **Nota de 23/11/2026:** este é o doc mestre do site. As decisões da empresa (preços, prazo, garantia, domínio, marca, IA) ficam centralizadas em `syntropic-studio/contexto/DECISOES.md`; se as duas divergirem, vale aquele arquivo. A seção 6 ("o que falta para ir ao ar") é de antes da publicação de 19/11: o site já está no ar, e o que falta de verdade é o advogado, o teste em iPhone e Android reais e os Preview URLs da Cloudflare.
+
 Registro para qualquer agente (Claude 01, 02, 03, Hermes) ou pessoa que pegar o site daqui para a frente. Resume o que o Henrique decidiu, como o site novo está montado, o que foi feito e o que falta. Antes de mexer em qualquer coisa, leia também `AGENTS.md` (regra do pente fino) e `docs/PENTE-FINO.md`.
 
 ## 1. Regras do Henrique que valem para todo o site

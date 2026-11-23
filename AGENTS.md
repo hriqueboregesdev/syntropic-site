@@ -8,12 +8,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+# CONTEXTO DA SYNTROPIC (leia antes de mexer)
+
+- Decisões da empresa em vigor (preços, prazo, garantia, marca v6, voz, IA): `syntropic-studio/contexto/DECISOES.md` (repositório `hriqueboregesdev/syntropic-studio`). Prevalece sobre qualquer outro documento.
+- Doc mestre do site: [docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md](docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md). Preços: só no `CONFIG` de `src/lib/briefing/core.js`.
+- Marca v6: nenhum verde, botões nunca pretos, cores só da especificação v6, voz de equipe (nunca uma pessoa só), sem prazo em dias no site.
+- Revisão visual antes de mostrar ao Henrique: skill `.claude/skills/revisao-visual`.
+- O que veio antes de 23/11/2026 e saiu da `main` está no branch `arquivo/2026-11-23`.
+
 # REGRA DA SYNTROPIC: pente fino antes de mandar (16/11/2026)
 
 Nenhum site, página ou modelo de `/modelos-demo/` vai a cliente, ao ar ou para aprovação sem o processo de **[docs/PENTE-FINO.md](docs/PENTE-FINO.md)**:
 `node scripts/pente-fino.mjs <url> --saida docs/pente-fino/AAAA-MM-DD`, zerar os bloqueios, fazer a lista manual e registrar o relatório no GitHub.
 Corrigir não é mudar: num pedido de correção, texto, layout e dados de modelo ficam como estão. Prévia que o Henrique abra no celular antes de publicar; publicar só com o ok dele.
-Último relatório: [docs/pente-fino/2026-11-19-varredura/README.md](docs/pente-fino/2026-11-19-varredura/README.md) (varredura completa no celular). Contexto do redesenho, decisões do Henrique e o que falta para ir ao ar: [docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md](docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md).
+Último relatório completo: [docs/pente-fino/2026-11-19-varredura/README.md](docs/pente-fino/2026-11-19-varredura/README.md) (varredura completa no celular); depois vieram `2026-11-21-seo` e `2026-11-21-briefing-mobile`. Contexto do redesenho, decisões do Henrique e o que falta para ir ao ar: [docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md](docs/syntropic/CONTEXTO-REDESIGN-2026-11-19.md).
 
 # Website Reverse-Engineer Template
 
