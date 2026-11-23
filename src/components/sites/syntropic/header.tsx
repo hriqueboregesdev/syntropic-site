@@ -95,7 +95,7 @@ export function Header({ recolher = true }: { recolher?: boolean } = {}) {
     return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
-  /* destaque que acompanha o mouse nos menus (teste 18/11/2026) */
+  /* destaque que acompanha o mouse nos menus (18/11/2026, publicado em 19/11/2026) */
   useEffect(() => ligaDestaqueMenu(), []);
 
   useEffect(() => {

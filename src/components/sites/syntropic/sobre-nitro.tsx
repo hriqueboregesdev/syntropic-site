@@ -8,7 +8,7 @@ import { ligaSintropia } from "./sintropia-campo";
 import { waComTexto, type SiteLinkDef } from "@/config/links";
 
 /**
- * /sobre (teste 19/11/2026): a aba Sobre na linguagem do site novo. Fundo próprio desta aba: a página CLARA (#F2F3F5 com
+ * /sobre (19/11/2026, publicado em 19/11/2026): a aba Sobre na linguagem do site novo. Fundo próprio desta aba: a página CLARA (#F2F3F5 com
  * cartões brancos), a única clara entre as abas. A abertura é o mesmo céu com estrelas, que amanhece de cima para baixo
  * (noite → Blurple → claro): é a ideia do nome, a desordem que ganha ordem. O desenho que marca a aba são os pontos soltos
  * que se alinham numa grade conforme a pessoa rola, de "Ruído" para "Sentido".
